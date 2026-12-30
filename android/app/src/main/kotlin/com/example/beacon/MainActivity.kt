@@ -57,6 +57,12 @@ class MainActivity : FlutterActivity() {
                     AppBadge.set(applicationContext, call.arguments as Int)
                     result.success(null)
                 }
+                "badgeReport" -> result.success(AppBadge.report(applicationContext))
+                "badgeTest" -> { // a number on the icon, and the home screen to see it
+                    AppBadge.set(applicationContext, 5)
+                    result.success(null)
+                    moveTaskToBack(true)
+                }
                 "openPopups" -> {
                     openPopups()
                     result.success(null)
@@ -70,9 +76,12 @@ class MainActivity : FlutterActivity() {
     private fun openPopups() {
         val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return startActivity(details)
+        // Oppo and its sisters have the badge switch on the app's page, not on the channel's.
+        val oppo = listOf("oppo", "realme", "oneplus").any { it in Build.MANUFACTURER.lowercase() }
+        val page = if (oppo) Settings.ACTION_APP_NOTIFICATION_SETTINGS else Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS
         try {
             startActivity(
-                Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                Intent(page)
                     .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
                     .putExtra(Settings.EXTRA_CHANNEL_ID, CHANNEL)
             )

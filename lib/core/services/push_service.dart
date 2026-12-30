@@ -55,6 +55,26 @@ class PushService {
     }
   }
 
+  /// The phone's model, its home screen and what it answered to the last number.
+  static Future<String?> badgeReport() async {
+    if (!enabled || _isIPhone) return null;
+    try {
+      return await _phone.invokeMethod<String>('badgeReport');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Puts a 5 on the app icon and goes to the home screen. The real number
+  /// comes back when the app is opened again.
+  static Future<void> badgeTest() async {
+    try {
+      await _phone.invokeMethod<void>('badgeTest');
+    } catch (e) {
+      log('App icon number: $e');
+    }
+  }
+
   /// Whether the phone has a page for [openPopups].
   static bool get hasPopupPage => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 

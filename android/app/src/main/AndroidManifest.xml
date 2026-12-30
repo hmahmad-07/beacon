@@ -9,6 +9,11 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Number on the app icon: Oppo, Realme and OnePlus from Android 16 on -->
+    <uses-permission android:name="com.oplus.notification.permission.BADGE_DIGITAL"/>
+    <!-- Number on the app icon: Infinix, Tecno and itel (the others come with app_badge_plus) -->
+    <uses-permission android:name="com.transsion.XOSLauncher.permission.CHANGE_BADGE"/>
+    <uses-permission android:name="com.transsion.hilauncher.permission.CHANGE_BADGE"/>
 
     <application
         android:label="PARC"
@@ -74,6 +79,9 @@
 
         <!-- Home screens that take the number for the app icon (AppBadge.kt) -->
         <provider android:authorities="com.android.badge" />
+        <provider android:authorities="com.transsion.XOSLauncher.unreadprovider" />
+        <provider android:authorities="com.transsion.hilauncher.unreadprovider" />
+        <provider android:authorities="com.vivo.abe.provider.launcher.notification.num" />
         <provider android:authorities="com.huawei.android.launcher.settings" />
         <provider android:authorities="com.hihonor.android.launcher.settings" />
 
