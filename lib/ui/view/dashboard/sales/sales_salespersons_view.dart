@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +12,7 @@ import 'sales_clients_view.dart';
 import '../../../components/site_design.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
+import '../../../parc/motion.dart';
 
 /// Salesperson performance for one business and period. Tapping a
 /// salesperson opens the internal clients they supply.
@@ -52,19 +54,24 @@ class _SalespersonsBody extends StatelessWidget {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: "Salespersons"),
+          appBar: CustomAppBar(title: "Salespersons", eyebrow: 'Sales'),
           // Only the loader under the app bar until the list is in.
           body: controller.salespersonLoading && controller.salespersons == null
-              ? const SalesLoadingState()
-              : RefreshIndicator(
+              ? const SalesLoadingState(label: 'Loading salespersons…')
+              : PullRefresh(
                   onRefresh: () => controller.loadSalespersons(perPage: 100),
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(4.w, 2.h, 4.w, 4.h),
-                    children: [
+                    padding: EdgeInsets.fromLTRB(
+                      5.77.w,
+                      1.93.h,
+                      5.77.w,
+                      4.15.h,
+                    ),
+                    children: entering([
                       Align(
                         alignment: Alignment.centerRight,
                         child: SalesPillButton(
-                          icon: Icons.calendar_month_rounded,
+                          icon: CupertinoIcons.calendar,
                           label: salesPeriodLabel(controller.filters),
                           accent: accent,
                           onTap: () => _changePeriod(context, controller),
@@ -72,7 +79,7 @@ class _SalespersonsBody extends StatelessWidget {
                       ),
                       2.height,
                       _body(controller, accent),
-                    ],
+                    ]),
                   ),
                 ),
         );
@@ -122,7 +129,7 @@ class _SalespersonsBody extends StatelessWidget {
                   value: salesMoney(sales),
                   caption: "${people.length} salespersons",
                   accent: accent,
-                  icon: Icons.payments_rounded,
+                  icon: CupertinoIcons.money_dollar_circle_fill,
                 ),
               ),
               2.width,
@@ -132,7 +139,7 @@ class _SalespersonsBody extends StatelessWidget {
                   value: "$orders",
                   caption: "$active active",
                   accent: accent,
-                  icon: Icons.receipt_long_rounded,
+                  icon: CupertinoIcons.doc_text_fill,
                 ),
               ),
             ],

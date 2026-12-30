@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:beacon/core/controllers/wms_controller.dart';
@@ -63,15 +64,14 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Inventory Dashboard"),
+      appBar: const CustomAppBar(title: 'Dashboard', eyebrow: 'Inventory'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final data = controller.dashboardModel?.data;
           final loading =
               !controller.dashboardReady || controller.isDashboardLoading;
 
-          return RefreshIndicator(
-            color: widget.accentColor,
+          return PullRefresh(
             onRefresh: _fetch,
             child: loading
                 ? const InventoryLoadingView(
@@ -84,7 +84,12 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
                       physics: const AlwaysScrollableScrollPhysics(
                         parent: BouncingScrollPhysics(),
                       ),
-                      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+                      padding: EdgeInsets.fromLTRB(
+                        5.77.w,
+                        1.93.h,
+                        5.77.w,
+                        4.15.h,
+                      ),
                       children: [
                         invEnter(0, _toolbar(controller)),
                         2.height,
@@ -123,7 +128,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
         SitePill.tint(
           "Last 6 months",
           widget.accentColor,
-          icon: Icons.date_range_rounded,
+          icon: CupertinoIcons.calendar,
         ),
       ],
     );
@@ -179,14 +184,14 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
     final zero = data.kpis?.negativeStockItems ?? 0;
     final tiles = [
       SiteStatTile(
-        icon: Icons.south_west_rounded,
+        icon: CupertinoIcons.arrow_down_left,
         color: InventoryPalette.received,
         value: invCompact(received),
         label: "Received in 6 months",
         caption: "About ${invCompact(perMonth)} a month",
       ),
       SiteStatTile(
-        icon: Icons.north_east_rounded,
+        icon: CupertinoIcons.arrow_up_right,
         color: InventoryPalette.issued,
         value: invCompact(issued),
         label: "Issued in 6 months",
@@ -196,8 +201,8 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
       ),
       SiteStatTile(
         icon: net >= 0
-            ? Icons.trending_up_rounded
-            : Icons.trending_down_rounded,
+            ? CupertinoIcons.arrow_up_right
+            : CupertinoIcons.arrow_down_right,
         color: net >= 0 ? InventoryPalette.stockIn : InventoryPalette.stockOut,
         value:
             "${net > 0
@@ -241,7 +246,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
     final c = context.read<WMSController>();
     final mode = c.dashboardMovementMode;
     return InventoryPanel(
-      icon: Icons.stacked_bar_chart_rounded,
+      icon: CupertinoIcons.chart_bar_alt_fill,
       title: "Stock movement",
       subtitle: "Tap a month to see its figures",
       child: months.isEmpty
@@ -639,7 +644,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
         : null;
 
     return InventoryPanel(
-      icon: Icons.donut_large_rounded,
+      icon: CupertinoIcons.chart_pie,
       title: "Stock value by category",
       subtitle: "Tap a slice or a row to focus on it",
       child: cats.isEmpty && negatives.isEmpty
@@ -862,7 +867,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
         child: Row(
           children: [
             Icon(
-              Icons.south_rounded,
+              CupertinoIcons.arrow_down,
               size: 3.6.w,
               color: InventoryPalette.stockOut,
             ),
@@ -1001,7 +1006,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
 
   Widget _negativePanel(List<NegativeStockItem> items) {
     return InventoryPanel(
-      icon: Icons.trending_down_rounded,
+      icon: CupertinoIcons.arrow_down_right,
       title: "Negative stock",
       subtitle: "Issued more than received, needs a check",
       trailing: items.isEmpty
@@ -1041,7 +1046,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
                       SitePill.tint(
                         invQty(item.onHand),
                         InventoryPalette.stockOut,
-                        icon: Icons.south_rounded,
+                        icon: CupertinoIcons.arrow_down,
                       ),
                     ],
                   ),
@@ -1064,7 +1069,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
 
   Widget _activityPanel(List<RecentMovement> moves) {
     return InventoryPanel(
-      icon: Icons.history_rounded,
+      icon: CupertinoIcons.clock,
       title: "Recent activity",
       subtitle: "Latest stock coming in and going out",
       child: moves.isEmpty
@@ -1099,7 +1104,9 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  isIn ? Icons.south_west_rounded : Icons.north_east_rounded,
+                  isIn
+                      ? CupertinoIcons.arrow_down_left
+                      : CupertinoIcons.arrow_up_right,
                   size: 4.w,
                   color: color,
                 ),
@@ -1174,7 +1181,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
       padding: EdgeInsets.symmetric(vertical: 1.5.h),
       child: Row(
         children: [
-          Icon(Icons.info_outline_rounded, size: 4.4.w, color: AppColor.grey),
+          Icon(CupertinoIcons.info_circle, size: 4.4.w, color: AppColor.grey),
           2.width,
           Expanded(
             child: Text(

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -6,6 +7,7 @@ import '../../../core/controllers/parc_session.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
+import '../../parc/motion.dart';
 import '../../parc/page.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
@@ -38,7 +40,7 @@ class FieldFloView extends StatelessWidget {
       final admin = context.read<ParcSession>().isAdmin;
       return [
         TeamHero(t),
-        const Heading('Reports'),
+        const Heading('Menu'),
         MenuGrid(section: Section.fieldflo, [
           MenuTile(
             Icons.directions_walk_rounded,
@@ -47,7 +49,7 @@ class FieldFloView extends StatelessWidget {
             () => DailyView(date: d.s('date')),
           ),
           MenuTile(
-            Icons.calendar_month_rounded,
+            CupertinoIcons.calendar,
             'People and months',
             'Each person, day by day, PDF',
             () => const PeopleView(app: 'fieldflo'),
@@ -60,13 +62,18 @@ class FieldFloView extends StatelessWidget {
           ),
           MenuTile(Icons.storefront_rounded, 'Visits', 'Shops visited and the result', () => const VisitsView()),
           MenuTile(
-            Icons.receipt_long_rounded,
+            CupertinoIcons.doc_text_fill,
             'Orders and sales',
             'By order, salesman and product',
             () => const OrdersView(),
           ),
           if (admin) ...[
-            MenuTile(Icons.sell_rounded, 'SKUs and rates', 'Products and their rate range', () => const SkusView()),
+            MenuTile(
+              CupertinoIcons.tag_fill,
+              'SKUs and rates',
+              'Products and their rate range',
+              () => const SkusView(),
+            ),
             MenuTile(Icons.store_mall_directory_rounded, 'Shops', 'Shops and their salesman', () => const ShopsView()),
           ],
         ]),
@@ -76,7 +83,7 @@ class FieldFloView extends StatelessWidget {
 }
 
 /// Dark card with the team's day in numbers.
-class TeamHero extends StatelessWidget {
+class TeamHero extends StatelessWidget implements Flush {
   const TeamHero(this.t, {super.key});
 
   final J t;
@@ -177,7 +184,6 @@ class DailyView extends StatelessWidget {
     params: {'date': date ?? isoDay(pkToday())},
     title: 'Daily activity',
     eyebrow: _eyebrow,
-    actions: (context, q) => [SearchFilterBar(query: q, sites: true, roles: true, app: 'fieldflo').button],
     filters: (context, q) => [
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 5.77.w),
@@ -332,14 +338,20 @@ class VisitsView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(v.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
-                    Text([when(v.s('at')), v.s('channel')].whereType<String>().join(' · '), style: P.small),
+                    SizedBox(height: 0.59.h),
+                    ToneTag.of(v.j('result')),
                   ],
                 ),
               ),
-              SizedBox(width: 2.56.w),
-              ToneTag.of(v.j('result')),
+              SizedBox(width: 1.92.w),
+              Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: P.muted),
             ],
           ),
+          SizedBox(height: 1.48.h),
+          ChipWrap([
+            InfoChip(CupertinoIcons.clock, when(v.s('at'))),
+            if (v.s('channel') != null) InfoChip(CupertinoIcons.tag, titleCase(v.s('channel')!)),
+          ]),
           Divider(height: 7.05.r, color: P.line),
           Row(
             children: [
@@ -418,41 +430,7 @@ class OrdersView extends StatelessWidget {
             ]),
           ),
         ],
-        if (skus.isNotEmpty) ...[
-          const Heading('By product'),
-          ParcCard(
-            child: Column(
-              children: [
-                for (final s in skus)
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 1.04.h),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(s.s('name') ?? '', style: P.title.copyWith(fontSize: 4.2.sp)),
-                              Text(
-                                [
-                                  '${money(s.n('pcs'))} pcs',
-                                  if (s.i('box') > 0) '${money(s.n('box'))} box',
-                                  if (s.i('foc') > 0) '${money(s.n('foc'))} FOC',
-                                  'avg ${rate(s.n('avg'))}',
-                                ].join(' · '),
-                                style: P.small,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(money(s.n('amount')), style: P.title),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
+        if (skus.isNotEmpty) ...[const Heading('By product'), ParcCard(child: ProductTiles(skus))],
         const Heading('Orders'),
       ];
     },
@@ -463,24 +441,36 @@ class OrdersView extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(o.s('place') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: P.title),
+              GradientIcon(
+                o.b('productive') ? CupertinoIcons.cart_fill : Icons.storefront_rounded,
+                section: Section.fieldflo,
+                size: 12.82.r,
               ),
+              SizedBox(width: 3.85.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(o.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
+                    Text('Entry #${o.i('id')}', style: P.small),
+                  ],
+                ),
+              ),
+              SizedBox(width: 2.56.w),
               ToneTag(o.b('productive') ? 'Productive' : 'Not productive', tone: o.b('productive') ? 'ok' : 'bad'),
             ],
           ),
-          Text(
-            '#${o.i('id')} · ${when(o.s('at'))} · ${titleCase(o.j('person').s('name') ?? '')}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: P.small,
-          ),
+          SizedBox(height: 1.33.h),
+          ChipWrap([
+            InfoChip(CupertinoIcons.clock, when(o.s('at'))),
+            InfoChip(CupertinoIcons.person, titleCase(o.j('person').s('name') ?? '')),
+          ]),
           if (o.b('productive') && o.l('items').isNotEmpty) ...[
             SizedBox(height: 1.48.h),
             OrderLines(o.l('items'), total: o.n('amount')),
           ] else if (o.s('remarks') != null) ...[
-            SizedBox(height: 0.89.h),
-            Text('“${o.s('remarks')}”', style: P.body.copyWith(fontSize: 3.61.sp)),
+            SizedBox(height: 1.18.h),
+            RemarkBox(o.s('remarks')!),
           ],
         ],
       ),
@@ -591,23 +581,32 @@ class ShopsView extends StatelessWidget {
     ],
     empty: 'No shops found.',
     row: (context, s) => ParcCard(
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GradientIcon(Icons.store_rounded, section: Section.fieldflo, size: 12.82.r),
-          SizedBox(width: 3.85.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(s.s('name') ?? '', style: P.title),
-                Text([s.s('code'), s.s('phone')].whereType<String>().join(' · '), style: P.small),
-                if (s.s('address') != null) Text(s.s('address')!, style: P.small),
-                Text('Salesman: ${titleCase(s.s('salesman') ?? 'not set')}', style: P.small.copyWith(color: P.ink2)),
-              ],
-            ),
+          Row(
+            children: [
+              GradientIcon(Icons.store_rounded, section: Section.fieldflo, size: 12.82.r),
+              SizedBox(width: 3.85.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s.s('name') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
+                    if (s.s('code') != null) Text(s.s('code')!, style: P.small),
+                  ],
+                ),
+              ),
+              SizedBox(width: 2.56.w),
+              ToneTag(s.b('active') ? 'Active' : 'Closed', tone: s.b('active') ? 'ok' : 'bad'),
+            ],
           ),
-          ToneTag(s.b('active') ? 'Active' : 'Closed', tone: s.b('active') ? 'ok' : 'bad'),
+          SizedBox(height: 1.33.h),
+          ChipWrap([
+            InfoChip(CupertinoIcons.person, titleCase(s.s('salesman') ?? 'No salesman')),
+            if (s.s('phone') != null) InfoChip(CupertinoIcons.phone, s.s('phone')!),
+            if (s.s('address') != null) InfoChip(CupertinoIcons.location, s.s('address')!),
+          ]),
         ],
       ),
     ),

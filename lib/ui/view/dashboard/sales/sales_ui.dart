@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -13,6 +14,7 @@ import '../../../components/custom_date_range_picker.dart';
 import '../../../components/custom_month_picker.dart';
 import 'sales_widgets.dart';
 import '../../../../core/extensions/routes.dart';
+import '../../../parc/filters.dart';
 
 // ============================================================ Formatting
 
@@ -191,10 +193,10 @@ class _GrowthPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final percent = comparison.growthPercent;
     final icon = comparison.isUp
-        ? Icons.trending_up_rounded
+        ? CupertinoIcons.arrow_up_right
         : comparison.isDown
-        ? Icons.trending_down_rounded
-        : Icons.trending_flat_rounded;
+        ? CupertinoIcons.arrow_down_right
+        : CupertinoIcons.arrow_right;
     final text = percent == null
         ? 'No previous period'
         : '${percent >= 0 ? '+' : ''}${percent.toStringAsFixed(1)}% vs previous';
@@ -246,57 +248,13 @@ class SalesKpi extends StatelessWidget {
   final IconData? icon;
 
   @override
-  Widget build(BuildContext context) {
-    return SalesCard(
-      padding: EdgeInsets.all(3.5.w),
-      child: Row(
-        children: [
-          if (icon != null) ...[
-            SiteIconBadge(icon!, size: 36, radius: 12, color: accent),
-            2.5.width,
-          ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 2.8.sp, color: AppColor.grey),
-                ),
-                0.4.height,
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    value,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 4.4.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColor.appDarkColor,
-                    ),
-                  ),
-                ),
-                if (caption != null) ...[
-                  0.3.height,
-                  Text(
-                    caption!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 2.5.sp, color: AppColor.grey),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => SiteStatTile(
+    label: label,
+    value: value,
+    icon: icon ?? CupertinoIcons.chart_bar_fill,
+    color: accent,
+    caption: caption,
+  );
 }
 
 /// Two or three segment switch (iOS style).
@@ -376,7 +334,7 @@ class SalesPillButton extends StatelessWidget {
               ),
               1.width,
               Icon(
-                Icons.keyboard_arrow_down_rounded,
+                CupertinoIcons.chevron_down,
                 size: 5.w,
                 color: AppColor.grey,
               ),
@@ -561,65 +519,18 @@ class SalesRankRow extends StatelessWidget {
 
 // ============================================================ Sheets
 
-/// Bottom sheet with a grab handle, title and close button. The content
-/// scrolls when it is taller than the sheet.
+/// The app's own bottom sheet, for the Sales screens.
 Future<T?> showSalesSheet<T>(
   BuildContext context, {
   required String title,
   required Widget Function(BuildContext sheetContext) builder,
 }) {
-  return showModalBottomSheet<T>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: AppColor.transparent,
-    builder: (sheetContext) => SafeArea(
-      child: Container(
-        margin: EdgeInsets.all(2.w),
-        padding: EdgeInsets.fromLTRB(4.w, 1.2.h, 2.w, 2.h),
-        constraints: BoxConstraints(maxHeight: 78.h),
-        decoration: BoxDecoration(
-          color: AppColor.white,
-          borderRadius: BorderRadius.circular(6.w),
-          border: Border.all(color: P.line),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 10.w,
-                height: 0.5.h,
-                decoration: BoxDecoration(
-                  color: AppColor.appLightColor,
-                  borderRadius: BorderRadius.circular(4.r),
-                ),
-              ),
-            ),
-            1.height,
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 4.6.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColor.appDarkColor,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: "Close",
-                  onPressed: () => AppRoutes.pop(),
-                  icon: Icon(Icons.close_rounded, color: AppColor.grey),
-                ),
-              ],
-            ),
-            Flexible(child: builder(sheetContext)),
-          ],
-        ),
-      ),
+  return showParcSheet<T>(
+    context,
+    title: title,
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(3.21.w, 0, 3.21.w, 2.h),
+      child: Builder(builder: builder),
     ),
   );
 }
@@ -641,8 +552,9 @@ class SalesOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 0.4.h),
+    return CupertinoListTile(
+      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 1.2.h),
+      leadingSize: 11.r,
       leading: Container(
         padding: EdgeInsets.all(2.2.w),
         decoration: BoxDecoration(
@@ -663,7 +575,7 @@ class SalesOptionTile extends StatelessWidget {
         subtitle,
         style: TextStyle(fontSize: 2.9.sp, color: AppColor.grey),
       ),
-      trailing: Icon(Icons.chevron_right_rounded, color: AppColor.grey),
+      trailing: Icon(CupertinoIcons.chevron_right, color: AppColor.grey),
       onTap: onTap,
     );
   }
@@ -702,7 +614,7 @@ class _PeriodOptions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SalesOptionTile(
-          icon: Icons.event_available_rounded,
+          icon: CupertinoIcons.calendar_badge_plus,
           title: "Calendar month",
           subtitle: current.date == null && !hasRange
               ? salesMonthYearFormat.format(month)
@@ -710,7 +622,7 @@ class _PeriodOptions extends StatelessWidget {
           onTap: () => _pickMonth(context, month),
         ),
         SalesOptionTile(
-          icon: Icons.date_range_rounded,
+          icon: CupertinoIcons.calendar,
           title: "Date range",
           subtitle: hasRange
               ? salesPeriodLabel(current)
@@ -718,7 +630,7 @@ class _PeriodOptions extends StatelessWidget {
           onTap: () => _pickRange(context),
         ),
         SalesOptionTile(
-          icon: Icons.today_rounded,
+          icon: CupertinoIcons.calendar_today,
           title: "Single day",
           subtitle: current.date != null
               ? salesPeriodLabel(current)
@@ -816,8 +728,8 @@ Future<SalesPickerChoice?> showSalesPickerSheet(
       return ListView(
         shrinkWrap: true,
         children: [
-          ListTile(
-            leading: Icon(Icons.groups_rounded, color: accent),
+          CupertinoListTile(
+            leading: Icon(CupertinoIcons.person_3_fill, color: accent),
             title: Text(
               allLabel,
               style: TextStyle(
@@ -827,13 +739,13 @@ Future<SalesPickerChoice?> showSalesPickerSheet(
               ),
             ),
             trailing: selected == null
-                ? Icon(Icons.check_rounded, color: accent)
+                ? Icon(CupertinoIcons.checkmark_alt, color: accent)
                 : null,
             onTap: () => AppRoutes.pop(const SalesPickerChoice(null)),
           ),
           for (final option in options)
-            ListTile(
-              leading: Icon(Icons.person_rounded, color: AppColor.grey),
+            CupertinoListTile(
+              leading: Icon(CupertinoIcons.person_fill, color: AppColor.grey),
               title: Text(
                 option.name,
                 maxLines: 1,
@@ -849,7 +761,7 @@ Future<SalesPickerChoice?> showSalesPickerSheet(
                 style: TextStyle(fontSize: 2.9.sp, color: AppColor.grey),
               ),
               trailing: selected == option.id
-                  ? Icon(Icons.check_rounded, color: accent)
+                  ? Icon(CupertinoIcons.checkmark_alt, color: accent)
                   : null,
               onTap: () => AppRoutes.pop(SalesPickerChoice(option)),
             ),

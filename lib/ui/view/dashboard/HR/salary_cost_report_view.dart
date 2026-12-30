@@ -16,6 +16,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter/cupertino.dart';
 
 class SalaryCostReportView extends StatefulWidget {
   const SalaryCostReportView({
@@ -154,10 +155,11 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
     return Scaffold(
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
-        title: "Salary Cost Report",
+        title: 'Salary cost',
+        eyebrow: 'HR',
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -181,14 +183,15 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
           }
 
           // Only the loader under the app bar until the data is in.
-          if (isLoading) return const AppLoadingView();
+          if (isLoading) {
+            return const AppLoadingView(label: 'Loading salary cost…');
+          }
 
-          return RefreshIndicator(
-            color: _accentBlue,
+          return PullRefresh(
             onRefresh: () async => _fetchReportData(),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(
-                parent: ClampingScrollPhysics(),
+                parent: BouncingScrollPhysics(),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,7 +249,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
     final avgSalary = employees.isNotEmpty ? totalSalary / employees.length : 0;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       child: Column(
         children: [
           Row(
@@ -308,48 +311,15 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
     required Color color,
     bool compact = false,
   }) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: siteCardShadow,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
-          1.height,
-          AnimatedBuilder(
-            animation: _safeChartAnim,
-            builder: (context, child) {
-              final animated = value * _safeChartAnim.value;
-              return FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  compact
-                      ? _formatCompactCurrency(animated)
-                      : _formatCurrency(animated),
-                  style: TextStyle(
-                    fontSize: 3.5.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColor.appDarkColor,
-                  ),
-                ),
-              );
-            },
-          ),
-          0.3.height,
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 2.4.sp,
-              color: AppColor.grey,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
+    return AnimatedBuilder(
+      animation: _safeChartAnim,
+      builder: (context, _) => SiteStatTile(
+        label: title,
+        value: compact
+            ? _formatCompactCurrency(value * _safeChartAnim.value)
+            : _formatCurrency(value * _safeChartAnim.value),
+        icon: icon,
+        color: color,
       ),
     );
   }
@@ -374,7 +344,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
     ];
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      margin: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       decoration: BoxDecoration(
         color: AppColor.white,
         borderRadius: BorderRadius.circular(20),
@@ -1103,7 +1073,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 5.w),
+          padding: EdgeInsets.symmetric(horizontal: 5.77.w),
           child: SiteSectionTitle(
             "Employee Salary Records",
             padding: EdgeInsets.zero,
@@ -1118,7 +1088,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
           child: ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 5.w),
+            padding: EdgeInsets.symmetric(horizontal: 5.77.w),
             itemCount: employees.length,
             separatorBuilder: (_, _) => 1.5.height,
             itemBuilder: (context, index) {
@@ -1426,7 +1396,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             label: const Text(
               "Reload Report",
               style: TextStyle(

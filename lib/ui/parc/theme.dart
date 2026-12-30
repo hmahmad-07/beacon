@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import '../../core/extensions/sizer.dart';
 
 /// The dashboard's colours (dashboard/static/app.css), for the app's own screens.
@@ -27,6 +27,9 @@ abstract final class P {
   static const info = Color(0xFF0F6D8C);
   static const infoSoft = Color(0xFFE8F6FA);
 
+  /// Named in every style, because iOS widgets bring a font of their own.
+  static const font = 'PlusJakartaSans';
+
   static const goldFill = LinearGradient(
     colors: [goldLight, gold, goldDeep],
     begin: Alignment.topLeft,
@@ -38,13 +41,27 @@ abstract final class P {
     BoxShadow(color: Color(0x080F172A), blurRadius: 3, offset: Offset(0, 1)),
   ];
 
-  static TextStyle get h1 =>
-      TextStyle(fontSize: 7.69.sp, height: 1.2, fontWeight: FontWeight.w800, letterSpacing: -.5, color: ink);
-  static TextStyle get h2 =>
-      TextStyle(fontSize: 5.45.sp, height: 1.25, fontWeight: FontWeight.w800, letterSpacing: -.2, color: ink);
-  static TextStyle get title => TextStyle(fontSize: 4.65.sp, height: 1.3, fontWeight: FontWeight.w700, color: ink);
-  static TextStyle get body => TextStyle(fontSize: 4.2.sp, height: 1.45, color: ink2);
-  static TextStyle get small => TextStyle(fontSize: 3.32.sp, height: 1.4, fontWeight: FontWeight.w400, color: muted);
+  static TextStyle get h1 => TextStyle(
+    fontFamily: font,
+    fontSize: 7.69.sp,
+    height: 1.2,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -.5,
+    color: ink,
+  );
+  static TextStyle get h2 => TextStyle(
+    fontFamily: font,
+    fontSize: 5.45.sp,
+    height: 1.25,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -.2,
+    color: ink,
+  );
+  static TextStyle get title =>
+      TextStyle(fontFamily: font, fontSize: 4.65.sp, height: 1.3, fontWeight: FontWeight.w700, color: ink);
+  static TextStyle get body => TextStyle(fontFamily: font, fontSize: 4.2.sp, height: 1.45, color: ink2);
+  static TextStyle get small =>
+      TextStyle(fontFamily: font, fontSize: 3.32.sp, height: 1.4, fontWeight: FontWeight.w400, color: muted);
 }
 
 /// Text and background colour of a status word sent by the server.
@@ -59,12 +76,12 @@ abstract final class P {
 
 /// One section of the app, coloured like its block in the dashboard's menu.
 enum Section {
-  fieldflo('FieldFlo', Icons.location_on_rounded, Color(0xFF38B6DB), Color(0xFF0F6D8C)),
-  alazeem('Al Azeem', Icons.fact_check_rounded, Color(0xFFD9A35F), Color(0xFF8F5520)),
-  corpguard('CorpGuard', Icons.shield_rounded, Color(0xFF3B82F6), Color(0xFF1E3A6E)),
-  costing('Costing', Icons.calculate_rounded, Color(0xFFF08A4B), Color(0xFFB23A0E)),
-  admin('Admin', Icons.admin_panel_settings_rounded, Color(0xFFF0CC6C), Color(0xFFB07D1F)),
-  parc('PARC', Icons.apps_rounded, Color(0xFF273043), Color(0xFF0B0E14));
+  fieldflo('FieldFlo', CupertinoIcons.location_solid, Color(0xFF38B6DB), Color(0xFF0F6D8C)),
+  alazeem('Al Azeem', CupertinoIcons.checkmark_rectangle_fill, Color(0xFFD9A35F), Color(0xFF8F5520)),
+  corpguard('CorpGuard', CupertinoIcons.shield_fill, Color(0xFF3B82F6), Color(0xFF1E3A6E)),
+  costing('Costing', CupertinoIcons.plus_slash_minus, Color(0xFFF08A4B), Color(0xFFB23A0E)),
+  admin('Admin', CupertinoIcons.person_crop_circle_badge_checkmark, Color(0xFFF0CC6C), Color(0xFFB07D1F)),
+  parc('PARC', CupertinoIcons.square_grid_2x2_fill, Color(0xFF273043), Color(0xFF0B0E14));
 
   const Section(this.label, this.icon, this.light, this.dark);
 

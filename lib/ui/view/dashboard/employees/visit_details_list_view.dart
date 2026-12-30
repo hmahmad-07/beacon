@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:developer';
 import 'package:beacon/core/models/Employees/emp_working_detail_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
@@ -103,7 +104,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
         .length;
     return SiteHeaderCard(
       margin: EdgeInsets.only(bottom: 1.h),
-      icon: Icons.fact_check_rounded,
+      icon: CupertinoIcons.checkmark_rectangle_fill,
       title: "Field activity",
       subtitle: widget.dept,
       description: _isSales
@@ -115,7 +116,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
 
   Widget _buildEmptyState() {
     return const SiteEmptyState(
-      icon: Icons.history_toggle_off_rounded,
+      icon: CupertinoIcons.clock,
       title: "No visits recorded",
       message: "This employee has no customer visits for the selected day.",
     );
@@ -126,7 +127,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
 
     return AnimationLimiter(
       child: ListView.builder(
-        padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
         physics: const BouncingScrollPhysics(),
         itemCount: sortedVisits.length + 1,
         itemBuilder: (context, index) {
@@ -188,7 +189,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
                           if (_isQa) ...[
                             1.5.width,
                             _actionButton(
-                              icon: Icons.map_rounded,
+                              icon: CupertinoIcons.map_fill,
                               label: "Route",
                               color: accent,
                               onTap: () => context.pushSite(
@@ -199,16 +200,19 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
                         ],
                       ),
                       0.8.height,
-                      _detailRow(Icons.person_rounded, visit.ownerName),
-                      _detailRow(Icons.category_rounded, visit.channel),
+                      _detailRow(CupertinoIcons.person_fill, visit.ownerName),
                       _detailRow(
-                        Icons.schedule_rounded,
+                        CupertinoIcons.square_grid_2x2_fill,
+                        visit.channel,
+                      ),
+                      _detailRow(
+                        CupertinoIcons.clock_fill,
                         Utils.formatDate(when),
                       ),
                       if (stayTime.isNotEmpty)
-                        _detailRow(Icons.timer_rounded, "Stay $stayTime"),
+                        _detailRow(CupertinoIcons.timer, "Stay $stayTime"),
                       _detailRow(
-                        Icons.location_on_rounded,
+                        CupertinoIcons.location_solid,
                         visit.address,
                         isAddress: true,
                       ),
@@ -238,7 +242,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
                     const Spacer(),
                     if (!_isQa) ...[
                       _actionButton(
-                        icon: Icons.map_rounded,
+                        icon: CupertinoIcons.map_fill,
                         label: "Route",
                         color: accent,
                         onTap: () => context.pushSite(
@@ -247,7 +251,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
                       ),
                       2.width,
                       _actionButton(
-                        icon: Icons.phone_rounded,
+                        icon: CupertinoIcons.phone_fill,
                         label: "Call",
                         color: accent,
                         onTap: () =>
@@ -257,7 +261,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
                     if (isProductive) ...[
                       2.width,
                       _actionButton(
-                        icon: Icons.shopping_cart_rounded,
+                        icon: CupertinoIcons.cart_fill,
                         label: "Order",
                         color: AppColor.green,
                         filled: true,
@@ -269,7 +273,10 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
                 ),
                 if (!isProductive && cleanRemarks.isNotEmpty) ...[
                   1.height,
-                  _detailRow(Icons.note_alt_rounded, "Remarks: $cleanRemarks"),
+                  _detailRow(
+                    CupertinoIcons.square_pencil_fill,
+                    "Remarks: $cleanRemarks",
+                  ),
                 ],
               ],
             ),
@@ -307,7 +314,7 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
                   imageUrl: photos[0],
                   fit: BoxFit.cover,
                   errorWidget: (c, u, e) => Icon(
-                    Icons.broken_image_rounded,
+                    CupertinoIcons.photo,
                     color: accent.withValues(alpha: 0.6),
                   ),
                 )
@@ -388,7 +395,9 @@ class _VisitDetailsListViewState extends State<VisitDetailsListView> {
     return SitePill.tint(
       productive ? "Productive" : "Non-productive",
       productive ? AppColor.green : AppColor.red,
-      icon: productive ? Icons.check_circle_rounded : Icons.block_rounded,
+      icon: productive
+          ? CupertinoIcons.checkmark_circle_fill
+          : CupertinoIcons.nosign,
     );
   }
 

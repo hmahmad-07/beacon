@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable, file_names
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import '../../core/extensions/sizer.dart';
@@ -203,7 +204,7 @@ class _CustomSearchDropdownState extends State<CustomSearchDropdown> {
                                           ),
                                           if (isSelected)
                                             Icon(
-                                              Icons.check_circle,
+                                              CupertinoIcons.checkmark_circle_fill,
                                               color: AppColor.white,
                                               size: 2.2.h,
                                             ),

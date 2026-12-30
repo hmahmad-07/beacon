@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../parc/motion.dart';
+import 'package:flutter/cupertino.dart';
 
 class MonthlyHRReportView extends StatefulWidget {
   const MonthlyHRReportView({
@@ -110,10 +112,11 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
     return Scaffold(
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
-        title: "Monthly HR Report",
+        title: 'Monthly HR report',
+        eyebrow: 'HR',
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -126,18 +129,19 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
           final kpis = model?.data?.kpiCards;
 
           // Only the loader under the app bar until the data is in.
-          if (isLoading) return const AppLoadingView();
+          if (isLoading) {
+            return const AppLoadingView(label: 'Loading the HR report…');
+          }
 
-          return RefreshIndicator(
-            color: _accent,
+          return PullRefresh(
             onRefresh: () async => _fetchReportData(),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(
-                parent: ClampingScrollPhysics(),
+                parent: BouncingScrollPhysics(),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: entering([
                   _buildHeaderBanner(controller),
                   if (kpis == null)
                     _buildEmptyState(controller)
@@ -146,7 +150,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
                     _buildWorkforceScatter(kpis),
                     4.height,
                   ],
-                ],
+                ]),
               ),
             ),
           );
@@ -180,7 +184,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
 
   Widget _buildKpiGrid(HRSummaryKpiCards kpis) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       child: LayoutBuilder(
         builder: (context, box) {
           // Three cards, then two wider ones, so each row fills the width.
@@ -221,6 +225,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
                 BoxIcons.bx_user_plus,
                 _joinersColor,
                 half,
+                dense: false,
               ),
               _kpiCard(
                 "Leavers",
@@ -229,6 +234,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
                 BoxIcons.bx_user_minus,
                 _leaversColor,
                 half,
+                dense: false,
               ),
             ],
           );
@@ -243,52 +249,19 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
     String Function(num) format,
     IconData icon,
     Color color,
-    double width,
-  ) {
+    double width, {
+    bool dense = true,
+  }) {
     return SizedBox(
       width: width,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
-        decoration: BoxDecoration(
-          color: AppColor.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: siteCardShadow,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
-            1.height,
-            AnimatedBuilder(
-              animation: _safeChartAnim,
-              builder: (context, child) {
-                final animated = value * _safeChartAnim.value;
-                return FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    format(animated),
-                    style: TextStyle(
-                      fontSize: 3.2.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColor.appDarkColor,
-                    ),
-                  ),
-                );
-              },
-            ),
-            0.3.height,
-            Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 2.1.sp,
-                color: AppColor.grey,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
+      child: AnimatedBuilder(
+        animation: _safeChartAnim,
+        builder: (context, _) => SiteStatTile(
+          label: title,
+          value: format(value * _safeChartAnim.value),
+          icon: icon,
+          color: color,
+          dense: dense,
         ),
       ),
     );
@@ -317,7 +290,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
     final colors = [_joinersColor, _leaversColor];
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      margin: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -578,7 +551,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             label: Text(
               "Reload Report",
               style: TextStyle(

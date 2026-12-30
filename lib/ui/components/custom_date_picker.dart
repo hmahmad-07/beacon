@@ -3,6 +3,7 @@ import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
+import '../parc/cupertino.dart';
 
 class CustomDatePicker extends StatelessWidget {
   final String hint;
@@ -35,38 +36,11 @@ class CustomDatePicker extends StatelessWidget {
     if (initial.isBefore(earliest)) initial = earliest;
     if (initial.isAfter(latest)) initial = latest;
 
-    final DateTime? pickedDate = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: earliest,
-      lastDate: latest,
-      builder: (context, child) {
-        if (child == null) return const SizedBox.shrink();
-        return Theme(
-          data: ThemeData.light().copyWith(
-            colorScheme: ColorScheme.light(
-              primary: AppColor.appColor1,
-              onPrimary: AppColor.white,
-              onSurface: AppColor.appDarkColor,
-            ),
-            textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(foregroundColor: AppColor.appColor1),
-            ),
-            dialogTheme: DialogThemeData(
-              backgroundColor: AppColor.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(4.w),
-              ),
-            ),
-            datePickerTheme: DatePickerThemeData(
-              headerBackgroundColor: AppColor.appColor1,
-              headerForegroundColor: AppColor.white,
-              backgroundColor: AppColor.white,
-            ),
-          ),
-          child: Transform.scale(scaleY: 0.85, scaleX: 0.9, child: child),
-        );
-      },
+    final DateTime? pickedDate = await pickDay(
+      context,
+      day: initial,
+      first: earliest,
+      last: latest,
     );
 
     if (pickedDate != null) {

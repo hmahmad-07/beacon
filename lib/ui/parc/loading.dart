@@ -1,0 +1,146 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+import '../../core/extensions/sizer.dart';
+import 'motion.dart';
+import 'theme.dart';
+
+/// The one loading state of the whole app: the round iOS indicator and, under
+/// it, what is being loaded ("Loading visits…").
+class AppLoadingView extends StatelessWidget {
+  const AppLoadingView({super.key, required this.label, this.dark = false});
+
+  final String label;
+
+  /// On a dark background (photos).
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 7.69.w),
+      child: Semantics(
+        liveRegion: true,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppSpinner(radius: 4.65.r, dark: dark),
+            SizedBox(height: 1.78.h),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: P.body.copyWith(fontWeight: FontWeight.w600, color: dark ? Colors.white : P.ink2),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// The same indicator without words, inside buttons and photos.
+class AppSpinner extends StatelessWidget {
+  const AppSpinner({super.key, this.radius, this.color, this.dark = false});
+
+  final double? radius;
+  final Color? color;
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) =>
+      CupertinoActivityIndicator(radius: radius ?? 2.9.r, color: color ?? (dark ? Colors.white : P.goldDeep));
+}
+
+/// Indicator and words in one line, when there is already something on screen.
+class LoadingPill extends StatelessWidget {
+  const LoadingPill(this.label, {super.key, this.turning = true});
+
+  final String label;
+  final bool turning;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 1.04.h),
+    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(99), boxShadow: P.shadow),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (turning)
+          AppSpinner(radius: 2.6.r)
+        else
+          CupertinoActivityIndicator.partiallyRevealed(radius: 2.6.r, color: P.goldDeep, progress: .7),
+        SizedBox(width: 2.56.w),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.ink2),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Pull down to load again, with the app's own indicator.
+class PullRefresh extends StatefulWidget {
+  const PullRefresh({super.key, required this.onRefresh, required this.child});
+
+  final Future<void> Function() onRefresh;
+  final Widget child;
+
+  @override
+  State<PullRefresh> createState() => _PullRefreshState();
+}
+
+class _PullRefreshState extends State<PullRefresh> {
+  final ValueNotifier<RefreshIndicatorStatus?> _status = ValueNotifier(null);
+
+  @override
+  void dispose() {
+    _status.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.passthrough,
+    children: [
+      RefreshIndicator.noSpinner(
+        onRefresh: widget.onRefresh,
+        onStatusChange: (s) {
+          if (mounted) _status.value = s;
+        },
+        child: widget.child,
+      ),
+      Positioned(
+        top: 1.18.h,
+        left: 5.77.w,
+        right: 5.77.w,
+        child: IgnorePointer(
+          child: ValueListenableBuilder<RefreshIndicatorStatus?>(
+            valueListenable: _status,
+            builder: (context, s, _) {
+              final text = switch (s) {
+                RefreshIndicatorStatus.drag => 'Pull to refresh',
+                RefreshIndicatorStatus.armed => 'Release to refresh',
+                RefreshIndicatorStatus.snap || RefreshIndicatorStatus.refresh => 'Refreshing…',
+                _ => null,
+              };
+              return AnimatedSwitcher(
+                duration: Motion.of(context, Motion.change),
+                child: text == null
+                    ? const SizedBox.shrink()
+                    : Center(
+                        key: const ValueKey('refresh'),
+                        child: LoadingPill(text, turning: text == 'Refreshing…'),
+                      ),
+              );
+            },
+          ),
+        ),
+      ),
+    ],
+  );
+}

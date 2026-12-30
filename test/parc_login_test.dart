@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/constants/constants.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/extensions/routes.dart';
@@ -7,7 +8,6 @@ import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/fieldflo/fieldflo_views.dart';
 import 'package:beacon/ui/view/people/people_view.dart';
 import 'package:beacon/ui/view/privacy/privacy_policy_view.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'parc_harness.dart';
@@ -18,8 +18,8 @@ void main() {
   setUpAll(loadFonts);
 
   Future<void> signIn(WidgetTester tester, String code) async {
-    await tester.enterText(find.byType(TextField).at(0), code);
-    await tester.enterText(find.byType(TextField).at(1), 'secret-1');
+    await tester.enterText(find.byType(EditableText).at(0), code);
+    await tester.enterText(find.byType(EditableText).at(1), 'secret-1');
     await tester.ensureVisible(find.text('Sign in'));
     await tester.tap(find.text('Sign in'));
     await settle(tester);
@@ -140,13 +140,13 @@ void main() {
     await pumpApp(tester, const VisitsView(), session);
     await tester.tap(find.text('Yesterday'));
     await settle(tester);
-    await tester.tap(find.byIcon(Icons.tune_rounded));
+    await tester.tap(find.byIcon(CupertinoIcons.slider_horizontal_3));
     await settle(tester);
     await tester.tap(find.text('Paani'));
     await settle(tester);
     await tester.tap(find.text('Show results'));
     await settle(tester);
-    await tester.enterText(find.byType(TextField), 'madina');
+    await tester.enterText(find.byType(EditableText), 'madina');
     await settle(tester);
     expect(servers.asked.last.queryParameters, {'range': 'yesterday', 'site': '2', 'q': 'madina'});
     await close(tester);

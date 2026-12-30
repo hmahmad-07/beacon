@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../extensions/sizer.dart';
 import '../resources/app_colors.dart';
@@ -25,7 +26,7 @@ class NoInternetView extends StatelessWidget {
                       color: AppColor.red.withValues(alpha: .12),
                     ),
                     child: Icon(
-                      Icons.wifi_off_rounded,
+                      CupertinoIcons.wifi_slash,
                       size: 22.r,
                       color: AppColor.red,
                     ),

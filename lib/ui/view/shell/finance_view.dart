@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
-import '../../../core/extensions/routes.dart';
+import '../../components/custom_appbar.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 
@@ -11,25 +13,18 @@ class FinanceView extends StatelessWidget {
 
   static const _planned = [
     (Icons.account_balance_rounded, 'Accounts', 'Balances of every unit'),
-    (Icons.payments_rounded, 'Cash', 'Money in and out, day by day'),
-    (Icons.pie_chart_rounded, 'Budgets', 'Approved budget against spending'),
+    (CupertinoIcons.money_dollar_circle_fill, 'Cash', 'Money in and out, day by day'),
+    (CupertinoIcons.chart_pie_fill, 'Budgets', 'Approved budget against spending'),
   ];
 
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.transparent,
+    appBar: const CustomAppBar(title: 'Finance', eyebrow: 'Coming soon'),
     body: SafeArea(
       child: ListView(
-        padding: EdgeInsets.fromLTRB(5.77.w, 1.48.h, 5.77.w, 4.15.h),
-        children: [
-          Row(
-            children: [
-              const RoundIcon(Icons.arrow_back_ios_new_rounded, tooltip: 'Back', onTap: AppRoutes.pop),
-              SizedBox(width: 3.85.w),
-              Text('Finance', style: P.h1),
-            ],
-          ),
-          SizedBox(height: 2.37.h),
+        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+        children: entering([
           NightHero(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +59,7 @@ class FinanceView extends StatelessWidget {
                 ],
               ),
             ),
-        ],
+        ]),
       ),
     ),
   );

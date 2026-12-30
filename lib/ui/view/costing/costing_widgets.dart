@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import 'quote_view.dart';
@@ -89,14 +91,18 @@ class QuoteCard extends StatelessWidget {
             ],
           ),
           SizedBox(height: 0.59.h),
-          Text(
-            [
+          SizedBox(height: 0.59.h),
+          ChipWrap([
+            InfoChip(
+              CupertinoIcons.calendar,
               r.has('event_date') ? dayText(r.s('event_date'), 'd MMM yyyy') : 'Date to be confirmed',
-              if (r.b('by_quantity')) 'by quantity' else if (guests > 0) '${money(guests)} guests',
-              ?r.s('by'),
-            ].join(' · '),
-            style: P.small,
-          ),
+            ),
+            if (r.b('by_quantity'))
+              const InfoChip(CupertinoIcons.cube_box, 'By quantity')
+            else if (guests > 0)
+              InfoChip(CupertinoIcons.person_2, '${money(guests)} guests'),
+            if (r.s('by') != null) InfoChip(CupertinoIcons.person, r.s('by')!),
+          ]),
           if (r.has('reason')) ...[SizedBox(height: 1.18.h), _Reason(r.s('reason')!)],
         ],
       ),
@@ -110,7 +116,7 @@ class _Reason extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => NoteBox(text, tone: 'warn', icon: Icons.trending_down_rounded);
+  Widget build(BuildContext context) => NoteBox(text, tone: 'warn', icon: CupertinoIcons.arrow_down_right);
 }
 
 /// A sentence that needs attention, in the colour of its [tone].
@@ -165,12 +171,15 @@ class MonthBars extends StatelessWidget {
   Widget build(BuildContext context) {
     final top = months.fold<num>(1, (m, x) => math.max(m, math.max(x.n('quoted') ?? 0, x.n('won') ?? 0)));
     final height = 36.r;
-    Widget bar(num value, Color color) => Container(
-      width: 4.49.w,
-      height: value <= 0 ? 0.64.r : math.max(1.6.r, height * value / top),
-      decoration: BoxDecoration(
-        color: value <= 0 ? P.line : color,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(1.6.r)),
+    Widget bar(num value, Color color) => Grow(
+      value <= 0 ? 0.64.r : math.max(1.6.r, height * value / top),
+      builder: (context, tall) => Container(
+        width: 4.49.w,
+        height: tall,
+        decoration: BoxDecoration(
+          color: value <= 0 ? P.line : color,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(1.6.r)),
+        ),
       ),
     );
     Widget key(Color color, String text) => Row(
@@ -263,17 +272,26 @@ class BillParts extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(99),
-          child: SizedBox(
-            height: 3.85.r,
-            child: Row(
-              children: [
-                for (final r in rows)
-                  if (r.$2 > 0 && total > 0)
-                    Expanded(
-                      flex: math.max(1, (r.$2 * 1000 / total).round()),
-                      child: Container(margin: const EdgeInsets.only(right: 1), color: r.$3),
-                    ),
-              ],
+          child: Grow(
+            1,
+            builder: (context, part) => Align(
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: part,
+                child: SizedBox(
+                  height: 3.85.r,
+                  child: Row(
+                    children: [
+                      for (final r in rows)
+                        if (r.$2 > 0 && total > 0)
+                          Expanded(
+                            flex: math.max(1, (r.$2 * 1000 / total).round()),
+                            child: Container(margin: const EdgeInsets.only(right: 1), color: r.$3),
+                          ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -314,7 +332,9 @@ class BillParts extends StatelessWidget {
 
 /// Name and detail at the left, amount at the right; one under the other.
 class AmountRows extends StatelessWidget {
-  const AmountRows(this.rows, {super.key, this.total});
+  const AmountRows(this.rows, {super.key, this.total, this.icon = CupertinoIcons.cube_box_fill});
+
+  final IconData icon;
 
   final List<({String name, String? note, String amount, VoidCallback? onTap})> rows;
   final (String, String)? total;
@@ -322,33 +342,18 @@ class AmountRows extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      for (final (i, r) in rows.indexed)
-        InkWell(
-          onTap: r.onTap,
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: 1.33.h),
-            decoration: BoxDecoration(
-              border: i == rows.length - 1 && total == null ? null : const Border(bottom: BorderSide(color: P.line)),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(r.name, style: P.title.copyWith(fontSize: 3.9.sp)),
-                      if (r.note != null && r.note!.isNotEmpty) Text(r.note!, style: P.small),
-                    ],
-                  ),
-                ),
-                SizedBox(width: 3.21.w),
-                Text(r.amount, style: P.title.copyWith(fontSize: 3.9.sp)),
-                if (r.onTap != null) Icon(Icons.chevron_right_rounded, size: 5.13.r, color: P.muted),
-              ],
-            ),
+      TileGroup([
+        for (final r in rows)
+          AppTile(
+            leading: TileIcon(icon, tone: 'gold'),
+            title: r.name,
+            note: r.note,
+            noteLines: 4,
+            value: r.amount.isEmpty ? null : r.amount,
+            onTap: r.onTap,
           ),
-        ),
+      ]),
+      if (total != null) const Divider(height: 1, color: P.line),
       if (total != null)
         Padding(
           padding: EdgeInsets.only(top: 1.48.h),

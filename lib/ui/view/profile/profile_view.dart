@@ -5,6 +5,8 @@ import '../../../core/constants/constants.dart';
 import '../../../core/controllers/parc_session.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
+import '../../components/custom_appbar.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../shell/business_modules.dart';
@@ -27,11 +29,10 @@ class ProfileView extends StatelessWidget {
     ];
     return Scaffold(
       backgroundColor: Colors.transparent,
+      appBar: const CustomAppBar(title: 'My profile', eyebrow: 'Your account'),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(5.77.w, 1.48.h, 5.77.w, 4.15.h),
-        children: [
-          const PageTitle('My profile'),
-          SizedBox(height: 2.07.h),
+        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+        children: entering([
           NightHero(
             child: SizedBox(
               width: double.infinity,
@@ -71,7 +72,7 @@ class ProfileView extends StatelessWidget {
                   ),
           ),
           Text('To change your details or password, ask the Super Admin.', style: P.small),
-        ],
+        ]),
       ),
     );
   }

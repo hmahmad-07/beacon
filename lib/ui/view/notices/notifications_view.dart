@@ -11,9 +11,11 @@ import '../../../core/utils/json_x.dart';
 import '../../../core/utils/utils.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
+import '../../parc/swipe_delete.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import 'notice_links.dart';
+import 'package:flutter/cupertino.dart';
 
 const _apps = [
   ('fieldflo', 'FieldFlo'),
@@ -25,10 +27,13 @@ const _apps = [
   ('costing', 'Costing'),
 ];
 
-/// What happened, newest first. A swipe removes a notification from this
-/// person's list only.
+/// What happened, newest first. A tap opens what it is about; a swipe to the
+/// left shows Delete, which takes it off this person's list only.
 class NotificationsView extends StatelessWidget {
   const NotificationsView({super.key});
+
+  /// Whether this page is the one on screen.
+  static bool get inFront => _LiveState.route?.isCurrent ?? false;
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +45,13 @@ class NotificationsView extends StatelessWidget {
     return ApiPage(
       path: '/notifications',
       title: 'Notifications',
+      eyebrow: 'What happened',
+      actions: (context, q) => const [_BarSwitch()],
       filters: (context, q) => [
         OptionChips(q, 'show', [('', 'All', null), ('unread', 'Unread', q.data?.i('unread'))]),
         if (mine.length > 1) OptionChips(q, 'app', [('', 'Everything', null), ...mine]),
       ],
-      blocks: (context, q, d) => [_Live(query: q), const PhoneSwitch(), if (q.rows.isNotEmpty) _ListActions(query: q)],
+      blocks: (context, q, d) => [_Live(query: q), if (q.rows.isNotEmpty) _ListActions(query: q)],
       empty: 'No notifications.',
       row: (context, n) => _NoticeRow(n),
     );
@@ -62,6 +69,8 @@ class _Live extends StatefulWidget {
 }
 
 class _LiveState extends State<_Live> with WidgetsBindingObserver {
+  static ModalRoute<Object?>? route;
+
   late final NoticesController _notices = context.read<NoticesController>();
 
   @override
@@ -75,8 +84,15 @@ class _LiveState extends State<_Live> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    route = null;
     _notices.arrivals.removeListener(widget.query.load);
     super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    route = ModalRoute.of(context);
   }
 
   @override
@@ -89,6 +105,53 @@ class _LiveState extends State<_Live> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// The switch for this phone, small, in the app bar. Before the phone allows
+/// notifications it is "Allow", which asks for the permission.
+class _BarSwitch extends StatelessWidget {
+  const _BarSwitch();
+
+  @override
+  Widget build(BuildContext context) {
+    final notices = context.watch<NoticesController>();
+    if (notices.phone == PushState.notAllowed) {
+      return CupertinoButton(
+        padding: EdgeInsets.symmetric(horizontal: 3.85.w),
+        minimumSize: Size(0, 10.26.r),
+        borderRadius: BorderRadius.circular(99),
+        color: P.goldDeep,
+        onPressed: () => notices.ring(true),
+        child: Text(
+          'Allow',
+          style: P.small.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+        ),
+      );
+    }
+    return Semantics(
+      label: 'Notifications on this phone',
+      child: SizedBox(
+        width: 14.4.r,
+        height: 9.r,
+        child: FittedBox(
+          child: CupertinoSwitch(
+            value: notices.phone == PushState.on,
+            activeTrackColor: P.goldDeep,
+            onChanged: (on) async {
+              await notices.ring(on);
+              if (!context.mounted) return;
+              Utils.showSnackBar(
+                context,
+                notices.phone == PushState.on
+                    ? 'Notifications are on for this phone.'
+                    : 'Notifications are off for this phone. You still see them here.',
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// The one switch for this phone. When the phone does not allow the app to
@@ -108,7 +171,7 @@ class PhoneSwitch extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              state == PushState.on ? Icons.notifications_active_rounded : Icons.notifications_off_rounded,
+              state == PushState.on ? CupertinoIcons.bell_fill : CupertinoIcons.bell_slash_fill,
               size: 7.05.r,
               color: state == PushState.on ? P.goldDeep : P.muted,
             ),
@@ -130,7 +193,7 @@ class PhoneSwitch extends StatelessWidget {
             if (state == PushState.notAllowed)
               PillButton('Allow', onTap: () => notices.ring(true))
             else
-              Switch(value: state == PushState.on, activeTrackColor: P.goldDeep, onChanged: notices.ring),
+              CupertinoSwitch(value: state == PushState.on, activeTrackColor: P.goldDeep, onChanged: notices.ring),
           ],
         ),
       ),
@@ -150,7 +213,7 @@ class _ListActions extends StatelessWidget {
       alignment: WrapAlignment.spaceBetween,
       children: [
         _TextAction(
-          Icons.done_all_rounded,
+          CupertinoIcons.checkmark_alt_circle,
           'Mark all as read',
           context.watch<NoticesController>().unread == 0
               ? null
@@ -159,7 +222,7 @@ class _ListActions extends StatelessWidget {
                   await query.load();
                 },
         ),
-        _TextAction(Icons.delete_sweep_rounded, 'Clear all', () => _confirmClear(context)),
+        _TextAction(CupertinoIcons.trash, 'Clear all', () => _confirmClear(context)),
       ],
     ),
   );
@@ -179,7 +242,7 @@ class _ListActions extends StatelessWidget {
             'Clear all',
             wide: true,
             look: ButtonLook.dark,
-            icon: Icons.delete_sweep_rounded,
+            icon: CupertinoIcons.trash,
             onTap: () async {
               AppRoutes.pop();
               final problem = await context.read<NoticesController>().remove();
@@ -227,20 +290,13 @@ class _NoticeRow extends StatelessWidget {
     final id = notice.i('id');
     final unread = !notice.b('read');
     final (icon, section) = noticeLook(notice.s('kind'));
-    return Dismissible(
+    return SwipeDelete(
       key: ValueKey('notice-$id'),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        margin: EdgeInsets.only(bottom: 1.78.h),
-        padding: EdgeInsets.only(right: 7.05.w),
-        alignment: Alignment.centerRight,
-        decoration: BoxDecoration(color: P.bad, borderRadius: BorderRadius.circular(6.41.r)),
-        child: Icon(Icons.delete_outline_rounded, color: Colors.white, size: 7.05.r),
-      ),
-      onDismissed: (_) => _remove(context, q, id),
+      gap: 1.78.h,
+      onDelete: () => _remove(context, q, id),
       child: ParcCard(
         edge: unread ? P.gold : null,
-        padding: EdgeInsets.fromLTRB(4.49.w, 1.78.h, 1.28.w, 1.78.h),
+        padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 1.78.h),
         onTap: () {
           q.change(id, {'read': true});
           openNotice(notice);
@@ -293,12 +349,6 @@ class _NoticeRow extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
-            IconButton(
-              tooltip: 'Delete',
-              visualDensity: VisualDensity.compact,
-              icon: Icon(Icons.close_rounded, size: 5.13.r, color: P.muted),
-              onPressed: () => _remove(context, q, id),
             ),
           ],
         ),

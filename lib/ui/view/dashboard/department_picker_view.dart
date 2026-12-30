@@ -1,16 +1,16 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/Employees/employes_model.dart';
 import 'package:beacon/core/models/module_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
-import 'package:beacon/core/controllers/ui_controller.dart';
 import 'package:beacon/core/utils/department_icons.dart';
 import 'package:beacon/ui/components/site_design.dart';
 import 'package:beacon/ui/view/dashboard/HR/hr_view.dart';
 import 'package:beacon/ui/view/dashboard/employees/employee_list_view.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:provider/provider.dart';
+import 'package:beacon/ui/parc/theme.dart';
+import 'package:beacon/ui/parc/widgets.dart';
 
 class DepartmentGrid extends StatelessWidget {
   const DepartmentGrid({
@@ -66,7 +66,7 @@ class DepartmentGrid extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.folder_off_rounded,
+              CupertinoIcons.folder,
               size: 15.w,
               color: AppColor.grey.withValues(alpha: 0.4),
             ),
@@ -86,11 +86,11 @@ class DepartmentGrid extends StatelessWidget {
     return AnimationLimiter(
       child: GridView.builder(
         physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 3,
-          mainAxisSpacing: 3.5.w,
-          crossAxisSpacing: 3.5.w,
+          mainAxisSpacing: 3.21.r,
+          crossAxisSpacing: 3.21.r,
           childAspectRatio: 0.88,
         ),
         itemCount: depts.length,
@@ -146,7 +146,7 @@ class DepartmentGrid extends StatelessWidget {
   }
 }
 
-class _DepartmentCard extends StatefulWidget {
+class _DepartmentCard extends StatelessWidget {
   const _DepartmentCard({
     required this.title,
     required this.icon,
@@ -160,104 +160,32 @@ class _DepartmentCard extends StatefulWidget {
   final VoidCallback onTap;
 
   @override
-  State<_DepartmentCard> createState() => _DepartmentCardState();
-}
-
-class _DepartmentCardState extends State<_DepartmentCard> {
-  // Pressed flag is held in UiController, keyed by this State.
-  late final UiController _ui;
-
-  @override
-  void initState() {
-    super.initState();
-    _ui = context.read<UiController>();
-  }
-
-  @override
-  void dispose() {
-    _ui.forget(this);
-    super.dispose();
-  }
-
-  void _setPressed(bool value) => _ui.setValue(this, value);
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final hsl = HSLColor.fromColor(widget.accentColor);
-    final light = hsl
-        .withLightness((hsl.lightness + 0.14).clamp(0.0, 0.85))
-        .toColor();
-    final base = widget.accentColor;
-
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: (_) => _setPressed(true),
-      onTapCancel: () => _setPressed(false),
-      onTapUp: (_) => _setPressed(false),
-      onTap: widget.onTap,
-      child: AnimatedScale(
-        scale:
-            context.select<UiController, bool>(
-              (ui) => ui.valueOf<bool>(this, false),
-            )
-            ? 0.94
-            : 1.0,
-        duration: const Duration(milliseconds: 120),
-        curve: Curves.easeOut,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 1.5.w),
-          decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF1E1F2B) : Colors.white,
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
+  Widget build(BuildContext context) => ParcCard(
+    margin: EdgeInsets.zero,
+    padding: EdgeInsets.symmetric(horizontal: 1.92.w, vertical: 1.33.h),
+    onTap: onTap,
+    child: SizedBox.expand(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          GradientIcon(
+            icon,
+            section: Section.parc,
+            accent: accentColor,
+            size: 16.03.r,
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: EdgeInsets.all(4.r),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  gradient: LinearGradient(
-                    colors: [light, base],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: base.withValues(alpha: 0.35),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Icon(widget.icon, color: Colors.white, size: 6.5.w),
-              ),
-              2.height,
-              Text(
-                widget.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 2.5.sp,
-                  fontWeight: FontWeight.bold,
-                  height: 1.2,
-                  color: AppColor.appDarkColor,
-                ),
-              ),
-            ],
+          SizedBox(height: 1.18.h),
+          Flexible(
+            child: Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: P.title.copyWith(fontSize: 3.6.sp, height: 1.2),
+            ),
           ),
-        ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

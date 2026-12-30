@@ -1,25 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 enum DayPhase {
   morning(
     greeting: "Good morning",
     message: "Wishing you a productive day ahead.",
-    icon: Icons.wb_sunny_rounded,
+    icon: CupertinoIcons.sun_max_fill,
   ),
   afternoon(
     greeting: "Good afternoon",
     message: "Hope your day is going well.",
-    icon: Icons.light_mode_rounded,
+    icon: CupertinoIcons.sun_max_fill,
   ),
   evening(
     greeting: "Good evening",
     message: "Here's a quick look before you wrap up.",
-    icon: Icons.wb_twilight_rounded,
+    icon: CupertinoIcons.sunset_fill,
   ),
   night(
     greeting: "Good night",
     message: "Working late? Here's where things stand.",
-    icon: Icons.dark_mode_rounded,
+    icon: CupertinoIcons.moon_stars_fill,
   );
 
   const DayPhase({

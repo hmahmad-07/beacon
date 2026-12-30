@@ -139,9 +139,7 @@ class _Custom3DLoaderState extends State<Custom3DLoader>
                                       ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: color.withValues(
-                                            alpha: 0.35,
-                                          ),
+                                          color: color.withValues(alpha: 0.35),
                                           blurRadius: 6,
                                           offset: const Offset(0, 2),
                                         ),

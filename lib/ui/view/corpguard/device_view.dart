@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
@@ -21,6 +22,7 @@ class DeviceView extends StatelessWidget {
     path: '/corpguard/devices/$id',
     params: const {'apps': 'user'},
     title: 'Phone',
+    loading: 'Loading the phone…',
     eyebrow: 'CorpGuard',
     blocks: (context, q, d) {
       final sec = d.j('security');
@@ -43,7 +45,7 @@ class DeviceView extends StatelessWidget {
                       color: Colors.white.withValues(alpha: .1),
                       borderRadius: BorderRadius.circular(5.45.r),
                     ),
-                    child: Icon(Icons.smartphone_rounded, color: const Color(0xFF67E8F9), size: 8.97.r),
+                    child: Icon(CupertinoIcons.device_phone_portrait, color: const Color(0xFF67E8F9), size: 8.97.r),
                   ),
                   SizedBox(width: 4.49.w),
                   Expanded(
@@ -94,17 +96,17 @@ class DeviceView extends StatelessWidget {
           Stat(
             battery == null ? '–' : '$battery%',
             d.b('charging') ? 'Battery, charging' : 'Battery',
-            icon: Icons.battery_5_bar_rounded,
+            icon: CupertinoIcons.battery_25,
             tone: battery != null && battery < 20 ? 'bad' : null,
           ),
           Stat(
             bytes(free),
             'Storage free',
             small: total == null ? null : ' / ${bytes(total)}',
-            icon: Icons.sd_storage_rounded,
+            icon: CupertinoIcons.archivebox_fill,
           ),
           Stat(d.s('android') ?? '–', 'Android version', icon: Icons.android_rounded),
-          Stat('${d.i('user_apps')}', 'Apps installed', small: ' + system', icon: Icons.apps_rounded),
+          Stat('${d.i('user_apps')}', 'Apps installed', small: ' + system', icon: CupertinoIcons.square_grid_2x2_fill),
         ]),
         const Heading('Phone details'),
         ParcCard(
@@ -138,22 +140,18 @@ class DeviceView extends StatelessWidget {
         ),
         const Heading('What this phone can report'),
         ParcCard(
-          child: Column(
-            children: [
-              for (final c in d.l('capabilities'))
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 0.74.h),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(c.s('label') ?? '', style: P.body.copyWith(fontSize: 3.9.sp)),
-                      ),
-                      ToneTag(c.s('state') ?? '', tone: c.s('tone')),
-                    ],
-                  ),
+          child: TileGroup([
+            for (final c in d.l('capabilities'))
+              AppTile(
+                leading: TileIcon(
+                  c.s('tone') == 'ok' ? CupertinoIcons.checkmark_shield_fill : CupertinoIcons.shield,
+                  tone: c.s('tone') ?? 'plain',
                 ),
-            ],
-          ),
+                title: c.s('label') ?? '',
+                quiet: true,
+                trailing: ToneTag(c.s('state') ?? '', tone: c.s('tone')),
+              ),
+          ]),
         ),
         Heading('App usage', note: 'Last 7 days · ${duration(d.n('usage_total'))}'),
         ParcCard(
@@ -354,6 +352,7 @@ class AppView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/corpguard/apps/$package',
     title: 'App',
+    loading: 'Loading the app…',
     eyebrow: 'CorpGuard',
     blocks: (context, q, d) => [
       ParcCard(

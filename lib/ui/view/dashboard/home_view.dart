@@ -9,6 +9,7 @@ import '../../../core/controllers/parc_session.dart';
 import '../../../core/services/push_service.dart';
 import '../../../core/utils/json_x.dart';
 import '../notices/notice_links.dart';
+import '../../components/custom_appbar.dart';
 import '../../parc/theme.dart';
 import '../shell/app_drawer.dart';
 import '../shell/home_tab.dart';
@@ -45,7 +46,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
         notices.arrived();
         NoticeBanner.show(J(data), title, body);
       },
-      onOpened: (data) => openNotice(J(data)),
+      onOpened: (_) => openNotices(),
     ).whenComplete(notices.refresh);
   }
 
@@ -75,6 +76,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
+        appBar: const CustomAppBar(title: 'PARC', eyebrow: 'All in one place', menu: true, actions: homeActions),
         drawer: const AppDrawer(),
         drawerScrimColor: P.night2.withValues(alpha: .55),
         // A new login starts Home afresh.

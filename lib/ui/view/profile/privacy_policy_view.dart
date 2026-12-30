@@ -18,20 +18,12 @@ class PrivacyPolicyView extends StatelessWidget {
           children: [
             Text(
               "Privacy Policy",
-              style: TextStyle(
-                fontSize: 5.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColor.appDarkColor,
-              ),
+              style: TextStyle(fontSize: 5.sp, fontWeight: FontWeight.bold, color: AppColor.appDarkColor),
             ),
             2.height,
             Text(
               "This privacy policy applied to the beacon Field Force Monitoring app. We are committed to protecting your personal data and ensuring transparency in how we collect and use your information.",
-              style: TextStyle(
-                fontSize: 3.5.sp,
-                color: AppColor.grey,
-                height: 1.5,
-              ),
+              style: TextStyle(fontSize: 3.5.sp, color: AppColor.grey, height: 1.5),
             ),
             3.height,
             _policySection(
@@ -58,11 +50,7 @@ class PrivacyPolicyView extends StatelessWidget {
       children: [
         Text(
           title,
-          style: TextStyle(
-            fontSize: 4.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColor.appDarkColor,
-          ),
+          style: TextStyle(fontSize: 4.sp, fontWeight: FontWeight.bold, color: AppColor.appDarkColor),
         ),
         1.height,
         Text(

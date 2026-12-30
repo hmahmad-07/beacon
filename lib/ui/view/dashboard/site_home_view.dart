@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/module_model.dart';
@@ -36,7 +37,7 @@ class SiteHomeView extends StatelessWidget {
       body: AnimationLimiter(
         child: ListView(
           physics: const BouncingScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+          padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
           children: [
             _anim(0, _Banner(site: site, heroTag: _heroTag)),
             3.height,
@@ -109,7 +110,7 @@ void openSiteModule(BuildContext context, SiteEntry site, AppModule m) {
   AppRoutes.push(
     Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: CustomAppBar(title: m.title),
+      appBar: CustomAppBar(title: m.title, eyebrow: site.name),
       body: body,
     ),
   );
@@ -327,7 +328,7 @@ class _Banner extends StatelessWidget {
                         "$n ${n == 1 ? 'module' : 'modules'} available",
                         bg: Colors.white.withValues(alpha: 0.2),
                         fg: Colors.white,
-                        icon: Icons.apps_rounded,
+                        icon: CupertinoIcons.square_grid_2x2_fill,
                       ),
                     ],
                   ),
@@ -450,7 +451,7 @@ class _ModuleCard extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.arrow_forward_ios_rounded,
+                CupertinoIcons.chevron_right,
                 size: 3.6.w,
                 color: accent,
               ),

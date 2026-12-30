@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:beacon/core/controllers/hr_controller.dart';
@@ -108,10 +109,11 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
     return Scaffold(
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
-        title: "Attendance Report",
+        title: 'Attendance',
+        eyebrow: 'HR',
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -133,14 +135,15 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
           }
 
           // Only the loader under the app bar until the data is in.
-          if (isLoading) return const AppLoadingView();
+          if (isLoading) {
+            return const AppLoadingView(label: 'Loading attendance…');
+          }
 
-          return RefreshIndicator(
-            color: _accent,
+          return PullRefresh(
             onRefresh: () async => _fetchReportData(),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(
-                parent: ClampingScrollPhysics(),
+                parent: BouncingScrollPhysics(),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,7 +205,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
     final unknown = daysFor('UNKNOWN');
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       child: Row(
         children: [
           Expanded(
@@ -237,36 +240,12 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
   }
 
   Widget _metricCard(String title, String value, IconData icon, Color color) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: siteCardShadow,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
-          1.height,
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 3.8.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColor.appDarkColor,
-            ),
-          ),
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 2.4.sp,
-              color: AppColor.grey,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
+    return SiteStatTile(
+      label: title,
+      value: value,
+      icon: icon,
+      color: color,
+      dense: true,
     );
   }
 
@@ -278,7 +257,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
     final total = counts.fold<int>(0, (s, e) => s + (e.totalDays ?? 0));
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      margin: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -409,7 +388,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 5.w),
+          padding: EdgeInsets.symmetric(horizontal: 5.77.w),
           child: SiteSectionTitle(
             "Department Employees",
             padding: EdgeInsets.zero,
@@ -424,7 +403,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
           child: ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 5.w),
+            padding: EdgeInsets.symmetric(horizontal: 5.77.w),
             itemCount: employees.length,
             separatorBuilder: (_, _) => 1.5.height,
             itemBuilder: (context, index) {
@@ -518,7 +497,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
                               ),
                             ),
                             Icon(
-                              Icons.arrow_forward_ios_rounded,
+                              CupertinoIcons.chevron_right,
                               size: 3.5.w,
                               color: AppColor.grey,
                             ),
@@ -658,7 +637,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             label: const Text(
               "Reload Report",
               style: TextStyle(

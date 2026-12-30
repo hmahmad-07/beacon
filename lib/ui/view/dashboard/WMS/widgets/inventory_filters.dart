@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/WMS/inventory_store_model.dart';
@@ -9,6 +10,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../../../../core/extensions/routes.dart';
+import '../../../../parc/cupertino.dart';
+import '../../../../parc/theme.dart';
+import '../../../../parc/widgets.dart';
 
 // Compact filter system shared by every inventory screen:
 //
@@ -41,7 +45,6 @@ Future<void> pickInventoryDateRange(
   final r = await CustomDateRangePicker.show(
     context,
     initialRange: current,
-    allowSingleDay: true,
     showReset: true,
   );
   if (r.range != null) {
@@ -102,98 +105,22 @@ class _InventorySearchBarState extends State<InventorySearchBar> {
   }
 
   Widget _bar(BuildContext context) {
-    final hasText = widget.controller.text.isNotEmpty;
-    final accent = widget.accentColor;
-    final height = 6.h;
-
     return Row(
       children: [
         Expanded(
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            height: height,
-            decoration: BoxDecoration(
-              color: AppColor.white,
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: siteCardShadow,
-              border: Border.all(
-                color: hasText
-                    ? accent.withValues(alpha: 0.35)
-                    : Colors.transparent,
-              ),
-            ),
-            child: Row(
-              children: [
-                3.6.width,
-                Icon(
-                  Icons.search_rounded,
-                  color: hasText ? accent : AppColor.grey,
-                  size: 5.4.w,
-                ),
-                2.4.width,
-                Expanded(
-                  child: TextField(
-                    controller: widget.controller,
-                    textInputAction: TextInputAction.search,
-                    onSubmitted: widget.onSubmitted,
-                    onChanged: widget.onChanged,
-                    cursorColor: accent,
-                    style: TextStyle(
-                      fontSize: 3.5.sp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.appDarkColor,
-                    ),
-                    decoration: InputDecoration(
-                      isDense: true,
-                      filled: false,
-                      contentPadding: EdgeInsets.zero,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      disabledBorder: InputBorder.none,
-                      errorBorder: InputBorder.none,
-                      focusedErrorBorder: InputBorder.none,
-                      hintText: widget.hintText,
-                      hintStyle: TextStyle(
-                        fontSize: 3.4.sp,
-                        color: AppColor.grey,
-                      ),
-                    ),
-                  ),
-                ),
-                if (hasText)
-                  GestureDetector(
-                    onTap: _clear,
-                    child: Container(
-                      margin: EdgeInsets.only(right: 2.6.w),
-                      padding: EdgeInsets.all(1.w),
-                      decoration: BoxDecoration(
-                        color: AppColor.scaffold,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.close_rounded,
-                        size: 4.w,
-                        color: AppColor.darkGrey,
-                      ),
-                    ),
-                  )
-                else
-                  3.width,
-              ],
-            ),
+          child: ParcSearchField(
+            controller: widget.controller,
+            hint: widget.hintText,
+            onChanged: widget.onChanged,
+            onSubmitted: widget.onSubmitted,
+            onClear: _clear,
           ),
         ),
         if (widget.onFilterTap != null) ...[
-          2.5.width,
-          SizedBox(
-            width: height,
-            height: height,
-            child: _FilterButton(
-              accentColor: accent,
-              count: widget.activeFilterCount,
-              onTap: widget.onFilterTap!,
-            ),
+          SizedBox(width: 3.21.w),
+          _FilterButton(
+            count: widget.activeFilterCount,
+            onTap: widget.onFilterTap!,
           ),
         ],
       ],
@@ -202,84 +129,22 @@ class _InventorySearchBarState extends State<InventorySearchBar> {
 }
 
 class _FilterButton extends StatelessWidget {
-  const _FilterButton({
-    required this.accentColor,
-    required this.count,
-    required this.onTap,
-  });
+  const _FilterButton({required this.count, required this.onTap});
 
-  final Color accentColor;
   final int count;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final active = count > 0;
-    return Tooltip(
-      message: "Filters",
-      child: SitePressable(
-        onTap: onTap,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-              child: Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: active ? null : AppColor.white,
-                  gradient: active
-                      ? LinearGradient(
-                          colors: [siteShade(accentColor, 0.08), accentColor],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        )
-                      : null,
-                  borderRadius: BorderRadius.circular(18),
-                  boxShadow: active
-                      ? [
-                          BoxShadow(
-                            color: accentColor.withValues(alpha: 0.3),
-                            blurRadius: 12,
-                            offset: const Offset(0, 5),
-                          ),
-                        ]
-                      : siteCardShadow,
-                ),
-                child: Icon(
-                  Icons.tune_rounded,
-                  size: 5.5.w,
-                  color: active ? AppColor.white : accentColor,
-                ),
-              ),
-            ),
-            if (active)
-              Positioned(
-                top: -0.6.h,
-                right: -1.w,
-                child: Container(
-                  padding: EdgeInsets.all(1.w),
-                  constraints: BoxConstraints(minWidth: 4.8.w),
-                  decoration: BoxDecoration(
-                    color: AppColor.appDarkColor,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColor.white, width: 1.5),
-                  ),
-                  child: Text(
-                    "$count",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 2.4.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColor.white,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Badge(
+    isLabelVisible: count > 0,
+    label: Text('$count'),
+    backgroundColor: P.goldDeep,
+    child: RoundIcon(
+      CupertinoIcons.slider_horizontal_3,
+      tooltip: 'Filters',
+      onTap: onTap,
+    ),
+  );
 }
 
 // ------------------------------------------------------------ Active chips
@@ -374,7 +239,11 @@ class InventoryActiveFilterChips extends StatelessWidget {
             customBorder: const CircleBorder(),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 1.8.w),
-              child: Icon(Icons.close_rounded, size: 3.8.w, color: accentColor),
+              child: Icon(
+                CupertinoIcons.xmark,
+                size: 3.8.w,
+                color: accentColor,
+              ),
             ),
           ),
         ],
@@ -402,7 +271,7 @@ Future<void> showInventoryFilterSheet({
     useSafeArea: true,
     backgroundColor: AppColor.scaffold,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(6.w)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(8.97.r)),
     ),
     builder: (sheetContext) => StatefulBuilder(
       builder: (context, setSheet) => ConstrainedBox(
@@ -427,7 +296,11 @@ Future<void> showInventoryFilterSheet({
               padding: EdgeInsets.fromLTRB(5.w, 1.4.h, 2.w, 0.6.h),
               child: Row(
                 children: [
-                  Icon(Icons.tune_rounded, color: accentColor, size: 5.5.w),
+                  Icon(
+                    CupertinoIcons.slider_horizontal_3,
+                    color: accentColor,
+                    size: 5.5.w,
+                  ),
                   2.5.width,
                   Expanded(
                     child: Text(
@@ -445,7 +318,7 @@ Future<void> showInventoryFilterSheet({
                       setSheet(() {});
                     },
                     icon: Icon(
-                      Icons.restart_alt_rounded,
+                      CupertinoIcons.arrow_counterclockwise,
                       size: 4.6.w,
                       color: AppColor.grey,
                     ),
@@ -465,14 +338,14 @@ Future<void> showInventoryFilterSheet({
             Flexible(
               child: ListView(
                 shrinkWrap: true,
-                padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 1.h),
+                padding: EdgeInsets.fromLTRB(5.77.w, 2.h, 5.77.w, 1.h),
                 children: sections(context, setSheet),
               ),
             ),
             SafeArea(
               top: false,
               child: Padding(
-                padding: EdgeInsets.fromLTRB(5.w, 1.h, 5.w, 1.6.h),
+                padding: EdgeInsets.fromLTRB(5.77.w, 1.h, 5.77.w, 1.6.h),
                 child: SizedBox(
                   width: double.infinity,
                   height: 6.4.h,
@@ -487,7 +360,7 @@ Future<void> showInventoryFilterSheet({
                       AppRoutes.pop();
                       onApply();
                     },
-                    icon: Icon(Icons.check_rounded, size: 5.w),
+                    icon: Icon(CupertinoIcons.checkmark_alt, size: 5.w),
                     label: Text(
                       "Show results",
                       style: TextStyle(
@@ -622,7 +495,7 @@ class InventoryFilterTile extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.restart_alt_rounded,
+                          CupertinoIcons.arrow_counterclockwise,
                           size: 3.8.w,
                           color: AppColor.red,
                         ),
@@ -646,7 +519,7 @@ class InventoryFilterTile extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.all(1.w),
                     child: Icon(
-                      Icons.close_rounded,
+                      CupertinoIcons.xmark,
                       size: 5.w,
                       color: AppColor.grey,
                     ),
@@ -654,7 +527,7 @@ class InventoryFilterTile extends StatelessWidget {
                 )
               else
                 Icon(
-                  Icons.chevron_right_rounded,
+                  CupertinoIcons.chevron_right,
                   size: 5.5.w,
                   color: AppColor.grey,
                 ),
@@ -706,7 +579,7 @@ class InventoryChoiceChips<T> extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  isSelected ? Icons.check_rounded : e.value.$2,
+                  isSelected ? CupertinoIcons.checkmark_alt : e.value.$2,
                   size: 4.w,
                   color: isSelected ? AppColor.white : AppColor.grey,
                 ),
@@ -813,7 +686,7 @@ Future<({String? storeId})?> showInventoryStorePicker(
     useSafeArea: true,
     backgroundColor: AppColor.scaffold,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(6.w)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(8.97.r)),
     ),
     builder: (_) => _StorePickerSheet(
       selectedStoreId: selectedStoreId,
@@ -881,7 +754,7 @@ class _StorePickerSheetState extends State<_StorePickerSheet> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.fromLTRB(5.w, 1.6.h, 5.w, 1.2.h),
+                padding: EdgeInsets.fromLTRB(5.77.w, 1.6.h, 5.77.w, 1.2.h),
                 child: Row(
                   children: [
                     Icon(
@@ -902,7 +775,7 @@ class _StorePickerSheetState extends State<_StorePickerSheet> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.w),
+                padding: EdgeInsets.symmetric(horizontal: 5.77.w),
                 child: InventorySearchBar(
                   controller: _search,
                   hintText: "Search store name or code…",
@@ -913,13 +786,18 @@ class _StorePickerSheetState extends State<_StorePickerSheet> {
               1.2.height,
               Expanded(
                 child: controller.isStoresLoading && stores.isEmpty
-                    ? AppLoadingView(color: widget.accentColor)
+                    ? const AppLoadingView(label: 'Loading stores…')
                     : ListView(
-                        padding: EdgeInsets.fromLTRB(5.w, 0.5.h, 5.w, 3.h),
+                        padding: EdgeInsets.fromLTRB(
+                          5.77.w,
+                          0.5.h,
+                          5.77.w,
+                          3.h,
+                        ),
                         children: [
                           if (q.isEmpty)
                             _row(
-                              icon: Icons.select_all_rounded,
+                              icon: CupertinoIcons.square_stack_3d_up_fill,
                               title: kAllStoresLabel,
                               subtitle:
                                   "${controller.activeStores.length} active stores",
@@ -1022,7 +900,7 @@ class _StorePickerSheetState extends State<_StorePickerSheet> {
                 ),
                 if (selected)
                   Icon(
-                    Icons.check_circle_rounded,
+                    CupertinoIcons.checkmark_circle_fill,
                     size: 5.w,
                     color: widget.accentColor,
                   ),
@@ -1110,11 +988,7 @@ class InventoryStoreChip extends StatelessWidget {
               ),
             ),
             1.width,
-            Icon(
-              Icons.keyboard_arrow_down_rounded,
-              size: 5.w,
-              color: AppColor.grey,
-            ),
+            Icon(CupertinoIcons.chevron_down, size: 5.w, color: AppColor.grey),
           ],
         ),
       ),

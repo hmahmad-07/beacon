@@ -1,10 +1,10 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/employes_controller.dart';
 import 'package:beacon/core/models/Employees/emp_working_detail_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:beacon/core/extensions/sizer.dart';
@@ -262,9 +262,12 @@ class _VisitNavigationMapViewState extends State<VisitNavigationMapView> {
                               ? SizedBox(
                                   width: 4.w,
                                   height: 4.w,
-                                  child: const CupertinoActivityIndicator(radius: 7, color: Colors.white),
+                                  child: const AppSpinner(
+                                    radius: 7,
+                                    dark: true,
+                                  ),
                                 )
-                              : const Icon(Icons.near_me_rounded),
+                              : const Icon(CupertinoIcons.location_north_fill),
                           label: Text(
                             controller.isNavigating
                                 ? "CALCULATING..."

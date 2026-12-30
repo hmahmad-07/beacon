@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -9,6 +10,7 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../components/site_widgets.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../notices/notifications_view.dart';
@@ -72,18 +74,23 @@ class AppDrawer extends StatelessWidget {
                     Expanded(
                       child: ListView(
                         padding: EdgeInsets.fromLTRB(3.85.w, 0.59.h, 3.85.w, 1.78.h),
-                        children: [
+                        children: entering(from: const Offset(-28, 0), [
                           _Person(name: name, session: session, onTap: () => open(const ProfileView())),
                           SizedBox(height: 1.78.h),
-                          _Link(Icons.home_rounded, 'Home', on: true, onTap: () => Scaffold.of(context).closeDrawer()),
-                          _Link(Icons.person_rounded, 'My profile', onTap: () => open(const ProfileView())),
                           _Link(
-                            Icons.notifications_rounded,
+                            CupertinoIcons.house_fill,
+                            'Home',
+                            on: true,
+                            onTap: () => Scaffold.of(context).closeDrawer(),
+                          ),
+                          _Link(CupertinoIcons.person_fill, 'My profile', onTap: () => open(const ProfileView())),
+                          _Link(
+                            CupertinoIcons.bell_fill,
                             'Notifications',
                             count: unread,
                             onTap: () => open(const NotificationsView()),
                           ),
-                          _Link(Icons.settings_rounded, 'Settings', onTap: () => open(const SettingsView())),
+                          _Link(CupertinoIcons.gear_alt_fill, 'Settings', onTap: () => open(const SettingsView())),
                           Padding(
                             padding: EdgeInsets.fromLTRB(3.21.w, 2.07.h, 3.21.w, 0.89.h),
                             child: Text(
@@ -97,23 +104,23 @@ class AppDrawer extends StatelessWidget {
                             ),
                           ),
                           _Link(
-                            Icons.privacy_tip_rounded,
+                            CupertinoIcons.hand_raised_fill,
                             'Privacy policy',
                             onTap: () => open(const PrivacyPolicyView()),
                           ),
                           _Link(
-                            Icons.gavel_rounded,
+                            CupertinoIcons.doc_plaintext,
                             'Terms and conditions',
                             onTap: () => open(const TermsConditionsView()),
                           ),
-                        ],
+                        ]),
                       ),
                     ),
                     Container(height: 1, color: Colors.white.withValues(alpha: .07)),
                     Padding(
                       padding: EdgeInsets.fromLTRB(3.85.w, 1.18.h, 3.85.w, 1.48.h),
                       child: _Link(
-                        Icons.logout_rounded,
+                        CupertinoIcons.square_arrow_right,
                         'Sign out',
                         color: const Color(0xFFFDA4AF),
                         onTap: () => confirmLogout(context),
@@ -165,7 +172,7 @@ class _Brand extends StatelessWidget {
         IconButton(
           tooltip: 'Close menu',
           onPressed: () => Scaffold.of(context).closeDrawer(),
-          icon: Icon(Icons.close_rounded, color: AppDrawer._faint, size: 6.09.r),
+          icon: Icon(CupertinoIcons.xmark, color: AppDrawer._faint, size: 6.09.r),
         ),
       ],
     ),

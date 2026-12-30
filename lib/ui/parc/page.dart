@@ -1,9 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/extensions/sizer.dart';
@@ -11,9 +10,11 @@ import '../../core/controllers/api_query.dart';
 import '../../core/network/parc_api.dart';
 import '../../core/utils/json_x.dart';
 import '../../core/utils/utils.dart';
+import '../components/custom_appbar.dart';
+import 'motion.dart';
 import 'theme.dart';
 import 'widgets.dart';
-import '../../core/extensions/routes.dart';
+import 'loading.dart';
 
 /// A screen filled by one address of the unified backend: header, filters,
 /// blocks made from the data, then (for lists) its rows, page after page.
@@ -31,8 +32,8 @@ class ApiPage extends StatelessWidget {
     this.row,
     this.empty = 'Nothing here for these filters.',
     this.export,
-    this.header,
     this.actions,
+    this.loading,
   });
 
   final String path;
@@ -58,26 +59,42 @@ class ApiPage extends StatelessWidget {
   /// Name of the Excel report with the same filters.
   final String? export;
 
-  /// Replaces the standard title row.
-  final Widget? header;
   final List<Widget> Function(BuildContext context, ApiQuery query)? actions;
+
+  /// Under the loading indicator; "Loading visits…" is made from the title.
+  final String? loading;
+
+  static const _names = ['FieldFlo', 'Al Azeem', 'CorpGuard', 'SKUs'];
+
+  String get _loading {
+    if (loading != null) return loading!;
+    final name = _names.any(title.startsWith);
+    return 'Loading ${name ? title : title[0].toLowerCase() + title.substring(1)}…';
+  }
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider(
     create: (_) => ApiQuery(path, params)..load(),
     child: Consumer<ApiQuery>(
       builder: (context, q, _) {
-        final body = _body(context, q);
-        final page = AnnotatedRegion<SystemUiOverlayStyle>(
-          value: const SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            statusBarIconBrightness: Brightness.dark,
-            statusBarBrightness: Brightness.light,
-          ),
-          child: SafeArea(child: body),
-        );
+        final page = SafeArea(child: _body(context, q));
         return Scaffold(
           backgroundColor: Colors.transparent,
+          appBar: CustomAppBar(
+            title: title,
+            eyebrow: eyebrow,
+            actions: [
+              ...?actions?.call(context, q),
+              if (export != null)
+                DownloadButton(
+                  icon: CupertinoIcons.arrow_down_to_line,
+                  tooltip: 'Download Excel',
+                  path: '/export/$export',
+                  query: () => q.params,
+                  name: '$export-${isoDay(pkToday())}.xlsx',
+                ),
+            ],
+          ),
           body: fresh ? _KeepFresh(query: q, child: page) : page,
         );
       },
@@ -90,10 +107,8 @@ class ApiPage extends StatelessWidget {
     final bottom = MediaQuery.paddingOf(context).bottom + 4.15.h;
     final side = EdgeInsets.symmetric(horizontal: 5.77.w);
 
-    return RefreshIndicator(
-      color: P.goldDeep,
-      backgroundColor: Colors.white,
-      onRefresh: q.load,
+    return PullRefresh(
+      onRefresh: () => q.load(quiet: true),
       child: NotificationListener<ScrollNotification>(
         onNotification: (n) {
           if (n.metrics.axis == Axis.vertical && n.metrics.extentAfter < 500) {
@@ -105,7 +120,6 @@ class ApiPage extends StatelessWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
-            SliverToBoxAdapter(child: header ?? _title(context, q)),
             for (final f in filters?.call(context, q) ?? <Widget>[])
               SliverToBoxAdapter(
                 child: Padding(
@@ -114,49 +128,58 @@ class ApiPage extends StatelessWidget {
                 ),
               ),
             SliverToBoxAdapter(
-              child: SizedBox(
-                height: 4.49.r,
-                child: q.loading && data != null
-                    ? Center(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.77.w),
-                          child: LinearProgressIndicator(
-                            minHeight: 0.8.r,
-                            color: P.goldDeep,
-                            backgroundColor: P.goldSoft,
-                          ),
-                        ),
+              child: AnimatedSize(
+                duration: Motion.of(context, Motion.change),
+                curve: Motion.curve,
+                alignment: Alignment.topCenter,
+                child: q.loading && !q.quiet && data != null
+                    ? Padding(
+                        padding: EdgeInsets.fromLTRB(5.77.w, 1.78.h, 5.77.w, 1.48.h),
+                        child: Center(child: LoadingPill(_loading)),
                       )
-                    : null,
+                    : SizedBox(height: 1.93.h, width: double.infinity),
               ),
             ),
             if (q.error != null)
               SliverToBoxAdapter(
                 child: Message(
                   q.error!.message,
-                  icon: q.error!.code == 'offline' ? Icons.cloud_off_rounded : Icons.error_outline_rounded,
+                  icon: q.error!.code == 'offline' ? CupertinoIcons.wifi_slash : CupertinoIcons.exclamationmark_circle,
                   action: 'Try again',
                   onAction: q.load,
                 ),
               )
             else if (data == null)
-              const SliverToBoxAdapter(child: _Loading())
+              SliverFillRemaining(hasScrollBody: false, child: AppLoadingView(label: _loading))
             else ...[
               if (blocks != null)
                 SliverPadding(
                   padding: side,
-                  sliver: SliverList.list(children: blocks!(context, q, data)),
+                  sliver: SliverList.list(children: entering(blocks!(context, q, data))),
                 ),
               if (row != null && rows.isEmpty) SliverToBoxAdapter(child: Message(empty)),
               SliverPadding(
                 padding: side,
-                sliver: SliverList.builder(itemCount: rows.length, itemBuilder: (context, i) => row!(context, rows[i])),
+                sliver: SliverList.builder(
+                  itemCount: rows.length,
+                  itemBuilder: (context, i) {
+                    // A list for other filters comes in afresh; one that was only
+                    // loaded again, or scrolled back to, stays still.
+                    final place = q.arrival(i);
+                    return Enter(
+                      key: ValueKey('${q.version}-$i'),
+                      index: place ?? 0,
+                      play: place != null,
+                      child: row!(context, rows[i]),
+                    );
+                  },
+                ),
               ),
               if (q.loadingMore)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.all(5.77.r),
-                    child: const Center(child: CircularProgressIndicator(color: P.goldDeep, strokeWidth: 2.5)),
+                    child: const Center(child: LoadingPill('Loading more…')),
                   ),
                 ),
             ],
@@ -166,52 +189,6 @@ class ApiPage extends StatelessWidget {
       ),
     );
   }
-
-  Widget _title(BuildContext context, ApiQuery q) => Padding(
-    padding: EdgeInsets.fromLTRB(5.77.w, 1.48.h, 5.77.w, 0.59.h),
-    child: Row(
-      children: [
-        RoundIcon(Icons.arrow_back_ios_new_rounded, tooltip: 'Back', onTap: () => AppRoutes.pop()),
-        SizedBox(width: 3.85.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (eyebrow != null)
-                Text(
-                  eyebrow!.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 2.45.sp,
-                    letterSpacing: 1.2,
-                    fontWeight: FontWeight.w800,
-                    color: P.goldText,
-                  ),
-                ),
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: P.h1.copyWith(fontSize: 6.41.sp),
-              ),
-            ],
-          ),
-        ),
-        for (final a in actions?.call(context, q) ?? <Widget>[]) ...[SizedBox(width: 2.56.w), a],
-        if (export != null) ...[
-          SizedBox(width: 2.56.w),
-          DownloadButton(
-            icon: Icons.download_rounded,
-            tooltip: 'Download Excel',
-            path: '/export/$export',
-            query: () => q.params,
-            name: '$export-${isoDay(pkToday())}.xlsx',
-          ),
-        ],
-      ],
-    ),
-  );
 }
 
 /// Loads the page again when it is back in front, from another page or from
@@ -264,46 +241,6 @@ class _KeepFreshState extends State<_KeepFresh> with WidgetsBindingObserver {
   Widget build(BuildContext context) => widget.child;
 }
 
-/// Grey card shapes while the first data arrives.
-class _Loading extends StatefulWidget {
-  const _Loading();
-
-  @override
-  State<_Loading> createState() => _LoadingState();
-}
-
-class _LoadingState extends State<_Loading> with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
-    ..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'Loading',
-    child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.77.w),
-      child: FadeTransition(
-        opacity: _pulse.drive(Tween(begin: .45, end: 1)),
-        child: Column(
-          children: [
-            for (final h in [37.8.r, 24.4.r, 24.4.r, 24.4.r, 24.4.r])
-              Container(
-                height: h,
-                margin: EdgeInsets.only(bottom: 1.78.h),
-                decoration: BoxDecoration(color: const Color(0xFFEAE6DC), borderRadius: BorderRadius.circular(6.41.r)),
-              ),
-          ],
-        ),
-      ),
-    ),
-  );
-}
-
 /// Gets a file from the server, then opens the phone's share / save sheet.
 class DownloadButton extends StatefulWidget {
   const DownloadButton({
@@ -341,9 +278,7 @@ class _DownloadButtonState extends State<DownloadButton> {
     _busy.value = true;
     try {
       final data = await ParcApi.file(widget.path, widget.query?.call() ?? const {});
-      if (widget.name.endsWith('.pdf')) {
-        await Printing.sharePdf(bytes: data, filename: widget.name);
-      } else {
+      {
         await SharePlus.instance.share(
           ShareParams(
             files: [
@@ -387,12 +322,15 @@ class PercentRing extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: size,
     height: size,
-    child: CustomPaint(
-      painter: _RingPainter(percent / 100, dark),
-      child: Center(
-        child: Text(
-          '$percent%',
-          style: TextStyle(fontSize: size * .23, fontWeight: FontWeight.w800, color: dark ? Colors.white : P.ink),
+    child: Grow(
+      percent.toDouble(),
+      builder: (context, v) => CustomPaint(
+        painter: _RingPainter(v / 100, dark),
+        child: Center(
+          child: Text(
+            '${v.round()}%',
+            style: TextStyle(fontSize: size * .23, fontWeight: FontWeight.w800, color: dark ? Colors.white : P.ink),
+          ),
         ),
       ),
     ),

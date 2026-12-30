@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -6,6 +7,7 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/controllers/auth_controller.dart';
 import '../../../core/utils/utils.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 
@@ -47,7 +49,7 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
                     child: AutofillGroup(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+                        children: entering([
                           Text('Welcome back', style: P.h1.copyWith(fontSize: 8.97.sp)),
                           SizedBox(height: 0.59.h),
                           Text('Sign in to see every PARC unit in one place.', style: P.body),
@@ -55,13 +57,13 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
                           LoginField(
                             controller: auth.employeeCodeController,
                             label: 'Employee code or email',
-                            icon: Icons.badge_outlined,
+                            icon: CupertinoIcons.person_crop_rectangle,
                           ),
                           SizedBox(height: 2.07.h),
                           LoginField(
                             controller: auth.passwordController,
                             label: 'Password',
-                            icon: Icons.lock_outline_rounded,
+                            icon: CupertinoIcons.lock,
                             secret: true,
                             onDone: () => _signIn(context),
                           ),
@@ -70,7 +72,7 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
                             auth.isLoading ? 'Signing in…' : 'Sign in',
                             wide: true,
                             busy: auth.isLoading,
-                            trailing: auth.isLoading ? null : Icons.arrow_forward_rounded,
+                            trailing: auth.isLoading ? null : CupertinoIcons.arrow_right,
                             onTap: () => _signIn(context),
                           ),
                           SizedBox(height: 3.85.h),
@@ -87,7 +89,7 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
                                 ),
                             ],
                           ),
-                        ],
+                        ]),
                       ),
                     ),
                   ),
@@ -130,7 +132,11 @@ class _NightTop extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.only(bottom: 5.92.h),
             child: Center(
-              child: Image.asset('assets/parc-logo.png', width: 67.31.r, fit: BoxFit.contain, semanticLabel: 'PARC'),
+              child: Enter(
+                from: Offset.zero,
+                scale: .82,
+                child: Image.asset('assets/parc-logo.png', width: 67.31.r, fit: BoxFit.contain, semanticLabel: 'PARC'),
+              ),
             ),
           ),
         ),
@@ -186,41 +192,44 @@ class _LoginFieldState extends State<LoginField> {
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: _hidden,
-    builder: (context, hidden, _) => TextField(
-      controller: widget.controller,
-      obscureText: hidden,
-      autocorrect: false,
-      enableSuggestions: false,
-      keyboardType: widget.secret ? TextInputType.visiblePassword : TextInputType.emailAddress,
-      autofillHints: [widget.secret ? AutofillHints.password : AutofillHints.username],
-      textInputAction: widget.secret ? TextInputAction.done : TextInputAction.next,
-      onSubmitted: (_) => widget.onDone?.call(),
-      style: P.title.copyWith(fontSize: 4.81.sp),
-      decoration: InputDecoration(
-        labelText: widget.label,
-        labelStyle: P.body,
-        prefixIcon: Icon(widget.icon, color: P.goldDeep, size: 6.73.r),
-        suffixIcon: widget.secret
-            ? IconButton(
-                tooltip: hidden ? 'Show password' : 'Hide password',
-                icon: Icon(
-                  hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                  color: P.muted,
-                  size: 6.41.r,
-                ),
+    builder: (context, hidden, _) => Semantics(
+      label: widget.label,
+      child: CupertinoTextField(
+        controller: widget.controller,
+        placeholder: widget.label,
+        obscureText: hidden,
+        autocorrect: false,
+        enableSuggestions: false,
+        keyboardType: widget.secret ? TextInputType.visiblePassword : TextInputType.emailAddress,
+        autofillHints: [widget.secret ? AutofillHints.password : AutofillHints.username],
+        textInputAction: widget.secret ? TextInputAction.done : TextInputAction.next,
+        onSubmitted: (_) => widget.onDone?.call(),
+        cursorColor: P.goldDeep,
+        style: P.title.copyWith(fontSize: 4.81.sp),
+        placeholderStyle: P.body.copyWith(color: P.muted),
+        padding: EdgeInsets.symmetric(horizontal: 3.21.w, vertical: 2.07.h),
+        decoration: BoxDecoration(
+          color: P.card,
+          borderRadius: BorderRadius.circular(5.13.r),
+          border: Border.all(color: P.line),
+          boxShadow: P.shadow,
+        ),
+        prefix: Padding(
+          padding: EdgeInsets.only(left: 4.49.w),
+          child: Icon(widget.icon, color: P.goldDeep, size: 6.41.r),
+        ),
+        suffix: widget.secret
+            ? CupertinoButton(
+                padding: EdgeInsets.symmetric(horizontal: 4.49.w),
                 onPressed: () => _hidden.value = !hidden,
+                child: Icon(
+                  hidden ? CupertinoIcons.eye : CupertinoIcons.eye_slash,
+                  color: P.muted,
+                  size: 6.09.r,
+                  semanticLabel: hidden ? 'Show password' : 'Hide password',
+                ),
               )
             : null,
-        filled: true,
-        fillColor: const Color(0xFFFBF9F4),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(5.13.r),
-          borderSide: const BorderSide(color: P.line),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(5.13.r),
-          borderSide: const BorderSide(color: P.gold, width: 1.6),
-        ),
       ),
     ),
   );

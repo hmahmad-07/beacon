@@ -1,9 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../components/site_widgets.dart';
+import '../../components/custom_appbar.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../notices/notifications_view.dart';
@@ -16,28 +19,28 @@ class SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.transparent,
+    appBar: const CustomAppBar(title: 'Settings', eyebrow: 'PARC'),
     body: ListView(
-      padding: EdgeInsets.fromLTRB(5.77.w, 1.48.h, 5.77.w, 4.15.h),
-      children: [
-        const PageTitle('Settings'),
+      padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+      children: entering([
         const Heading('Notifications'),
         const PhoneSwitch(),
         const Heading('This phone'),
         MenuLine(
-          Icons.app_settings_alt_rounded,
+          CupertinoIcons.gear,
           'App permissions',
           note: "Location, camera and notifications, in the phone's settings",
           onTap: openAppSettings,
         ),
         const Heading('Account'),
         MenuLine(
-          Icons.person_rounded,
+          CupertinoIcons.person_fill,
           'My profile',
           note: 'Your details and what you may open',
           onTap: () => AppRoutes.push(const ProfileView()),
         ),
-        MenuLine(Icons.logout_rounded, 'Sign out', onTap: () => confirmLogout(context)),
-      ],
+        MenuLine(CupertinoIcons.square_arrow_right, 'Sign out', onTap: () => confirmLogout(context)),
+      ]),
     ),
   );
 }
@@ -72,7 +75,7 @@ class MenuLine extends StatelessWidget {
             ],
           ),
         ),
-        const Icon(Icons.chevron_right_rounded, color: P.muted),
+        const Icon(CupertinoIcons.chevron_right, color: P.muted),
       ],
     ),
   );

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/routes.dart';
@@ -48,6 +49,8 @@ class DishesView extends StatelessWidget {
         children: [
           Row(
             children: [
+              GradientIcon(Icons.restaurant_rounded, section: Section.costing, size: 12.18.r),
+              SizedBox(width: 3.85.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,7 +60,7 @@ class DishesView extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: P.muted),
+              Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: P.muted),
             ],
           ),
           SizedBox(height: 1.48.h),
@@ -83,6 +86,7 @@ class DishView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/dishes/$id',
     title: 'Dish',
+    loading: 'Loading the dish…',
     eyebrow: 'Costing',
     blocks: (context, q, d) {
       final unit = d.s('unit') ?? '';
@@ -122,12 +126,12 @@ class DishView extends StatelessWidget {
           const NoteBox(
             'The gross profit is more than 10 points under its target.',
             tone: 'bad',
-            icon: Icons.trending_down_rounded,
+            icon: CupertinoIcons.arrow_down_right,
           ),
           SizedBox(height: 1.78.h),
         ],
         if (d.strings('warnings').isNotEmpty) ...[
-          NoteBox(d.strings('warnings').join('\n'), tone: 'warn', icon: Icons.info_outline_rounded),
+          NoteBox(d.strings('warnings').join('\n'), tone: 'warn', icon: CupertinoIcons.info_circle),
           SizedBox(height: 1.78.h),
         ],
         Heading('Cost per $unit'),
@@ -208,19 +212,29 @@ class DishRequestsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(r.s('dish') ?? '', style: P.title)),
+              GradientIcon(Icons.restaurant_menu_rounded, section: Section.costing, size: 12.18.r),
+              SizedBox(width: 3.85.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(r.s('dish') ?? '', style: P.title),
+                    Text([r.s('number'), r.s('quote')].whereType<String>().join(' · '), style: P.small),
+                  ],
+                ),
+              ),
               SizedBox(width: 2.56.w),
               ToneTag.of(r.j('status')),
             ],
           ),
-          Text(
-            [r.s('number'), r.s('quote'), r.s('by'), when(r.s('at'))].whereType<String>().join(' · '),
-            style: P.small,
-          ),
-          if (r.has('details')) ...[SizedBox(height: 0.89.h), Text(r.s('details')!, style: P.body)],
-          if (r.has('note')) ...[SizedBox(height: 0.89.h), Text('Finance: ${r.s('note')}', style: P.body)],
+          SizedBox(height: 1.33.h),
+          ChipWrap([
+            if (r.s('by') != null) InfoChip(CupertinoIcons.person, r.s('by')!),
+            InfoChip(CupertinoIcons.clock, when(r.s('at'))),
+          ]),
+          if (r.has('details')) ...[SizedBox(height: 1.18.h), RemarkBox(r.s('details')!)],
+          if (r.has('note')) ...[SizedBox(height: 0.89.h), RemarkBox(r.s('note')!, label: 'Finance')],
         ],
       ),
     ),

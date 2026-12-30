@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/controllers/sales_controller.dart';
@@ -13,6 +13,8 @@ import 'sales_salespersons_view.dart';
 import '../../../components/site_design.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
+import '../../../parc/motion.dart';
+import '../../../parc/widgets.dart';
 
 /// Sales overview for one business (Corporate Canteen or Paani). It shows the
 /// headline numbers for the period and opens each report on its own screen.
@@ -45,14 +47,14 @@ class SalesHubView extends StatelessWidget {
 
             // Only the loader until the overview is ready.
             if (controller.dashboardLoading && controller.dashboard == null) {
-              return SalesLoadingState(color: accent);
+              return const SalesLoadingState(label: 'Loading sales…');
             }
 
-            return RefreshIndicator(
+            return PullRefresh(
               onRefresh: controller.loadDashboard,
               child: ListView(
-                padding: EdgeInsets.fromLTRB(4.w, 2.h, 4.w, 4.h),
-                children: [
+                padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+                children: entering([
                   Row(
                     children: [
                       Expanded(
@@ -81,7 +83,7 @@ class SalesHubView extends StatelessWidget {
                         ),
                       ),
                       SalesPillButton(
-                        icon: Icons.calendar_month_rounded,
+                        icon: CupertinoIcons.calendar,
                         label: salesPeriodLabel(controller.filters),
                         accent: accent,
                         onTap: () => _changePeriod(context),
@@ -90,49 +92,47 @@ class SalesHubView extends StatelessWidget {
                   ),
                   2.height,
                   _overview(controller, accent),
-                  2.5.height,
-                  const SalesSectionTitle("Reports"),
-                  _reportTile(
-                    icon: Icons.dashboard_rounded,
-                    title: "Dashboard",
-                    subtitle: "KPIs, monthly and daily trends, top lists",
-                    accent: accent,
-                    onTap: () => pushInSite(
-                      accent,
-                      SalesDashboardScreen(
-                        business: api,
-                        filters: controller.filters,
+                  SizedBox(height: 0.h),
+                  const Heading('Menu'),
+                  MenuGrid(accent: accent, [
+                    MenuTile(
+                      CupertinoIcons.chart_bar_fill,
+                      'Dashboard',
+                      'Totals, trends and top lists',
+                      () => SiteScope.wrap(
+                        accent: accent,
+                        child: SalesDashboardScreen(
+                          business: api,
+                          filters: controller.filters,
+                        ),
                       ),
                     ),
-                  ),
-                  _reportTile(
-                    icon: Icons.groups_rounded,
-                    title: "Clients",
-                    subtitle:
-                        "Internal clients, and external clients by order booker",
-                    accent: accent,
-                    onTap: () => pushInSite(
-                      accent,
-                      SalesClientsScreen(
-                        business: api,
-                        filters: controller.filters,
+                    MenuTile(
+                      CupertinoIcons.person_3_fill,
+                      'Clients',
+                      'Internal, and external by order booker',
+                      () => SiteScope.wrap(
+                        accent: accent,
+                        child: SalesClientsScreen(
+                          business: api,
+                          filters: controller.filters,
+                        ),
                       ),
                     ),
-                  ),
-                  _reportTile(
-                    icon: Icons.badge_rounded,
-                    title: "Salespersons",
-                    subtitle: "Monthly performance for each salesperson",
-                    accent: accent,
-                    onTap: () => pushInSite(
-                      accent,
-                      SalesSalespersonsScreen(
-                        business: api,
-                        filters: controller.filters,
+                    MenuTile(
+                      CupertinoIcons.person_crop_rectangle_fill,
+                      'Salespersons',
+                      'Each person, month by month',
+                      () => SiteScope.wrap(
+                        accent: accent,
+                        child: SalesSalespersonsScreen(
+                          business: api,
+                          filters: controller.filters,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ]),
+                ]),
               ),
             );
           },
@@ -191,7 +191,7 @@ class SalesHubView extends StatelessWidget {
                   value: "${d.activeTotal}",
                   caption: "${d.noSalesTotal} with no sales",
                   accent: accent,
-                  icon: Icons.groups_rounded,
+                  icon: CupertinoIcons.person_3_fill,
                 ),
               ),
               2.width,
@@ -200,29 +200,13 @@ class SalesHubView extends StatelessWidget {
                   label: "Returns",
                   value: salesMoney(d.kpis.returnAmount),
                   accent: accent,
-                  icon: Icons.undo_rounded,
+                  icon: CupertinoIcons.arrow_uturn_left,
                 ),
               ),
             ],
           ),
         ),
       ],
-    );
-  }
-
-  Widget _reportTile({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required Color accent,
-    required VoidCallback onTap,
-  }) {
-    return SiteActionTile(
-      icon: icon,
-      title: title,
-      subtitle: subtitle,
-      color: accent,
-      onTap: onTap,
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:beacon/core/controllers/hr_controller.dart';
@@ -12,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../parc/motion.dart';
 
 class EmployeeAttendanceDetailView extends StatefulWidget {
   const EmployeeAttendanceDetailView({
@@ -169,9 +171,10 @@ class _EmployeeAttendanceDetailViewState
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: widget.employee.name ?? "Attendance",
+        eyebrow: 'HR',
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             onPressed: _fetchData,
           ),
         ],
@@ -195,18 +198,19 @@ class _EmployeeAttendanceDetailViewState
           }
 
           // Only the loader under the app bar until the data is in.
-          if (isLoading) return const AppLoadingView();
+          if (isLoading) {
+            return const AppLoadingView(label: 'Loading attendance…');
+          }
 
-          return RefreshIndicator(
-            color: _accent,
+          return PullRefresh(
             onRefresh: () async => _fetchData(),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(
-                parent: ClampingScrollPhysics(),
+                parent: BouncingScrollPhysics(),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: entering([
                   _buildProfileHeader(employee),
                   if (model == null ||
                       (counts.isEmpty &&
@@ -223,7 +227,7 @@ class _EmployeeAttendanceDetailViewState
                     _buildDailyList(employee?.dailyAttendance ?? []),
                     4.height,
                   ],
-                ],
+                ]),
               ),
             ),
           );
@@ -256,9 +260,10 @@ class _EmployeeAttendanceDetailViewState
       title: emp.name ?? "Employee",
       subtitle: widget.siteName,
       pills: [
-        if (code.isNotEmpty) SiteBannerPill(code, icon: Icons.badge_outlined),
+        if (code.isNotEmpty)
+          SiteBannerPill(code, icon: CupertinoIcons.person_crop_rectangle),
         if (jobType.isNotEmpty)
-          SiteBannerPill(jobType, icon: Icons.work_outline_rounded),
+          SiteBannerPill(jobType, icon: CupertinoIcons.briefcase),
       ],
       periodLabel: formattedMonth,
       onChangePeriod: () async {
@@ -283,7 +288,7 @@ class _EmployeeAttendanceDetailViewState
         : [AttendanceStatusCount(status: 'P', totalDays: 0)];
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w),
+      padding: EdgeInsets.symmetric(horizontal: 5.77.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -346,7 +351,7 @@ class _EmployeeAttendanceDetailViewState
     AttendanceReportModel model,
   ) {
     return Container(
-      margin: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 1.h),
+      margin: EdgeInsets.fromLTRB(5.77.w, 2.h, 5.77.w, 1.h),
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -863,7 +868,7 @@ class _EmployeeAttendanceDetailViewState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+          padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
           child: Row(
             children: [
               SiteIconBadge(
@@ -885,7 +890,7 @@ class _EmployeeAttendanceDetailViewState
           ),
         ),
         Container(
-          margin: EdgeInsets.symmetric(horizontal: 5.w),
+          margin: EdgeInsets.symmetric(horizontal: 5.77.w),
           decoration: BoxDecoration(
             color: AppColor.white,
             borderRadius: BorderRadius.circular(20),

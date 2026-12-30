@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:beacon/core/extensions/sizer.dart';
@@ -9,6 +10,7 @@ import 'package:beacon/ui/components/site_design.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
+import '../../../parc/motion.dart';
 
 class EmployeeSalaryDetailView extends StatefulWidget {
   const EmployeeSalaryDetailView({
@@ -87,14 +89,14 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
 
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: CustomAppBar(title: emp.name ?? "Salary Detail"),
+      appBar: CustomAppBar(title: emp.name ?? "Salary Detail", eyebrow: 'HR'),
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
-          parent: ClampingScrollPhysics(),
+          parent: BouncingScrollPhysics(),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+          children: entering([
             _buildProfileHeader(emp),
             _buildMetricsRow(salary, paid, balance),
             _buildPaymentBreakdown(
@@ -106,7 +108,7 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
               isFullyPaid: isFullyPaid,
             ),
             4.height,
-          ],
+          ]),
         ),
       ),
     );
@@ -134,7 +136,8 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
       title: emp.name ?? "Employee",
       subtitle: widget.siteName,
       pills: [
-        if (code.isNotEmpty) SiteBannerPill(code, icon: Icons.badge_outlined),
+        if (code.isNotEmpty)
+          SiteBannerPill(code, icon: CupertinoIcons.person_crop_rectangle),
       ],
       periodLabel: "Salary month: $formattedMonth",
     );
@@ -142,7 +145,7 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
 
   Widget _buildMetricsRow(num salary, num paid, num balance) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       child: Row(
         children: [
           Expanded(
@@ -177,46 +180,14 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
   }
 
   Widget _metricTile(String title, num value, Color color, IconData icon) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: siteCardShadow,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
-          1.height,
-          AnimatedBuilder(
-            animation: _safeAnim,
-            builder: (context, child) {
-              final animated = value * _safeAnim.value;
-              return FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  _formatCompactCurrency(animated),
-                  style: TextStyle(
-                    fontSize: 3.4.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColor.appDarkColor,
-                  ),
-                ),
-              );
-            },
-          ),
-          0.3.height,
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 2.4.sp,
-              color: AppColor.grey,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
+    return AnimatedBuilder(
+      animation: _safeAnim,
+      builder: (context, _) => SiteStatTile(
+        label: title,
+        value: _formatCompactCurrency(value * _safeAnim.value),
+        icon: icon,
+        color: color,
+        dense: true,
       ),
     );
   }
@@ -233,7 +204,7 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
     required bool isFullyPaid,
   }) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      margin: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -393,7 +364,11 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
               if (isFullyPaid)
                 Row(
                   children: [
-                    Icon(Icons.check_circle, size: 3.5.w, color: _paidColor),
+                    Icon(
+                      CupertinoIcons.checkmark_circle_fill,
+                      size: 3.5.w,
+                      color: _paidColor,
+                    ),
                     1.width,
                     Text(
                       "Fully Paid",

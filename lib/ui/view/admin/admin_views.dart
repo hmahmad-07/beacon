@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
@@ -27,10 +27,10 @@ class AdminView extends StatelessWidget {
       return [
         StatGrid([
           for (final (key, label, icon) in [
-            ('active', 'All users', Icons.groups_rounded),
-            ('dashboard', 'Dashboard users', Icons.admin_panel_settings_rounded),
-            ('fieldflo', 'FieldFlo users', Icons.location_on_rounded),
-            ('alazeem', 'Al Azeem users', Icons.fact_check_rounded),
+            ('active', 'All users', CupertinoIcons.person_3_fill),
+            ('dashboard', 'Dashboard users', CupertinoIcons.person_crop_circle_badge_checkmark),
+            ('fieldflo', 'FieldFlo users', CupertinoIcons.location_solid),
+            ('alazeem', 'Al Azeem users', CupertinoIcons.checkmark_rectangle_fill),
           ])
             Stat(
               '${counts.i(key)}',
@@ -41,32 +41,27 @@ class AdminView extends StatelessWidget {
         ]),
         const Heading('Menu'),
         MenuGrid(section: Section.admin, [
-          MenuTile(Icons.groups_rounded, 'Users', 'Accounts and what they can open', () => const UsersView()),
+          MenuTile(CupertinoIcons.person_3_fill, 'Users', 'Accounts and what they can open', () => const UsersView()),
           MenuTile(
-            Icons.location_city_rounded,
+            CupertinoIcons.building_2_fill,
             'Sites',
             'CC, Paani, AA and RTH',
             () => const ListsView(kind: 'sites', title: 'Sites'),
           ),
           MenuTile(
-            Icons.account_tree_rounded,
+            CupertinoIcons.rectangle_3_offgrid_fill,
             'Departments',
             'And how many people are in each',
             () => const ListsView(kind: 'departments', title: 'Departments'),
           ),
           MenuTile(
-            Icons.workspace_premium_rounded,
+            CupertinoIcons.rosette,
             'Designations',
             'Titles people can have',
             () => const ListsView(kind: 'designations', title: 'Designations'),
           ),
-          MenuTile(Icons.history_rounded, 'Activity log', 'Who changed what', () => const ActivityView()),
-          MenuTile(
-            Icons.calendar_month_rounded,
-            'People and months',
-            'Day by day record and PDF',
-            () => const PeopleView(),
-          ),
+          MenuTile(CupertinoIcons.clock, 'Activity log', 'Who changed what', () => const ActivityView()),
+          MenuTile(CupertinoIcons.calendar, 'People and months', 'Day by day record and PDF', () => const PeopleView()),
         ]),
       ];
     },
@@ -167,19 +162,21 @@ class ListsView extends StatelessWidget {
     empty: 'Nothing here yet.',
     row: (context, r) => ParcCard(
       margin: EdgeInsets.only(bottom: 1.18.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(r.s('name') ?? '', style: P.title),
-                Text('${r.i('people')} people${r.s('short') == null ? '' : ' · ${r.s('short')}'}', style: P.small),
-              ],
-            ),
-          ),
-          ToneTag(r.b('active') ? 'Active' : 'Off', tone: r.b('active') ? 'ok' : 'plain'),
-        ],
+      padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 0.59.h),
+      child: AppTile(
+        leading: GradientIcon(
+          switch (kind) {
+            'sites' => CupertinoIcons.building_2_fill,
+            'departments' => CupertinoIcons.rectangle_3_offgrid_fill,
+            _ => CupertinoIcons.rosette,
+          },
+          section: Section.admin,
+          size: 11.86.r,
+        ),
+        title: r.s('name') ?? '',
+        note:
+            '${r.i('people')} ${r.i('people') == 1 ? 'person' : 'people'}${r.s('short') == null ? '' : ' · ${r.s('short')}'}',
+        trailing: ToneTag(r.b('active') ? 'Active' : 'Off', tone: r.b('active') ? 'ok' : 'plain'),
       ),
     ),
   );
@@ -211,26 +208,29 @@ class ActivityLine extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Container(
-        width: 2.88.r,
-        height: 2.88.r,
-        margin: EdgeInsets.only(top: 0.74.h, right: 3.85.w),
-        decoration: const BoxDecoration(shape: BoxShape.circle, gradient: P.goldFill),
-      ),
+      TileIcon(switch ((r.s('text') ?? '').toLowerCase()) {
+        final t when t.contains('logged in') => CupertinoIcons.square_arrow_left,
+        final t when t.contains('delet') || t.contains('remov') => CupertinoIcons.trash,
+        final t when t.contains('add') || t.contains('creat') => CupertinoIcons.plus_circle_fill,
+        final t when t.contains('password') => CupertinoIcons.lock_fill,
+        _ => CupertinoIcons.pencil,
+      }),
+      SizedBox(width: 3.53.w),
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               r.s('text') ?? '',
-              style: P.body.copyWith(color: P.ink, fontSize: 3.9.sp),
+              style: P.title.copyWith(fontSize: 3.9.sp, fontWeight: FontWeight.w600),
             ),
             if (r.strings('changed').isNotEmpty)
               Text('Changed: ${r.strings('changed').join(', ').replaceAll('_', ' ')}', style: P.small),
-            Text(
-              [when(r.s('at')), if (r.s('by') != null) titleCase(r.s('by')!)].join(' · '),
-              style: P.small.copyWith(fontSize: 3.03.sp),
-            ),
+            SizedBox(height: 0.74.h),
+            ChipWrap([
+              InfoChip(CupertinoIcons.clock, when(r.s('at'))),
+              if (r.s('by') != null) InfoChip(CupertinoIcons.person, titleCase(r.s('by')!)),
+            ]),
           ],
         ),
       ),

@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable, file_names
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
@@ -70,7 +71,7 @@ class CustomDropdown extends StatelessWidget {
                     ),
                   ),
                   if (selectedItem == item)
-                    Icon(Icons.check_circle, color: AppColor.white, size: 2.h),
+                    Icon(CupertinoIcons.checkmark_circle_fill, color: AppColor.white, size: 2.h),
                 ],
               ),
             );
@@ -122,7 +123,7 @@ class CustomDropdown extends StatelessWidget {
                       ),
                     ),
                     Icon(
-                      Icons.keyboard_arrow_down,
+                      CupertinoIcons.chevron_down,
                       color: AppColor.darkGrey,
                       size: 5.w,
                     ),

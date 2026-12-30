@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/WMS/inventory_expiry_model.dart';
@@ -39,8 +40,8 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
   final _searchController = TextEditingController();
 
   static const Map<bool, (String, IconData)> _sortOptions = {
-    true: ("Latest date first", Icons.south_rounded),
-    false: ("Expiring soonest", Icons.hourglass_bottom_rounded),
+    true: ("Latest date first", CupertinoIcons.arrow_down),
+    false: ("Expiring soonest", CupertinoIcons.hourglass),
   };
 
   @override
@@ -72,7 +73,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
       ),
     if (c.expiryDateRange != null)
       InventoryActiveFilter(
-        icon: Icons.event_rounded,
+        icon: CupertinoIcons.calendar,
         label: formatRangeLabel(c.expiryDateRange!),
         onRemove: () => c.setExpiryDateRange(context, null),
       ),
@@ -129,7 +130,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
         InventoryFilterSection(
           title: "Modified date",
           child: InventoryFilterTile(
-            icon: Icons.event_rounded,
+            icon: CupertinoIcons.calendar,
             placeholder: "Any date",
             value: range == null ? null : formatRangeLabel(range!),
             accentColor: widget.accentColor,
@@ -161,7 +162,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Expiry Report"),
+      appBar: const CustomAppBar(title: 'Expiry', eyebrow: 'Inventory'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final allBatches = controller.expiryModel?.data ?? [];
@@ -184,8 +185,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
           );
 
           var i = 0;
-          return RefreshIndicator(
-            color: widget.accentColor,
+          return PullRefresh(
             onRefresh: () => controller.getExpiryReport(context),
             child: !controller.isScreenReady('expiry') || loading
                 ? InventoryLoadingView(
@@ -198,7 +198,12 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
                       physics: const AlwaysScrollableScrollPhysics(
                         parent: BouncingScrollPhysics(),
                       ),
-                      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+                      padding: EdgeInsets.fromLTRB(
+                        5.77.w,
+                        1.93.h,
+                        5.77.w,
+                        4.15.h,
+                      ),
                       children: [
                         invEnter(
                           i++,
@@ -233,8 +238,8 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
                               "Expiring soonest",
                             ],
                             icons: const [
-                              Icons.south_rounded,
-                              Icons.hourglass_bottom_rounded,
+                              CupertinoIcons.arrow_down,
+                              CupertinoIcons.hourglass,
                             ],
                             selected: latest ? 0 : 1,
                             onChanged: (v) =>
@@ -245,7 +250,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
                           _emptyState()
                         else if (batches.isEmpty)
                           SiteEmptyState(
-                            icon: Icons.search_off_rounded,
+                            icon: CupertinoIcons.search,
                             title: "No match",
                             message:
                                 "No batch matches \"${controller.expiryQuery}\".",
@@ -291,7 +296,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
       ),
       SiteStatTile(
         dense: true,
-        icon: Icons.hourglass_bottom_rounded,
+        icon: CupertinoIcons.hourglass,
         color: InventoryPalette.warning,
         value: invWhole(expiringSoon),
         label: "Expiring soon",
@@ -318,30 +323,34 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
       return (
         days == null ? "Expired" : "Expired ${-days}d ago",
         InventoryPalette.stockOut,
-        Icons.event_busy_rounded,
+        CupertinoIcons.calendar_badge_minus,
       );
     }
     if (days == null) {
       return (
         "Expiring soon",
         InventoryPalette.warning,
-        Icons.schedule_rounded,
+        CupertinoIcons.clock_fill,
       );
     }
     if (days == 0) {
-      return ("Expires today", InventoryPalette.stockOut, Icons.alarm_rounded);
+      return (
+        "Expires today",
+        InventoryPalette.stockOut,
+        CupertinoIcons.alarm_fill,
+      );
     }
     if (days <= 7) {
       return (
         "$days days left",
         InventoryPalette.warning,
-        Icons.hourglass_bottom_rounded,
+        CupertinoIcons.hourglass,
       );
     }
     return (
       "$days days left",
       InventoryPalette.stockIn,
-      Icons.check_circle_rounded,
+      CupertinoIcons.checkmark_circle_fill,
     );
   }
 
@@ -457,7 +466,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
                         if ((batch.grnNo ?? "").isNotEmpty)
                           InventoryTag(
                             batch.grnNo!,
-                            icon: Icons.receipt_long_rounded,
+                            icon: CupertinoIcons.doc_text_fill,
                           ),
                       ],
                     ),
@@ -483,7 +492,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
                       child: InventoryFigure(
                         label: "Expiry date",
                         value: InventoryDates.full(batch.expiryDateTime),
-                        icon: Icons.event_rounded,
+                        icon: CupertinoIcons.calendar,
                         size: 3.2.sp,
                       ),
                     ),
@@ -525,7 +534,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
 
   Widget _emptyState() {
     return const SiteEmptyState(
-      icon: Icons.event_busy_rounded,
+      icon: CupertinoIcons.calendar_badge_minus,
       title: "No expiry dates yet",
       message:
           "Once expiry dates are entered during goods receipt, batches will show up here.",

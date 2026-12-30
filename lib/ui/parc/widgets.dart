@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -6,7 +7,12 @@ import '../../core/extensions/sizer.dart';
 import '../../core/extensions/routes.dart';
 import '../../core/network/parc_api.dart';
 import '../../core/utils/json_x.dart';
+import '../components/custom_appbar.dart';
+import 'loading.dart';
+import 'motion.dart';
 import 'theme.dart';
+
+export 'tiles.dart';
 
 /// Cream page with soft gold, blue and rose curves behind the content.
 class CreamBackdrop extends StatelessWidget {
@@ -79,24 +85,27 @@ class ParcCard extends StatelessWidget {
     final radius = BorderRadius.circular(6.41.r);
     return Padding(
       padding: margin ?? EdgeInsets.only(bottom: 1.78.h),
-      child: DecoratedBox(
-        decoration: BoxDecoration(borderRadius: radius, boxShadow: P.shadow),
-        child: Material(
-          color: P.card,
-          borderRadius: radius,
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: Container(
-              decoration: edge == null
-                  ? null
-                  : BoxDecoration(
-                      border: Border(
-                        left: BorderSide(color: edge!, width: 1.28.r),
+      child: PressScale(
+        on: onTap != null,
+        child: DecoratedBox(
+          decoration: BoxDecoration(borderRadius: radius, boxShadow: P.shadow),
+          child: Material(
+            color: P.card,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Container(
+                decoration: edge == null
+                    ? null
+                    : BoxDecoration(
+                        border: Border(
+                          left: BorderSide(color: edge!, width: 1.28.r),
+                        ),
                       ),
-                    ),
-              padding: padding ?? EdgeInsets.all(4.49.r),
-              child: child,
+                padding: padding ?? EdgeInsets.all(4.49.r),
+                child: child,
+              ),
             ),
           ),
         ),
@@ -106,7 +115,7 @@ class ParcCard extends StatelessWidget {
 }
 
 /// The dark hero of the dashboard, with gold, blue and rose glows.
-class NightHero extends StatelessWidget {
+class NightHero extends StatelessWidget implements Flush {
   const NightHero({super.key, required this.child, this.colors, this.padding});
 
   final Widget child;
@@ -150,6 +159,7 @@ class NightHero extends StatelessWidget {
           glow(c?.$1 ?? const Color(0xFFE5B952), .34, const Alignment(1.1, -1.2), 1.1),
           glow(const Color(0xFF1C91B5), .24, const Alignment(-1.1, 1.3), 1),
           if (c == null) glow(const Color(0xFFE0115F), .15, const Alignment(.7, 1.5), .9),
+          const Positioned.fill(child: Sheen()),
           Padding(padding: padding ?? EdgeInsets.all(5.77.r), child: child),
         ],
       ),
@@ -209,60 +219,57 @@ class PillButton extends StatelessWidget {
       ButtonLook.outline => Colors.white,
       ButtonLook.light => P.ink,
     };
-    return Opacity(
-      opacity: onTap == null && !busy ? .55 : 1,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(99),
-          gradient: switch (look) {
-            ButtonLook.gold => P.goldFill,
-            ButtonLook.dark => Section.parc.fill,
-            _ => null,
-          },
-          color: switch (look) {
-            ButtonLook.outline => Colors.white.withValues(alpha: .08),
-            ButtonLook.light => Colors.white,
-            _ => null,
-          },
-          border: switch (look) {
-            ButtonLook.dark => Border.all(color: P.gold.withValues(alpha: .5)),
-            ButtonLook.outline => Border.all(color: Colors.white.withValues(alpha: .24)),
-            ButtonLook.light => Border.all(color: P.line),
-            _ => null,
-          },
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
+    return PressScale(
+      on: onTap != null && !busy,
+      child: AnimatedOpacity(
+        duration: Motion.of(context, Motion.change),
+        opacity: onTap == null && !busy ? .55 : 1,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(99),
-            onTap: busy ? null : onTap,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: wide ? 16.67.r : 14.1.r),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.77.w),
-                child: Row(
-                  mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (busy)
-                      SizedBox(
-                        width: 5.77.r,
-                        height: 5.77.r,
-                        child: CircularProgressIndicator(strokeWidth: 2.2, color: fg),
-                      )
-                    else if (icon != null)
-                      Icon(icon, size: 5.77.r, color: fg),
-                    if (busy || icon != null) SizedBox(width: 2.56.w),
-                    Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: fg, fontSize: wide ? 4.81.sp : 4.2.sp, fontWeight: FontWeight.w700),
+            gradient: switch (look) {
+              ButtonLook.gold => P.goldFill,
+              ButtonLook.dark => Section.parc.fill,
+              _ => null,
+            },
+            color: switch (look) {
+              ButtonLook.outline => Colors.white.withValues(alpha: .08),
+              ButtonLook.light => Colors.white,
+              _ => null,
+            },
+            border: switch (look) {
+              ButtonLook.dark => Border.all(color: P.gold.withValues(alpha: .5)),
+              ButtonLook.outline => Border.all(color: Colors.white.withValues(alpha: .24)),
+              ButtonLook.light => Border.all(color: P.line),
+              _ => null,
+            },
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(99),
+              onTap: busy ? null : onTap,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: wide ? 16.67.r : 14.1.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 5.77.w),
+                  child: Row(
+                    mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (busy) AppSpinner(color: fg) else if (icon != null) Icon(icon, size: 5.77.r, color: fg),
+                      if (busy || icon != null) SizedBox(width: 2.56.w),
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: fg, fontSize: wide ? 4.81.sp : 4.2.sp, fontWeight: FontWeight.w700),
+                        ),
                       ),
-                    ),
-                    if (trailing != null) ...[SizedBox(width: 1.92.w), Icon(trailing, size: 5.45.r, color: fg)],
-                  ],
+                      if (trailing != null) ...[SizedBox(width: 1.92.w), Icon(trailing, size: 5.45.r, color: fg)],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -273,7 +280,17 @@ class PillButton extends StatelessWidget {
   }
 }
 
-/// White round icon button, as in the page headers.
+/// Marks the app bar: the round buttons inside it have a line, no shadow.
+class OnBar extends InheritedWidget {
+  const OnBar({super.key, required super.child});
+
+  static bool of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<OnBar>() != null;
+
+  @override
+  bool updateShouldNotify(OnBar oldWidget) => false;
+}
+
+/// White round icon button.
 class RoundIcon extends StatelessWidget {
   const RoundIcon(this.icon, {super.key, required this.onTap, this.tooltip, this.busy = false});
 
@@ -283,30 +300,35 @@ class RoundIcon extends StatelessWidget {
   final bool busy;
 
   @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip ?? '',
-    child: DecoratedBox(
-      decoration: const BoxDecoration(shape: BoxShape.circle, boxShadow: P.shadow),
-      child: Material(
-        color: Colors.white,
-        shape: const CircleBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: busy ? null : onTap,
-          child: SizedBox(
-            width: 14.1.r,
-            height: 14.1.r,
-            child: busy
-                ? Padding(
-                    padding: EdgeInsets.all(4.17.r),
-                    child: const CircularProgressIndicator(strokeWidth: 2.2, color: P.goldDeep),
-                  )
-                : Icon(icon, size: 6.73.r, color: onTap == null ? P.line : P.ink),
+  Widget build(BuildContext context) {
+    final bar = OnBar.of(context);
+    final size = bar ? 13.5.r : 14.1.r;
+    return Tooltip(
+      message: tooltip ?? '',
+      child: PressScale(
+        on: onTap != null && !busy,
+        scale: .9,
+        child: DecoratedBox(
+          decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: bar ? null : P.shadow),
+          child: Material(
+            color: Colors.white,
+            shape: const CircleBorder(side: BorderSide(color: P.line)),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: busy ? null : onTap,
+              child: SizedBox(
+                width: size,
+                height: size,
+                child: busy
+                    ? const Center(child: AppSpinner())
+                    : Icon(icon, size: 6.1.r, color: onTap == null ? P.line : P.ink),
+              ),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Filter chip. The chosen one is dark, like the first category in the design.
@@ -325,46 +347,60 @@ class ParcChip extends StatelessWidget {
     child: Semantics(
       selected: on,
       button: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(99),
-          gradient: on ? Section.parc.fill : null,
-          color: on ? null : Colors.white,
-          border: Border.all(color: on ? P.gold.withValues(alpha: .6) : P.line),
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
+      child: PressScale(
+        scale: .95,
+        child: AnimatedContainer(
+          duration: Motion.of(context, Motion.change),
+          curve: Motion.curve,
+          decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(99),
-            onTap: onTap,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 1.33.h),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (logo != null) ...[
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(1.6.r),
-                      child: Image.asset(logo!, width: 5.77.r, height: 5.77.r),
-                    ),
-                    SizedBox(width: 2.24.w),
-                  ],
-                  Text(
-                    label,
-                    style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w700, color: on ? Colors.white : P.ink2),
+            gradient: on
+                ? Section.parc.fill
+                : const LinearGradient(
+                    colors: [Colors.white, Colors.white],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  if (count != null) ...[
-                    SizedBox(width: 1.92.w),
+            border: Border.all(color: on ? P.gold.withValues(alpha: .6) : P.line),
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(99),
+              onTap: onTap,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 1.33.h),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (logo != null) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(1.6.r),
+                        child: Image.asset(logo!, width: 5.77.r, height: 5.77.r),
+                      ),
+                      SizedBox(width: 2.24.w),
+                    ],
                     Text(
-                      '$count',
+                      label,
                       style: TextStyle(
                         fontSize: 3.61.sp,
-                        fontWeight: FontWeight.w800,
-                        color: on ? P.goldLight : P.goldText,
+                        fontWeight: FontWeight.w700,
+                        color: on ? Colors.white : P.ink2,
                       ),
                     ),
+                    if (count != null) ...[
+                      SizedBox(width: 1.92.w),
+                      Text(
+                        '$count',
+                        style: TextStyle(
+                          fontSize: 3.61.sp,
+                          fontWeight: FontWeight.w800,
+                          color: on ? P.goldLight : P.goldText,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -468,7 +504,7 @@ class NetPhoto extends StatelessWidget {
         fallback ??
         ColoredBox(
           color: const Color(0xFFEDEAE2),
-          child: Icon(Icons.image_not_supported_outlined, color: P.muted, size: 5.77.r),
+          child: Icon(CupertinoIcons.photo, color: P.muted, size: 5.77.r),
         );
     if (kIsWeb) {
       return Image.network(
@@ -560,25 +596,52 @@ class PhotoStrip extends StatelessWidget {
   );
 }
 
-class PhotoView extends StatelessWidget implements EdgeToEdge {
+/// Photos three in a row, over the whole width.
+class PhotoGrid extends StatelessWidget {
+  const PhotoGrid(this.photos, {super.key});
+
+  final List<String> photos;
+
+  @override
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => PhotoStrip(photos, size: (box.maxWidth - 2.56.r * 2) / 3 - .1));
+}
+
+class PhotoView extends StatefulWidget implements EdgeToEdge {
   const PhotoView({super.key, required this.photos, this.start = 0});
 
   final List<String> photos;
   final int start;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: Colors.black,
-    appBar: AppBar(
+  State<PhotoView> createState() => _PhotoViewState();
+}
+
+class _PhotoViewState extends State<PhotoView> {
+  late final PageController _pages = PageController(initialPage: widget.start);
+  late final ValueNotifier<int> _at = ValueNotifier(widget.start);
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    _at.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+    valueListenable: _at,
+    builder: (context, at, pages) => Scaffold(
       backgroundColor: Colors.black,
-      foregroundColor: Colors.white,
-      iconTheme: const IconThemeData(color: Colors.white),
+      appBar: CustomAppBar(title: widget.photos.length == 1 ? 'Photo' : 'Photo ${at + 1} of ${widget.photos.length}'),
+      body: pages,
     ),
-    body: SafeArea(
+    child: SafeArea(
       child: PageView(
-        controller: PageController(initialPage: start),
+        controller: _pages,
+        onPageChanged: (i) => _at.value = i,
         children: [
-          for (final url in photos)
+          for (final url in widget.photos)
             InteractiveViewer(
               maxScale: 5,
               child: Center(child: NetPhoto(url, fit: BoxFit.contain)),
@@ -601,7 +664,7 @@ class Stat {
 }
 
 /// Number tiles, two in a row (three on wide screens).
-class StatGrid extends StatelessWidget {
+class StatGrid extends StatelessWidget implements Flush {
   const StatGrid(this.stats, {super.key});
 
   final List<Stat> stats;
@@ -622,7 +685,11 @@ class StatGrid extends StatelessWidget {
         spacing: 3.21.r,
         runSpacing: 3.21.r,
         children: [
-          for (final (i, s) in stats.indexed) SizedBox(width: width, child: _tile(s, _pairs[i % _pairs.length])),
+          for (final (i, s) in stats.indexed)
+            SizedBox(
+              width: width,
+              child: Enter(index: i, scale: .94, child: _tile(s, _pairs[i % _pairs.length])),
+            ),
         ],
       );
     },
@@ -659,24 +726,27 @@ class StatGrid extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text.rich(
-                    TextSpan(
-                      text: s.value,
-                      children: [
-                        if (s.small != null)
-                          TextSpan(
-                            text: s.small,
-                            style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w600, color: P.muted),
-                          ),
-                      ],
-                    ),
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 6.09.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -.4,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      color: s.tone == null ? P.ink : toneColors(s.tone).$1,
+                  child: CountUp(
+                    s.value,
+                    builder: (context, value) => Text.rich(
+                      TextSpan(
+                        text: value,
+                        children: [
+                          if (s.small != null)
+                            TextSpan(
+                              text: s.small,
+                              style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w600, color: P.muted),
+                            ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 6.09.sp,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -.4,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        color: s.tone == null ? P.ink : toneColors(s.tone).$1,
+                      ),
                     ),
                   ),
                 ),
@@ -695,45 +765,20 @@ class StatGrid extends StatelessWidget {
   );
 }
 
-/// Back button and title, for pages that are not filled by one address.
-class PageTitle extends StatelessWidget {
-  const PageTitle(this.title, {super.key, this.eyebrow});
-
-  final String title;
-  final String? eyebrow;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      RoundIcon(Icons.arrow_back_ios_new_rounded, tooltip: 'Back', onTap: () => AppRoutes.pop()),
-      SizedBox(width: 3.85.w),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (eyebrow != null)
-              Text(
-                eyebrow!.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 2.45.sp, letterSpacing: 1.2, fontWeight: FontWeight.w800, color: P.goldText),
-              ),
-            Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: P.h1.copyWith(fontSize: 6.41.sp),
-            ),
-          ],
-        ),
-      ),
-    ],
-  );
-}
-
 /// Section heading with an optional "See all".
 class Heading extends StatelessWidget {
-  const Heading(this.text, {super.key, this.note, this.more = 'See all', this.onMore});
+  const Heading(this.text, {super.key, this.note, this.more = 'See all', this.onMore, this.top});
+
+  /// The same heading with other space above it. `entering` uses it so that a
+  /// heading is as far from a card as from anything else.
+  Heading.after(Heading h, this.top)
+    : text = h.text,
+      note = h.note,
+      more = h.more,
+      onMore = h.onMore,
+      super(key: h.key);
+
+  final double? top;
 
   final String text, more;
   final String? note;
@@ -741,7 +786,7 @@ class Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(top: 2.67.h, bottom: 1.48.h),
+    padding: EdgeInsets.only(top: top ?? 2.67.h, bottom: 1.48.h),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -767,7 +812,7 @@ class Heading extends StatelessWidget {
                     style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w700, color: P.goldText),
                   ),
                   SizedBox(width: 0.96.w),
-                  Icon(Icons.arrow_forward_rounded, size: 4.81.r, color: P.goldText),
+                  Icon(CupertinoIcons.arrow_right, size: 4.81.r, color: P.goldText),
                 ],
               ),
             ),
@@ -779,7 +824,9 @@ class Heading extends StatelessWidget {
 
 /// Rounded icon in a section's colours.
 class GradientIcon extends StatelessWidget {
-  const GradientIcon(this.icon, {super.key, required this.section, double? size}) : _size = size;
+  const GradientIcon(this.icon, {super.key, required this.section, this.accent, double? size}) : _size = size;
+
+  final Color? accent;
 
   final IconData icon;
   final Section section;
@@ -791,7 +838,13 @@ class GradientIcon extends StatelessWidget {
     width: size,
     height: size,
     decoration: BoxDecoration(
-      gradient: section.fill,
+      gradient: accent == null
+          ? section.fill
+          : LinearGradient(
+              colors: [Color.lerp(accent, Colors.white, .22)!, accent!],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
       borderRadius: BorderRadius.circular(size * .32),
       boxShadow: [BoxShadow(color: section.dark.withValues(alpha: .28), blurRadius: 10, offset: const Offset(0, 5))],
     ),
@@ -808,91 +861,63 @@ class MenuTile {
   final Widget Function() page;
 }
 
-class MenuGrid extends StatelessWidget {
-  const MenuGrid(this.tiles, {super.key, required this.section});
+class MenuGrid extends StatelessWidget implements Flush {
+  const MenuGrid(this.tiles, {super.key, this.section = Section.parc, this.accent});
 
   final List<MenuTile> tiles;
   final Section section;
+
+  /// A site's colour, instead of the section's.
+  final Color? accent;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final columns = box.maxWidth > 560 ? 3 : 2;
-      final width = (box.maxWidth - 3.85.r * (columns - 1)) / columns - .1;
+      final width = (box.maxWidth - 3.21.r * (columns - 1)) / columns - .1;
       return Wrap(
-        spacing: 3.85.r,
-        runSpacing: 3.85.r,
+        spacing: 3.21.r,
+        runSpacing: 3.21.r,
         children: [
-          for (final t in tiles)
+          for (final (i, t) in tiles.indexed)
             SizedBox(
               width: width,
-              child: ParcCard(
-                margin: EdgeInsets.zero,
-                onTap: () => AppRoutes.push(t.page()),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        GradientIcon(t.icon, section: section, size: 12.82.r),
-                        const Spacer(),
-                        Icon(Icons.arrow_outward_rounded, size: 5.77.r, color: P.goldDeep),
-                      ],
-                    ),
-                    SizedBox(height: 1.78.h),
-                    Text(t.title, style: P.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    SizedBox(height: 0.3.h),
-                    SizedBox(
-                      height: 10.26.r,
-                      child: Text(
-                        t.note,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: P.small.copyWith(fontSize: 3.03.sp, height: 1.35),
+              child: Enter(
+                index: i + 1,
+                scale: .94,
+                child: ParcCard(
+                  margin: EdgeInsets.zero,
+                  onTap: () => AppRoutes.push(t.page()),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          GradientIcon(t.icon, section: section, accent: accent, size: 12.82.r),
+                          const Spacer(),
+                          Icon(CupertinoIcons.arrow_up_right, size: 5.77.r, color: P.goldDeep),
+                        ],
                       ),
-                    ),
-                  ],
+                      SizedBox(height: 1.78.h),
+                      Text(t.title, style: P.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      SizedBox(height: 0.3.h),
+                      SizedBox(
+                        height: 10.26.r,
+                        child: Text(
+                          t.note,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: P.small.copyWith(fontSize: 3.03.sp, height: 1.35),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
         ],
       );
     },
-  );
-}
-
-/// Label and value lines.
-class Facts extends StatelessWidget {
-  const Facts(this.rows, {super.key});
-
-  final List<(String, String?)> rows;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      for (final (i, r) in rows.indexed)
-        Container(
-          padding: EdgeInsets.symmetric(vertical: 1.33.h),
-          decoration: BoxDecoration(
-            border: i == rows.length - 1 ? null : const Border(bottom: BorderSide(color: P.line)),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 4, child: Text(r.$1, style: P.small)),
-              SizedBox(width: 3.21.w),
-              Expanded(
-                flex: 6,
-                child: Text(
-                  r.$2 ?? '–',
-                  textAlign: TextAlign.right,
-                  style: P.title.copyWith(fontSize: 3.9.sp),
-                ),
-              ),
-            ],
-          ),
-        ),
-    ],
   );
 }
 
@@ -950,14 +975,17 @@ class ProgressLine extends StatelessWidget {
     height: height,
     alignment: Alignment.centerLeft,
     decoration: BoxDecoration(color: const Color(0xFFEDEAE2), borderRadius: BorderRadius.circular(99)),
-    child: FractionallySizedBox(
-      widthFactor: value.clamp(0, 1).toDouble(),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(99),
-          gradient: LinearGradient(colors: colors ?? [P.goldLight, P.goldDeep]),
+    child: Grow(
+      value.clamp(0, 1).toDouble(),
+      builder: (context, v) => FractionallySizedBox(
+        widthFactor: v,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(99),
+            gradient: LinearGradient(colors: colors ?? [P.goldLight, P.goldDeep]),
+          ),
+          child: const SizedBox.expand(),
         ),
-        child: const SizedBox.expand(),
       ),
     ),
   );
@@ -997,7 +1025,7 @@ class Notes extends StatelessWidget {
 
 /// Icon, sentence and an optional button, for empty lists and errors.
 class Message extends StatelessWidget {
-  const Message(this.text, {super.key, this.icon = Icons.inbox_rounded, this.action, this.onAction});
+  const Message(this.text, {super.key, this.icon = CupertinoIcons.tray_fill, this.action, this.onAction});
 
   final String text;
   final IconData icon;
@@ -1007,21 +1035,23 @@ class Message extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.symmetric(vertical: 5.33.h, horizontal: 7.69.w),
-    child: Column(
-      children: [
-        Container(
-          width: 23.08.r,
-          height: 23.08.r,
-          decoration: const BoxDecoration(shape: BoxShape.circle, color: P.goldSoft),
-          child: Icon(icon, size: 10.26.r, color: P.goldDeep),
-        ),
-        SizedBox(height: 2.07.h),
-        Text(text, textAlign: TextAlign.center, style: P.body),
-        if (action != null) ...[
-          SizedBox(height: 2.37.h),
-          PillButton(action!, onTap: onAction, look: ButtonLook.dark, icon: Icons.refresh_rounded),
+    child: Enter(
+      child: Column(
+        children: [
+          Container(
+            width: 23.08.r,
+            height: 23.08.r,
+            decoration: const BoxDecoration(shape: BoxShape.circle, color: P.goldSoft),
+            child: Icon(icon, size: 10.26.r, color: P.goldDeep),
+          ),
+          SizedBox(height: 2.07.h),
+          Text(text, textAlign: TextAlign.center, style: P.body),
+          if (action != null) ...[
+            SizedBox(height: 2.37.h),
+            PillButton(action!, onTap: onAction, look: ButtonLook.dark, icon: CupertinoIcons.arrow_clockwise),
+          ],
         ],
-      ],
+      ),
     ),
   );
 }

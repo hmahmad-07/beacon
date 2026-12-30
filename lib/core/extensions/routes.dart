@@ -1,7 +1,8 @@
 // ignore_for_file: file_names
 
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
+import '../../ui/parc/motion.dart';
 import '../../ui/parc/widgets.dart';
 
 class AppRoutes {
@@ -16,20 +17,20 @@ class AppRoutes {
 
   static Future<dynamic>? pushReplacement(Widget page) {
     return navigatorKey.currentState?.pushReplacement(
-      ScalePageRoute(builder: (_) => page),
+      FadePageRoute(builder: (_) => page),
     );
   }
 
   static Future<dynamic>? pushAndRemoveUntil(Widget page) {
     return navigatorKey.currentState?.pushAndRemoveUntil(
-      ScalePageRoute(builder: (_) => page),
+      FadePageRoute(builder: (_) => page),
       (Route<dynamic> route) => route.isFirst,
     );
   }
 
   static Future<dynamic>? pushAndRemoveAll(Widget page) {
     return navigatorKey.currentState?.pushAndRemoveUntil(
-      ScalePageRoute(builder: (_) => page),
+      FadePageRoute(builder: (_) => page),
       (Route<dynamic> route) => false,
     );
   }
@@ -55,25 +56,30 @@ extension NavigationExtension on BuildContext {
   void pop() => AppRoutes.pop();
 }
 
-/// A page that draws behind the status and gesture bars (a dark header, the
-/// bottom navigation) and puts its own content in a [SafeArea]. Every other
-/// page is placed inside one by [ScalePageRoute].
+/// A page that draws behind the status and gesture bars and puts its own
+/// content in a [SafeArea]. Every other page has the app bar (`CustomAppBar`),
+/// which covers the status bar, and [ScalePageRoute] keeps it off the bottom.
 abstract interface class EdgeToEdge {}
 
-class ScalePageRoute<T> extends PageRouteBuilder<T> {
-  final WidgetBuilder builder;
+/// The app's cream curves behind every page, and the SafeArea around it.
+Widget _placed(Widget page) => CreamBackdrop(
+  child: page is EdgeToEdge ? page : SafeArea(top: false, child: page),
+);
 
-  ScalePageRoute({required this.builder})
+/// Every page comes in as on an iPhone: from the right, and a swipe from the
+/// left edge goes back.
+class ScalePageRoute<T> extends CupertinoPageRoute<T> {
+  ScalePageRoute({required WidgetBuilder builder})
+    : super(builder: (context) => _placed(builder(context)));
+}
+
+/// For pages that take the place of the last one (splash, sign-in, Home).
+class FadePageRoute<T> extends PageRouteBuilder<T> {
+  FadePageRoute({required WidgetBuilder builder})
     : super(
-        // The app's cream curves behind every page, and SafeArea around it.
-        pageBuilder: (context, animation, secondaryAnimation) {
-          final page = builder(context);
-          return CreamBackdrop(
-            child: page is EdgeToEdge ? page : SafeArea(child: page),
-          );
-        },
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
+        pageBuilder: (context, _, _) => _placed(builder(context)),
+        transitionDuration: Motion.page,
+        transitionsBuilder: (context, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
       );
 }

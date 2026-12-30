@@ -7,13 +7,13 @@ import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/ui/components/custom_month_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:beacon/ui/components/site_design.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter/cupertino.dart';
 
 class HeadcountReportView extends StatefulWidget {
   const HeadcountReportView({
@@ -106,10 +106,11 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
     return Scaffold(
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
-        title: "Headcount Report",
+        title: 'Headcount',
+        eyebrow: 'HR',
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -133,14 +134,15 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
           }
 
           // Only the loader under the app bar until the data is in.
-          if (isLoading) return const AppLoadingView();
+          if (isLoading) {
+            return const AppLoadingView(label: 'Loading headcount…');
+          }
 
-          return RefreshIndicator(
-            color: _accent,
+          return PullRefresh(
             onRefresh: () async => _fetchReportData(),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(
-                parent: ClampingScrollPhysics(),
+                parent: BouncingScrollPhysics(),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -193,7 +195,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
     );
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       child: Row(
         children: [
           Expanded(
@@ -219,42 +221,13 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
   }
 
   Widget _metricCard(String title, int value, IconData icon, Color color) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: siteCardShadow,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
-          1.height,
-          AnimatedBuilder(
-            animation: _safeChartAnim,
-            builder: (context, child) {
-              final animated = (value * _safeChartAnim.value).round();
-              return Text(
-                "$animated",
-                style: TextStyle(
-                  fontSize: 3.8.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColor.appDarkColor,
-                ),
-              );
-            },
-          ),
-          0.3.height,
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 2.4.sp,
-              color: AppColor.grey,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
+    return AnimatedBuilder(
+      animation: _safeChartAnim,
+      builder: (context, _) => SiteStatTile(
+        label: title,
+        value: '${(value * _safeChartAnim.value).round()}',
+        icon: icon,
+        color: color,
       ),
     );
   }
@@ -305,7 +278,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       ..sort((a, b) => b.value.compareTo(a.value));
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      margin: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -454,7 +427,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       ..sort((a, b) => b.value.compareTo(a.value));
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      margin: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -520,7 +493,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 5.w),
+          padding: EdgeInsets.symmetric(horizontal: 5.77.w),
           child: SiteSectionTitle(
             "Active Roster",
             padding: EdgeInsets.zero,
@@ -535,7 +508,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
           child: ListView.separated(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 5.w),
+            padding: EdgeInsets.symmetric(horizontal: 5.77.w),
             itemCount: employees.length,
             separatorBuilder: (_, _) => 1.5.height,
             itemBuilder: (context, index) {
@@ -600,12 +573,8 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
                             ? CachedNetworkImage(
                                 imageUrl: emp.profilePic!,
                                 fit: BoxFit.cover,
-                                placeholder: (c, u) => Center(
-                                  child: CupertinoActivityIndicator(
-                                    radius: 8,
-                                    color: AppColor.grey,
-                                  ),
-                                ),
+                                placeholder: (c, u) =>
+                                    Center(child: const AppSpinner(radius: 8)),
                                 errorWidget: (c, u, e) => _avatarFallback(emp),
                               )
                             : _avatarFallback(emp),
@@ -719,7 +688,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             label: Text(
               "Reload Report",
               style: TextStyle(

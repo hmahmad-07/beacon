@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:beacon/core/controllers/wms_controller.dart';
@@ -64,7 +65,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Item Details"),
+      appBar: const CustomAppBar(title: 'Item', eyebrow: 'Inventory'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           if (!controller.isScreenReady('itemDetail') ||
@@ -95,7 +96,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
             key: const ValueKey('item-content'),
             child: ListView(
               physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+              padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
               children: [
                 invEnter(i++, _hero(item)),
                 2.4.height,
@@ -111,7 +112,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
                 invEnter(
                   i++,
                   InventoryPanel(
-                    icon: Icons.show_chart_rounded,
+                    icon: CupertinoIcons.graph_square_fill,
                     title: "Balance over time",
                     subtitle: "Tap and slide along the line",
                     child: Column(
@@ -127,7 +128,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
                 invEnter(
                   i++,
                   InventoryPanel(
-                    icon: Icons.receipt_long_rounded,
+                    icon: CupertinoIcons.doc_text_fill,
                     title: "Stock ledger",
                     subtitle: "Every posting, latest first",
                     child: _ledger(movements),
@@ -170,12 +171,12 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
                 "${InventoryDates.relative(item.modifiedDateTime)}",
       pills: [
         if ((item.barcode ?? '').isNotEmpty)
-          SiteBannerPill(item.barcode!, icon: Icons.qr_code_rounded),
+          SiteBannerPill(item.barcode!, icon: CupertinoIcons.qrcode),
         SiteBannerPill(
           total <= 0 ? "Out of stock" : "In stock",
           icon: total <= 0
               ? Icons.remove_shopping_cart_outlined
-              : Icons.check_circle_rounded,
+              : CupertinoIcons.checkmark_circle_fill,
         ),
       ],
       child: InventoryHeroStats(
@@ -291,7 +292,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
       runSpacing: 1.h,
       children: [
         _chip(
-          icon: Icons.event_rounded,
+          icon: CupertinoIcons.calendar,
           label: range == null ? "All dates" : formatRangeLabel(range),
           active: range != null,
           onTap: () => pickInventoryDateRange(
@@ -308,7 +309,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
                 ? (widget.storeName ?? "Selected store")
                 : "All stores",
             active: controller.itemDetailScopedToStore,
-            trailingIcon: Icons.swap_horiz_rounded,
+            trailingIcon: CupertinoIcons.arrow_right_arrow_left,
             onTap: () => controller.toggleItemDetailStoreScope(
               context,
               widget.itemId,
@@ -325,7 +326,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
     required bool active,
     required VoidCallback onTap,
     VoidCallback? onClear,
-    IconData trailingIcon = Icons.keyboard_arrow_down_rounded,
+    IconData trailingIcon = CupertinoIcons.chevron_down,
   }) {
     final color = active ? _accent : AppColor.darkGrey;
     return SitePressable(
@@ -363,7 +364,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
             if (onClear != null)
               GestureDetector(
                 onTap: onClear,
-                child: Icon(Icons.close_rounded, size: 4.2.w, color: color),
+                child: Icon(CupertinoIcons.xmark, size: 4.2.w, color: color),
               )
             else
               Icon(trailingIcon, size: 4.4.w, color: color),
@@ -828,7 +829,9 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  isIn ? Icons.south_west_rounded : Icons.north_east_rounded,
+                  isIn
+                      ? CupertinoIcons.arrow_down_left
+                      : CupertinoIcons.arrow_up_right,
                   size: 4.w,
                   color: color,
                 ),
@@ -920,7 +923,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
       padding: EdgeInsets.symmetric(vertical: 1.5.h),
       child: Row(
         children: [
-          Icon(Icons.info_outline_rounded, size: 4.4.w, color: AppColor.grey),
+          Icon(CupertinoIcons.info_circle, size: 4.4.w, color: AppColor.grey),
           2.width,
           Expanded(
             child: Text(

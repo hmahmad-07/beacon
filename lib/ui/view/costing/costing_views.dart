@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/routes.dart';
@@ -5,6 +6,7 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../people/person_widgets.dart';
@@ -32,26 +34,26 @@ class CostingView extends StatelessWidget {
           Stat(
             '${c.i('pending_approval')}',
             'With Finance',
-            icon: Icons.hourglass_bottom_rounded,
+            icon: CupertinoIcons.hourglass,
             tone: c.i('pending_approval') > 0 ? 'warn' : null,
             onTap: () => push(const QuotesView(status: 'pending_approval')),
           ),
           Stat(
             '${c.i('sent')}',
             'Sent, waiting for the customer',
-            icon: Icons.send_rounded,
+            icon: CupertinoIcons.paperplane_fill,
             onTap: () => push(const QuotesView(status: 'sent')),
           ),
           Stat(
             '${c.i('confirmed')}',
             'Confirmed orders',
-            icon: Icons.task_alt_rounded,
+            icon: CupertinoIcons.checkmark_circle,
             onTap: () => push(const QuotesView(status: 'confirmed')),
           ),
           Stat(
             '${d.i('low_count')}',
             'Below the margin policy',
-            icon: Icons.trending_down_rounded,
+            icon: CupertinoIcons.arrow_down_right,
             tone: d.i('low_count') > 0 ? 'bad' : null,
             onTap: () => push(const QuotesView(low: true)),
           ),
@@ -59,13 +61,13 @@ class CostingView extends StatelessWidget {
         const Heading('Menu'),
         MenuGrid(section: Section.costing, [
           MenuTile(
-            Icons.request_quote_rounded,
+            CupertinoIcons.doc_text_fill,
             'Quotations',
             'Every quotation, its cost, margin and PDF',
             () => const QuotesView(),
           ),
           MenuTile(
-            Icons.event_available_rounded,
+            CupertinoIcons.calendar_badge_plus,
             'Coming events',
             'Confirmed orders, soonest first',
             () => const ComingEventsView(),
@@ -77,7 +79,7 @@ class CostingView extends StatelessWidget {
             () => const DishesView(),
           ),
           MenuTile(
-            Icons.price_change_rounded,
+            CupertinoIcons.money_dollar_circle,
             'Rate list',
             d.i('rates_to_check') > 0
                 ? '${d.i('rates_to_check')} market rates for Finance to check'
@@ -91,19 +93,19 @@ class CostingView extends StatelessWidget {
             () => const DishRequestsView(),
           ),
           MenuTile(
-            Icons.insights_rounded,
+            CupertinoIcons.graph_square_fill,
             'Reports',
             'Months, rate changes, top dishes',
             () => const CostingReportsView(),
           ),
           MenuTile(
-            Icons.trending_down_rounded,
+            CupertinoIcons.arrow_down_right,
             'Margin watch',
             'Approved below the margin policy',
             () => const QuotesView(low: true),
           ),
           MenuTile(
-            Icons.rule_rounded,
+            CupertinoIcons.list_bullet,
             'Pricing rules',
             'Margins, discount, tax and targets',
             () => const PricingRulesView(),
@@ -124,7 +126,8 @@ class ComingEventsView extends StatelessWidget {
     title: 'Coming events',
     eyebrow: 'Costing',
     blocks: (context, q, d) => [
-      if (d.l('coming').isEmpty) const Message('No confirmed orders are coming up.', icon: Icons.event_busy_rounded),
+      if (d.l('coming').isEmpty)
+        const Message('No confirmed orders are coming up.', icon: CupertinoIcons.calendar_badge_minus),
       for (final r in d.l('coming')) QuoteCard(r),
     ],
   );
@@ -172,7 +175,7 @@ class CostingReportsView extends StatelessWidget {
 }
 
 /// The month's money on the dark card.
-class CostingHero extends StatelessWidget {
+class CostingHero extends StatelessWidget implements Flush {
   const CostingHero(this.d, {super.key});
 
   final J d;
@@ -188,9 +191,12 @@ class CostingHero extends StatelessWidget {
           SizedBox(height: 0.3.h),
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(
+            child: CountUp(
               'PKR ${money(d.n('won'))}',
-              style: P.h1.copyWith(color: P.goldLight, fontSize: 8.97.sp),
+              builder: (context, value) => Text(
+                value,
+                style: P.h1.copyWith(color: P.goldLight, fontSize: 8.97.sp),
+              ),
             ),
           ),
           Text('of PKR ${money(d.n('quoted'))} quoted', style: P.body.copyWith(color: soft)),

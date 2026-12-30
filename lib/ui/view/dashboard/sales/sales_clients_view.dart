@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -13,6 +14,8 @@ import 'sales_client_detail_view.dart';
 import '../../../components/site_design.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
+import '../../../parc/motion.dart';
+import '../../../parc/cupertino.dart';
 
 /// Internal and external clients for one business and period.
 ///
@@ -213,16 +216,21 @@ class _ClientsBodyState extends State<_ClientsBody> {
 
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: title),
+          appBar: CustomAppBar(title: title, eyebrow: 'Sales'),
           // Only the loader under the app bar until the list (and the
           // order booker's trend, when one is picked) is in.
           body: _listLoading(controller) || _trendLoading(controller)
-              ? const SalesLoadingState()
-              : RefreshIndicator(
+              ? const SalesLoadingState(label: 'Loading clients…')
+              : PullRefresh(
                   onRefresh: () async => _load(),
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(4.w, 2.h, 4.w, 4.h),
-                    children: [
+                    padding: EdgeInsets.fromLTRB(
+                      5.77.w,
+                      1.93.h,
+                      5.77.w,
+                      4.15.h,
+                    ),
+                    children: entering([
                       SalesSegmentedControl<SalesClientKind>(
                         value: _kind,
                         options: {
@@ -236,7 +244,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
                         children: [
                           Expanded(
                             child: SalesPillButton(
-                              icon: Icons.calendar_month_rounded,
+                              icon: CupertinoIcons.calendar,
                               label: salesPeriodLabel(controller.filters),
                               accent: accent,
                               onTap: () => _changePeriod(controller),
@@ -245,7 +253,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
                           2.width,
                           Expanded(
                             child: SalesPillButton(
-                              icon: Icons.person_search_rounded,
+                              icon: CupertinoIcons.person_crop_circle,
                               label:
                                   _pickName ??
                                   (_kind == SalesClientKind.internal
@@ -269,7 +277,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
                       2.height,
                       _list(controller, accent),
                       _pagination(controller),
-                    ],
+                    ]),
                   ),
                 ),
         );
@@ -313,7 +321,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
               label: "Clients",
               value: "$clients",
               accent: accent,
-              icon: Icons.groups_rounded,
+              icon: CupertinoIcons.person_3_fill,
             ),
           ),
           2.width,
@@ -323,7 +331,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
               value: salesMoney(sales),
               caption: "${salesQty(quantity)} qty",
               accent: accent,
-              icon: Icons.payments_rounded,
+              icon: CupertinoIcons.money_dollar_circle_fill,
             ),
           ),
         ],
@@ -362,20 +370,11 @@ class _ClientsBodyState extends State<_ClientsBody> {
   }
 
   Widget _searchField() {
-    return TextField(
+    return ParcSearchField(
       controller: _search,
+      hint: "Search name or ID on this page",
       onChanged: (value) => _c.setClientQuery(value.trim().toLowerCase()),
-      decoration: InputDecoration(
-        hintText: "Search name or ID on this page",
-        prefixIcon: const Icon(Icons.search_rounded),
-        filled: true,
-        fillColor: AppColor.white,
-        contentPadding: EdgeInsets.symmetric(vertical: 1.4.h),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(3.r),
-          borderSide: BorderSide.none,
-        ),
-      ),
+      onClear: () => _c.setClientQuery(''),
     );
   }
 

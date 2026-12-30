@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../components/site_design.dart';
@@ -6,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/resources/app_colors.dart';
+import '../../../parc/theme.dart';
 
 final NumberFormat salesAmountFormat = NumberFormat('#,##0.00', 'en_US');
 final NumberFormat salesQuantityFormat = NumberFormat('#,##0.##', 'en_US');
@@ -67,10 +69,10 @@ class SalesComparisonChip extends StatelessWidget {
         ? AppColor.red
         : AppColor.grey;
     final icon = up
-        ? Icons.trending_up_rounded
+        ? CupertinoIcons.arrow_up_right
         : down
-        ? Icons.trending_down_rounded
-        : Icons.trending_flat_rounded;
+        ? CupertinoIcons.arrow_down_right
+        : CupertinoIcons.arrow_right;
     final percent = comparison.growthPercent;
     final text = percent == null
         ? 'No previous period'
@@ -132,10 +134,24 @@ class SalesRowCard extends StatelessWidget {
       child: Material(
         color: AppColor.transparent,
         child: Padding(
-          padding: EdgeInsets.all(3.4.w),
+          padding: EdgeInsets.all(4.49.r),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              Container(
+                width: 11.86.r,
+                height: 11.86.r,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(3.85.r),
+                ),
+                child: Text(
+                  title.trim().isEmpty ? '?' : title.trim()[0].toUpperCase(),
+                  style: P.title.copyWith(color: accent, fontSize: 5.sp),
+                ),
+              ),
+              SizedBox(width: 3.53.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,18 +161,14 @@ class SalesRowCard extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 3.7.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColor.appDarkColor,
-                      ),
+                      style: P.title.copyWith(fontSize: 4.2.sp),
                     ),
                     0.3.height,
                     Text(
                       subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 2.8.sp, color: AppColor.grey),
+                      style: P.small,
                     ),
                     if (comparison != null) ...[
                       0.8.height,
@@ -176,7 +188,7 @@ class SalesRowCard extends StatelessWidget {
                       trailingCaption!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 2.5.sp, color: AppColor.grey),
+                      style: P.small.copyWith(fontSize: 3.03.sp),
                     ),
                 ],
               ),
@@ -212,14 +224,13 @@ class SalesSectionLabel extends StatelessWidget {
 /// Loader shown while a Sales report loads. Uses the same animated loader as
 /// the Inventory and HR screens.
 class SalesLoadingState extends StatelessWidget {
-  const SalesLoadingState({super.key, this.color, this.label});
+  const SalesLoadingState({super.key, required this.label});
 
-  final Color? color;
-  final String? label;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
-    return AppLoadingView(color: color, label: label);
+    return AppLoadingView(label: label);
   }
 }
 
@@ -245,17 +256,18 @@ class SalesErrorBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.error_outline_rounded, size: 4.w, color: AppColor.red),
+          Icon(
+            CupertinoIcons.exclamationmark_circle,
+            size: 4.w,
+            color: AppColor.red,
+          ),
           2.width,
           Expanded(
             child: Text(
               message,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 2.9.sp,
-                color: AppColor.appDarkColor,
-              ),
+              style: TextStyle(fontSize: 2.9.sp, color: AppColor.appDarkColor),
             ),
           ),
           TextButton(onPressed: onRetry, child: const Text("Retry")),
@@ -283,7 +295,7 @@ class SalesErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.cloud_off_rounded, size: 12.w, color: AppColor.grey),
+            Icon(CupertinoIcons.wifi_slash, size: 12.w, color: AppColor.grey),
             2.height,
             Text(
               message,
@@ -293,7 +305,7 @@ class SalesErrorState extends StatelessWidget {
             2.height,
             OutlinedButton.icon(
               onPressed: onRetry,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(CupertinoIcons.arrow_clockwise),
               label: const Text("Try again"),
             ),
           ],
@@ -344,7 +356,7 @@ class SalesPaginationBar extends StatelessWidget {
         children: [
           IconButton(
             tooltip: "Previous page",
-            icon: const Icon(Icons.chevron_left_rounded),
+            icon: const Icon(CupertinoIcons.chevron_left),
             onPressed: meta.hasPrevious
                 ? () => onPage(meta.currentPage - 1)
                 : null,
@@ -360,7 +372,7 @@ class SalesPaginationBar extends StatelessWidget {
           ),
           IconButton(
             tooltip: "Next page",
-            icon: const Icon(Icons.chevron_right_rounded),
+            icon: const Icon(CupertinoIcons.chevron_right),
             onPressed: meta.hasNext ? () => onPage(meta.currentPage + 1) : null,
           ),
         ],

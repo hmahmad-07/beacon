@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
@@ -69,22 +70,32 @@ class AlAzeemView extends StatelessWidget {
             ],
           ),
         ),
-        const Heading('Reports'),
+        const Heading('Menu'),
         MenuGrid(section: Section.alazeem, [
           MenuTile(
-            Icons.trending_up_rounded,
+            CupertinoIcons.arrow_up_right,
             'Daily progress',
             'Every person, any dates',
             () => ProgressView(range: range),
           ),
-          MenuTile(Icons.photo_library_rounded, 'Task log', 'Ticked tasks with photos', () => TasksView(range: range)),
           MenuTile(
-            Icons.calendar_month_rounded,
+            CupertinoIcons.photo_fill_on_rectangle_fill,
+            'Task log',
+            'Ticked tasks with photos',
+            () => TasksView(range: range),
+          ),
+          MenuTile(
+            CupertinoIcons.calendar,
             'People and months',
             'Each person, day by day, PDF',
             () => const PeopleView(app: 'alazeem'),
           ),
-          MenuTile(Icons.rule_rounded, 'Role checklists', 'What each role has to do', () => const ChecklistsView()),
+          MenuTile(
+            CupertinoIcons.list_bullet,
+            'Role checklists',
+            'What each role has to do',
+            () => const ChecklistsView(),
+          ),
         ]),
       ];
     },
@@ -119,7 +130,7 @@ class ProgressRow extends StatelessWidget {
           children: [
             Expanded(child: Text('${r.i('done')} of ${r.i('total')} tasks · ${r.i('percent')}%', style: P.small)),
             if (r.i('photos') > 0) ...[
-              Icon(Icons.photo_camera_rounded, size: 4.49.r, color: P.muted),
+              Icon(CupertinoIcons.camera_fill, size: 4.49.r, color: P.muted),
               Text(' ${r.i('photos')}   ', style: P.small),
             ],
             if (r.has('last_tick')) Text('last ${when(r.s('last_tick'), 'hh:mm a')}', style: P.small),
@@ -150,7 +161,6 @@ class ProgressView extends StatelessWidget {
           query: q,
           hint: 'Name or employee code',
           sites: true,
-          roles: true,
           people: true,
           dates: true,
           app: 'alazeem',
@@ -192,7 +202,6 @@ class TasksView extends StatelessWidget {
         query: q,
         hint: 'Task, note, name or code',
         sites: true,
-        roles: true,
         people: true,
         dates: true,
         app: 'alazeem',
@@ -227,7 +236,7 @@ class TasksView extends StatelessWidget {
             r.j('person'),
             size: 11.54.r,
             line: '${r.s('role') ?? ''} · ${when(r.s('at'))}',
-            end: Icon(Icons.check_circle_rounded, color: P.ok, size: 6.73.r),
+            end: Icon(CupertinoIcons.checkmark_circle_fill, color: P.ok, size: 6.73.r),
           ),
           SizedBox(height: 1.48.h),
           Text(r.s('task') ?? '', style: P.body.copyWith(color: P.ink)),

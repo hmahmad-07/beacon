@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/WMS/inventory_item_model.dart';
@@ -67,7 +68,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Items"),
+      appBar: const CustomAppBar(title: "Items", eyebrow: 'Inventory'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final model = controller.itemsModel;
@@ -79,8 +80,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
               !controller.isScreenReady('items') || (loading && model == null);
           var i = 0;
 
-          return RefreshIndicator(
-            color: widget.accentColor,
+          return PullRefresh(
             onRefresh: () => controller.getItems(context),
             child: busy
                 ? InventoryLoadingView(
@@ -93,7 +93,12 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
                       physics: const AlwaysScrollableScrollPhysics(
                         parent: BouncingScrollPhysics(),
                       ),
-                      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+                      padding: EdgeInsets.fromLTRB(
+                        5.77.w,
+                        1.93.h,
+                        5.77.w,
+                        4.15.h,
+                      ),
                       children: [
                         invEnter(
                           i++,
@@ -170,8 +175,8 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
   }
 
   static const Map<String, (String, IconData)> _statusOptions = {
-    "": ("All items", Icons.apps_rounded),
-    "in_stock": ("In stock", Icons.check_circle_outline_rounded),
+    "": ("All items", CupertinoIcons.square_grid_2x2_fill),
+    "in_stock": ("In stock", CupertinoIcons.checkmark_circle),
     "out_of_stock": ("Out of stock", Icons.remove_shopping_cart_outlined),
   };
 
@@ -184,7 +189,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
       ),
     if (c.itemsDateRange != null)
       InventoryActiveFilter(
-        icon: Icons.event_rounded,
+        icon: CupertinoIcons.calendar,
         label: formatRangeLabel(c.itemsDateRange!),
         onRemove: () => c.setItemsDateRange(context, null),
       ),
@@ -241,7 +246,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
         InventoryFilterSection(
           title: "Modified date",
           child: InventoryFilterTile(
-            icon: Icons.event_rounded,
+            icon: CupertinoIcons.calendar,
             placeholder: "Any date",
             value: range == null ? null : formatRangeLabel(range!),
             accentColor: widget.accentColor,
@@ -357,7 +362,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
                         if ((item.uom ?? '').isNotEmpty)
                           InventoryTag(
                             item.uom!,
-                            icon: Icons.straighten_rounded,
+                            icon: CupertinoIcons.resize_h,
                           ),
                       ],
                     ),
@@ -402,7 +407,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
                   statusColor,
                   icon: outOfStock
                       ? Icons.remove_shopping_cart_outlined
-                      : Icons.check_circle_rounded,
+                      : CupertinoIcons.checkmark_circle_fill,
                 ),
                 2.width,
                 Expanded(

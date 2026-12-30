@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/WMS/inventory_dashboard_model.dart';
@@ -80,8 +81,7 @@ class _InventoryHubViewState extends State<InventoryHubView> {
                 c.isExpiryLoading ||
                 (c.isStoresLoading && c.activeStores.isEmpty);
 
-            return RefreshIndicator(
-              color: _accent,
+            return PullRefresh(
               onRefresh: _load,
               child: loading
                   ? const InventoryLoadingView(
@@ -114,11 +114,11 @@ class _InventoryHubViewState extends State<InventoryHubView> {
       physics: const AlwaysScrollableScrollPhysics(
         parent: BouncingScrollPhysics(),
       ),
-      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+      padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
       children: [
         invEnter(i++, _hero(data, stores)),
         2.4.height,
-        invEnter(i++, const SiteSectionTitle("Reports")),
+        invEnter(i++, const SiteSectionTitle("Menu")),
         _moduleGrid(
           startIndex: i,
           items: kpis?.totalItems,
@@ -170,7 +170,7 @@ class _InventoryHubViewState extends State<InventoryHubView> {
             i++,
             InventoryAlertTile(
               heroTag: 'inv-alert-soon',
-              icon: Icons.hourglass_bottom_rounded,
+              icon: CupertinoIcons.hourglass,
               color: InventoryPalette.warning,
               title: "Expiring soon",
               subtitle: "Batches close to their expiry date",
@@ -357,9 +357,9 @@ class _ModuleTile extends StatelessWidget {
               ),
               const Spacer(),
               Icon(
-                Icons.arrow_outward_rounded,
+                CupertinoIcons.arrow_up_right,
                 size: 4.6.w,
-                color: accent.withValues(alpha: 0.7),
+                color: const Color(0xFFC8942A),
               ),
             ],
           ),

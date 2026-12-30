@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/models/Employees/employes_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:beacon/core/controllers/employes_controller.dart';
@@ -7,7 +8,6 @@ import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/ui/components/site_design.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:provider/provider.dart';
@@ -113,7 +113,10 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
               ),
               title: Row(
                 children: [
-                  Icon(Icons.analytics_rounded, color: context.siteAccent),
+                  Icon(
+                    CupertinoIcons.chart_bar_alt_fill,
+                    color: context.siteAccent,
+                  ),
                   2.width,
                   Text(
                     "Sales Report",
@@ -203,7 +206,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SiteLoading(label: "Preparing Report..."),
+                const SiteLoading(label: 'Preparing the report…'),
 
                 1.5.height,
 
@@ -286,8 +289,6 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.siteAccent;
-
     return Scaffold(
       backgroundColor: AppColor.scaffold,
       appBar: CustomAppBar(
@@ -295,7 +296,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
         actions: [
           if (_isSales)
             IconButton(
-              icon: Icon(Icons.assessment_rounded, color: accent),
+              icon: const Icon(CupertinoIcons.chart_bar_square_fill),
               tooltip: "Generate Audit Report",
               onPressed: () {
                 final controller = Provider.of<EmployesController>(
@@ -337,7 +338,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                           ? "No active members"
                           : "Active team members of this department",
                       logoAsset: widget.siteImage,
-                      icon: Icons.groups_rounded,
+                      icon: CupertinoIcons.person_3_fill,
                       badge:
                           "${employees.length} ${employees.length == 1 ? 'member' : 'members'}",
                     ),
@@ -346,7 +347,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                 if (_isSales)
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 0),
+                      padding: EdgeInsets.fromLTRB(5.77.w, 2.h, 5.77.w, 0),
                       child: siteStagger(1, _buildExternalClientsCard(context)),
                     ),
                   ),
@@ -354,7 +355,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                   const SliverFillRemaining(
                     hasScrollBody: false,
                     child: SiteEmptyState(
-                      icon: Icons.person_off_rounded,
+                      icon: CupertinoIcons.person_crop_circle_badge_xmark,
                       title: "No members found",
                       message:
                           "There are no active employees in this department yet.",
@@ -363,7 +364,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                 else ...[
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: EdgeInsets.fromLTRB(5.w, 2.5.h, 5.w, 0),
+                      padding: EdgeInsets.fromLTRB(5.77.w, 2.5.h, 5.77.w, 0),
                       child: siteStagger(
                         2,
                         SiteSectionTitle(
@@ -374,7 +375,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                     ),
                   ),
                   SliverPadding(
-                    padding: EdgeInsets.fromLTRB(5.w, 0, 5.w, 4.h),
+                    padding: EdgeInsets.fromLTRB(5.77.w, 0, 5.77.w, 4.h),
                     sliver: SliverGrid(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
@@ -423,7 +424,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
           shape: BoxShape.circle,
         ),
         child: Icon(
-          Icons.arrow_forward_ios_rounded,
+          CupertinoIcons.chevron_right,
           color: Colors.white,
           size: 3.6.w,
         ),
@@ -472,12 +473,8 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                           : CachedNetworkImage(
                               imageUrl: photo,
                               fit: BoxFit.cover,
-                              placeholder: (context, url) => Center(
-                                child: CupertinoActivityIndicator(
-                                  radius: 8,
-                                  color: accent,
-                                ),
-                              ),
+                              placeholder: (context, url) =>
+                                  Center(child: const AppSpinner(radius: 8)),
                               errorWidget: (context, url, error) => fallback,
                             ),
                     ),
@@ -517,7 +514,11 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                 0.5.height,
                 Row(
                   children: [
-                    Icon(Icons.work_rounded, size: 3.2.w, color: accent),
+                    Icon(
+                      CupertinoIcons.briefcase_fill,
+                      size: 3.2.w,
+                      color: accent,
+                    ),
                     1.2.width,
                     Expanded(
                       child: Text(
@@ -537,7 +538,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                 Row(
                   children: [
                     Icon(
-                      Icons.phone_rounded,
+                      CupertinoIcons.phone_fill,
                       size: 3.2.w,
                       color: hasMobile ? AppColor.green : AppColor.grey,
                     ),

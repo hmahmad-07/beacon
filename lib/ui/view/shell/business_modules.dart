@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +12,7 @@ import '../../../core/resources/app_colors.dart';
 import '../../components/custom_appbar.dart';
 import '../../components/site_widgets.dart';
 import '../../parc/filters.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../admin/admin_views.dart';
@@ -87,7 +89,13 @@ class ModuleGrid extends StatelessWidget {
         return Wrap(
           spacing: 3.21.r,
           runSpacing: 3.21.r,
-          children: [for (final m in modules) SizedBox(width: width, child: _tile(m))],
+          children: [
+            for (final (i, m) in modules.indexed)
+              SizedBox(
+                width: width,
+                child: Enter(index: i + 2, scale: .9, child: _tile(m)),
+              ),
+          ],
         );
       },
     ),
@@ -143,7 +151,7 @@ void openBusinessModule(BuildContext context, AppModule module) {
     AppRoutes.push(
       Scaffold(
         backgroundColor: AppColor.transparent,
-        appBar: const CustomAppBar(title: 'Inventory'),
+        appBar: const CustomAppBar(title: 'Inventory', eyebrow: 'Store stock'),
         body: InventoryHubView(siteName: 'All sites', accentColor: AppColor.inventory),
       ),
     );
@@ -178,16 +186,13 @@ class _SitePicker extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(6.41.w, 0.59.h, 6.41.w, 2.67.h),
         children: [
           if (waiting)
-            Padding(
-              padding: EdgeInsets.all(11.54.r),
-              child: const Center(child: CircularProgressIndicator(color: P.goldDeep)),
-            )
+            const AppLoadingView(label: 'Loading your sites…')
           else if (all.isEmpty)
             Message(
               emp.sitesLoadFailed
                   ? 'Your sites could not be loaded. Check your internet and try again.'
                   : 'No sites are assigned to this account.',
-              icon: Icons.cloud_off_rounded,
+              icon: CupertinoIcons.wifi_slash,
               action: 'Try again',
               onAction: () => emp.getSites(context),
             )
@@ -207,7 +212,7 @@ class _SitePicker extends StatelessWidget {
                   Expanded(
                     child: Text(site.name, style: P.title.copyWith(fontSize: 4.81.sp)),
                   ),
-                  const Icon(Icons.chevron_right_rounded, color: P.muted),
+                  const Icon(CupertinoIcons.chevron_right, color: P.muted),
                 ],
               ),
             ),

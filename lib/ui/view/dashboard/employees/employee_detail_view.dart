@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:flutter/cupertino.dart';
 import 'dart:developer';
 import 'package:beacon/core/controllers/employes_controller.dart';
 import 'package:beacon/core/models/Employees/emp_working_detail_model.dart';
@@ -12,7 +13,6 @@ import 'package:beacon/ui/view/dashboard/employees/visit_details_list_view.dart'
 import 'package:beacon/ui/view/dashboard/employees/full_screen_image_viewer.dart';
 import 'package:beacon/ui/components/site_design.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
@@ -67,7 +67,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
               title: widget.user.userName ?? 'Analytics Dashboard',
               actions: [
                 IconButton(
-                  icon: Icon(Icons.assessment_rounded, color: accent),
+                  icon: const Icon(CupertinoIcons.chart_bar_square_fill),
                   tooltip: "Monthly Audit Report",
                   onPressed: () =>
                       _handleGenerateMonthlyReport(context, controller),
@@ -137,7 +137,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
               ),
               title: Row(
                 children: [
-                  Icon(Icons.calendar_month, color: _accent),
+                  Icon(CupertinoIcons.calendar, color: _accent),
                   2.width,
                   Text(
                     "Monthly Audit",
@@ -289,7 +289,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                AppLoadingView(label: "Preparing Report...", color: _accent),
+                const AppLoadingView(label: 'Preparing the report…'),
                 1.5.height,
                 Text(
                   isFinalizing
@@ -385,11 +385,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
   ) {
     final accent = _accent;
     if (detail == null && !controller.isWorkingDetailLoading) {
-      return RefreshIndicator(
-        onRefresh: _onRefresh,
-        color: accent,
-        child: _buildEmptyState(),
-      );
+      return PullRefresh(onRefresh: _onRefresh, child: _buildEmptyState());
     }
 
     bool hasVisits = detail != null && detail.visits.isNotEmpty;
@@ -398,14 +394,13 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
     int index = 0;
     Widget staggered({required Widget child}) => siteStagger(index++, child);
 
-    return RefreshIndicator(
+    return PullRefresh(
       onRefresh: _onRefresh,
-      color: accent,
       child: AnimationLimiter(
         child: ListView(
-          padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+          padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
           physics: const AlwaysScrollableScrollPhysics(
-            parent: ClampingScrollPhysics(),
+            parent: BouncingScrollPhysics(),
           ),
           children: [
             staggered(child: _buildEnhancedUserCard(isOnline: hasCheckin)),
@@ -424,7 +419,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                       context,
                       "CHECK IN",
                       detail?.checkin?.time ?? "Pending",
-                      Icons.login_rounded,
+                      CupertinoIcons.square_arrow_left,
                       AppColor.green,
                       detail?.checkin != null
                           ? () => _showEventDetails(
@@ -441,7 +436,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                       context,
                       "CHECK OUT",
                       detail?.checkout?.time ?? "Pending",
-                      Icons.logout_rounded,
+                      CupertinoIcons.square_arrow_right,
                       AppColor.red,
                       detail?.checkout != null
                           ? () =>
@@ -460,7 +455,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                   child: _buildActionModule(
                     "Field Activity Logs",
                     "${detail.totalVisits} customer touchpoints recorded",
-                    Icons.fact_check_rounded,
+                    CupertinoIcons.checkmark_rectangle_fill,
                     accent,
                     onTap: () => _open(
                       VisitDetailsListView(
@@ -475,7 +470,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                   child: _buildActionModule(
                     "Visual Coverage Map",
                     "Territory exploration & route intelligence",
-                    Icons.map_rounded,
+                    CupertinoIcons.map_fill,
                     accent,
                     onTap: () => _open(EmployeeRouteMapView(detail: detail!)),
                   ),
@@ -501,9 +496,10 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
       subtitle: user.shopName,
       pills: [
         _statusIndicatorPremium(isOnline: isOnline),
-        if (code.isNotEmpty) SiteBannerPill(code, icon: Icons.badge_outlined),
+        if (code.isNotEmpty)
+          SiteBannerPill(code, icon: CupertinoIcons.person_crop_rectangle),
         if (dept.isNotEmpty)
-          SiteBannerPill(dept, icon: Icons.apartment_rounded),
+          SiteBannerPill(dept, icon: CupertinoIcons.building_2_fill),
       ],
     );
   }
@@ -649,14 +645,14 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                   "Productive Visits",
                   productive.toString(),
                   AppColor.green,
-                  Icons.task_alt_rounded,
+                  CupertinoIcons.checkmark_circle,
                 ),
                 1.height,
                 _analyticRowPremium(
                   "Non-Productive",
                   nonProductive.toString(),
                   AppColor.red,
-                  Icons.block_rounded,
+                  CupertinoIcons.nosign,
                 ),
               ],
             ),
@@ -978,18 +974,14 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                                 width: double.infinity,
                                 height: 20.h,
                                 fit: BoxFit.fill,
-                                placeholder: (c, u) => Center(
-                                  child: CupertinoActivityIndicator(
-                                    radius: 8,
-                                    color: AppColor.grey,
-                                  ),
-                                ),
+                                placeholder: (c, u) =>
+                                    Center(child: const AppSpinner(radius: 8)),
                                 errorWidget: (c, u, e) => Container(
                                   width: double.infinity,
                                   height: 20.h,
                                   color: AppColor.scaffold,
                                   child: Icon(
-                                    Icons.broken_image,
+                                    CupertinoIcons.photo,
                                     color: AppColor.grey,
                                   ),
                                 ),
@@ -1004,7 +996,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Icon(
-                              Icons.image_not_supported,
+                              CupertinoIcons.photo,
                               color: AppColor.grey,
                             ),
                           ),
@@ -1016,20 +1008,20 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _sheetDetailItem(
-                          Icons.access_time_filled_rounded,
+                          CupertinoIcons.clock_fill,
                           "Time",
                           Utils.formatTime(time),
                         ),
                         1.5.height,
                         _sheetDetailItem(
-                          Icons.location_on_rounded,
+                          CupertinoIcons.location_solid,
                           "Location",
                           address,
                         ),
                         if (reason != null && reason.trim().isNotEmpty) ...[
                           1.5.height,
                           _sheetDetailItem(
-                            Icons.note_alt_rounded,
+                            CupertinoIcons.square_pencil_fill,
                             "Reason",
                             reason,
                           ),

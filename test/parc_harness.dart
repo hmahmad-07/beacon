@@ -36,6 +36,9 @@ final Map<String, dynamic> officeFixtures =
 class FakeServers implements HttpClientAdapter {
   final List<Uri> asked = [];
 
+  /// Answers wait for this.
+  Future<void>? wait;
+
   /// What the admin server was sent as the login.
   final Set<String> tokens = {};
 
@@ -56,6 +59,7 @@ class FakeServers implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     asked.add(options.uri);
+    if (wait != null) await wait;
     final path = options.uri.path;
     if (offline) {
       throw DioException(requestOptions: options, type: DioExceptionType.connectionError);

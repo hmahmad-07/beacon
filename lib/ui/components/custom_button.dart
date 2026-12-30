@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
+import '../parc/loading.dart';
 
 class RoundButton extends StatelessWidget {
   final Widget? child;
@@ -53,10 +54,7 @@ class RoundButton extends StatelessWidget {
                 height: 22,
                 width: 22,
                 child: Center(
-                  child: CircularProgressIndicator(
-                    color: AppColor.appColor1,
-                    strokeWidth: 2,
-                  ),
+                  child: AppSpinner(color: textColor ?? AppColor.white),
                 ),
               )
             : FittedBox(

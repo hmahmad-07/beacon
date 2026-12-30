@@ -1,7 +1,5 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:printing/printing.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
@@ -9,6 +7,7 @@ import '../../../core/network/parc_api.dart';
 import '../../../core/utils/json_x.dart';
 import '../../../core/utils/utils.dart';
 import '../../parc/page.dart';
+import '../../parc/pdf_page.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import 'costing_widgets.dart';
@@ -25,6 +24,7 @@ class QuoteView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/quotations/$id',
     title: 'Quotation',
+    loading: 'Loading the quotation…',
     eyebrow: 'Costing',
     blocks: (context, q, d) {
       final bill = d.j('bill'), cost = d.j('cost'), customer = d.j('customer_info'), facts = d.j('facts');
@@ -80,28 +80,39 @@ class QuoteView extends StatelessWidget {
         if (document != null) ...[
           PillButton(
             document == 'invoice' ? 'View invoice' : 'View quotation',
-            icon: Icons.picture_as_pdf_rounded,
+            icon: CupertinoIcons.doc_richtext,
             wide: true,
             onTap: () => AppRoutes.push(
-              QuotePdfView(
-                id: id,
+              PdfPage(
                 title: document == 'invoice' ? 'Invoice' : 'Quotation',
+                eyebrow: 'Costing',
                 name: '${(document == 'invoice' ? d.s('invoice') : null) ?? d.s('number')}.pdf',
+                load: () => ParcApi.file('/costing/quotations/$id/document.pdf'),
               ),
             ),
           ),
           gap(),
         ],
         if (d.has('returned_note')) ...[
-          NoteBox(d.s('returned_note')!, title: 'Sent back by Finance', tone: 'bad', icon: Icons.undo_rounded),
+          NoteBox(
+            d.s('returned_note')!,
+            title: 'Sent back by Finance',
+            tone: 'bad',
+            icon: CupertinoIcons.arrow_uturn_left,
+          ),
           gap(),
         ],
         if (d.has('reason')) ...[
-          NoteBox(d.s('reason')!, title: 'Below the margin policy', tone: 'warn', icon: Icons.trending_down_rounded),
+          NoteBox(
+            d.s('reason')!,
+            title: 'Below the margin policy',
+            tone: 'warn',
+            icon: CupertinoIcons.arrow_down_right,
+          ),
           gap(),
         ],
         if (d.strings('blockers').isNotEmpty) ...[
-          NoteBox(d.strings('blockers').join('\n'), tone: 'warn', icon: Icons.hourglass_bottom_rounded),
+          NoteBox(d.strings('blockers').join('\n'), tone: 'warn', icon: CupertinoIcons.hourglass),
           gap(),
         ],
         if (!cost.isEmpty) ...[
@@ -189,12 +200,14 @@ class QuoteView extends StatelessWidget {
                 if (facts.has('internal_note')) ('Internal note', facts.s('internal_note')),
               ]),
               if (phone != null)
-                TextButton.icon(
-                  onPressed: () => Utils.launchURL('tel:${phone.replaceAll(RegExp(r'[^0-9+]'), '')}'),
-                  icon: Icon(Icons.call_rounded, size: 5.13.r, color: P.ok),
-                  label: const Text(
+                Padding(
+                  padding: EdgeInsets.only(top: 0.89.h),
+                  child: ActionPill(
+                    CupertinoIcons.phone_fill,
                     'Call the customer',
-                    style: TextStyle(color: P.ok, fontWeight: FontWeight.w700),
+                    tone: 'ok',
+                    wide: true,
+                    onTap: () => Utils.launchURL('tel:${phone.replaceAll(RegExp(r'[^0-9+]'), '')}'),
                   ),
                 ),
             ],
@@ -291,76 +304,5 @@ class _Steps extends StatelessWidget {
           ),
         ),
     ],
-  );
-}
-
-/// The customer's PDF on the screen, with the phone's share and print sheet.
-class QuotePdfView extends StatefulWidget {
-  const QuotePdfView({super.key, required this.id, required this.title, required this.name});
-
-  final int id;
-  final String title, name;
-
-  @override
-  State<QuotePdfView> createState() => _QuotePdfViewState();
-}
-
-class _QuotePdfViewState extends State<QuotePdfView> {
-  late Future<Uint8List> _file = _load();
-
-  Future<Uint8List> _load() => ParcApi.file('/costing/quotations/${widget.id}/document.pdf');
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: Colors.transparent,
-    body: SafeArea(
-      child: FutureBuilder<Uint8List>(
-        future: _file,
-        builder: (context, snap) {
-          final data = snap.connectionState == ConnectionState.done ? snap.data : null;
-          return Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(5.77.w, 1.48.h, 5.77.w, 1.48.h),
-                child: Row(
-                  children: [
-                    RoundIcon(Icons.arrow_back_ios_new_rounded, tooltip: 'Back', onTap: () => AppRoutes.pop()),
-                    SizedBox(width: 3.85.w),
-                    Expanded(
-                      child: Text(
-                        widget.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: P.h1.copyWith(fontSize: 6.41.sp),
-                      ),
-                    ),
-                    if (data != null)
-                      RoundIcon(
-                        Icons.ios_share_rounded,
-                        tooltip: 'Share or save',
-                        onTap: () => Printing.sharePdf(bytes: data, filename: widget.name),
-                      ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: snap.connectionState != ConnectionState.done
-                    ? const Center(child: CircularProgressIndicator(color: P.goldDeep))
-                    : data == null
-                    ? SingleChildScrollView(
-                        child: Message(
-                          snap.error is ParcError ? '${snap.error}' : 'The PDF could not be opened.',
-                          icon: Icons.error_outline_rounded,
-                          action: 'Try again',
-                          onAction: () => setState(() => _file = _load()),
-                        ),
-                      )
-                    : SfPdfViewer.memory(data),
-              ),
-            ],
-          );
-        },
-      ),
-    ),
   );
 }

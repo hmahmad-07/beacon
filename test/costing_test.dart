@@ -1,5 +1,7 @@
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/utils/json_x.dart';
+import 'package:beacon/core/network/parc_api.dart';
+import 'package:beacon/ui/parc/pdf_page.dart';
 import 'package:beacon/ui/view/costing/costing_views.dart';
 import 'package:beacon/ui/view/costing/costing_widgets.dart';
 import 'package:beacon/ui/view/costing/dish_views.dart';
@@ -63,7 +65,7 @@ void main() {
   });
 
   testWidgets('a PDF that does not come gives a message and can be tried again', (tester) async {
-    await open(tester, const QuotePdfView(id: 99, title: 'Invoice', name: 'x.pdf'));
+    await open(tester, PdfPage(title: 'Invoice', name: 'x.pdf', load: () => ParcApi.file('/costing/quotations/99/document.pdf')));
     expect(find.text('Try again'), findsOneWidget);
     await close(tester);
   });

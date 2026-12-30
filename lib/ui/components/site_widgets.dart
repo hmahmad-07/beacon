@@ -1,10 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/auth_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/resources/app_colors.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../core/extensions/routes.dart';
+import '../parc/cupertino.dart';
+
+export '../parc/loading.dart' show AppLoadingView, AppSpinner, PullRefresh;
 
 class SiteLogo extends StatelessWidget {
   const SiteLogo({super.key, this.asset, required this.accent, this.size});
@@ -19,7 +21,11 @@ class SiteLogo extends StatelessWidget {
     final fallback = Container(
       color: accent.withValues(alpha: 0.12),
       alignment: Alignment.center,
-      child: Icon(Icons.apartment_rounded, color: accent, size: box * 0.45),
+      child: Icon(
+        CupertinoIcons.building_2_fill,
+        color: accent,
+        size: box * 0.45,
+      ),
     );
 
     return ClipRRect(
@@ -114,50 +120,11 @@ class AppTile extends StatelessWidget {
                 ),
               ),
               Icon(
-                locked
-                    ? Icons.lock_outline_rounded
-                    : Icons.chevron_right_rounded,
+                locked ? CupertinoIcons.lock : CupertinoIcons.chevron_right,
                 color: AppColor.grey,
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The one loader for the whole app: a Cupertino spinner with a short label
-/// under it. Use it wherever data is loading.
-class AppLoadingView extends StatelessWidget {
-  const AppLoadingView({super.key, this.color, this.label, this.textColor});
-
-  final Color? color;
-  final String? label;
-  final Color? textColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 4.h),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CupertinoActivityIndicator(
-              radius: 12,
-              color: color ?? AppColor.appColor1,
-            ),
-            1.5.height,
-            Text(
-              label ?? "Loading…",
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 3.4.sp,
-                color: textColor ?? AppColor.grey,
-              ),
-            ),
-          ],
         ),
       ),
     );
@@ -169,7 +136,7 @@ class AppErrorView extends StatelessWidget {
   const AppErrorView({
     super.key,
     required this.message,
-    this.icon = Icons.error_outline_rounded,
+    this.icon = CupertinoIcons.exclamationmark_circle,
     this.onRetry,
   });
 
@@ -196,7 +163,7 @@ class AppErrorView extends StatelessWidget {
               2.height,
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(CupertinoIcons.arrow_clockwise),
                 label: const Text("Try again"),
               ),
             ],
@@ -208,34 +175,14 @@ class AppErrorView extends StatelessWidget {
 }
 
 Future<void> confirmLogout(BuildContext context) async {
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(
-        "Log out?",
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: AppColor.appDarkColor,
-        ),
-      ),
-      content: Text(
-        "You will need to sign in again to open your sites.",
-        style: TextStyle(color: AppColor.darkGrey),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => AppRoutes.pop(false),
-          child: Text("Cancel", style: TextStyle(color: AppColor.grey)),
-        ),
-        FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: AppColor.red),
-          onPressed: () => AppRoutes.pop(true),
-          child: const Text("Logout"),
-        ),
-      ],
-    ),
+  final confirmed = await askYes(
+    context,
+    title: 'Sign out?',
+    message: 'You will need to sign in again to open your modules.',
+    yes: 'Sign out',
+    danger: true,
   );
 
-  if (confirmed != true || !context.mounted) return;
+  if (!confirmed || !context.mounted) return;
   await context.read<AuthController>().logout(context);
 }

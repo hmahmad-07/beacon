@@ -1,5 +1,6 @@
 // ignore_for_file: file_names
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
@@ -101,7 +102,7 @@ class _IntlFieldState extends State<IntlField> {
                 borderRadius: BorderRadius.circular(3.r),
                 borderSide: BorderSide(color: AppColor.appColor1),
               ),
-              suffixIcon: Icon(Icons.search, size: 20, color: AppColor.grey),
+              suffixIcon: Icon(CupertinoIcons.search, size: 20, color: AppColor.grey),
               labelText: 'Search Country',
               labelStyle: TextStyle(
                 fontSize: 4.sp,
@@ -131,7 +132,7 @@ class _IntlFieldState extends State<IntlField> {
           ),
 
           dropdownIcon: Icon(
-            Icons.keyboard_arrow_down,
+            CupertinoIcons.chevron_down,
             size: 6.r,
             color: AppColor.grey,
           ),

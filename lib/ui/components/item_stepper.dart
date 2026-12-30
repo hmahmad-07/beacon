@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import '../../core/resources/app_colors.dart';
 
 class ItemStepper extends StatelessWidget {
@@ -40,10 +40,14 @@ class ItemStepper extends StatelessWidget {
                     blurRadius: 3,
                     spreadRadius: 2,
                     offset: const Offset(0, .3),
-                  )
-                ]
+                  ),
+                ],
               ),
-              child: Icon(Icons.remove, size: size * 0.5, color: AppColor.appColor1),
+              child: Icon(
+                CupertinoIcons.minus,
+                size: size * 0.5,
+                color: AppColor.appColor1,
+              ),
             ),
           ),
           Padding(
@@ -71,10 +75,10 @@ class ItemStepper extends StatelessWidget {
                     blurRadius: 3,
                     spreadRadius: 2,
                     offset: const Offset(0, .3),
-                  )
-                ]
+                  ),
+                ],
               ),
-              child: Icon(Icons.add, size: size * 0.5, color: AppColor.white),
+              child: Icon(CupertinoIcons.add, size: size * 0.5, color: AppColor.white),
             ),
           ),
         ],

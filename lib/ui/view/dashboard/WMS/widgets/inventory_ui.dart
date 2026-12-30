@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:beacon/core/extensions/sizer.dart';
@@ -103,7 +104,6 @@ class InventoryLoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.siteAccent;
     return LayoutBuilder(
       builder: (context, box) => ListView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -112,7 +112,7 @@ class InventoryLoadingView extends StatelessWidget {
         children: [
           SizedBox(
             height: box.maxHeight.isFinite ? box.maxHeight * 0.92 : 70.h,
-            child: AppLoadingView(color: accent, label: label),
+            child: AppLoadingView(label: label),
           ),
         ],
       ),
@@ -400,7 +400,7 @@ class InventoryHeroButton extends StatelessWidget {
   const InventoryHeroButton({
     super.key,
     required this.label,
-    this.icon = Icons.arrow_forward_rounded,
+    this.icon = CupertinoIcons.arrow_right,
     this.onTap,
   });
 
@@ -543,7 +543,7 @@ class InventoryLink extends StatelessWidget {
               ),
             ),
             1.width,
-            Icon(Icons.arrow_forward_rounded, size: 3.6.w, color: P.goldText),
+            Icon(CupertinoIcons.arrow_right, size: 3.6.w, color: P.goldText),
           ],
         ),
       ),
@@ -990,7 +990,7 @@ class InventoryPager extends StatelessWidget {
         children: [
           button(
             "Previous",
-            Icons.chevron_left_rounded,
+            CupertinoIcons.chevron_left,
             current > 1 && !loading,
             current - 1,
           ),
@@ -1015,7 +1015,7 @@ class InventoryPager extends StatelessWidget {
           ),
           button(
             "Next",
-            Icons.chevron_right_rounded,
+            CupertinoIcons.chevron_right,
             current < last && !loading,
             current + 1,
             trailingIcon: true,
@@ -1118,7 +1118,7 @@ class InventoryAlertTile extends StatelessWidget {
           if (onTap != null) ...[
             2.width,
             Icon(
-              Icons.chevron_right_rounded,
+              CupertinoIcons.chevron_right,
               size: 5.5.w,
               color: AppColor.grey,
             ),

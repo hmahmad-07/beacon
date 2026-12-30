@@ -1,5 +1,6 @@
 // ignore_for_file: file_names, must_be_immutable
 
+import 'package:flutter/cupertino.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -111,7 +112,7 @@ class CustomDocsFile extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(
-                                Icons.picture_as_pdf,
+                                CupertinoIcons.doc_richtext,
                                 color: AppColor.red,
                                 size: 10.r,
                               ),
@@ -168,7 +169,7 @@ class CustomDocsFile extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
-                        Icons.upload_file,
+                        CupertinoIcons.doc_append,
                         color: AppColor.appColor1,
                         size: 10.r,
                       ),

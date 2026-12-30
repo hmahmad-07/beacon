@@ -1,10 +1,10 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/employes_controller.dart';
 import 'package:beacon/core/models/Employees/emp_working_detail_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -318,7 +318,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
                   ),
                   IconButton(
                     icon: Icon(
-                      Icons.keyboard_arrow_down_rounded,
+                      CupertinoIcons.chevron_down,
                       color: AppColor.grey,
                     ),
                     onPressed: () => AppRoutes.pop(),
@@ -400,10 +400,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
                           SizedBox(
                             width: 3.w,
                             height: 3.w,
-                            child: CupertinoActivityIndicator(
-                              radius: 5,
-                              color: _accent,
-                            ),
+                            child: const AppSpinner(radius: 5),
                           ),
                           2.width,
                           Text(
@@ -449,7 +446,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
             heroTag: "fit",
             backgroundColor: AppColor.white,
             foregroundColor: AppColor.appDarkColor,
-            child: const Icon(Icons.refresh_rounded),
+            child: const Icon(CupertinoIcons.arrow_clockwise),
           ),
           1.height,
           FloatingActionButton.small(
@@ -463,7 +460,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
             heroTag: "center",
             backgroundColor: AppColor.appDarkColor,
             child: const Icon(
-              Icons.gps_fixed_rounded,
+              CupertinoIcons.scope,
               color: Colors.white,
               size: 18,
             ),
@@ -566,7 +563,11 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.timeline_rounded, color: Colors.white, size: 5.w),
+                Icon(
+                  CupertinoIcons.graph_square,
+                  color: Colors.white,
+                  size: 5.w,
+                ),
                 2.width,
                 Text(
                   "Field Journey Timeline",
@@ -592,7 +593,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
   ) {
     String title = "";
     String subtitle = "";
-    IconData icon = Icons.location_on_rounded;
+    IconData icon = CupertinoIcons.location_solid;
     Color color = _accent;
     LatLng? pos;
     String markerId = "";
@@ -600,7 +601,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
     if (item is Checkin) {
       title = "Shift Started (Check-in)";
       subtitle = "At: ${_formatTo12Hour(item.time)}";
-      icon = Icons.login_rounded;
+      icon = CupertinoIcons.square_arrow_left;
       color = AppColor.green;
       markerId = 'checkin';
       pos = LatLng(
@@ -610,7 +611,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
     } else if (item is Checkout) {
       title = "Shift Ended (Check-out)";
       subtitle = "At: ${_formatTo12Hour(item.time)}";
-      icon = Icons.logout_rounded;
+      icon = CupertinoIcons.square_arrow_right;
       color = AppColor.red;
       markerId = 'checkout';
       pos = LatLng(

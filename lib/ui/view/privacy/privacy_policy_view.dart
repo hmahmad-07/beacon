@@ -2,6 +2,7 @@ import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:flutter/material.dart';
+import '../../parc/motion.dart';
 
 /// In-app privacy policy. This is a draft and should be reviewed and approved
 /// before release.
@@ -10,7 +11,7 @@ class PrivacyPolicyView extends StatelessWidget {
 
   static const _sections = <_Section>[
     _Section(
-      title: "About Beacon",
+      title: "About PARC",
       body:
           "PARC is an internal app used by authorised staff of the central system and its four sites to view employee, sales and inventory information.",
     ),
@@ -34,7 +35,7 @@ class PrivacyPolicyView extends StatelessWidget {
     _Section(
       title: "Sharing",
       body:
-          "We do not sell your information. Data is shared only with the company systems that run Beacon.",
+          "We do not sell your information. Data is shared only with the company systems that run PARC.",
     ),
     _Section(
       title: "Security",
@@ -44,12 +45,12 @@ class PrivacyPolicyView extends StatelessWidget {
     _Section(
       title: "Your choices",
       body:
-          "You can log out at any time from the menu. For questions about your access, contact your Beacon administrator.",
+          "You can log out at any time from the menu. For questions about your access, contact your PARC administrator.",
     ),
     _Section(
       title: "Contact",
       body:
-          "For questions about this policy, contact the Beacon administrator in your company.",
+          "For questions about this policy, contact the PARC administrator in your company.",
     ),
   ];
 
@@ -57,10 +58,13 @@ class PrivacyPolicyView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Privacy policy"),
+      appBar: const CustomAppBar(
+        title: "Privacy policy",
+        eyebrow: 'About PARC',
+      ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
-        children: [
+        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+        children: entering([
           Text(
             "Last updated: 28 October 2026",
             style: TextStyle(fontSize: 3.1.sp, color: AppColor.grey),
@@ -86,7 +90,7 @@ class PrivacyPolicyView extends StatelessWidget {
             ),
             2.4.height,
           ],
-        ],
+        ]),
       ),
     );
   }

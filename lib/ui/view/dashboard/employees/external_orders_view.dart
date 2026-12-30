@@ -1,5 +1,6 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/employes_controller.dart';
 import 'package:beacon/core/models/Employees/external_client_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
@@ -41,7 +42,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
         title: "External Clients Orders",
         actions: [
           IconButton(
-            icon: Icon(Icons.analytics_rounded, color: context.siteAccent),
+            icon: const Icon(CupertinoIcons.chart_bar_alt_fill),
             tooltip: "Monthly Summary Report",
             onPressed: () {
               final controller = context.read<EmployesController>();
@@ -71,9 +72,8 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
   Widget _buildReportContent(EmployesController controller) {
     final report = controller.externalReport;
     if (report == null || report.orders.isEmpty) {
-      return RefreshIndicator(
+      return PullRefresh(
         onRefresh: () => controller.fetchExternalReport(context),
-        color: context.siteAccent,
         child: _buildEmptyState(),
       );
     }
@@ -87,12 +87,11 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
     final productive = report.orders.where((o) => o.isProductive).length;
 
     var i = 0;
-    return RefreshIndicator(
+    return PullRefresh(
       onRefresh: () => controller.fetchExternalReport(context),
-      color: context.siteAccent,
       child: AnimationLimiter(
         child: ListView(
-          padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+          padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
           physics: const AlwaysScrollableScrollPhysics(
             parent: BouncingScrollPhysics(),
           ),
@@ -122,7 +121,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
           child: const SiteEmptyState(
-            icon: Icons.shopping_bag_outlined,
+            icon: CupertinoIcons.bag,
             title: "No orders for this date",
             message: "Pick another day above or pull down to refresh.",
           ),
@@ -163,7 +162,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
               ),
               title: Row(
                 children: [
-                  Icon(Icons.analytics_rounded, color: context.siteAccent),
+                  const Icon(CupertinoIcons.chart_bar_alt_fill),
                   2.width,
                   Text(
                     "Monthly Audit",
@@ -314,7 +313,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SiteLoading(label: "Preparing Summary..."),
+                const SiteLoading(label: 'Preparing the summary…'),
                 1.5.height,
                 Text(
                   "Analyzing external sales for $dateRangeText...",
@@ -393,11 +392,11 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
       pills: [
         SiteBannerPill(
           "$productive productive",
-          icon: Icons.check_circle_rounded,
+          icon: CupertinoIcons.checkmark_circle_fill,
         ),
         SiteBannerPill(
           "${totalOrders - productive < 0 ? 0 : totalOrders - productive} non-productive",
-          icon: Icons.block_rounded,
+          icon: CupertinoIcons.nosign,
         ),
       ],
       child: Row(

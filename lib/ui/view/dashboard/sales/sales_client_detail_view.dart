@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +13,7 @@ import '../../../components/custom_appbar.dart';
 import '../../../components/site_design.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
+import '../../../parc/motion.dart';
 
 /// One client: the period totals, its monthly and daily sales, its monthly
 /// ledger (Paani), and the products it bought.
@@ -71,16 +73,21 @@ class _ClientDetailBody extends StatelessWidget {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: clientName),
+          appBar: CustomAppBar(title: clientName, eyebrow: 'Sales'),
           // Only the loader under the app bar until the client is in.
           body: controller.clientLoading && controller.clientDashboard == null
-              ? const SalesLoadingState()
-              : RefreshIndicator(
+              ? const SalesLoadingState(label: 'Loading the client…')
+              : PullRefresh(
                   onRefresh: () =>
                       controller.loadClientDetail(clientId: clientId),
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(4.w, 2.h, 4.w, 4.h),
-                    children: [
+                    padding: EdgeInsets.fromLTRB(
+                      5.77.w,
+                      1.93.h,
+                      5.77.w,
+                      4.15.h,
+                    ),
+                    children: entering([
                       Row(
                         children: [
                           Expanded(
@@ -96,7 +103,7 @@ class _ClientDetailBody extends StatelessWidget {
                           ),
                           2.width,
                           SalesPillButton(
-                            icon: Icons.calendar_month_rounded,
+                            icon: CupertinoIcons.calendar,
                             label: salesPeriodLabel(controller.filters),
                             accent: accent,
                             onTap: () => _changePeriod(context, controller),
@@ -105,7 +112,7 @@ class _ClientDetailBody extends StatelessWidget {
                       ),
                       2.height,
                       _content(controller, accent),
-                    ],
+                    ]),
                   ),
                 ),
         );
@@ -157,7 +164,7 @@ class _ClientDetailBody extends StatelessWidget {
                   label: "Quantity sold",
                   value: salesQty(d.kpis.salesQuantity),
                   accent: accent,
-                  icon: Icons.inventory_2_rounded,
+                  icon: CupertinoIcons.cube_box_fill,
                 ),
               ),
               2.width,
@@ -166,7 +173,7 @@ class _ClientDetailBody extends StatelessWidget {
                   label: "Returns",
                   value: salesMoney(d.kpis.returnAmount),
                   accent: accent,
-                  icon: Icons.undo_rounded,
+                  icon: CupertinoIcons.arrow_uturn_left,
                 ),
               ),
             ],

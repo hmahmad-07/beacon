@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -6,11 +7,12 @@ import '../../core/extensions/sizer.dart';
 import '../../core/controllers/api_query.dart';
 import '../../core/controllers/parc_session.dart';
 import '../../core/utils/json_x.dart';
+import 'cupertino.dart';
 import 'theme.dart';
 import 'widgets.dart';
 import '../../core/extensions/routes.dart';
 
-/// Search box with the filter button at its right (site, role, person, dates).
+/// Search box with the filter button at its right (site, person, dates).
 class SearchFilterBar extends StatefulWidget {
   const SearchFilterBar({
     super.key,
@@ -18,7 +20,6 @@ class SearchFilterBar extends StatefulWidget {
     this.hint,
     this.sites = false,
     this.app,
-    this.roles = false,
     this.people = false,
     this.dates = false,
   });
@@ -26,23 +27,23 @@ class SearchFilterBar extends StatefulWidget {
   final ApiQuery query;
 
   final String? hint;
-  final bool sites, roles, people, dates;
+  final bool sites, people, dates;
 
-  /// Whose roles and people to offer: 'fieldflo' or 'alazeem'.
+  /// Whose people to offer: 'fieldflo' or 'alazeem'.
   final String? app;
 
-  bool get hasFilters => sites || roles || people || dates;
+  bool get hasFilters => sites || people || dates;
 
   /// Only the round filter button, for pages without a search box.
   Widget get button {
-    final count = query.changed(['site', 'role', 'user']);
+    final count = query.changed(['site', 'user']);
     return Builder(
       builder: (context) => Badge(
         isLabelVisible: count > 0,
         label: Text('$count'),
         backgroundColor: P.goldDeep,
         child: RoundIcon(
-          Icons.tune_rounded,
+          CupertinoIcons.slider_horizontal_3,
           tooltip: 'Filters',
           onTap: () => showParcSheet(
             context,
@@ -75,37 +76,12 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
       child: Row(
         children: [
           Expanded(
-            child: DecoratedBox(
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), boxShadow: P.shadow),
-              child: SizedBox(
-                height: 14.74.r,
-                child: TextField(
-                  controller: _text,
-                  onChanged: q.search,
-                  onSubmitted: (v) => q.set({'q': v.trim()}),
-                  textInputAction: TextInputAction.search,
-                  style: P.body.copyWith(color: P.ink, fontWeight: FontWeight.w600),
-                  decoration: InputDecoration(
-                    hintText: widget.hint,
-                    hintStyle: P.small.copyWith(fontSize: 3.9.sp),
-                    prefixIcon: Icon(Icons.search_rounded, color: P.muted, size: 6.73.r),
-                    suffixIcon: q.param('q').isEmpty
-                        ? null
-                        : IconButton(
-                            tooltip: 'Clear search',
-                            icon: Icon(Icons.close_rounded, size: 5.77.r, color: P.muted),
-                            onPressed: () {
-                              _text.clear();
-                              q.set({'q': ''});
-                            },
-                          ),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 5.13.w),
-                    border: _border(P.line),
-                    enabledBorder: _border(P.line),
-                    focusedBorder: _border(P.gold),
-                  ),
-                ),
-              ),
+            child: ParcSearchField(
+              controller: _text,
+              hint: widget.hint ?? 'Search',
+              onChanged: q.search,
+              onSubmitted: (v) => q.set({'q': v.trim()}),
+              onClear: () => q.set({'q': ''}),
             ),
           ),
           if (widget.hasFilters) ...[SizedBox(width: 3.21.w), widget.button],
@@ -113,16 +89,11 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
       ),
     );
   }
-
-  OutlineInputBorder _border(Color color) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(99),
-    borderSide: BorderSide(color: color),
-  );
 }
 
 /// Rounded sheet from the bottom with a title.
-Future<void> showParcSheet(BuildContext context, {required String title, required Widget child}) =>
-    showModalBottomSheet<void>(
+Future<T?> showParcSheet<T>(BuildContext context, {required String title, required Widget child}) =>
+    showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
       backgroundColor: P.cream,
@@ -184,10 +155,10 @@ class _FilterSheet extends StatelessWidget {
             onTap: () => pickRange(context, q),
             child: Row(
               children: [
-                const Icon(Icons.date_range_rounded, color: P.goldDeep),
+                const Icon(CupertinoIcons.calendar, color: P.goldDeep),
                 SizedBox(width: 3.85.w),
                 Expanded(child: Text(rangeText(q), style: P.title)),
-                const Icon(Icons.chevron_right_rounded, color: P.muted),
+                const Icon(CupertinoIcons.chevron_right, color: P.muted),
               ],
             ),
           ),
@@ -202,15 +173,6 @@ class _FilterSheet extends StatelessWidget {
             ],
           ),
         ],
-        if (bar.roles) ...[
-          label('Role'),
-          Wrap(
-            children: [
-              pick('role', '', 'Everyone'),
-              for (final r in session.roles(app)) pick('role', r.s('key') ?? '', r.s('label') ?? ''),
-            ],
-          ),
-        ],
         if (bar.people) ...[
           label('Person'),
           ParcCard(
@@ -218,10 +180,10 @@ class _FilterSheet extends StatelessWidget {
             onTap: () => _pickPerson(context, q, session.people(app)),
             child: Row(
               children: [
-                const Icon(Icons.person_search_rounded, color: P.goldDeep),
+                const Icon(CupertinoIcons.person_crop_circle, color: P.goldDeep),
                 SizedBox(width: 3.85.w),
                 Expanded(child: Text(titleCase(chosen?.s('name') ?? 'Everyone'), style: P.title)),
-                const Icon(Icons.chevron_right_rounded, color: P.muted),
+                const Icon(CupertinoIcons.chevron_right, color: P.muted),
               ],
             ),
           ),
@@ -234,7 +196,7 @@ class _FilterSheet extends StatelessWidget {
                 'Clear',
                 look: ButtonLook.light,
                 wide: true,
-                onTap: () => q.set({'site': '', 'role': '', 'user': ''}),
+                onTap: () => q.set({'site': '', 'user': ''}),
               ),
             ),
             SizedBox(width: 3.85.w),
@@ -259,12 +221,9 @@ class _FilterSheet extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 6.41.w),
-              child: TextField(
+              child: ParcSearchField(
+                hint: 'Name or employee code',
                 onChanged: (v) => search.value = v.trim().toLowerCase(),
-                decoration: const InputDecoration(
-                  hintText: 'Name or employee code',
-                  prefixIcon: Icon(Icons.search_rounded),
-                ),
               ),
             ),
             Flexible(
@@ -285,12 +244,12 @@ class _FilterSheet extends StatelessWidget {
                     padding: EdgeInsets.all(3.85.r),
                     children: [
                       if (text.isEmpty)
-                        ListTile(
+                        CupertinoListTile(
                           title: Text('Everyone', style: P.title),
                           onTap: () => choose(''),
                         ),
                       for (final p in found)
-                        ListTile(
+                        CupertinoListTile(
                           title: Text(titleCase(p.s('name') ?? ''), style: P.title),
                           subtitle: Text(p.s('code') ?? '', style: P.small),
                           onTap: () => choose('${p.i('id')}'),
@@ -324,27 +283,14 @@ String rangeText(ApiQuery q) {
       : '${dayText(from, 'd MMM')} – ${dayText(to, 'd MMM yyyy')}';
 }
 
-Theme parcPicker(BuildContext context, Widget? child) => Theme(
-  data: Theme.of(context).copyWith(
-    colorScheme: Theme.of(
-      context,
-    ).colorScheme.copyWith(primary: P.night, onPrimary: Colors.white, secondaryContainer: P.goldSoft),
-  ),
-  child: child!,
-);
-
 Future<void> pickRange(BuildContext context, ApiQuery q) async {
-  final today = pkToday();
-  final from = DateTime.tryParse(q.param('from')), to = DateTime.tryParse(q.param('to'));
-  final range = await showDateRangePicker(
-    context: context,
-    firstDate: DateTime(2024),
-    lastDate: today,
-    initialDateRange: from == null ? null : DateTimeRange(start: from, end: to ?? from),
-    builder: parcPicker,
+  final picked = await pickDays(
+    context,
+    from: DateTime.tryParse(q.param('from')),
+    to: DateTime.tryParse(q.param('to')),
   );
-  if (range == null) return;
-  q.set({'range': '', 'from': isoDay(range.start), 'to': isoDay(range.end)});
+  if (picked.from == null) return;
+  q.set({'range': '', 'from': isoDay(picked.from!), 'to': isoDay(picked.to!)});
 }
 
 /// Today, Yesterday, This week, This month, or own dates.
@@ -428,13 +374,7 @@ class DaySwitch extends StatelessWidget {
       back: () => go(DateTime(day.year, day.month, day.day - 1)),
       next: day.isBefore(today) ? () => go(DateTime(day.year, day.month, day.day + 1)) : null,
       tap: () async {
-        final picked = await showDatePicker(
-          context: context,
-          initialDate: day,
-          firstDate: DateTime(2024),
-          lastDate: today,
-          builder: parcPicker,
-        );
+        final picked = await pickDay(context, day: day, last: today);
         if (picked != null) go(picked);
       },
     );
@@ -459,6 +399,10 @@ class MonthSwitch extends StatelessWidget {
       light: light,
       back: () => go(-1),
       next: isNow ? null : () => go(1),
+      tap: () async {
+        final picked = await pickMonth(context, month: month);
+        if (picked != null) query.set({'month': isoMonth(picked)});
+      },
     );
   }
 }
@@ -488,7 +432,7 @@ class _Switch extends StatelessWidget {
       ),
       child: Row(
         children: [
-          arrow(Icons.chevron_left_rounded, 'Previous', back),
+          arrow(CupertinoIcons.chevron_left, 'Previous', back),
           Expanded(
             child: InkWell(
               onTap: tap,
@@ -496,7 +440,7 @@ class _Switch extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (tap != null) ...[
-                    Icon(Icons.calendar_month_rounded, size: 5.13.r, color: light ? P.goldLight : P.goldDeep),
+                    Icon(CupertinoIcons.calendar, size: 5.13.r, color: light ? P.goldLight : P.goldDeep),
                     SizedBox(width: 2.24.w),
                   ],
                   Flexible(
@@ -511,7 +455,7 @@ class _Switch extends StatelessWidget {
               ),
             ),
           ),
-          arrow(Icons.chevron_right_rounded, 'Next', next),
+          arrow(CupertinoIcons.chevron_right, 'Next', next),
         ],
       ),
     );

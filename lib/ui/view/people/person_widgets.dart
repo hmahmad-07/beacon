@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 
@@ -64,26 +65,32 @@ class MiniStats extends StatelessWidget {
               children: [
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(
+                  child: CountUp(
                     item.$1,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: dark ? 5.45.sp : 4.2.sp,
-                      fontWeight: FontWeight.w800,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                      color: dark ? Colors.white : P.ink,
+                    builder: (context, value) => Text(
+                      value,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: dark ? 5.45.sp : 4.2.sp,
+                        fontWeight: FontWeight.w800,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        color: dark ? Colors.white : P.ink,
+                      ),
                     ),
                   ),
                 ),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    item.$2,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 2.45.sp,
-                      fontWeight: FontWeight.w600,
-                      color: dark ? Colors.white.withValues(alpha: .66) : P.muted,
+                SizedBox(
+                  height: 4.9.r,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      item.$2,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 2.45.sp,
+                        fontWeight: FontWeight.w600,
+                        color: dark ? Colors.white.withValues(alpha: .66) : P.muted,
+                      ),
                     ),
                   ),
                 ),
@@ -97,7 +104,7 @@ class MiniStats extends StatelessWidget {
 }
 
 /// Large person header in the unit's colours, for a person's day and month.
-class PersonHero extends StatelessWidget {
+class PersonHero extends StatelessWidget implements Flush {
   const PersonHero({super.key, required this.person, required this.pill, this.child});
 
   final J person;

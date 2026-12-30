@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +12,7 @@ import '../../../components/custom_appbar.dart';
 import '../../../components/site_design.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
+import '../../../parc/motion.dart';
 
 /// Sales dashboard for one business and one period: headline figures,
 /// internal versus external split, client activity, trends and top lists.
@@ -52,7 +54,7 @@ class _DashboardBody extends StatelessWidget {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: "Sales Dashboard"),
+          appBar: CustomAppBar(title: 'Dashboard', eyebrow: 'Sales'),
           body: _body(context, controller, accent),
         );
       },
@@ -61,7 +63,7 @@ class _DashboardBody extends StatelessWidget {
 
   Widget _body(BuildContext context, SalesController controller, Color accent) {
     if (controller.dashboardLoading && controller.dashboard == null) {
-      return const SalesLoadingState();
+      return const SalesLoadingState(label: 'Loading sales…');
     }
     if (controller.dashboardError != null && controller.dashboard == null) {
       return SalesErrorState(
@@ -74,11 +76,11 @@ class _DashboardBody extends StatelessWidget {
       return const SalesEmptyState(message: "No sales data for this period.");
     }
 
-    return RefreshIndicator(
+    return PullRefresh(
       onRefresh: controller.loadDashboard,
       child: ListView(
-        padding: EdgeInsets.fromLTRB(4.w, 2.h, 4.w, 4.h),
-        children: [
+        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+        children: entering([
           Row(
             children: [
               Expanded(
@@ -88,7 +90,7 @@ class _DashboardBody extends StatelessWidget {
                 ),
               ),
               SalesPillButton(
-                icon: Icons.calendar_month_rounded,
+                icon: CupertinoIcons.calendar,
                 label: salesPeriodLabel(controller.filters),
                 accent: accent,
                 onTap: () => _changePeriod(context, controller),
@@ -144,7 +146,7 @@ class _DashboardBody extends StatelessWidget {
           2.5.height,
           const SalesSectionTitle("Top products"),
           _ranking(d.topSkus, accent),
-        ],
+        ]),
       ),
     );
   }
@@ -171,14 +173,14 @@ class _DashboardBody extends StatelessWidget {
           label: "Quantity sold",
           value: salesQty(d.kpis.salesQuantity),
           accent: accent,
-          icon: Icons.inventory_2_rounded,
+          icon: CupertinoIcons.cube_box_fill,
         ),
         SalesKpi(
           label: "Gross sales",
           value: salesMoney(d.kpis.grossSalesAmount),
           caption: "Discount ${salesMoney(d.kpis.discountAmount)}",
           accent: accent,
-          icon: Icons.receipt_long_rounded,
+          icon: CupertinoIcons.doc_text_fill,
         ),
         SalesKpi(
           label: "Sales before returns",
@@ -190,7 +192,7 @@ class _DashboardBody extends StatelessWidget {
           label: "Returns",
           value: salesMoney(d.kpis.returnAmount),
           accent: accent,
-          icon: Icons.undo_rounded,
+          icon: CupertinoIcons.arrow_uturn_left,
         ),
       ],
     );

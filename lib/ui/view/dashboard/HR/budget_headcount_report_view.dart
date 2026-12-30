@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../parc/motion.dart';
+import 'package:flutter/cupertino.dart';
 
 class BudgetHeadcountReportView extends StatefulWidget {
   const BudgetHeadcountReportView({
@@ -98,10 +100,11 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
     return Scaffold(
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
-        title: "Budget vs Actual Headcount",
+        title: 'Headcount budget',
+        eyebrow: 'HR',
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -123,18 +126,19 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
           }
 
           // Only the loader under the app bar until the data is in.
-          if (isLoading) return const AppLoadingView();
+          if (isLoading) {
+            return const AppLoadingView(label: 'Loading budget and headcount…');
+          }
 
-          return RefreshIndicator(
-            color: _accent,
+          return PullRefresh(
             onRefresh: () async => _fetchReportData(),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(
-                parent: ClampingScrollPhysics(),
+                parent: BouncingScrollPhysics(),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: entering([
                   _buildHeaderBanner(controller, model),
                   if (rows.isEmpty)
                     _buildEmptyState()
@@ -143,7 +147,7 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
                     _buildLineChartCard(rows),
                     4.height,
                   ],
-                ],
+                ]),
               ),
             ),
           );
@@ -184,7 +188,7 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
     final variance = actual - budget;
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       child: Row(
         children: [
           Expanded(
@@ -238,46 +242,14 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
     IconData icon,
     Color color,
   ) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: siteCardShadow,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
-          1.height,
-          AnimatedBuilder(
-            animation: _safeChartAnim,
-            builder: (context, child) {
-              final animated = value * _safeChartAnim.value;
-              return FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  format(animated),
-                  style: TextStyle(
-                    fontSize: 3.4.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColor.appDarkColor,
-                  ),
-                ),
-              );
-            },
-          ),
-          0.3.height,
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 2.3.sp,
-              color: AppColor.grey,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
+    return AnimatedBuilder(
+      animation: _safeChartAnim,
+      builder: (context, _) => SiteStatTile(
+        label: title,
+        value: format(value * _safeChartAnim.value),
+        icon: icon,
+        color: color,
+        dense: true,
       ),
     );
   }
@@ -296,7 +268,7 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
     final maxX = rows.length > 1 ? (rows.length - 1).toDouble() : 1.0;
 
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
+      margin: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.h),
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
@@ -604,7 +576,7 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
+            icon: const Icon(CupertinoIcons.arrow_clockwise),
             label: Text(
               "Reload Report",
               style: TextStyle(

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:math' as math;
 
 import 'package:beacon/core/controllers/wms_controller.dart';
@@ -59,7 +60,7 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Stores"),
+      appBar: const CustomAppBar(title: "Stores", eyebrow: 'Inventory'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final active = controller.activeStores;
@@ -73,8 +74,7 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
 
           if (!controller.isScreenReady('stores') ||
               controller.isStoresLoading) {
-            return RefreshIndicator(
-              color: widget.accentColor,
+            return PullRefresh(
               onRefresh: () => controller.getStores(context),
               child: InventoryLoadingView(
                 key: const ValueKey('stores-loading'),
@@ -83,8 +83,7 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
             );
           }
 
-          return RefreshIndicator(
-            color: widget.accentColor,
+          return PullRefresh(
             onRefresh: () => controller.getStores(context),
             child: AnimationLimiter(
               key: const ValueKey('stores-content'),
@@ -92,7 +91,7 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
                 physics: const AlwaysScrollableScrollPhysics(
                   parent: BouncingScrollPhysics(),
                 ),
-                padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+                padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
                 children: [
                   if (active.isNotEmpty) ...[
                     invEnter(
@@ -206,7 +205,10 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
                     Row(
                       children: [
                         if ((store.code ?? "").isNotEmpty) ...[
-                          InventoryTag(store.code!, icon: Icons.tag_rounded),
+                          InventoryTag(
+                            store.code!,
+                            icon: CupertinoIcons.number,
+                          ),
                           1.5.width,
                         ],
                         if (!negative && totalBalance > 0)

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/routes.dart';
@@ -43,7 +44,7 @@ class RatesView extends StatelessWidget {
         ParcCard(
           child: Row(
             children: [
-              const GradientIcon(Icons.sync_rounded, section: Section.costing),
+              const GradientIcon(CupertinoIcons.arrow_2_circlepath, section: Section.costing),
               SizedBox(width: 3.85.w),
               Expanded(
                 child: Column(
@@ -75,8 +76,9 @@ class RatesView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const TileIcon(CupertinoIcons.tag_fill),
+              SizedBox(width: 3.53.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,6 +169,7 @@ class RateView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/rates/$id',
     title: 'Rate',
+    loading: 'Loading the rate…',
     eyebrow: 'Costing',
     blocks: (context, q, d) => [
       NightHero(
@@ -224,7 +227,7 @@ class RateView extends StatelessWidget {
           child: AmountRows([
             for (final x in d.l('dishes'))
               (name: x.s('name') ?? '', note: null, amount: '', onTap: () => AppRoutes.push(DishView(id: x.i('id')))),
-          ]),
+          ], icon: Icons.restaurant_rounded),
         ),
       ],
     ],

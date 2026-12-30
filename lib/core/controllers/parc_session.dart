@@ -34,7 +34,6 @@ class ParcSession extends ChangeNotifier {
 
   /// Choices for the filters.
   List<J> get sites => _me.l('sites');
-  List<J> roles(String app) => _me.j(app).l('roles');
   List<J> people(String app) => _me.j(app).l('people');
 
   /// Null when it worked, otherwise what went wrong.

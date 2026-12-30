@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
@@ -17,6 +18,7 @@ class SheetView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/alazeem/sheet/$id',
     title: 'Checklist',
+    loading: 'Loading the checklist…',
     eyebrow: 'Al Azeem',
     blocks: (context, q, d) {
       final total = d.i('total');
@@ -69,9 +71,9 @@ class _Task extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = i.s('state');
     final (icon, color) = switch (state) {
-      'done' => (Icons.check_circle_rounded, P.ok),
-      'carried' => (Icons.check_circle_outline_rounded, P.info),
-      _ => (Icons.radio_button_unchecked_rounded, const Color(0xFFC9C4B8)),
+      'done' => (CupertinoIcons.checkmark_circle_fill, P.ok),
+      'carried' => (CupertinoIcons.checkmark_circle, P.info),
+      _ => (CupertinoIcons.circle, const Color(0xFFC9C4B8)),
     };
     return Container(
       padding: EdgeInsets.symmetric(vertical: 1.63.h),

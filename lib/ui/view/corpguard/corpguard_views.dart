@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
@@ -52,7 +53,7 @@ class CorpGuardView extends StatelessWidget {
                           style: P.h1.copyWith(color: const Color(0xFF67E8F9), fontSize: 10.26.sp),
                         ),
                         SizedBox(height: 1.48.h),
-                        PillButton('All phones', trailing: Icons.arrow_forward_rounded, onTap: open),
+                        PillButton('All phones', trailing: CupertinoIcons.arrow_right, onTap: open),
                       ],
                     ),
                   ),
@@ -67,49 +68,69 @@ class CorpGuardView extends StatelessWidget {
           Stat(
             '${t.i('attention')}',
             'Need attention',
-            icon: Icons.warning_amber_rounded,
+            icon: CupertinoIcons.exclamationmark_triangle,
             onTap: () => open(compliance: 'attention'),
           ),
           Stat(
             '${t.i('offline')}',
             'Offline',
-            icon: Icons.cloud_off_rounded,
+            icon: CupertinoIcons.wifi_slash,
             onTap: () => open(status: 'offline'),
           ),
           Stat(
             '${t.i('silent')}',
             'Not checking in',
-            icon: Icons.notifications_off_rounded,
+            icon: CupertinoIcons.bell_slash_fill,
             onTap: () => open(status: 'silent'),
           ),
           Stat(
             '${t.i('codes_open')}',
             'Open enrollment codes',
-            icon: Icons.qr_code_2_rounded,
+            icon: CupertinoIcons.qrcode,
             onTap: () => AppRoutes.push(const EnrollView()),
           ),
         ]),
-        const Heading('Reports'),
+        const Heading('Menu'),
         MenuGrid(section: Section.corpguard, [
-          MenuTile(Icons.smartphone_rounded, 'Phones', 'Status, battery, storage, security', () => const DevicesView()),
           MenuTile(
-            Icons.insights_rounded,
+            CupertinoIcons.device_phone_portrait,
+            'Phones',
+            'Status, battery, storage, security',
+            () => const DevicesView(),
+          ),
+          MenuTile(
+            CupertinoIcons.graph_square_fill,
             'Statistics',
             'By site, use, Android versions',
             () => const PhoneStatsView(),
           ),
-          MenuTile(Icons.apps_rounded, 'Installed apps', 'Every app and its versions', () => const AppsView()),
-          MenuTile(Icons.timer_rounded, 'App usage', 'Time on screen per app and phone', () => const UsageView()),
-          MenuTile(Icons.bolt_rounded, 'Events and sync', 'Security events, sync history', () => const EventsView()),
           MenuTile(
-            Icons.qr_code_scanner_rounded,
+            CupertinoIcons.square_grid_2x2_fill,
+            'Installed apps',
+            'Every app and its versions',
+            () => const AppsView(),
+          ),
+          MenuTile(CupertinoIcons.timer, 'App usage', 'Time on screen per app and phone', () => const UsageView()),
+          MenuTile(
+            CupertinoIcons.bolt_fill,
+            'Events and sync',
+            'Security events, sync history',
+            () => const EventsView(),
+          ),
+          MenuTile(
+            CupertinoIcons.qrcode_viewfinder,
             'Enrollment codes',
             'Open, used and expired',
             () => const EnrollView(),
           ),
-          MenuTile(Icons.policy_rounded, 'Policies', 'What is collected, and the rules', () => const PoliciesView()),
+          MenuTile(
+            CupertinoIcons.doc_text_search,
+            'Policies',
+            'What is collected, and the rules',
+            () => const PoliciesView(),
+          ),
         ]),
-        if (phones == 0) const Message('No phones enrolled yet.', icon: Icons.smartphone_rounded),
+        if (phones == 0) const Message('No phones enrolled yet.', icon: CupertinoIcons.device_phone_portrait),
       ];
     },
   );
@@ -183,7 +204,7 @@ class PhoneStatsView extends StatelessWidget {
           ),
           ParcCard(child: Bars(bars('patches'), section: Section.corpguard)),
         ],
-        if (phones == 0) const Message('No phones enrolled yet.', icon: Icons.smartphone_rounded),
+        if (phones == 0) const Message('No phones enrolled yet.', icon: CupertinoIcons.device_phone_portrait),
       ];
     },
   );
@@ -206,7 +227,7 @@ class DeviceRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              GradientIcon(Icons.smartphone_rounded, section: Section.corpguard, size: 13.46.r),
+              GradientIcon(CupertinoIcons.device_phone_portrait, section: Section.corpguard, size: 13.46.r),
               SizedBox(width: 3.85.w),
               Expanded(
                 child: Column(
@@ -226,27 +247,15 @@ class DeviceRow extends StatelessWidget {
             ],
           ),
           SizedBox(height: 1.48.h),
-          Row(
-            children: [
-              Icon(
-                d.b('charging') ? Icons.battery_charging_full_rounded : Icons.battery_std_rounded,
-                size: 4.81.r,
-                color: battery != null && battery < 20 ? P.bad : P.muted,
-              ),
-              Text(' ${battery == null ? '–' : '$battery%'}   ', style: P.small),
-              Icon(Icons.sd_storage_rounded, size: 4.81.r, color: P.muted),
-              Text(' ${bytes(d.n('storage_free'))} free ', style: P.small),
-              Expanded(
-                child: Text(
-                  when(d.s('last_seen'), 'd MMM, hh:mm a'),
-                  maxLines: 1,
-                  textAlign: TextAlign.right,
-                  overflow: TextOverflow.ellipsis,
-                  style: P.small,
-                ),
-              ),
-            ],
-          ),
+          ChipWrap([
+            InfoChip(
+              d.b('charging') ? CupertinoIcons.battery_charging : CupertinoIcons.battery_100,
+              battery == null ? '–' : '$battery%',
+              tone: battery != null && battery < 20 ? 'bad' : null,
+            ),
+            InfoChip(CupertinoIcons.archivebox, '${bytes(d.n('storage_free'))} free'),
+            InfoChip(CupertinoIcons.clock, when(d.s('last_seen'), 'd MMM, hh:mm a')),
+          ]),
           if (issues.isNotEmpty) ...[
             SizedBox(height: 1.18.h),
             Text(
@@ -272,9 +281,9 @@ class EventLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, tone) = switch (e.s('severity')) {
-      'critical' => (Icons.error_rounded, 'bad'),
-      'warning' => (Icons.warning_rounded, 'warn'),
-      _ => (Icons.info_rounded, 'info'),
+      'critical' => (CupertinoIcons.exclamationmark_circle_fill, 'bad'),
+      'warning' => (CupertinoIcons.exclamationmark_triangle_fill, 'warn'),
+      _ => (CupertinoIcons.info_circle_fill, 'info'),
     };
     final (fg, bg) = toneColors(tone);
     return InkWell(
@@ -449,7 +458,7 @@ class EventsView extends StatelessWidget {
                   CircleAvatar(
                     radius: 5.13.r,
                     backgroundColor: P.infoSoft,
-                    child: Icon(Icons.sync_rounded, size: 5.45.r, color: P.info),
+                    child: Icon(CupertinoIcons.arrow_2_circlepath, size: 5.45.r, color: P.info),
                   ),
                   SizedBox(width: 3.53.w),
                   Expanded(
@@ -490,7 +499,7 @@ class EnrollView extends StatelessWidget {
     row: (context, c) => ParcCard(
       child: Row(
         children: [
-          GradientIcon(Icons.qr_code_2_rounded, section: Section.corpguard, size: 13.46.r),
+          GradientIcon(CupertinoIcons.qrcode, section: Section.corpguard, size: 13.46.r),
           SizedBox(width: 3.85.w),
           Expanded(
             child: Column(
@@ -531,11 +540,11 @@ class PoliciesView extends StatelessWidget {
         s.has('policy')
             ? _card(s.j('policy'), s.j('site').s('name') ?? '')
             : ParcCard(
-                child: Row(
-                  children: [
-                    Expanded(child: Text(s.j('site').s('name') ?? '', style: P.title)),
-                    Text('Company-wide policy', style: P.small),
-                  ],
+                padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 0.59.h),
+                child: AppTile(
+                  leading: const TileIcon(CupertinoIcons.building_2_fill, tone: 'info'),
+                  title: s.j('site').s('name') ?? '',
+                  note: 'Company-wide policy',
                 ),
               ),
     ],
@@ -545,7 +554,7 @@ class PoliciesView extends StatelessWidget {
     onTap: () => AppRoutes.push(PolicyView(id: p.i('id'))),
     child: Row(
       children: [
-        GradientIcon(Icons.policy_rounded, section: Section.corpguard, size: 13.46.r),
+        GradientIcon(CupertinoIcons.doc_text_search, section: Section.corpguard, size: 13.46.r),
         SizedBox(width: 3.85.w),
         Expanded(
           child: Column(
@@ -556,7 +565,7 @@ class PoliciesView extends StatelessWidget {
             ],
           ),
         ),
-        const Icon(Icons.chevron_right_rounded, color: P.muted),
+        const Icon(CupertinoIcons.chevron_right, color: P.muted),
       ],
     ),
   );
@@ -571,6 +580,7 @@ class PolicyView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/corpguard/policies/$id',
     title: 'Policy',
+    loading: 'Loading the policy…',
     eyebrow: _eyebrow,
     blocks: (context, q, d) {
       final s = d.j('settings');

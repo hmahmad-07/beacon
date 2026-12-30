@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +9,7 @@ import '../../../core/controllers/parc_session.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/utils/day_phase.dart';
 import '../../../core/utils/json_x.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../profile/profile_view.dart';
@@ -15,6 +17,7 @@ import '../people/people_view.dart';
 import '../notices/notice_links.dart';
 import '../notices/notifications_view.dart';
 import 'business_modules.dart';
+import '../../parc/loading.dart';
 
 /// Home: a welcome and the modules. What a module shows is inside it.
 class HomeTab extends StatelessWidget {
@@ -25,9 +28,7 @@ class HomeTab extends StatelessWidget {
     final session = context.watch<ParcSession>();
     final modules = modulesFor(context, session);
     return SafeArea(
-      child: RefreshIndicator(
-        color: P.goldDeep,
-        backgroundColor: Colors.white,
+      child: PullRefresh(
         onRefresh: () async {
           final notices = context.read<NoticesController>();
           await session.refresh();
@@ -37,13 +38,15 @@ class HomeTab extends StatelessWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.only(bottom: 4.15.h),
           children: [
-            const _Header(),
-            Padding(padding: EdgeInsets.fromLTRB(5.77.w, 1.48.h, 5.77.w, 0), child: const _Welcome()),
-            if (session.canSeePeople) ...[SizedBox(height: 1.93.h), const _SearchPill()],
+            Padding(
+              padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 0),
+              child: const Enter(child: _Welcome()),
+            ),
+            if (session.canSeePeople) ...[SizedBox(height: 1.93.h), const Enter(index: 1, child: _SearchPill())],
             if (modules.isEmpty)
               const Message(
                 'Your modules appear here when the Super Admin gives you access to them on the dashboard.',
-                icon: Icons.lock_outline_rounded,
+                icon: CupertinoIcons.lock,
               )
             else ...[
               Padding(
@@ -62,43 +65,30 @@ class HomeTab extends StatelessWidget {
 /// The signed-in name: from the dashboard account, else from the HR account.
 String signedInName(ParcSession session) => titleCase(session.user.s('name') ?? Constants.name);
 
-class _Header extends StatelessWidget {
-  const _Header();
+/// Home's part of the app bar: the bell and the signed-in person.
+const homeActions = <Widget>[NoticeBell(), _Me()];
+
+class _Me extends StatelessWidget {
+  const _Me();
 
   @override
   Widget build(BuildContext context) {
     final session = context.watch<ParcSession>();
     final name = signedInName(session);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(5.77.w, 1.48.h, 5.77.w, 0.3.h),
-      child: Row(
-        children: [
-          RoundIcon(
-            Icons.menu_rounded,
-            tooltip: 'Menu',
-            onTap: () => context.findRootAncestorStateOfType<ScaffoldState>()?.openDrawer(),
+    return Semantics(
+      button: true,
+      label: 'My profile',
+      child: PressScale(
+        scale: .9,
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: () => AppRoutes.push(const ProfileView()),
+          child: Avatar(
+            session.user.isEmpty ? J({'name': name.isEmpty ? 'P' : name}) : session.user,
+            size: 13.5.r,
+            ring: true,
           ),
-          SizedBox(width: 3.85.w),
-          Expanded(
-            child: Text('PARC', style: P.h1.copyWith(fontSize: 6.73.sp)),
-          ),
-          SizedBox(width: 3.21.w),
-          const NoticeBell(),
-          SizedBox(width: 2.56.w),
-          Semantics(
-            button: true,
-            label: 'My profile',
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: () => AppRoutes.push(const ProfileView()),
-              child: Avatar(
-                session.user.isEmpty ? J({'name': name.isEmpty ? 'P' : name}) : session.user,
-                size: 13.46.r,
-                ring: true,
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -110,23 +100,25 @@ class _SearchPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: EdgeInsets.symmetric(horizontal: 5.77.w),
-    child: DecoratedBox(
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), boxShadow: P.shadow),
-      child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(99),
-        child: InkWell(
+    child: PressScale(
+      child: DecoratedBox(
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), boxShadow: P.shadow),
+        child: Material(
+          color: Colors.white,
           borderRadius: BorderRadius.circular(99),
-          onTap: () => AppRoutes.push(const PeopleView()),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 5.13.w, vertical: 1.93.h),
-            child: Row(
-              children: [
-                Icon(Icons.search_rounded, size: 6.73.r, color: P.muted),
-                SizedBox(width: 3.21.w),
-                Expanded(child: Text('Find a person and their record', style: P.small)),
-                Icon(Icons.tune_rounded, size: 6.09.r, color: P.goldDeep),
-              ],
+          child: InkWell(
+            borderRadius: BorderRadius.circular(99),
+            onTap: () => AppRoutes.push(const PeopleView()),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 5.13.w, vertical: 1.93.h),
+              child: Row(
+                children: [
+                  Icon(CupertinoIcons.search, size: 6.73.r, color: P.muted),
+                  SizedBox(width: 3.21.w),
+                  Expanded(child: Text('Find a person and their record', style: P.small)),
+                  Icon(CupertinoIcons.arrow_right, size: 5.77.r, color: P.goldDeep),
+                ],
+              ),
             ),
           ),
         ),
@@ -177,7 +169,7 @@ class _Welcome extends StatelessWidget {
                   SizedBox(height: 1.93.h),
                   PillButton(
                     unread > 99 ? '99+ new' : '$unread new',
-                    icon: Icons.notifications_rounded,
+                    icon: CupertinoIcons.bell_fill,
                     onTap: () => AppRoutes.push(const NotificationsView()),
                   ),
                 ],
@@ -202,14 +194,19 @@ class _Logos extends StatelessWidget {
       spacing: 2.56.r,
       runSpacing: 2.56.r,
       children: [
-        for (final key in ['cc', 'paani', 'aa', 'rth'])
-          Container(
-            width: 15.38.r,
-            height: 15.38.r,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.81.r),
-              border: Border.all(color: Colors.white.withValues(alpha: .25)),
-              image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
+        for (final (i, key) in ['cc', 'paani', 'aa', 'rth'].indexed)
+          Enter(
+            index: i + 2,
+            scale: .5,
+            from: Offset.zero,
+            child: Container(
+              width: 15.38.r,
+              height: 15.38.r,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4.81.r),
+                border: Border.all(color: Colors.white.withValues(alpha: .25)),
+                image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
+              ),
             ),
           ),
       ],

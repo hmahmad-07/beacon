@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/auth_controller.dart';
 import '../extensions/routes.dart';
-import '../resources/app_colors.dart';
 
 /// Handles the case where the server rejects the signed-in user's token.
 /// It shows one "Session expired" dialog, then signs the user out, which
@@ -21,27 +20,18 @@ class SessionGuard {
 
     _active = true;
     try {
-      await showDialog<void>(
+      await showCupertinoDialog<void>(
         context: navigatorContext,
-        barrierDismissible: false,
-        builder: (dialogContext) => PopScope(
+        builder: (_) => PopScope(
           canPop: false,
-          child: AlertDialog(
-            title: Text(
-              "Session expired",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: AppColor.appDarkColor,
-              ),
-            ),
-            content: Text(
-              "Your session has ended. Please sign in again.",
-              style: TextStyle(color: AppColor.darkGrey),
-            ),
+          child: CupertinoAlertDialog(
+            title: const Text('Session expired'),
+            content: const Text('Your login has ended. Please sign in again.'),
             actions: [
-              FilledButton(
+              CupertinoDialogAction(
+                isDefaultAction: true,
                 onPressed: () => AppRoutes.pop(),
-                child: const Text("OK"),
+                child: const Text('OK'),
               ),
             ],
           ),

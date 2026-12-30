@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -194,7 +195,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                   PillButton(
                     ob.isLast ? 'Get started' : 'Next',
                     look: ob.isLast ? ButtonLook.gold : ButtonLook.dark,
-                    trailing: Icons.arrow_forward_rounded,
+                    trailing: CupertinoIcons.arrow_right,
                     onTap: ob.isLast
                         ? _finish
                         : () =>
@@ -325,8 +326,8 @@ class _ModulesPicture extends StatelessWidget {
         ('Al Azeem', _Badge.of(Section.alazeem)),
         ('CorpGuard', _Badge.of(Section.corpguard)),
         ('Costing', _Badge.of(Section.costing)),
-        ('Sales', const _Badge(Icons.bar_chart_rounded, Color(0xFF38BDF8), Color(0xFF1D4ED8))),
-        ('Inventory', const _Badge(Icons.inventory_2_rounded, Color(0xFFE5B952), Color(0xFFA5741D))),
+        ('Sales', const _Badge(CupertinoIcons.chart_bar_fill, Color(0xFF38BDF8), Color(0xFF1D4ED8))),
+        ('Inventory', const _Badge(CupertinoIcons.cube_box_fill, Color(0xFFE5B952), Color(0xFFA5741D))),
       ])
         SizedBox(
           width: 98,
@@ -354,9 +355,9 @@ class _NoticesPicture extends StatelessWidget {
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       for (final (i, (section, icon, title, note)) in const [
-        (Section.fieldflo, Icons.login_rounded, 'Checked in', 'Field staff, 9:03 AM'),
-        (Section.costing, Icons.task_alt_rounded, 'Order confirmed', 'Corporate Canteen, 250 guests'),
-        (Section.alazeem, Icons.fact_check_rounded, 'Checklist complete', 'Al Azeem, every task done'),
+        (Section.fieldflo, CupertinoIcons.square_arrow_left, 'Checked in', 'Field staff, 9:03 AM'),
+        (Section.costing, CupertinoIcons.checkmark_circle, 'Order confirmed', 'Corporate Canteen, 250 guests'),
+        (Section.alazeem, CupertinoIcons.checkmark_rectangle_fill, 'Checklist complete', 'Al Azeem, every task done'),
       ].indexed)
         Padding(
           padding: EdgeInsets.only(left: i.isOdd ? 28 : 0, right: i.isOdd ? 0 : 28, bottom: i == 2 ? 0 : 14),
@@ -398,7 +399,7 @@ class _LoginPicture extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            open ? Icons.check_circle_rounded : Icons.lock_rounded,
+            open ? CupertinoIcons.checkmark_circle_fill : CupertinoIcons.lock_fill,
             size: 20,
             color: open ? P.ok : const Color(0xFFB6BCC7),
           ),
@@ -426,7 +427,7 @@ class _LoginPicture extends StatelessWidget {
                       gradient: P.goldFill,
                       boxShadow: [BoxShadow(color: P.gold.withValues(alpha: .4), blurRadius: 16)],
                     ),
-                    child: const Icon(Icons.person_rounded, color: P.night, size: 28),
+                    child: const Icon(CupertinoIcons.person_fill, color: P.night, size: 28),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(

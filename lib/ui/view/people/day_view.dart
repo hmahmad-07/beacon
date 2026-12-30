@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -28,10 +29,11 @@ class DayView extends StatelessWidget {
     path: '/people/$userId/day',
     params: {'date': date},
     title: "Person's day",
+    loading: 'Loading the day…',
     eyebrow: 'FieldFlo',
     actions: (context, q) => [
       RoundIcon(
-        Icons.calendar_view_month_rounded,
+        CupertinoIcons.calendar,
         tooltip: 'Open the month',
         onTap: () => AppRoutes.push(MonthView(userId: userId, app: 'fieldflo', month: q.param('date').substring(0, 7))),
       ),
@@ -52,35 +54,31 @@ class DayView extends StatelessWidget {
         ),
         SizedBox(height: 1.48.h),
         StatGrid([
-          Stat(duration(d.n('on_duty')), 'Time on duty', icon: Icons.timelapse_rounded),
+          Stat(duration(d.n('on_duty')), 'Time on duty', icon: CupertinoIcons.stopwatch_fill),
           Stat('${d.i('visits')}', sales ? 'Visits' : 'Visits and activities', icon: Icons.storefront_rounded),
           if (sales) ...[
-            Stat('${d.i('productive')}', 'Productive', small: ' / ${d.i('visits')}', icon: Icons.task_alt_rounded),
-            Stat('PKR ${money(d.n('value'))}', 'Booked value', icon: Icons.payments_rounded),
+            Stat(
+              '${d.i('productive')}',
+              'Productive',
+              small: ' / ${d.i('visits')}',
+              icon: CupertinoIcons.checkmark_circle,
+            ),
+            Stat('PKR ${money(d.n('value'))}', 'Booked value', icon: CupertinoIcons.money_dollar_circle_fill),
           ] else
-            Stat(duration(d.n('stay')), 'Time at places', icon: Icons.hourglass_bottom_rounded),
+            Stat(duration(d.n('stay')), 'Time at places', icon: CupertinoIcons.hourglass),
         ]),
         const Heading('Attendance'),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: _Mark('Check-in', d.j('in'))),
-              SizedBox(width: 3.21.w),
-              Expanded(
-                child: _Mark(
-                  'Check-out',
-                  d.j('out'),
-                  missing: d.b('is_today') && d.has('in') ? 'Still on duty' : 'Not recorded',
-                ),
-              ),
-            ],
-          ),
+        ParcCard(
+          padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 0.59.h),
+          child: TileGroup([
+            _Mark('Check-in', d.j('in')),
+            _Mark('Check-out', d.j('out'), missing: d.b('is_today') && d.has('in') ? 'Still on duty' : 'Not recorded'),
+          ]),
         ),
         if (points.isNotEmpty) ...[const Heading('Map', note: 'In the order of the day'), DayMap(points)],
         Heading(sales ? 'Visits and orders' : 'Visits and activities', note: '${visits.length} on this day'),
         if (visits.isEmpty) ParcCard(child: Text('No visits on this day.', style: P.body)),
-        for (final (i, v) in visits.indexed) _VisitCard(v, number: i + 1, last: i == visits.length - 1),
+        for (final (i, v) in visits.indexed) _VisitCard(v, number: i + 1),
         if (d.strings('notes').isNotEmpty) ...[
           const Heading('Day summary'),
           ParcCard(child: Notes(d.strings('notes'))),
@@ -90,6 +88,7 @@ class DayView extends StatelessWidget {
   );
 }
 
+/// One line of the attendance: photo or icon, place, and the time.
 class _Mark extends StatelessWidget {
   const _Mark(this.label, this.mark, {this.missing = 'Not recorded'});
 
@@ -100,156 +99,154 @@ class _Mark extends StatelessWidget {
   Widget build(BuildContext context) {
     final photo = mark.s('photo');
     final lat = mark.n('lat'), lng = mark.n('lng');
-    return ParcCard(
-      margin: EdgeInsets.zero,
-      padding: EdgeInsets.all(3.85.r),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              if (photo != null)
-                PhotoStrip([photo], size: 14.74.r)
-              else
-                Container(
-                  width: 14.74.r,
-                  height: 14.74.r,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFEDEAE2),
-                    borderRadius: BorderRadius.circular(3.85.r),
-                  ),
-                  child: Icon(Icons.schedule_rounded, color: P.muted, size: 6.41.r),
-                ),
-              SizedBox(width: 3.21.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label, style: P.small.copyWith(fontSize: 3.03.sp)),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(mark.isEmpty ? '–' : mark.s('time') ?? '–', style: P.title),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 1.18.h),
-          Text(
-            mark.isEmpty ? missing : mark.s('address') ?? 'No address',
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: P.small.copyWith(fontSize: 3.03.sp),
-          ),
-          if (mark.s('reason') != null)
-            Text(
-              'Reason: ${mark.s('reason')}',
-              style: P.small.copyWith(color: P.warn, fontSize: 3.03.sp),
+    final isIn = label == 'Check-in';
+    return AppTile(
+      leading: photo != null
+          ? PhotoStrip([photo], size: 11.2.r)
+          : TileIcon(
+              isIn ? CupertinoIcons.square_arrow_left : CupertinoIcons.square_arrow_right,
+              tone: mark.isEmpty ? 'plain' : (isIn ? 'ok' : 'warn'),
             ),
-          if (lat != null && lng != null) MapLink(lat, lng),
-        ],
-      ),
+      title: label,
+      note: mark.isEmpty ? missing : mark.s('address') ?? 'No address',
+      noteLines: 3,
+      value: mark.isEmpty ? '–' : mark.s('time') ?? '–',
+      below: mark.s('reason') == null && (lat == null || lng == null)
+          ? null
+          : Padding(
+              padding: EdgeInsets.only(left: 11.2.r + 3.53.w, top: 0.89.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (mark.s('reason') != null) ...[
+                    RemarkBox(mark.s('reason')!, label: 'Reason'),
+                    SizedBox(height: 0.89.h),
+                  ],
+                  if (lat != null && lng != null) MapLink(lat, lng),
+                ],
+              ),
+            ),
     );
   }
 }
 
 /// "Open in Maps" for one place.
 class MapLink extends StatelessWidget {
-  const MapLink(this.lat, this.lng, {super.key});
+  const MapLink(this.lat, this.lng, {super.key, this.wide = false});
 
   final num lat, lng;
+  final bool wide;
 
   @override
-  Widget build(BuildContext context) => InkWell(
+  Widget build(BuildContext context) => ActionPill(
+    CupertinoIcons.map_fill,
+    'Open in Maps',
+    wide: wide,
     onTap: () => Utils.launchURL('https://www.google.com/maps/search/?api=1&query=$lat,$lng'),
-    child: Padding(
-      padding: EdgeInsets.symmetric(vertical: 1.18.h),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.place_rounded, size: 4.81.r, color: P.info),
-          SizedBox(width: 1.28.w),
-          Text(
-            'Open in Maps',
-            style: TextStyle(fontSize: 3.32.sp, fontWeight: FontWeight.w700, color: P.info),
+  );
+}
+
+/// One visit of the day: where, when, how long, what was ordered. A tap opens
+/// the whole visit.
+class _VisitCard extends StatelessWidget {
+  const _VisitCard(this.v, {required this.number});
+
+  final J v;
+  final int number;
+
+  @override
+  Widget build(BuildContext context) => ParcCard(
+    onTap: () => AppRoutes.push(VisitView(id: v.i('id'))),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            _Numbered(number),
+            SizedBox(width: 3.85.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(v.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
+                  SizedBox(height: 0.59.h),
+                  ToneTag.of(v.j('status')),
+                ],
+              ),
+            ),
+            SizedBox(width: 1.92.w),
+            Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: P.muted),
+          ],
+        ),
+        SizedBox(height: 1.48.h),
+        ChipWrap([
+          if (v.s('time') != null) InfoChip(CupertinoIcons.clock, v.s('time')!),
+          if (v.s('channel') != null) InfoChip(CupertinoIcons.tag, v.s('channel')!),
+          if (v.has('stay')) InfoChip(CupertinoIcons.hourglass, 'Stayed ${stayText(v.n('stay'))}'),
+        ]),
+        if (v.s('detail') != null) ...[
+          SizedBox(height: 1.33.h),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(top: 0.2.h),
+                child: Icon(CupertinoIcons.location_solid, size: 4.17.r, color: P.info),
+              ),
+              SizedBox(width: 1.92.w),
+              Expanded(
+                child: Text(v.s('detail')!, maxLines: 2, overflow: TextOverflow.ellipsis, style: P.small),
+              ),
+            ],
           ),
         ],
-      ),
+        if (v.l('items').isNotEmpty) ...[SizedBox(height: 1.48.h), OrderLines(v.l('items'), total: v.n('value'))],
+        if (v.s('remark') != null) ...[SizedBox(height: 1.18.h), RemarkBox(v.s('remark')!)],
+        if (v.strings('photos').isNotEmpty) ...[
+          SizedBox(height: 1.48.h),
+          PhotoStrip(v.strings('photos'), size: 15.38.r),
+        ],
+      ],
     ),
   );
 }
 
-class _VisitCard extends StatelessWidget {
-  const _VisitCard(this.v, {required this.number, required this.last});
+/// The shop's icon with the visit's place in the day.
+class _Numbered extends StatelessWidget {
+  const _Numbered(this.number);
 
-  final J v;
   final int number;
-  final bool last;
 
   @override
-  Widget build(BuildContext context) => IntrinsicHeight(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget build(BuildContext context) => SizedBox(
+    width: 14.1.r,
+    height: 14.1.r,
+    child: Stack(
+      clipBehavior: Clip.none,
       children: [
-        SizedBox(
-          width: 10.9.r,
-          child: Column(
-            children: [
-              Container(
-                width: 8.97.r,
-                height: 8.97.r,
-                margin: EdgeInsets.only(top: 2.07.h),
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(shape: BoxShape.circle, gradient: P.goldFill),
-                child: Text(
-                  '$number',
-                  style: TextStyle(fontSize: 3.32.sp, fontWeight: FontWeight.w800, color: const Color(0xFF1A1205)),
-                ),
+        GradientIcon(Icons.storefront_rounded, section: Section.fieldflo, size: 13.46.r),
+        Positioned(
+          right: -0.96.r,
+          top: -0.96.r,
+          child: Container(
+            constraints: BoxConstraints(minWidth: 5.77.r),
+            height: 5.77.r,
+            padding: EdgeInsets.symmetric(horizontal: 1.28.r),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              gradient: P.goldFill,
+              borderRadius: BorderRadius.circular(99),
+              border: Border.all(color: Colors.white, width: 1.5),
+            ),
+            child: Text(
+              '$number',
+              textScaler: TextScaler.noScaling,
+              style: TextStyle(
+                fontSize: 2.4.sp,
+                height: 1,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF1A1205),
               ),
-              if (!last) Expanded(child: Container(width: 2, color: P.goldLight.withValues(alpha: .5))),
-            ],
-          ),
-        ),
-        SizedBox(width: 2.56.w),
-        Expanded(
-          child: ParcCard(
-            onTap: () => AppRoutes.push(VisitView(id: v.i('id'))),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: Text(v.s('place') ?? '', style: P.title)),
-                    SizedBox(width: 2.56.w),
-                    ToneTag.of(v.j('status')),
-                  ],
-                ),
-                SizedBox(height: 0.3.h),
-                Text(
-                  [
-                    v.s('time'),
-                    v.s('channel'),
-                    if (v.has('stay')) 'stayed ${stayText(v.n('stay'))}',
-                  ].whereType<String>().join(' · '),
-                  style: P.small,
-                ),
-                if (v.s('detail') != null)
-                  Text(v.s('detail')!, maxLines: 2, overflow: TextOverflow.ellipsis, style: P.small),
-                if (v.l('items').isNotEmpty) ...[
-                  SizedBox(height: 1.48.h),
-                  OrderLines(v.l('items'), total: v.n('value')),
-                ],
-                if (v.s('remark') != null) ...[
-                  SizedBox(height: 1.18.h),
-                  Text('“${v.s('remark')}”', style: P.body.copyWith(fontSize: 3.61.sp)),
-                ],
-                if (v.strings('photos').isNotEmpty) ...[
-                  SizedBox(height: 1.48.h),
-                  PhotoStrip(v.strings('photos'), size: 17.31.r),
-                ],
-              ],
             ),
           ),
         ),

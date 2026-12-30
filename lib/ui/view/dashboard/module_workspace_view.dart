@@ -77,9 +77,7 @@ class _ModuleWorkspaceViewState extends State<ModuleWorkspaceView> {
     );
     final count = widget.projects.length;
     // The project list can shrink between builds; keep the index in range.
-    final index = count == 0
-        ? 0
-        : (selected >= count ? count - 1 : selected);
+    final index = count == 0 ? 0 : (selected >= count ? count - 1 : selected);
 
     return Scaffold(
       backgroundColor: AppColor.scaffold,
@@ -202,9 +200,7 @@ class _ModuleWorkspaceViewState extends State<ModuleWorkspaceView> {
                 style: TextStyle(
                   fontSize: 3.5.sp,
                   fontWeight: FontWeight.w600,
-                  color: i == index
-                      ? widget.projects[i].accent
-                      : AppColor.grey,
+                  color: i == index ? widget.projects[i].accent : AppColor.grey,
                 ),
               ),
             ),
@@ -219,7 +215,11 @@ class _ModuleWorkspaceViewState extends State<ModuleWorkspaceView> {
 
   // ============================================================ Shared
 
-  Widget _logo(WorkspaceProject project, bool selected, {required double size}) {
+  Widget _logo(
+    WorkspaceProject project,
+    bool selected, {
+    required double size,
+  }) {
     final accent = project.accent;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
@@ -235,9 +235,7 @@ class _ModuleWorkspaceViewState extends State<ModuleWorkspaceView> {
         ),
       ),
       child: project.asset != null
-          ? ClipOval(
-              child: Image.asset(project.asset!, fit: BoxFit.contain),
-            )
+          ? ClipOval(child: Image.asset(project.asset!, fit: BoxFit.contain))
           : Icon(
               Icons.storefront_rounded,
               color: selected ? accent : AppColor.grey,

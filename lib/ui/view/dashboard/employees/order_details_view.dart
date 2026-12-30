@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/models/Employees/emp_working_detail_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/core/utils/utils.dart';
@@ -40,7 +41,7 @@ class OrderDetailsView extends StatelessWidget {
           Expanded(
             child: AnimationLimiter(
               child: ListView(
-                padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 3.h),
+                padding: EdgeInsets.fromLTRB(5.77.w, 2.h, 5.77.w, 3.h),
                 physics: const BouncingScrollPhysics(),
                 children: [
                   siteStagger(i++, _buildExecutiveHeader(visit)),
@@ -92,15 +93,22 @@ class OrderDetailsView extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.18),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Icon(Icons.receipt_long_rounded, color: Colors.white, size: 7.w),
+        child: Icon(
+          CupertinoIcons.doc_text_fill,
+          color: Colors.white,
+          size: 7.w,
+        ),
       ),
       pills: [
         _auditStatusBadge(productive),
         SiteBannerPill(
           Utils.formatDate(visit.createdAt),
-          icon: Icons.access_time_filled_rounded,
+          icon: CupertinoIcons.clock_fill,
         ),
-        const SiteBannerPill("GPS verified", icon: Icons.location_on_rounded),
+        const SiteBannerPill(
+          "GPS verified",
+          icon: CupertinoIcons.location_solid,
+        ),
       ],
       child: _buildAuditStepper(),
     );
@@ -112,7 +120,9 @@ class OrderDetailsView extends StatelessWidget {
       isProductive ? "Productive" : "Non-productive",
       bg: Colors.white,
       fg: color,
-      icon: isProductive ? Icons.verified_rounded : Icons.block_rounded,
+      icon: isProductive
+          ? CupertinoIcons.checkmark_seal_fill
+          : CupertinoIcons.nosign,
     );
   }
 
@@ -145,7 +155,11 @@ class OrderDetailsView extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: done
-            ? Icon(Icons.check_rounded, size: 3.4.w, color: AppColor.green)
+            ? Icon(
+                CupertinoIcons.checkmark_alt,
+                size: 3.4.w,
+                color: AppColor.green,
+              )
             : null,
       ),
       0.8.height,
@@ -185,7 +199,11 @@ class OrderDetailsView extends StatelessWidget {
       padding: EdgeInsets.all(3.6.w),
       child: Row(
         children: [
-          SiteIconBadge(Icons.inventory_2_rounded, size: 11.w, color: accent),
+          SiteIconBadge(
+            CupertinoIcons.cube_box_fill,
+            size: 11.w,
+            color: accent,
+          ),
           3.5.width,
           Expanded(
             child: Column(
@@ -260,12 +278,12 @@ class OrderDetailsView extends StatelessWidget {
           ),
           1.5.height,
           SiteInfoRow(
-            icon: Icons.shopping_cart_rounded,
+            icon: CupertinoIcons.cart_fill,
             label: "Cart subtotal",
             value: "PKR ${subtotal.toStringAsFixed(2)}",
           ),
           SiteInfoRow(
-            icon: Icons.verified_rounded,
+            icon: CupertinoIcons.checkmark_seal_fill,
             label: "Verified revenue",
             value: "PKR ${subtotal.toStringAsFixed(2)}",
             color: AppColor.green,
@@ -278,7 +296,7 @@ class OrderDetailsView extends StatelessWidget {
 
   Widget _buildGrandTotalFooter(double total, Color accent) {
     return Container(
-      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 2.h),
+      padding: EdgeInsets.fromLTRB(5.77.w, 2.h, 5.77.w, 2.h),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [accent, siteShade(accent, -0.12)],
@@ -306,7 +324,10 @@ class OrderDetailsView extends StatelessWidget {
               ),
             ),
             2.width,
-            const SiteBannerPill("Booked", icon: Icons.verified_user_rounded),
+            const SiteBannerPill(
+              "Booked",
+              icon: CupertinoIcons.checkmark_shield_fill,
+            ),
           ],
         ),
       ),

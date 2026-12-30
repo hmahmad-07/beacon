@@ -28,7 +28,9 @@ class ResponsiveWebShell extends StatelessWidget {
           width: frameWidth,
           height: mediaQuery.size.height,
           child: MediaQuery(
-            data: mediaQuery.copyWith(size: Size(frameWidth, mediaQuery.size.height)),
+            data: mediaQuery.copyWith(
+              size: Size(frameWidth, mediaQuery.size.height),
+            ),
             child: PhysicalModel(
               color: Theme.of(context).scaffoldBackgroundColor,
               elevation: 24,

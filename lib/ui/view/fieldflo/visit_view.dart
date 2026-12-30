@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
@@ -21,6 +22,7 @@ class VisitView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/fieldflo/visits/$id',
     title: 'Visit',
+    loading: 'Loading the visit…',
     eyebrow: 'FieldFlo',
     blocks: (context, q, v) {
       final person = v.j('person');
@@ -58,7 +60,7 @@ class VisitView extends StatelessWidget {
         SizedBox(height: 2.07.h),
         ParcCard(
           onTap: () => AppRoutes.push(DayView(userId: person.i('id'), date: v.s('at')!.substring(0, 10))),
-          child: PersonHead(person, end: const Icon(Icons.chevron_right_rounded, color: P.muted)),
+          child: PersonHead(person, end: const Icon(CupertinoIcons.chevron_right, color: P.muted)),
         ),
         ParcCard(
           child: Column(
@@ -72,28 +74,32 @@ class VisitView extends StatelessWidget {
                 ('Remarks', v.s('remarks')),
                 ('Received', when(v.s('received'))),
               ]),
-              Wrap(
-                spacing: 3.21.r,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (lat != null && lng != null) MapLink(lat, lng),
-                  if (phone != null)
-                    TextButton.icon(
-                      onPressed: () => Utils.launchURL('tel:${phone.replaceAll(' ', '')}'),
-                      icon: Icon(Icons.call_rounded, size: 5.13.r, color: P.ok),
-                      label: const Text(
-                        'Call',
-                        style: TextStyle(color: P.ok, fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                ],
-              ),
+              if ((lat != null && lng != null) || phone != null)
+                Padding(
+                  padding: EdgeInsets.only(top: 0.89.h),
+                  child: Row(
+                    children: [
+                      if (lat != null && lng != null) Expanded(child: MapLink(lat, lng, wide: true)),
+                      if (lat != null && lng != null && phone != null) SizedBox(width: 3.21.w),
+                      if (phone != null)
+                        Expanded(
+                          child: ActionPill(
+                            CupertinoIcons.phone_fill,
+                            'Call',
+                            tone: 'ok',
+                            wide: true,
+                            onTap: () => Utils.launchURL('tel:${phone.replaceAll(' ', '')}'),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
             ],
           ),
         ),
         if (v.strings('photos').isNotEmpty) ...[
           const Heading('Photos'),
-          ParcCard(child: PhotoStrip(v.strings('photos'), size: 29.49.r)),
+          ParcCard(child: PhotoGrid(v.strings('photos'))),
         ],
         for (final o in v.l('orders')) ...[
           Heading(o.b('productive') ? 'Order' : 'Visit result', note: when(o.s('at'))),
@@ -102,11 +108,14 @@ class VisitView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (o.b('productive') && o.l('items').isNotEmpty)
-                  OrderLines(o.l('items'), total: o.n('amount'))
+                  OrderLines(o.l('items'), total: o.n('amount'), open: true)
                 else if (!o.b('productive'))
                   const ToneTag('Not productive', tone: 'bad'),
-                if (o.s('remarks') != null) ...[SizedBox(height: 1.18.h), Text(o.s('remarks')!, style: P.body)],
-                if (o.has('stay')) Text('${stayText(o.n('stay'))} at the shop', style: P.small),
+                if (o.s('remarks') != null) ...[SizedBox(height: 1.18.h), RemarkBox(o.s('remarks')!)],
+                if (o.has('stay')) ...[
+                  SizedBox(height: 1.18.h),
+                  InfoChip(CupertinoIcons.hourglass, '${stayText(o.n('stay'))} at the shop'),
+                ],
                 if (o.strings('photos').isNotEmpty) ...[SizedBox(height: 1.48.h), PhotoStrip(o.strings('photos'))],
               ],
             ),

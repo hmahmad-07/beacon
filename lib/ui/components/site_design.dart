@@ -1,5 +1,5 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
@@ -348,7 +348,7 @@ class SiteSectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = context.siteAccent;
     return Padding(
-      padding: padding ?? EdgeInsets.only(top: 1.h, bottom: 1.6.h),
+      padding: padding ?? EdgeInsets.only(top: 1.48.h, bottom: 1.48.h),
       child: Row(
         children: [
           Expanded(
@@ -451,7 +451,7 @@ class SiteArrow extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: Icon(
-        Icons.arrow_forward_rounded,
+        CupertinoIcons.arrow_right,
         size: 17,
         color: color == null ? P.goldText : c,
       ),
@@ -500,7 +500,7 @@ class SiteHeaderCard extends StatelessWidget {
     }
 
     return Padding(
-      padding: margin ?? EdgeInsets.fromLTRB(5.w, 1.h, 5.w, 0.5.h),
+      padding: margin ?? EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 0),
       child: NightHero(
         colors: (accent, siteNight(accent)),
         padding: const EdgeInsets.all(16),
@@ -764,6 +764,7 @@ class SiteStatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = color ?? context.siteAccent;
+    if (!dense) return _wide(c);
     return SiteCard(
       onTap: onTap,
       radius: dense ? 18 : 22,
@@ -814,6 +815,56 @@ class SiteStatTile extends StatelessWidget {
       ),
     );
   }
+
+  /// Two in a row: the icon at the left, as in the other modules.
+  Widget _wide(Color c) => SiteCard(
+    onTap: onTap,
+    padding: EdgeInsets.fromLTRB(3.85.w, 1.78.h, 3.21.w, 1.78.h),
+    child: Row(
+      children: [
+        SiteIconBadge(icon, color: c, size: 10.9.r, radius: 3.53.r),
+        SizedBox(width: 3.21.w),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  style: P.title.copyWith(
+                    fontSize: 5.6.sp,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -.4,
+                  ),
+                ),
+              ),
+              Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: P.small.copyWith(fontSize: 3.03.sp, height: 1.25),
+              ),
+              if (caption != null)
+                Text(
+                  caption!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: P.small.copyWith(
+                    fontSize: 2.7.sp,
+                    color: c,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Grid of [SiteStatTile]s (two per row).
@@ -1117,7 +1168,7 @@ class SiteEmptyState extends StatelessWidget {
     super.key,
     required this.message,
     this.title,
-    this.icon = Icons.inbox_rounded,
+    this.icon = CupertinoIcons.tray_fill,
     this.onRetry,
   });
 
@@ -1168,7 +1219,7 @@ class SiteEmptyState extends StatelessWidget {
               2.height,
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(CupertinoIcons.arrow_clockwise),
                 label: const Text("Try again"),
               ),
             ],
@@ -1179,26 +1230,24 @@ class SiteEmptyState extends StatelessWidget {
   }
 }
 
-/// Loader in the site colour.
+/// The app's loading state, on a site's screens.
 class SiteLoading extends StatelessWidget {
-  const SiteLoading({super.key, this.label});
+  const SiteLoading({super.key, required this.label});
 
-  final String? label;
+  final String label;
 
   @override
-  Widget build(BuildContext context) =>
-      AppLoadingView(label: label, color: context.siteAccent);
+  Widget build(BuildContext context) => AppLoadingView(label: label);
 }
 
-/// Small spinner in the site colour (inline use).
+/// Small spinner (inline use).
 class SiteSpinner extends StatelessWidget {
   const SiteSpinner({super.key, this.radius = 10});
 
   final double radius;
 
   @override
-  Widget build(BuildContext context) =>
-      CupertinoActivityIndicator(radius: radius, color: context.siteAccent);
+  Widget build(BuildContext context) => AppSpinner(radius: radius);
 }
 
 // ───────────────────────────── Motion ─────────────────────────────
@@ -1313,7 +1362,7 @@ class SiteReportHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.logoAsset,
-    this.icon = Icons.insights_rounded,
+    this.icon = CupertinoIcons.graph_square_fill,
     required this.periodLabel,
     this.onChangePeriod,
     this.pills = const [],
@@ -1356,7 +1405,7 @@ class SiteReportHeader extends StatelessWidget {
           );
 
     return Padding(
-      padding: margin ?? EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 1.5.h),
+      padding: margin ?? EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 1.48.h),
       child: SiteBanner(
         leading: leading ?? logo,
         eyebrow: eyebrow,
@@ -1375,11 +1424,7 @@ class SiteReportHeader extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.calendar_month_rounded,
-                  color: P.goldLight,
-                  size: 4.6.w,
-                ),
+                Icon(CupertinoIcons.calendar, color: P.goldLight, size: 4.6.w),
                 2.5.width,
                 Expanded(
                   child: Text(

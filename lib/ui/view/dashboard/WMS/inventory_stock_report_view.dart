@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/WMS/inventory_stock_report_model.dart';
@@ -74,7 +75,7 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Stock Report"),
+      appBar: const CustomAppBar(title: 'Stock report', eyebrow: 'Inventory'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final model = controller.stockReportModel;
@@ -85,8 +86,7 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
               (loading && model == null);
           var i = 0;
 
-          return RefreshIndicator(
-            color: widget.accentColor,
+          return PullRefresh(
             onRefresh: () => controller.getStockReport(context),
             child: busy
                 ? InventoryLoadingView(
@@ -99,7 +99,12 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
                       physics: const AlwaysScrollableScrollPhysics(
                         parent: BouncingScrollPhysics(),
                       ),
-                      padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),
+                      padding: EdgeInsets.fromLTRB(
+                        5.77.w,
+                        1.93.h,
+                        5.77.w,
+                        4.15.h,
+                      ),
                       children: [
                         invEnter(
                           i++,
@@ -119,10 +124,13 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
                           i++,
                           InventoryQuickFilter<bool>(
                             options: const {
-                              false: ("All items", Icons.apps_rounded),
+                              false: (
+                                "All items",
+                                CupertinoIcons.square_grid_2x2_fill,
+                              ),
                               true: (
                                 "Zero or below",
-                                Icons.trending_down_rounded,
+                                CupertinoIcons.arrow_down_right,
                               ),
                             },
                             selected: controller.stockReportLowStockOnly,
@@ -194,7 +202,7 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
       ),
     if (c.stockReportDateRange != null)
       InventoryActiveFilter(
-        icon: Icons.event_rounded,
+        icon: CupertinoIcons.calendar,
         label: formatRangeLabel(c.stockReportDateRange!),
         onRemove: () => c.setStockReportDateRange(context, null),
       ),
@@ -242,7 +250,7 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
         InventoryFilterSection(
           title: "Stock level",
           child: InventorySwitchTile(
-            icon: Icons.trending_down_rounded,
+            icon: CupertinoIcons.arrow_down_right,
             title: "Zero or below stock only",
             subtitle: "Items that need restocking",
             value: lowStockOnly,
@@ -253,7 +261,7 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
         InventoryFilterSection(
           title: "Modified date",
           child: InventoryFilterTile(
-            icon: Icons.event_rounded,
+            icon: CupertinoIcons.calendar,
             placeholder: "Any date",
             value: range == null ? null : formatRangeLabel(range!),
             accentColor: widget.accentColor,
@@ -388,12 +396,12 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
                               if ((item.uom ?? '').isNotEmpty)
                                 InventoryTag(
                                   item.uom!,
-                                  icon: Icons.straighten_rounded,
+                                  icon: CupertinoIcons.resize_h,
                                 ),
                               if (lastDate != null)
                                 InventoryTag(
                                   InventoryDates.relative(lastDate),
-                                  icon: Icons.history_rounded,
+                                  icon: CupertinoIcons.clock,
                                 ),
                             ],
                           ),
@@ -495,7 +503,7 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
                           turns: expanded ? 0.5 : 0,
                           duration: const Duration(milliseconds: 200),
                           child: Icon(
-                            Icons.keyboard_arrow_down_rounded,
+                            CupertinoIcons.chevron_down,
                             size: 5.4.w,
                             color: widget.accentColor,
                           ),

@@ -59,7 +59,25 @@ class AppTheme {
     useMaterial3: true,
     fontFamily: 'PlusJakartaSans',
 
+    // Looks and moves like an iPhone app on every phone: iOS scrolling and
+    // text editing, a soft grey instead of Material's ripple.
     platform: TargetPlatform.iOS,
+    splashFactory: NoSplash.splashFactory,
+    highlightColor: const Color(0x0F0F172A),
+    cupertinoOverrideTheme: const NoDefaultCupertinoThemeData(
+      brightness: Brightness.light,
+      primaryColor: Color(0xFFC8942A),
+      textTheme: CupertinoTextThemeData(
+        primaryColor: Color(0xFFC8942A),
+        textStyle: TextStyle(
+          inherit: false,
+          fontFamily: 'PlusJakartaSans',
+          fontSize: 17,
+          color: Color(0xFF0F172A),
+          decoration: TextDecoration.none,
+        ),
+      ),
+    ),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
         TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),

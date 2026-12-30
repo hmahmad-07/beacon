@@ -24,6 +24,26 @@ class ApiQuery extends ChangeNotifier {
   DateTime? _loadedAt;
   Timer? _typing;
   bool _disposed = false;
+  String? _shown;
+  int _seen = 0, _batch = 0;
+  DateTime _last = DateTime(0);
+
+  /// Loading after a pull, which shows its own indicator.
+  bool quiet = false;
+
+  /// Changes when the list on screen is for other filters than before.
+  int version = 0;
+
+  /// Row [i]'s place among the rows that come on screen together, or null
+  /// when it was there before.
+  int? arrival(int i) {
+    if (i < _seen) return null;
+    final now = DateTime.now();
+    if (now.difference(_last).inMilliseconds > 120) _batch = i;
+    _last = now;
+    _seen = i + 1;
+    return i - _batch;
+  }
 
   Map<String, String> get params => Map.unmodifiable(_params);
   String param(String key) => _params[key] ?? '';
@@ -32,8 +52,9 @@ class ApiQuery extends ChangeNotifier {
   /// How many of [keys] differ from what the screen opened with.
   int changed(Iterable<String> keys) => keys.where((k) => param(k) != (_first[k] ?? '')).length;
 
-  Future<void> load() async {
+  Future<void> load({bool quiet = false}) async {
     final run = ++_run;
+    this.quiet = quiet;
     _typing?.cancel();
     loading = true;
     error = null;
@@ -42,6 +63,12 @@ class ApiQuery extends ChangeNotifier {
       final result = await ParcApi.get(path, _params);
       if (run != _run) return; // a newer filter was chosen meanwhile
       data = result;
+      final shown = '$_params';
+      if (_shown != shown) {
+        _shown = shown;
+        _seen = 0;
+        version++;
+      }
       rows = result.l('rows');
       _page = 1;
       _loadedAt = DateTime.now();

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/models/module_model.dart';
 import '../../../core/utils/json_x.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../alazeem/sheet_view.dart';
@@ -24,27 +26,39 @@ import 'notifications_view.dart';
 
 /// Icon and colours of a notification, by what it is about.
 (IconData, Section) noticeLook(String? kind) => switch (kind) {
-  'ff_check_in' => (Icons.login_rounded, Section.fieldflo),
-  'ff_check_out' => (Icons.logout_rounded, Section.fieldflo),
-  'ff_order' => (Icons.receipt_long_rounded, Section.fieldflo),
+  'ff_check_in' => (CupertinoIcons.square_arrow_left, Section.fieldflo),
+  'ff_check_out' => (CupertinoIcons.square_arrow_right, Section.fieldflo),
+  'ff_order' => (CupertinoIcons.doc_text_fill, Section.fieldflo),
   'ff_visit' => (Icons.storefront_rounded, Section.fieldflo),
-  'aa_complete' => (Icons.task_alt_rounded, Section.alazeem),
-  'cg_alert' => (Icons.gpp_maybe_rounded, Section.corpguard),
-  'cg_change' => (Icons.smartphone_rounded, Section.corpguard),
-  'erp_sales' => (Icons.bar_chart_rounded, Section.admin),
-  'erp_stock' => (Icons.inventory_2_rounded, Section.admin),
-  'erp_attendance' => (Icons.groups_rounded, Section.admin),
-  'cc_quote' => (Icons.request_quote_rounded, Section.costing),
-  'cc_order' => (Icons.celebration_rounded, Section.costing),
-  'cc_alert' => (Icons.trending_down_rounded, Section.costing),
-  'cc_rates' => (Icons.price_change_rounded, Section.costing),
+  'aa_complete' => (CupertinoIcons.checkmark_circle, Section.alazeem),
+  'cg_alert' => (CupertinoIcons.exclamationmark_shield_fill, Section.corpguard),
+  'cg_change' => (CupertinoIcons.device_phone_portrait, Section.corpguard),
+  'erp_sales' => (CupertinoIcons.chart_bar_fill, Section.admin),
+  'erp_stock' => (CupertinoIcons.cube_box_fill, Section.admin),
+  'erp_attendance' => (CupertinoIcons.person_3_fill, Section.admin),
+  'cc_quote' => (CupertinoIcons.doc_text_fill, Section.costing),
+  'cc_order' => (CupertinoIcons.gift_fill, Section.costing),
+  'cc_alert' => (CupertinoIcons.arrow_down_right, Section.costing),
+  'cc_rates' => (CupertinoIcons.money_dollar_circle, Section.costing),
   'cc_dish' => (Icons.restaurant_menu_rounded, Section.costing),
-  'cc_message' => (Icons.forum_rounded, Section.costing),
-  _ => (Icons.notifications_rounded, Section.parc),
+  'cc_message' => (CupertinoIcons.chat_bubble_2_fill, Section.costing),
+  _ => (CupertinoIcons.bell_fill, Section.parc),
 };
 
-/// Opens what the notification is about and marks it as read. [notice] is a
-/// row of the list, or the data of a notification tapped on the phone.
+/// A notification was tapped on the phone, or on the banner in the app: the
+/// list opens, and a tap there opens what it is about.
+void openNotices() {
+  final context = AppRoutes.navigatorKey.currentContext;
+  if (context == null || !context.read<ParcSession>().isSignedIn) return;
+  // The list is already in front: it only loads again.
+  if (NotificationsView.inFront) {
+    context.read<NoticesController>().arrivals.value++;
+    return;
+  }
+  AppRoutes.push(const NotificationsView());
+}
+
+/// Opens what a row of the list is about and marks it as read.
 void openNotice(J notice) {
   final context = AppRoutes.navigatorKey.currentContext;
   if (context == null) return;
@@ -74,8 +88,7 @@ void openNotice(J notice) {
     'dishes' => const DishRequestsView(),
     'policy' => const PricingRulesView(),
     'costing' => const CostingView(),
-    // Tapped on the phone, but nothing special to open.
-    _ => notice.has('title') ? null : const NotificationsView(),
+    _ => null,
   };
   if (page != null) AppRoutes.push(page);
 }
@@ -138,7 +151,7 @@ class _Banner extends StatelessWidget {
                     edge: P.gold,
                     onTap: () {
                       NoticeBanner.hide();
-                      openNotice(data);
+                      openNotices();
                     },
                     child: Row(
                       children: [
@@ -179,30 +192,37 @@ class NoticeBell extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          RoundIcon(
-            unread == 0 ? Icons.notifications_none_rounded : Icons.notifications_rounded,
-            tooltip: 'Notifications',
-            onTap: () => AppRoutes.push(const NotificationsView()),
+          Swing(
+            count: unread,
+            child: RoundIcon(
+              unread == 0 ? CupertinoIcons.bell : CupertinoIcons.bell_fill,
+              tooltip: 'Notifications',
+              onTap: () => AppRoutes.push(const NotificationsView()),
+            ),
           ),
           if (unread > 0)
             Positioned(
               right: -0.64.r,
               top: -0.64.r,
               child: IgnorePointer(
-                child: Container(
-                  constraints: BoxConstraints(minWidth: 6.09.r),
-                  height: 6.09.r,
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.symmetric(horizontal: 1.28.r),
-                  decoration: BoxDecoration(
-                    color: P.bad,
-                    borderRadius: BorderRadius.circular(99),
-                    border: Border.all(color: Colors.white, width: 1.5),
-                  ),
-                  child: Text(
-                    unread > 99 ? '99+' : '$unread',
-                    textScaler: TextScaler.noScaling,
-                    style: TextStyle(fontSize: 2.4.sp, height: 1, fontWeight: FontWeight.w800, color: Colors.white),
+                child: Enter(
+                  from: Offset.zero,
+                  scale: .2,
+                  child: Container(
+                    constraints: BoxConstraints(minWidth: 6.09.r),
+                    height: 6.09.r,
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.symmetric(horizontal: 1.28.r),
+                    decoration: BoxDecoration(
+                      color: P.bad,
+                      borderRadius: BorderRadius.circular(99),
+                      border: Border.all(color: Colors.white, width: 1.5),
+                    ),
+                    child: Text(
+                      unread > 99 ? '99+' : '$unread',
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(fontSize: 2.4.sp, height: 1, fontWeight: FontWeight.w800, color: Colors.white),
+                    ),
                   ),
                 ),
               ),

@@ -1,10 +1,13 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
 import '../../../core/extensions/routes.dart';
+import '../../../core/network/parc_api.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
+import '../../parc/pdf_page.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../alazeem/sheet_view.dart';
@@ -24,6 +27,7 @@ class MonthView extends StatelessWidget {
     path: '/people/$userId',
     params: {'app': app, 'month': month ?? isoMonth(pkToday())},
     title: 'Month',
+    loading: 'Loading the month…',
     eyebrow: app == 'fieldflo' ? 'FieldFlo' : 'Al Azeem',
     blocks: (context, q, d) {
       final field = d.s('app') == 'fieldflo';
@@ -41,12 +45,20 @@ class MonthView extends StatelessWidget {
               SizedBox(height: 1.78.h),
               SizedBox(
                 width: double.infinity,
-                child: DownloadButton(
-                  icon: Icons.picture_as_pdf_rounded,
-                  label: 'Monthly PDF',
-                  path: '/people/$userId/report.pdf',
-                  query: () => q.params,
-                  name: '${d.s('app')}-${person.s('code')}-${d.s('month')}.pdf',
+                child: PillButton(
+                  'Monthly PDF',
+                  icon: CupertinoIcons.doc_richtext,
+                  onTap: () {
+                    final params = q.params;
+                    AppRoutes.push(
+                      PdfPage(
+                        title: 'Monthly PDF',
+                        eyebrow: '${titleCase(person.s('name') ?? '')} · ${dayText('${d.s('month')}-01', 'MMM yyyy')}',
+                        name: '${d.s('app')}-${person.s('code')}-${d.s('month')}.pdf',
+                        load: () => ParcApi.file('/people/$userId/report.pdf', params),
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
@@ -73,7 +85,7 @@ class MonthView extends StatelessWidget {
                     '${t.i('present')}',
                     'Days present',
                     small: ' / ${t.i('days')}',
-                    icon: Icons.event_available_rounded,
+                    icon: CupertinoIcons.calendar_badge_plus,
                   ),
                   if (!onlyAttendance) Stat('${t.i('visits')}', 'Visits', icon: Icons.storefront_rounded),
                   if (sales) ...[
@@ -81,31 +93,31 @@ class MonthView extends StatelessWidget {
                       '${t.i('productive')}',
                       'Productive',
                       small: ' · ${t.i('productivity')}%',
-                      icon: Icons.task_alt_rounded,
+                      icon: CupertinoIcons.checkmark_circle,
                     ),
-                    Stat('${t.i('non_productive')}', 'Non-productive', icon: Icons.block_rounded),
-                    Stat('PKR ${money(t.n('value'))}', 'Booked value', icon: Icons.payments_rounded),
+                    Stat('${t.i('non_productive')}', 'Non-productive', icon: CupertinoIcons.nosign),
+                    Stat('PKR ${money(t.n('value'))}', 'Booked value', icon: CupertinoIcons.money_dollar_circle_fill),
                   ],
-                  Stat(duration(t.n('on_duty')), 'Time on duty', icon: Icons.timelapse_rounded),
+                  Stat(duration(t.n('on_duty')), 'Time on duty', icon: CupertinoIcons.stopwatch_fill),
                   if (!onlyAttendance)
                     Stat(
                       duration(t.n('stay')),
                       sales ? 'Time in shops' : 'Time at places',
-                      icon: Icons.hourglass_bottom_rounded,
+                      icon: CupertinoIcons.hourglass,
                     ),
-                  Stat('${t.i('missing_checkouts')}', 'Missing check-outs', icon: Icons.logout_rounded),
+                  Stat('${t.i('missing_checkouts')}', 'Missing check-outs', icon: CupertinoIcons.square_arrow_right),
                 ]
               : [
                   Stat(
                     '${t.i('started')}',
                     'Days started',
                     small: ' / ${t.i('days')}',
-                    icon: Icons.play_circle_outline_rounded,
+                    icon: CupertinoIcons.play_circle,
                   ),
-                  Stat('${t.i('complete')}', 'Days complete', icon: Icons.verified_rounded),
-                  Stat('${t.i('average')}%', 'Average completion', icon: Icons.speed_rounded),
-                  Stat('${t.i('tasks')}', 'Tasks ticked', icon: Icons.checklist_rounded),
-                  Stat('${t.i('photos')}', 'Photos', icon: Icons.photo_camera_rounded),
+                  Stat('${t.i('complete')}', 'Days complete', icon: CupertinoIcons.checkmark_seal_fill),
+                  Stat('${t.i('average')}%', 'Average completion', icon: CupertinoIcons.speedometer),
+                  Stat('${t.i('tasks')}', 'Tasks ticked', icon: CupertinoIcons.list_bullet),
+                  Stat('${t.i('photos')}', 'Photos', icon: CupertinoIcons.camera_fill),
                 ],
         ),
         const Heading('Month summary'),

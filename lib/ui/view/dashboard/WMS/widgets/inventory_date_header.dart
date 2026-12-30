@@ -1,7 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/core/utils/inventory_dates.dart';
-import 'package:flutter/material.dart';
 
 /// Sticky-looking day divider used above each date group.
 class InventoryDateHeader extends StatelessWidget {
@@ -35,7 +35,7 @@ class InventoryDateHeader extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.event_note_rounded, size: 3.6.w, color: accentColor),
+                Icon(CupertinoIcons.calendar, size: 3.6.w, color: accentColor),
                 1.5.width,
                 Text(
                   label,
