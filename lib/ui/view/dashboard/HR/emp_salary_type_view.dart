@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:beacon/ui/components/site_design.dart';
+import 'package:beacon/ui/parc/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -173,13 +174,13 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
     if (t.contains("PERMANENT")) {
       return _accent;
     } else if (t.contains("CONTRACTUAL") || t.contains("CONTRACT")) {
-      return const Color(0xFF696D75);
+      return const Color(0xFFC8942A);
     } else if (t.contains("DAILY") || t.contains("WAGE")) {
       return siteShade(_accent, -0.16);
     } else if (t.contains("TEMP")) {
       return siteShade(_accent, 0.24);
     } else {
-      return const Color(0xFF3E4C5E);
+      return const Color(0xFF475569);
     }
   }
 
@@ -336,12 +337,12 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: "Employment Nature Report",
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -388,7 +389,9 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
 
   // Header Banner
   Widget _buildHeaderBanner(HRController controller) {
-    final formattedMonth = DateFormat('MMMM yyyy').format(controller.selectedDate);
+    final formattedMonth = DateFormat(
+      'MMMM yyyy',
+    ).format(controller.selectedDate);
     return SiteReportHeader(
       title: widget.siteName,
       subtitle: widget.deptName,
@@ -419,38 +422,41 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: _metricCard(
-              title: "Total Staff",
-              value: totalEmployees,
-              suffix: "",
-              icon: BoxIcons.bxs_group,
-              color: const Color(0xFF1F2A37),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: _metricCard(
+                title: "Total Staff",
+                value: totalEmployees,
+                suffix: "",
+                icon: BoxIcons.bxs_group,
+                color: const Color(0xFF141A28),
+              ),
             ),
-          ),
-          2.5.width,
-          Expanded(
-            child: _metricCard(
-              title: "Employment Types",
-              value: jobTypeCount,
-              suffix: " Types",
-              icon: BoxIcons.bxs_badge_check,
-              color: _accent,
+            2.5.width,
+            Expanded(
+              child: _metricCard(
+                title: "Employment Types",
+                value: jobTypeCount,
+                suffix: " Types",
+                icon: BoxIcons.bxs_badge_check,
+                color: _accent,
+              ),
             ),
-          ),
-          2.5.width,
-          Expanded(
-            child: _metricCard(
-              title: "Active Nature",
-              value: activeCount,
-              suffix: "",
-              icon: BoxIcons.bxs_pie_chart_alt,
-              color: const Color(0xFF3E4C5E),
+            2.5.width,
+            Expanded(
+              child: _metricCard(
+                title: "Active Nature",
+                value: activeCount,
+                suffix: "",
+                icon: BoxIcons.bxs_pie_chart_alt,
+                color: const Color(0xFF475569),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -466,27 +472,13 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
       padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: EdgeInsets.all(2.w),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  color.withValues(alpha: 0.18),
-                  color.withValues(alpha: 0.08),
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: color, size: 4.5.w),
-          ),
+          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
           1.2.height,
           AnimatedBuilder(
             animation: _safeChartAnim,
@@ -540,10 +532,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
       decoration: BoxDecoration(
         color: AppColor.white,
 
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -551,17 +540,11 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
         children: [
           Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(1.8.w),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  BoxIcons.bxs_pie_chart_alt_2,
-                  color: _accent,
-                  size: 4.5.w,
-                ),
+              SiteIconBadge(
+                BoxIcons.bxs_pie_chart_alt_2,
+                color: _accent,
+                size: 11.r,
+                radius: 3.6.r,
               ),
               2.width,
               Expanded(
@@ -711,7 +694,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
       margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.2.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: AppColor.appLightColor.withValues(alpha: 0.8),
           width: 1,
@@ -731,17 +714,11 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
             ),
             child: Row(
               children: [
-                Container(
-                  padding: EdgeInsets.all(1.8.w),
-                  decoration: BoxDecoration(
-                    color: _accent.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Icon(
-                    BoxIcons.bx_bar_chart_alt_2,
-                    color: _accent,
-                    size: 4.5.w,
-                  ),
+                SiteIconBadge(
+                  BoxIcons.bx_bar_chart_alt_2,
+                  color: _accent,
+                  size: 11.r,
+                  radius: 3.6.r,
                 ),
                 2.width,
                 Expanded(
@@ -1150,6 +1127,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
                   label: Text(
                     "$type ($count)",
                     style: TextStyle(
+                      fontFamily: 'PlusJakartaSans',
                       fontSize: 3.2.sp,
                       fontWeight: isSelected
                           ? FontWeight.bold
@@ -1159,19 +1137,14 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
                           : AppColor.appDarkColor,
                     ),
                   ),
-                  selectedColor: _accent,
+                  selectedColor: P.night,
                   backgroundColor: AppColor.white,
                   side: BorderSide(
-                    color: isSelected
-                        ? _accent
-                        : AppColor.appLightColor,
-                    width: 1.5,
+                    color: isSelected ? P.gold.withValues(alpha: .6) : P.line,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(99),
                   ),
-                  elevation: isSelected ? 2 : 0,
-                  shadowColor: _accent.withValues(alpha: 0.3),
                   onSelected: (selected) {
                     controller.setSelectedJobType(type);
                     _replayChartAnimation();
@@ -1206,7 +1179,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
         padding: EdgeInsets.all(6.w),
         decoration: BoxDecoration(
           color: AppColor.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Center(
           child: Column(
@@ -1239,7 +1212,10 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
           child: SiteSectionTitle(
             "Employee Records",
             padding: EdgeInsets.zero,
-            trailing: SitePill.tint("${filteredEmployees.length} Shown", context.siteAccent),
+            trailing: SitePill.tint(
+              "${filteredEmployees.length} Shown",
+              context.siteAccent,
+            ),
           ),
         ),
         1.5.height,
@@ -1278,7 +1254,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: AppColor.appLightColor.withValues(alpha: 0.6),
         ),
@@ -1324,8 +1300,12 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
                                     ? CachedNetworkImage(
                                         imageUrl: emp.profilePic!,
                                         fit: BoxFit.cover,
-                                        placeholder: (c, u) =>
-                                            Center(child: CupertinoActivityIndicator(radius: 8, color: AppColor.grey)),
+                                        placeholder: (c, u) => Center(
+                                          child: CupertinoActivityIndicator(
+                                            radius: 8,
+                                            color: AppColor.grey,
+                                          ),
+                                        ),
                                         errorWidget: (c, u, e) =>
                                             _avatarFallback(emp),
                                       )
@@ -1508,7 +1488,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Center(
@@ -1521,11 +1501,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
                 color: _accent.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                BoxIcons.bx_folder_open,
-                size: 12.w,
-                color: _accent,
-              ),
+              child: Icon(BoxIcons.bx_folder_open, size: 12.w, color: _accent),
             ),
             2.height,
             Text(
@@ -1545,7 +1521,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
             3.height,
             ElevatedButton.icon(
               onPressed: _fetchReportData,
-              icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+              icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
               label: Text(
                 "Reload Report",
                 style: TextStyle(
@@ -1642,8 +1618,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
   }
 
   Widget _graphTabChip(int index, String label, IconData icon) {
-    final selected =
-        context.read<HRController>().salaryTypeGraphPage == index;
+    final selected = context.read<HRController>().salaryTypeGraphPage == index;
     return Expanded(
       child: GestureDetector(
         onTap: () {
@@ -1658,14 +1633,10 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
           duration: const Duration(milliseconds: 200),
           padding: EdgeInsets.symmetric(vertical: 1.h),
           decoration: BoxDecoration(
-            color: selected
-                ? _accent.withValues(alpha: 0.12)
-                : AppColor.scaffold,
-            borderRadius: BorderRadius.circular(10),
+            color: selected ? P.night : AppColor.white,
+            borderRadius: BorderRadius.circular(99),
             border: Border.all(
-              color: selected
-                  ? _accent.withValues(alpha: 0.4)
-                  : AppColor.appLightColor,
+              color: selected ? P.gold.withValues(alpha: .6) : P.line,
             ),
           ),
           child: Row(
@@ -1674,7 +1645,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
               Icon(
                 icon,
                 size: 4.w,
-                color: selected ? _accent : AppColor.grey,
+                color: selected ? P.goldLight : AppColor.grey,
               ),
               1.5.width,
               Text(
@@ -1682,7 +1653,7 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
                 style: TextStyle(
                   fontSize: 2.8.sp,
                   fontWeight: FontWeight.bold,
-                  color: selected ? _accent : AppColor.appDarkColor,
+                  color: selected ? AppColor.white : AppColor.appDarkColor,
                 ),
               ),
             ],

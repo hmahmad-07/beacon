@@ -164,7 +164,7 @@ class _HumanResourceViewState extends State<HumanResourceView> {
     return SiteScope.wrap(
       accent: widget.clr,
       child: Scaffold(
-        backgroundColor: AppColor.scaffold,
+        backgroundColor: AppColor.transparent,
         appBar: CustomAppBar(title: widget.deptName),
         body: AnimationLimiter(
           child: ListView(

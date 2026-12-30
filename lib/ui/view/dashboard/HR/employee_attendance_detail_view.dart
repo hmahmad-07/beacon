@@ -166,12 +166,12 @@ class _EmployeeAttendanceDetailViewState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: widget.employee.name ?? "Attendance",
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             onPressed: _fetchData,
           ),
         ],
@@ -350,10 +350,7 @@ class _EmployeeAttendanceDetailViewState
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -361,17 +358,11 @@ class _EmployeeAttendanceDetailViewState
         children: [
           Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(1.8.w),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  BoxIcons.bxs_bar_chart_square,
-                  color: _accent,
-                  size: 4.w,
-                ),
+              SiteIconBadge(
+                BoxIcons.bxs_bar_chart_square,
+                color: _accent,
+                size: 11.r,
+                radius: 3.6.r,
               ),
               2.width,
               Text(
@@ -875,17 +866,11 @@ class _EmployeeAttendanceDetailViewState
           padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
           child: Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(1.8.w),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  BoxIcons.bxs_calendar_check,
-                  color: _accent,
-                  size: 4.w,
-                ),
+              SiteIconBadge(
+                BoxIcons.bxs_calendar_check,
+                color: _accent,
+                size: 11.r,
+                radius: 3.6.r,
               ),
               2.width,
               Text(
@@ -903,10 +888,7 @@ class _EmployeeAttendanceDetailViewState
           margin: EdgeInsets.symmetric(horizontal: 5.w),
           decoration: BoxDecoration(
             color: AppColor.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColor.appLightColor.withValues(alpha: 0.7),
-            ),
+            borderRadius: BorderRadius.circular(20),
             boxShadow: siteCardShadow,
           ),
           child: ClipRRect(
@@ -1044,7 +1026,7 @@ class _EmployeeAttendanceDetailViewState
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(

@@ -51,7 +51,7 @@ class _SalespersonsBody extends StatelessWidget {
       builder: (context, controller, _) {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
-          backgroundColor: AppColor.scaffold,
+          backgroundColor: AppColor.transparent,
           appBar: CustomAppBar(title: "Salespersons"),
           // Only the loader under the app bar until the list is in.
           body: controller.salespersonLoading && controller.salespersons == null
@@ -112,8 +112,7 @@ class _SalespersonsBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 12.h,
+        IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

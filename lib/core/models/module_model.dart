@@ -16,13 +16,6 @@ class AppModule {
     this.comingSoon = false,
   });
 
-  static const employees = AppModule(
-    id: "field_activity",
-    title: "Field Activity",
-    subtitle: "General details, attendance & visits",
-    icon: BoxIcons.bxs_id_card,
-  );
-
   static const hr = AppModule(
     id: "hr",
     title: "HR",
@@ -44,13 +37,6 @@ class AppModule {
     icon: BoxIcons.bxs_bar_chart_alt_2,
   );
 
-  static const checklists = AppModule(
-    id: "checklists",
-    title: "Checklists",
-    subtitle: "Daily task checklists & submissions",
-    icon: Icons.checklist_rounded,
-  );
-
   static const finance = AppModule(
     id: "finance",
     title: "Finance",
@@ -59,5 +45,5 @@ class AppModule {
     comingSoon: true,
   );
 
-  static const List<AppModule> all = [employees, hr, inventory, sales];
+  static const List<AppModule> all = [hr, inventory, sales];
 }

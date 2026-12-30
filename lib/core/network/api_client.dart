@@ -2,8 +2,7 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 
-import '../constants/constants.dart';
-import '../utils/session_guard.dart';
+import 'parc_api.dart';
 
 /// One shared Dio for the app.
 ///
@@ -26,20 +25,22 @@ class ApiClient {
   )..interceptors.addAll([_RetryInterceptor(), _SessionInterceptor()]);
 }
 
-/// Watches for a rejected token (HTTP 401) on any request made while a user
-/// is signed in. The login request is skipped, so a wrong password is not
-/// treated as an expired session.
+/// The admin server answers 401 when it does not accept the login. The unified
+/// backend owns the login, so it is asked too: when it has really ended, that
+/// call shows "Session expired" and signs the user out. A 403 only means that
+/// this person may not open the module.
 class _SessionInterceptor extends Interceptor {
+  static bool _asking = false;
+
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    final isLogin = err.requestOptions.path.contains('login_admin.php');
-    final isSignedIn = Constants.token.isNotEmpty;
-
-    final status = err.response?.statusCode;
-    final isRejected = status == 401 || status == 403;
-
-    if (isRejected && isSignedIn && !isLogin) {
-      SessionGuard.handleExpired();
+    if (err.response?.statusCode == 401 &&
+        ParcApi.token.isNotEmpty &&
+        !_asking) {
+      _asking = true;
+      ParcApi.get(
+        '/auth/check',
+      ).then<void>((_) {}, onError: (_) {}).whenComplete(() => _asking = false);
     }
 
     handler.next(err);

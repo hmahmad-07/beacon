@@ -6,7 +6,6 @@ import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/core/utils/utils.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/ui/components/site_widgets.dart';
-import 'package:beacon/ui/view/dashboard/al_azeem/checklist_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/department_picker_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_hub_view.dart';
 import 'package:beacon/core/controllers/ui_controller.dart';
@@ -23,9 +22,7 @@ class SiteHomeView extends StatelessWidget {
   String get _heroTag => 'site-logo-${site.name}';
 
   List<AppModule> get _modules => [
-    if (site.hasEmployees) AppModule.employees,
-    if (site.hasEmployees && site.hasModules) AppModule.hr,
-    if (site.hasChecklists) AppModule.checklists,
+    if (site.hasModules) AppModule.hr,
     if (site.hasSales) AppModule.sales,
   ];
 
@@ -34,7 +31,7 @@ class SiteHomeView extends StatelessWidget {
     final modules = _modules;
 
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(title: site.name),
       body: AnimationLimiter(
         child: ListView(
@@ -94,9 +91,7 @@ void openSiteModule(BuildContext context, SiteEntry site, AppModule m) {
 
   final shop = site.shop, project = site.project;
   final heroTag = 'site-logo-${site.name}';
-  final Widget? body = m.id == AppModule.checklists.id
-      ? ChecklistHubView(accentColor: site.accent)
-      : m.id == AppModule.sales.id
+  final Widget? body = m.id == AppModule.sales.id
       ? (project == null ? null : SalesHubView(business: project))
       : (shop == null
             ? null
@@ -113,7 +108,7 @@ void openSiteModule(BuildContext context, SiteEntry site, AppModule m) {
 
   AppRoutes.push(
     Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(title: m.title),
       body: body,
     ),
@@ -189,7 +184,8 @@ class _PressableState extends State<_Pressable> {
     onTapUp: (_) => _set(false),
     onTap: widget.onTap,
     child: AnimatedScale(
-      scale: context.select<UiController, bool>(
+      scale:
+          context.select<UiController, bool>(
             (ui) => ui.valueOf<bool>(this, false),
           )
           ? 0.97

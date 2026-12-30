@@ -1,5 +1,7 @@
 // Responsive class
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 class SizeConfig {
@@ -39,27 +41,31 @@ class SizeConfig {
     scaleFactor = scaleFactor.clamp(0.8, 1.3);
   }
 
+  /// Sizes grow with the screen up to a large phone; on a tablet or with the
+  /// phone on its side they stop there, so text and cards don't become huge
+  /// (or tiny) and the extra room goes to the content.
+  static double get baseWidth =>
+      math.min(screenWidth, screenHeight).clamp(280, 440).toDouble();
+  static double get baseHeight => screenHeight.clamp(600, 950).toDouble();
+
   static int itemCount(int portrait, int landscape) {
     return orientation == Orientation.portrait ? portrait : landscape;
   }
 }
 
 extension SizeExtension on num {
-  double get h => this * SizeConfig.screenHeight / 100 * SizeConfig.scaleFactor;
-  double get w => this * SizeConfig.screenWidth / 100 * SizeConfig.scaleFactor;
+  double get h => this * SizeConfig.baseHeight / 100 * SizeConfig.scaleFactor;
+  double get w => this * SizeConfig.baseWidth / 100 * SizeConfig.scaleFactor;
 
   double get sp {
-    final base = SizeConfig.screenWidth < SizeConfig.screenHeight
-        ? SizeConfig.screenWidth
-        : SizeConfig.screenHeight;
-    return this * base / 100 * SizeConfig.scaleFactor;
+    final size = this * SizeConfig.baseWidth / 100 * SizeConfig.scaleFactor;
+    // Small text is lifted towards 14 so nothing is too small to read
+    // (7.5 becomes 10.4, 10 becomes 11.8); larger text keeps its size.
+    return size > 0 && size < 14 ? 14 - (14 - size) * .55 : size;
   }
 
   double get r {
-    final base = SizeConfig.screenWidth < SizeConfig.screenHeight
-        ? SizeConfig.screenWidth
-        : SizeConfig.screenHeight;
-    return this * base / 100 * SizeConfig.scaleFactor;
+    return this * SizeConfig.baseWidth / 100 * SizeConfig.scaleFactor;
   }
 
   SizedBox get height => SizedBox(height: h);

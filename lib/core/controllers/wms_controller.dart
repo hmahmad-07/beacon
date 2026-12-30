@@ -14,12 +14,6 @@ import '../models/WMS/inventory_dashboard_model.dart';
 import '../utils/inventory_dates.dart';
 import '../utils/utils.dart';
 
-// Every filter/page/expand-state field below used to live as local
-// setState()-managed fields on each screen's State class. They're all
-// here instead, namespaced per screen (dashboardStoreId, itemsStoreId,
-// stockReportStoreId, ...) so the views stay dumb: they read
-// controller fields and call controller action methods, never mutate
-// their own state directly.
 class WMSController extends ChangeNotifier {
   static Dio get _client => ApiClient.dio;
 
@@ -65,8 +59,6 @@ class WMSController extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Search inside the store picker sheet (formerly a sheet-level setState field).
-  // Kept apart from storesQuery so the stores screen filter is not affected.
   String storePickerQuery = "";
 
   void setStorePickerQuery(String query) {
@@ -74,7 +66,6 @@ class WMSController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Silent: safe to call from the sheet's initState.
   void resetStorePickerQuery() => storePickerQuery = "";
 
   Future<void> getStores(BuildContext context) async {
@@ -175,16 +166,13 @@ class WMSController extends ChangeNotifier {
     }
   }
 
-  // Selections on the dashboard screen (formerly screen-level setState fields).
-  /// 0 = received vs issued, 1 = net change.
   int dashboardMovementMode = 0;
-  /// Selected month index into the movement list; null = latest.
+
   int? dashboardMonth;
-  /// Selected category index into the shown categories; null = none.
+
   int? dashboardCategory;
   bool _dashboardReady = false;
 
-  /// True once the dashboard screen has loaded, or when data is already in.
   bool get dashboardReady =>
       _dashboardReady || (dashboardModel?.data != null && !isDashboardLoading);
 
@@ -214,14 +202,10 @@ class WMSController extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Per-visit "first load done" flags for WMS screens (formerly `_ready`
-  // setState fields). A screen resets its key when it opens and marks it
-  // once its first load finishes.
   final Set<String> _readyScreens = {};
 
   bool isScreenReady(String screen) => _readyScreens.contains(screen);
 
-  /// Silent: safe to call from initState.
   void resetScreenReady(String screen) => _readyScreens.remove(screen);
 
   void markScreenReady(String screen) {
@@ -236,14 +220,13 @@ class WMSController extends ChangeNotifier {
   String itemsStatus = "";
   String itemsSearch = "";
   int itemsPage = 1;
-  DateTimeRange? itemsDateRange; // modified_from / modified_to
+  DateTimeRange? itemsDateRange;
 
   int get itemsActiveFilterCount =>
       (itemsStoreId != null ? 1 : 0) +
       (itemsStatus.isNotEmpty ? 1 : 0) +
       (itemsDateRange != null ? 1 : 0);
 
-  /// Applies everything picked in the filter sheet with a single fetch.
   Future<void> applyItemsFilters(
     BuildContext context, {
     required String? storeId,
@@ -339,8 +322,6 @@ class WMSController extends ChangeNotifier {
   bool itemDetailScopedToStore = false;
   DateTimeRange? itemDetailDateRange;
 
-  /// Resets the detail-screen filters for a freshly-opened item (so a
-  /// previous item's date range/store scope never leaks in) and fetches.
   Future<void> openItemDetail(
     BuildContext context,
     String itemId, {
@@ -423,7 +404,6 @@ class WMSController extends ChangeNotifier {
 
   String _apiDate(DateTime d) => InventoryDates.api(d);
 
-  // Items / stock / expiry all filter on modified_date server-side.
   Map<String, dynamic> _modifiedRangeParams(DateTimeRange? range) => {
     if (range != null) 'modified_from': _apiDate(range.start),
     if (range != null) 'modified_to': _apiDate(range.end),
@@ -431,17 +411,13 @@ class WMSController extends ChangeNotifier {
 
   // ================================================== Stock report (paginated) ==================================================
 
-  // Unlike getItems, this stays page-by-page: the report now has its own
-  // search box (search is a documented inventory_stock.php filter as of
-  // the latest backend build), and normal pagination is the expected UX
-  // once a filter/search narrows the result set.
   bool isStockReportLoading = false;
   InventoryStockReportModel? stockReportModel;
   String? stockReportStoreId;
   String stockReportSearch = "";
   bool stockReportLowStockOnly = false;
   int stockReportPage = 1;
-  DateTimeRange? stockReportDateRange; // modified_from / modified_to
+  DateTimeRange? stockReportDateRange;
   final Set<String> stockReportExpandedIds = {};
 
   int get stockReportActiveFilterCount =>
@@ -555,17 +531,14 @@ class WMSController extends ChangeNotifier {
   bool isExpiryLoading = false;
   InventoryExpiryModel? expiryModel;
   String? expiryStoreId;
-  // true: latest received/expiry date on top; false: soonest expiry on top.
   bool expirySortLatest = true;
-  DateTimeRange? expiryDateRange; // modified_from / modified_to
+  DateTimeRange? expiryDateRange;
 
   int get expiryActiveFilterCount =>
       (expiryStoreId != null ? 1 : 0) +
       (expiryDateRange != null ? 1 : 0) +
       (expirySortLatest ? 0 : 1);
 
-  // inventory_expiry.php has no search param and returns every batch at
-  // once, so search filters the loaded list locally.
   String expiryQuery = "";
 
   void setExpiryQuery(String query) {
@@ -594,7 +567,6 @@ class WMSController extends ChangeNotifier {
     required bool sortLatest,
   }) {
     expirySortLatest = sortLatest;
-    // Sort is client-side only; skip the refetch if nothing else changed.
     if (storeId == expiryStoreId && range == expiryDateRange) {
       notifyListeners();
       return Future.value();

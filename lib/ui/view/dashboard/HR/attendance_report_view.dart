@@ -106,12 +106,12 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: "Attendance Report",
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -228,7 +228,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
               "Unknown",
               unknown.toString(),
               BoxIcons.bxs_error_circle,
-              const Color(0xFF696D75),
+              const Color(0xFFC8942A),
             ),
           ),
         ],
@@ -241,13 +241,13 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
       padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 4.5.w),
+          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
           1.height,
           Text(
             value,
@@ -282,10 +282,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -293,7 +290,12 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
         children: [
           Row(
             children: [
-              Icon(BoxIcons.bxs_pie_chart_alt_2, color: _accent, size: 5.w),
+              SiteIconBadge(
+                BoxIcons.bxs_pie_chart_alt_2,
+                color: _accent,
+                size: 11.r,
+                radius: 3.6.r,
+              ),
               2.width,
               Text(
                 "Attendance Breakdown",
@@ -472,7 +474,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: AppColor.white,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
             boxShadow: siteCardShadow,
           ),
           child: IntrinsicHeight(
@@ -632,7 +634,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -656,7 +658,7 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             label: const Text(
               "Reload Report",
               style: TextStyle(

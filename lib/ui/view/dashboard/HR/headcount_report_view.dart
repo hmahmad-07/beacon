@@ -104,12 +104,12 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: "Headcount Report",
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -164,7 +164,9 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
   }
 
   Widget _buildHeaderBanner(HRController controller) {
-    final formattedMonth = DateFormat('MMMM yyyy').format(controller.headcountSelectedDate);
+    final formattedMonth = DateFormat(
+      'MMMM yyyy',
+    ).format(controller.headcountSelectedDate);
     return SiteReportHeader(
       title: widget.siteName,
       subtitle: widget.deptName,
@@ -208,7 +210,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
               "Departments",
               rows.length,
               BoxIcons.bxs_buildings,
-              const Color(0xFF1F2A37),
+              const Color(0xFF141A28),
             ),
           ),
         ],
@@ -221,20 +223,13 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: EdgeInsets.all(2.w),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 4.5.w),
-          ),
+          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
           1.height,
           AnimatedBuilder(
             animation: _safeChartAnim,
@@ -267,9 +262,9 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
   Color _colorForJobType(String key) {
     final t = key.toUpperCase();
     if (t.contains("PERMANENT")) return _accent;
-    if (t.contains("CONTRACT")) return const Color(0xFF696D75);
+    if (t.contains("CONTRACT")) return const Color(0xFFC8942A);
     if (t.contains("DAILY") || t.contains("WAGE")) {
-      return const Color(0xFF1F2A37);
+      return const Color(0xFF141A28);
     }
     if (t.contains("TEMP")) return const Color(0xFFD9B65E);
     return _accent;
@@ -314,10 +309,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -325,13 +317,11 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
         children: [
           Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(1.8.w),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(BoxIcons.bxs_shapes, color: _accent, size: 4.5.w),
+              SiteIconBadge(
+                BoxIcons.bxs_shapes,
+                color: _accent,
+                size: 11.r,
+                radius: 3.6.r,
               ),
               2.width,
               Expanded(
@@ -468,10 +458,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -537,7 +524,10 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
           child: SiteSectionTitle(
             "Active Roster",
             padding: EdgeInsets.zero,
-            trailing: SitePill.tint("${employees.length} staff", context.siteAccent),
+            trailing: SitePill.tint(
+              "${employees.length} staff",
+              context.siteAccent,
+            ),
           ),
         ),
         1.5.height,
@@ -572,7 +562,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: AppColor.appLightColor.withValues(alpha: 0.6),
         ),
@@ -610,7 +600,12 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
                             ? CachedNetworkImage(
                                 imageUrl: emp.profilePic!,
                                 fit: BoxFit.cover,
-                                placeholder: (c, u) => Center(child: CupertinoActivityIndicator(radius: 8, color: AppColor.grey)),
+                                placeholder: (c, u) => Center(
+                                  child: CupertinoActivityIndicator(
+                                    radius: 8,
+                                    color: AppColor.grey,
+                                  ),
+                                ),
                                 errorWidget: (c, u, e) => _avatarFallback(emp),
                               )
                             : _avatarFallback(emp),
@@ -700,7 +695,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -724,7 +719,7 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             label: Text(
               "Reload Report",
               style: TextStyle(

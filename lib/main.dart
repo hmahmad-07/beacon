@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:beacon/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'core/network/internet_connectivity.dart';
@@ -16,6 +15,8 @@ import 'package:beacon/core/controllers/hr_controller.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/controllers/auth_controller.dart';
 import 'package:beacon/core/controllers/employes_controller.dart';
+import 'package:beacon/core/controllers/notices_controller.dart';
+import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/ui/components/responsive_web_shell.dart';
 import 'package:beacon/core/controllers/connectivity_controller.dart';
 import 'package:beacon/core/controllers/sales_period_controller.dart';
@@ -36,7 +37,7 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(
     SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
     ),
   );
 
@@ -56,6 +57,8 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeManager()),
         ChangeNotifierProvider(create: (_) => AuthController()),
+        ChangeNotifierProvider(create: (_) => ParcSession()),
+        ChangeNotifierProvider(create: (_) => NoticesController()),
         ChangeNotifierProvider(create: (_) => EmployesController()),
         ChangeNotifierProvider(create: (_) => HRController()),
         ChangeNotifierProvider(create: (_) => WMSController()),
@@ -69,11 +72,7 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             navigatorKey: AppRoutes.navigatorKey,
             title: 'PARC',
-            theme: AppTheme.lightTheme.copyWith(
-              textTheme: GoogleFonts.interTextTheme(
-                AppTheme.lightTheme.textTheme,
-              ),
-            ),
+            theme: AppTheme.lightTheme,
             home: const SplashView(),
             builder: (context, child) {
               return Material(

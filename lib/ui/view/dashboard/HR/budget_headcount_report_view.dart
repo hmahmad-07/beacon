@@ -35,7 +35,7 @@ class BudgetHeadcountReportView extends StatefulWidget {
 class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
     with SingleTickerProviderStateMixin {
   Color get _actualColor => context.siteAccent;
-  static const Color _budgetColor = Color(0xFF696D75);
+  static const Color _budgetColor = Color(0xFFC8942A);
   Color get _accent => context.siteAccent;
 
   AnimationController? _chartAnimController;
@@ -96,12 +96,12 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: "Budget vs Actual Headcount",
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -242,20 +242,13 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
       padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: EdgeInsets.all(1.8.w),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 4.w),
-          ),
+          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
           1.height,
           AnimatedBuilder(
             animation: _safeChartAnim,
@@ -307,10 +300,7 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -318,17 +308,11 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
         children: [
           Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(1.8.w),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  BoxIcons.bx_line_chart,
-                  color: _accent,
-                  size: 4.5.w,
-                ),
+              SiteIconBadge(
+                BoxIcons.bx_line_chart,
+                color: _accent,
+                size: 11.r,
+                radius: 3.6.r,
               ),
               2.width,
               Text(
@@ -405,8 +389,10 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
 
                         return LineChart(
                           LineChartData(
-                            minX: 0,
-                            maxX: maxX,
+                            // Half a step of room, so the first and last
+                            // department names stay inside the card.
+                            minX: -.4,
+                            maxX: maxX + .4,
                             minY: 0,
                             maxY: chartMaxY,
                             gridData: FlGridData(
@@ -426,6 +412,8 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
                               bottomTitles: AxisTitles(
                                 sideTitles: SideTitles(
                                   showTitles: true,
+                                  minIncluded: false,
+                                  maxIncluded: false,
                                   interval: 1,
                                   reservedSize: 28,
                                   getTitlesWidget: (value, meta) {
@@ -592,7 +580,7 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -616,7 +604,7 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             label: Text(
               "Reload Report",
               style: TextStyle(

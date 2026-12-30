@@ -7,6 +7,8 @@ import '../../core/extensions/routes.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/models/project_model.dart';
 import '../../core/resources/app_colors.dart';
+import '../parc/theme.dart';
+import '../parc/widgets.dart' show NightHero;
 import 'site_widgets.dart';
 
 export 'site_widgets.dart';
@@ -29,6 +31,9 @@ Color siteShade(Color color, double delta) {
   final hsl = HSLColor.fromColor(color);
   return hsl.withLightness((hsl.lightness + delta).clamp(0.0, 1.0)).toColor();
 }
+
+/// Dark partner of a site colour, for the night hero.
+Color siteNight(Color accent) => siteShade(accent, -0.26);
 
 /// Site colour for a shop ID (POS-0003 → Paani blue). Unknown or empty IDs
 /// fall back to the app's navy.
@@ -76,21 +81,21 @@ ThemeData siteThemeData(ThemeData base, Color accent) {
         backgroundColor: accent,
         foregroundColor: Colors.white,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: const StadiumBorder(),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: accent,
         foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: const StadiumBorder(),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: accent,
         side: BorderSide(color: accent.withValues(alpha: 0.5)),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: const StadiumBorder(),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -186,13 +191,7 @@ extension SiteContext on BuildContext {
 // ───────────────────────────── Surfaces ─────────────────────────────
 
 /// Shadow used by every white card.
-List<BoxShadow> get siteCardShadow => [
-  BoxShadow(
-    color: Colors.black.withValues(alpha: 0.05),
-    blurRadius: 16,
-    offset: const Offset(0, 6),
-  ),
-];
+List<BoxShadow> get siteCardShadow => P.shadow;
 
 /// Press-to-shrink tap wrapper.
 class SitePressable extends StatefulWidget {
@@ -245,7 +244,7 @@ class SiteCard extends StatelessWidget {
     this.padding,
     this.margin,
     this.onTap,
-    this.radius = 22,
+    this.radius = 20,
     this.color,
     this.border,
   });
@@ -352,25 +351,12 @@ class SiteSectionTitle extends StatelessWidget {
       padding: padding ?? EdgeInsets.only(top: 1.h, bottom: 1.6.h),
       child: Row(
         children: [
-          Container(
-            width: 1.2.w,
-            height: 3.h,
-            decoration: BoxDecoration(
-              color: accent,
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-          SizedBox(width: 2.5.w),
           Expanded(
             child: Text(
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 4.3.sp,
-                fontWeight: FontWeight.w800,
-                color: AppColor.appDarkColor,
-              ),
+              style: P.h2,
             ),
           ),
           if (trailing != null)
@@ -408,7 +394,7 @@ class SiteIconBadge extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
         gradient: LinearGradient(
-          colors: [siteShade(base, 0.14), base],
+          colors: [siteShade(base, 0.12), siteShade(base, -0.08)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -458,12 +444,17 @@ class SiteArrow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = color ?? context.siteAccent;
     return Container(
-      padding: EdgeInsets.all(1.8.w),
-      decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.12),
+      width: 34,
+      height: 34,
+      decoration: const BoxDecoration(
+        color: P.goldSoft,
         shape: BoxShape.circle,
       ),
-      child: Icon(Icons.arrow_forward_ios_rounded, size: 3.4.w, color: c),
+      child: Icon(
+        Icons.arrow_forward_rounded,
+        size: 17,
+        color: color == null ? P.goldText : c,
+      ),
     );
   }
 }
@@ -508,84 +499,82 @@ class SiteHeaderCard extends StatelessWidget {
       lead = SiteIconBadge(icon!, size: 13.w);
     }
 
-    return Container(
-      padding: EdgeInsets.all(3.5.w),
-      margin: margin ?? EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 0.5.h),
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(5.r),
-        border: Border.all(color: accent.withValues(alpha: 0.18)),
-      ),
-      child: Row(
-        children: [
-          if (lead != null) ...[lead, SizedBox(width: 3.5.w)],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 4.6.sp,
-                    fontWeight: FontWeight.w800,
-                    color: const Color(0xFF14151C),
-                    height: 1.15,
-                  ),
-                ),
-                if (subtitle != null && subtitle!.isNotEmpty) ...[
-                  SizedBox(height: 0.3.h),
+    return Padding(
+      padding: margin ?? EdgeInsets.fromLTRB(5.w, 1.h, 5.w, 0.5.h),
+      child: NightHero(
+        colors: (accent, siteNight(accent)),
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            if (lead != null) ...[lead, SizedBox(width: 3.5.w)],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   Text(
-                    subtitle!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 3.3.sp,
-                      fontWeight: FontWeight.w600,
-                      color: accent,
-                    ),
-                  ),
-                ],
-                if (description != null && description!.isNotEmpty) ...[
-                  SizedBox(height: 0.3.h),
-                  Text(
-                    description!,
+                    title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 3.sp,
-                      color: AppColor.grey,
-                      height: 1.25,
+                      fontSize: 4.6.sp,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      height: 1.15,
                     ),
                   ),
+                  if (subtitle != null && subtitle!.isNotEmpty) ...[
+                    SizedBox(height: 0.3.h),
+                    Text(
+                      subtitle!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 3.3.sp,
+                        fontWeight: FontWeight.w700,
+                        color: P.goldLight,
+                      ),
+                    ),
+                  ],
+                  if (description != null && description!.isNotEmpty) ...[
+                    SizedBox(height: 0.3.h),
+                    Text(
+                      description!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 3.sp,
+                        color: Colors.white.withValues(alpha: .7),
+                        height: 1.25,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
-            ),
-          ),
-          if (trailing != null) ...[
-            SizedBox(width: 2.w),
-            trailing!,
-          ] else if (badge != null) ...[
-            SizedBox(width: 2.w),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.8.h),
-              decoration: BoxDecoration(
-                color: accent,
-                borderRadius: BorderRadius.circular(20),
               ),
-              child: Text(
-                badge!,
-                style: TextStyle(
-                  fontSize: 3.sp,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
+            ),
+            if (trailing != null) ...[
+              SizedBox(width: 2.w),
+              trailing!,
+            ] else if (badge != null) ...[
+              SizedBox(width: 2.w),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.8.h),
+                decoration: BoxDecoration(
+                  gradient: P.goldFill,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  badge!,
+                  style: TextStyle(
+                    fontSize: 3.sp,
+                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFF1A1205),
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -618,115 +607,70 @@ class SiteBanner extends StatelessWidget {
   final VoidCallback? onTap;
   final double? titleSize;
 
-  Widget _bubble(
-    double size,
-    double alpha, {
-    double? right,
-    double? top,
-    double? bottom,
-  }) => Positioned(
-    right: right,
-    top: top,
-    bottom: bottom,
-    child: Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: alpha),
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final accent = context.siteAccent;
 
-    final banner = Container(
-      width: double.infinity,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          colors: [accent, siteShade(accent, -0.12)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withValues(alpha: 0.32),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Stack(
+    final banner = NightHero(
+      colors: (accent, siteNight(accent)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          _bubble(32.w, 0.10, right: -8.w, top: -8.w),
-          _bubble(22.w, 0.08, right: 14.w, bottom: -12.w),
-          Padding(
-            padding: EdgeInsets.all(5.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
+          Row(
+            children: [
+              if (leading != null) ...[leading!, SizedBox(width: 4.w)],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (leading != null) ...[leading!, SizedBox(width: 4.w)],
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (eyebrow != null) ...[
-                            Text(
-                              eyebrow!,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 3.sp,
-                                color: Colors.white.withValues(alpha: 0.82),
-                              ),
-                            ),
-                            0.3.height,
-                          ],
-                          Text(
-                            title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: titleSize ?? 5.2.sp,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              height: 1.15,
-                            ),
-                          ),
-                          if (subtitle != null) ...[
-                            0.4.height,
-                            Text(
-                              subtitle!,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 3.1.sp,
-                                color: Colors.white.withValues(alpha: 0.88),
-                              ),
-                            ),
-                          ],
-                        ],
+                    if (eyebrow != null) ...[
+                      Text(
+                        eyebrow!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 3.sp,
+                          color: Colors.white.withValues(alpha: 0.82),
+                        ),
+                      ),
+                      0.3.height,
+                    ],
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: titleSize ?? 5.2.sp,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        height: 1.15,
                       ),
                     ),
-                    if (trailing != null) ...[SizedBox(width: 2.w), trailing!],
+                    if (subtitle != null) ...[
+                      0.4.height,
+                      Text(
+                        subtitle!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 3.1.sp,
+                          color: Colors.white.withValues(alpha: 0.88),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
-                if (pills.isNotEmpty) ...[
-                  1.4.height,
-                  Wrap(spacing: 2.w, runSpacing: 1.h, children: pills),
-                ],
-                if (child != null) ...[1.8.height, child!],
-              ],
-            ),
+              ),
+              if (trailing != null) ...[SizedBox(width: 2.w), trailing!],
+            ],
           ),
+          if (pills.isNotEmpty) ...[
+            1.4.height,
+            Wrap(spacing: 2.w, runSpacing: 1.h, children: pills),
+          ],
+          if (child != null) ...[1.8.height, child!],
         ],
       ),
     );
@@ -830,7 +774,7 @@ class SiteStatTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SiteIconDot(icon, color: c, size: dense ? 3.8.w : 4.4.w),
+          SiteIconBadge(icon, color: c, size: dense ? 32 : 38, radius: 12),
           (dense ? 1.1 : 1.4).height,
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -1004,32 +948,18 @@ class SiteChoiceChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.siteAccent;
     return SitePressable(
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         padding: EdgeInsets.symmetric(horizontal: 3.6.w, vertical: 1.h),
         decoration: BoxDecoration(
-          gradient: selected
-              ? LinearGradient(
-                  colors: [siteShade(accent, 0.08), accent],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                )
-              : null,
+          gradient: selected ? Section.parc.fill : null,
           color: selected ? null : AppColor.white,
           borderRadius: BorderRadius.circular(30),
-          border: Border.all(color: selected ? accent : AppColor.appLightColor),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: accent.withValues(alpha: 0.25),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
-              : null,
+          border: Border.all(
+            color: selected ? P.gold.withValues(alpha: .6) : P.line,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1198,7 +1128,6 @@ class SiteEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.siteAccent;
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
@@ -1209,13 +1138,9 @@ class SiteEmptyState extends StatelessWidget {
               padding: EdgeInsets.all(5.w),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: accent.withValues(alpha: 0.08),
+                color: P.goldSoft,
               ),
-              child: Icon(
-                icon,
-                size: 11.w,
-                color: accent.withValues(alpha: 0.7),
-              ),
+              child: Icon(icon, size: 11.w, color: P.goldDeep),
             ),
             2.height,
             if (title != null) ...[
@@ -1324,14 +1249,9 @@ class SiteDateStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.siteAccent;
     return Container(
       height: 12.5.h,
       padding: EdgeInsets.symmetric(vertical: 1.6.h),
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        border: Border(bottom: BorderSide(color: AppColor.appLightColor)),
-      ),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
@@ -1347,29 +1267,12 @@ class SiteDateStrip extends StatelessWidget {
               width: 13.w,
               margin: EdgeInsets.only(right: 2.6.w),
               decoration: BoxDecoration(
-                gradient: isSelected
-                    ? LinearGradient(
-                        colors: [siteShade(accent, 0.10), accent],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      )
-                    : null,
+                gradient: isSelected ? Section.parc.fill : null,
                 color: isSelected ? null : AppColor.white,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: isSelected
-                      ? accent
-                      : AppColor.appLightColor.withValues(alpha: 0.9),
+                  color: isSelected ? P.gold.withValues(alpha: .6) : P.line,
                 ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                          color: accent.withValues(alpha: 0.3),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ]
-                    : null,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -1378,9 +1281,7 @@ class SiteDateStrip extends StatelessWidget {
                     _days[date.weekday - 1],
                     style: TextStyle(
                       fontSize: 2.2.sp,
-                      color: isSelected
-                          ? Colors.white.withValues(alpha: 0.85)
-                          : AppColor.grey,
+                      color: isSelected ? P.goldLight : AppColor.grey,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.5,
                     ),
@@ -1468,15 +1369,15 @@ class SiteReportHeader extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: 3.5.w, vertical: 1.1.h),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
+              color: Colors.white.withValues(alpha: 0.09),
+              borderRadius: BorderRadius.circular(99),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.calendar_month_rounded,
-                  color: Colors.white,
+                  color: P.goldLight,
                   size: 4.6.w,
                 ),
                 2.5.width,
@@ -1499,13 +1400,13 @@ class SiteReportHeader extends StatelessWidget {
                       vertical: 0.5.h,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
+                      gradient: P.goldFill,
+                      borderRadius: BorderRadius.circular(99),
                     ),
                     child: Text(
                       "Change",
                       style: TextStyle(
-                        color: accent,
+                        color: const Color(0xFF1A1205),
                         fontWeight: FontWeight.w800,
                         fontSize: 2.8.sp,
                       ),
@@ -1537,12 +1438,11 @@ class SiteSegmented extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.siteAccent;
     return Container(
       padding: EdgeInsets.all(1.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(99),
         boxShadow: siteCardShadow,
       ),
       child: Row(
@@ -1556,14 +1456,8 @@ class SiteSegmented extends StatelessWidget {
                   duration: const Duration(milliseconds: 200),
                   padding: EdgeInsets.symmetric(vertical: 1.1.h),
                   decoration: BoxDecoration(
-                    gradient: i == selected
-                        ? LinearGradient(
-                            colors: [siteShade(accent, 0.08), accent],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          )
-                        : null,
-                    borderRadius: BorderRadius.circular(14),
+                    gradient: i == selected ? Section.parc.fill : null,
+                    borderRadius: BorderRadius.circular(99),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

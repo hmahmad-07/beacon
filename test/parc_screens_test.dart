@@ -1,0 +1,183 @@
+import 'package:beacon/core/controllers/parc_session.dart';
+import 'package:beacon/core/extensions/routes.dart';
+import 'package:beacon/ui/parc/widgets.dart';
+import 'package:beacon/ui/view/admin/admin_views.dart';
+import 'package:beacon/ui/view/alazeem/alazeem_views.dart';
+import 'package:beacon/ui/view/alazeem/sheet_view.dart';
+import 'package:beacon/ui/view/auth/login_view.dart';
+import 'package:beacon/ui/view/corpguard/corpguard_views.dart';
+import 'package:beacon/ui/view/corpguard/device_view.dart';
+import 'package:beacon/ui/view/costing/costing_views.dart';
+import 'package:beacon/ui/view/costing/dish_views.dart';
+import 'package:beacon/ui/view/costing/quote_view.dart';
+import 'package:beacon/ui/view/costing/rate_views.dart';
+import 'package:beacon/ui/view/dashboard/home_view.dart';
+import 'package:beacon/ui/view/fieldflo/fieldflo_views.dart';
+import 'package:beacon/ui/view/fieldflo/visit_view.dart';
+import 'package:beacon/ui/view/notices/notifications_view.dart';
+import 'package:beacon/ui/view/people/day_view.dart';
+import 'package:beacon/ui/view/people/month_view.dart';
+import 'package:beacon/ui/view/people/people_view.dart';
+import 'package:beacon/ui/view/privacy/privacy_policy_view.dart';
+import 'package:beacon/ui/view/privacy/terms_conditions_view.dart';
+import 'package:beacon/ui/view/profile/profile_view.dart';
+import 'package:beacon/ui/view/settings/settings_view.dart';
+import 'package:beacon/ui/view/shell/app_drawer.dart';
+import 'package:beacon/ui/view/shell/business_modules.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'parc_harness.dart';
+
+/// Every screen of the unified backend, on small and large phones and with
+/// large text: it must show its data and nothing may run out of its place.
+void main() {
+  setUpAll(loadFonts);
+
+  final screens = <String, (Widget, String)>{
+    'login': (const LoginView(), 'Welcome back'),
+    'home': (const HomeView(), 'Modules'),
+    'people': (const PeopleView(), 'Hamza Tariq'),
+    'month': (const MonthView(userId: 2, app: 'fieldflo'), 'Month summary'),
+    'month aa': (const MonthView(userId: 10, app: 'alazeem'), 'Month summary'),
+    'day': (const DayView(userId: 2, date: '2026-12-30'), 'Attendance'),
+    'daily': (const DailyView(), 'Booked value'),
+    'attendance': (const AttendanceView(), 'Hamza Tariq'),
+    'visits': (const VisitsView(), 'Visits'),
+    'visit': (const VisitView(id: 1), 'Order'),
+    'orders': (const OrdersView(), 'By salesman'),
+    'skus': (const SkusView(), '19L BOTTLE'),
+    'shops': (const ShopsView(), 'Al Noor General Store'),
+    'progress': (const ProgressView(), 'Nadeem Akhtar'),
+    'tasks': (const TasksView(), 'Tasks ticked'),
+    'checklists': (const ChecklistsView(), 'Reports to'),
+    'sheet': (const SheetView(id: 1), 'Rizwan Haider'),
+    'devices': (const DevicesView(), 'RTH office phone'),
+    'device': (const DeviceView(id: 5), 'Phone details'),
+    'apps': (const AppsView(), 'WhatsApp'),
+    'app': (const AppView(package: 'com.whatsapp'), 'Versions'),
+    'usage': (const UsageView(), 'By phone'),
+    'events': (const EventsView(), 'USB debugging turned on'),
+    'enroll': (const EnrollView(), 'Enrollment codes'),
+    'policies': (const PoliciesView(), 'Company-wide policy'),
+    'policy': (const PolicyView(id: 1), 'Compliance rules'),
+    'users': (const UsersView(), 'Demo Admin'),
+    'sites': (const ListsView(kind: 'sites', title: 'Sites'), 'Paani'),
+    'activity': (const ActivityView(), 'Activity log'),
+    'costing': (const CostingView(), 'Pricing rules'),
+    'costing reports': (const CostingReportsView(), 'Most quoted dishes'),
+    'coming events': (const ComingEventsView(), 'Rafhan Maize Products'),
+    'phone statistics': (const PhoneStatsView(), 'Android versions'),
+    'quotations': (const QuotesView(), 'Kohinoor Weaving'),
+    'margin watch': (const QuotesView(low: true), 'Margin watch'),
+    'quotation': (const QuoteView(id: 9), 'Ingredients needed'),
+    'quotation, order': (const QuoteView(id: 1), 'Advance received'),
+    'quotation, by quantity': (const QuoteView(id: 6), 'Order by quantity'),
+    'quotation, sent back': (const QuoteView(id: 7), 'Sent back by Finance'),
+    'dishes': (const DishesView(), 'Aloo Bhujia with Roti'),
+    'dish': (const DishView(id: 1), 'Batch cost'),
+    'dish requests': (const DishRequestsView(), 'Mutton Sajji'),
+    'rates': (const RatesView(), 'Atta (Wheat Flour)'),
+    'rate': (const RateView(id: 29), 'At the market'),
+    'pricing rules': (const PricingRulesView(), 'Target gross profit'),
+    'admin': (const AdminView(), 'Designations'),
+    'profile': (const ProfileView(), 'You may open'),
+    'settings': (const SettingsView(), 'App permissions'),
+    'notifications': (const NotificationsView(), 'Hamza Tariq booked an order'),
+  };
+
+  for (final (name, size, scale) in const [
+    ('small phone', Size(320, 640), 1.0),
+    ('phone, large text', Size(360, 780), 1.35),
+    ('tablet', Size(800, 1200), 1.0),
+  ]) {
+    screens.forEach((title, screen) {
+      testWidgets('$title on $name', (tester) async {
+        setSize(tester, size);
+        useFakeServers();
+        final session = ParcSession();
+        if (title != 'login') {
+          expect(await tester.runAsync(() => session.signIn('100', 'x')), isNull);
+        }
+        await pumpApp(tester, screen.$1, session, textScale: scale);
+        for (var i = 0; i < 40 && find.textContaining(screen.$2).evaluate().isEmpty; i++) {
+          await tester.drag(find.byType(Scrollable).first, const Offset(0, -260));
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(find.textContaining(screen.$2), findsWidgets);
+        // To the end of the page, so everything is laid out once.
+        for (var i = 0; i < 30; i++) {
+          await tester.dragFrom(Offset(size.width / 2, size.height * .6), const Offset(0, -400));
+          await tester.pump(const Duration(milliseconds: 60));
+        }
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 1));
+      });
+    });
+
+    testWidgets('every module and drawer page on $name', (tester) async {
+      setSize(tester, size);
+      useFakeServers();
+      final session = ParcSession();
+      await tester.runAsync(() => session.signIn('100', 'x'));
+      await pumpApp(tester, const HomeView(), session, textScale: scale);
+      expect(find.byType(BottomNavigationBar), findsNothing);
+      Future<void> back() async {
+        AppRoutes.pop();
+        await settle(tester);
+      }
+
+      for (final (title, text) in const [
+        ('FieldFlo', 'Field activity'),
+        ('Al Azeem', 'Daily checklists'),
+        ('CorpGuard', 'Company phones'),
+        ('Costing', 'Corporate Canteen'),
+        ('Admin', 'All users'),
+      ]) {
+        final tile = find.descendant(of: find.byType(ModuleGrid), matching: find.text(title));
+        await tester.ensureVisible(tile);
+        await tester.pump();
+        await tester.tap(tile);
+        await settle(tester);
+        expect(find.textContaining(RegExp(text, caseSensitive: false)), findsWidgets, reason: title);
+        expect(find.byTooltip('Back'), findsOneWidget, reason: title);
+        expect(tester.takeException(), isNull, reason: title);
+        await back();
+      }
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await settle(tester);
+      for (final (link, page) in const [
+        ('My profile', ProfileView),
+        ('Notifications', NotificationsView),
+        ('Settings', SettingsView),
+        ('Privacy policy', PrivacyPolicyView),
+        ('Terms and conditions', TermsConditionsView),
+      ]) {
+        await tester.tap(find.byTooltip('Menu'));
+        await settle(tester);
+        final line = find.descendant(of: find.byType(AppDrawer), matching: find.text(link));
+        await tester.ensureVisible(line);
+        await tester.pump();
+        await tester.tap(line);
+        await settle(tester);
+        expect(find.byType(page), findsOneWidget, reason: link);
+        expect(find.byType(AppDrawer), findsNothing, reason: link);
+        expect(tester.takeException(), isNull, reason: link);
+        await back();
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+  }
+
+  testWidgets('an unreadable answer shows a message, not a crash', (tester) async {
+    setSize(tester, const Size(390, 844));
+    useFakeServers();
+    final session = ParcSession();
+    await tester.runAsync(() => session.signIn('100', 'x'));
+    await pumpApp(tester, const VisitView(id: 999), session);
+    expect(find.text('Not found.'), findsOneWidget);
+    expect(find.byType(PillButton), findsOneWidget);
+  });
+}

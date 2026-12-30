@@ -73,7 +73,7 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: "Stock Report"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {

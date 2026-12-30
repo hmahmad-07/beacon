@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import '../../../../core/resources/app_colors.dart';
 import 'package:beacon/ui/components/site_widgets.dart';
+import '../../../../core/extensions/routes.dart';
 
 class FullScreenImageViewer extends StatelessWidget {
   final List<String> images;
@@ -97,7 +98,7 @@ class FullScreenImageViewer extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   GestureDetector(
-                    onTap: () => Navigator.pop(context),
+                    onTap: () => AppRoutes.pop(),
                     child: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(

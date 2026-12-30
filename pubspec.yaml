@@ -48,6 +48,7 @@ dependencies:
   firebase_core: ^4.10.0
   firebase_remote_config: ^6.5.3
   flutter_staggered_animations: ^1.1.1
+  firebase_messaging: ^16.7.1
 
 dev_dependencies:
   flutter_test:
@@ -66,3 +67,15 @@ flutter:
 
   assets:
     - assets/
+    - assets/units/
+
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-400.ttf
+        - asset: assets/fonts/PlusJakartaSans-600.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-700.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-800.ttf
+          weight: 800

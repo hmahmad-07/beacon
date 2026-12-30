@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Part of the day, used by the home greeting.
 enum DayPhase {
   morning(
     greeting: "Good morning",

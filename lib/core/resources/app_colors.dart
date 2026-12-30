@@ -4,24 +4,26 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+/// The colours of the unified backend's dashboard (dashboard/static/app.css), so
+/// every screen, old and new, looks like the dashboard.
 class AppColor {
-  static Color red = const Color.fromARGB(255, 180, 35, 24);
-  static Color green = const Color.fromARGB(255, 22, 128, 84);
-  static Color appLightColor = const Color(0xFFE3E3E3);
-  static Color grey = const Color(0xFF696D75);
-  static Color darkGrey = const Color(0xFF4B4B4B);
-  static Color scaffold = const Color.fromARGB(255, 247, 247, 249);
-  static Color appColor1 = const Color(0xFF1F2A37);
-  static Color appColor2 = const Color(0xFFB8922A);
-  static Color appDarkColor = const Color(0xFF111827);
+  static Color red = const Color(0xFFBE123C);
+  static Color green = const Color(0xFF047857);
+  static Color appLightColor = const Color(0xFFE7E4DC);
+  static Color grey = const Color(0xFF64748B);
+  static Color darkGrey = const Color(0xFF475569);
+  static Color scaffold = const Color(0xFFF5F3EE);
+  static Color appColor1 = const Color(0xFF141A28);
+  static Color appColor2 = const Color(0xFFC8942A);
+  static Color appDarkColor = const Color(0xFF0F172A);
   static Color black = const Color(0xFF111111);
   static Color white = const Color(0xFFFFFFFF);
   static Color transparent = Colors.transparent;
 
-  static Color cc = const Color(0xffB33400);
-  static Color paani = const Color(0xff117998);
-  static Color rth = const Color(0xffD31A6E);
-  static Color aa = const Color(0xffA27346);
+  static Color cc = const Color(0xFFD9541E);
+  static Color paani = const Color(0xFF1C91B5);
+  static Color rth = const Color(0xFFE0115F);
+  static Color aa = const Color(0xFFB9732F);
   static Color ss = const Color(0xffF88416);
   static Color opd = const Color.fromARGB(255, 39, 111, 219);
   static Color amtax = const Color(0xff1E2A3A);
@@ -55,6 +57,7 @@ class AppTheme {
 
   static ThemeData get lightTheme => ThemeData(
     useMaterial3: true,
+    fontFamily: 'PlusJakartaSans',
 
     platform: TargetPlatform.iOS,
     pageTransitionsTheme: const PageTransitionsTheme(
@@ -77,7 +80,7 @@ class AppTheme {
       outline: AppColor.grey,
       shadow: AppColor.black,
     ),
-    scaffoldBackgroundColor: AppColor.white,
+    scaffoldBackgroundColor: AppColor.scaffold,
     appBarTheme: AppBarTheme(
       backgroundColor: AppColor.white,
       foregroundColor: AppColor.appDarkColor,
@@ -88,6 +91,7 @@ class AppTheme {
       centerTitle: false,
       titleTextStyle: TextStyle(
         color: AppColor.appDarkColor,
+        fontFamily: 'PlusJakartaSans',
         fontSize: 18,
         fontWeight: FontWeight.w700,
       ),
@@ -210,13 +214,19 @@ class AppTheme {
     chipTheme: ChipThemeData(
       backgroundColor: AppColor.appLightColor,
       selectedColor: AppColor.appColor1,
-      labelStyle: TextStyle(color: AppColor.black),
+      labelStyle: TextStyle(
+        fontFamily: 'PlusJakartaSans',
+        color: AppColor.black,
+      ),
       side: BorderSide(color: AppColor.appLightColor),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColor.appDarkColor,
-      contentTextStyle: TextStyle(color: AppColor.white),
+      contentTextStyle: TextStyle(
+        fontFamily: 'PlusJakartaSans',
+        color: AppColor.white,
+      ),
       actionTextColor: AppColor.appColor2,
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(

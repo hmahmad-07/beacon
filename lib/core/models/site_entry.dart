@@ -96,19 +96,13 @@ class SiteEntry {
     return p != null && AppProject.salesBusinesses.any((b) => b.id == p.id);
   }
 
-  /// True for Al-Azeem, which has the Checklists module.
-  bool get hasChecklists => project?.id == AppProject.alAzeem.id;
-
   /// True when the site has at least one department set up.
   bool get hasDepartments => shop?.departments?.isNotEmpty ?? false;
 
-  /// Modules listed on this site's screen. Employees is the general module and
-  /// is shown for every site. HR needs departments and is in use. Checklists
-  /// need Al-Azeem. Sales needs a Sales business. Inventory is in the drawer.
+  /// Modules listed on this site's screen. HR needs departments and is in use.
+  /// Sales needs a Sales business. Inventory is in the drawer.
   List<AppModule> get screenModules => [
-    if (hasEmployees) AppModule.employees,
     if (hasModules) AppModule.hr,
-    if (hasChecklists) AppModule.checklists,
     if (hasSales) AppModule.sales,
   ];
 
@@ -130,7 +124,6 @@ class SiteEntry {
   /// Whether this site can open [module] at all.
   bool supports(AppModule module) {
     if (module.id == AppModule.sales.id) return hasSales;
-    if (module.id == AppModule.checklists.id) return hasChecklists;
     return shop != null;
   }
 }

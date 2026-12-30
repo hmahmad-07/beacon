@@ -24,6 +24,7 @@ import 'package:beacon/ui/view/dashboard/employees/pdf_preview_view.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../../../../core/extensions/routes.dart';
 
 class EmployeeDetailView extends StatefulWidget {
   final User user;
@@ -110,11 +111,8 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
     return SiteDateStrip(
       dates: controller.dateRange,
       selected: controller.selectedDate,
-      onSelected: (date) => controller.updateSelectedDate(
-        context,
-        widget.user.userId!,
-        date,
-      ),
+      onSelected: (date) =>
+          controller.updateSelectedDate(context, widget.user.userId!, date),
     );
   }
 
@@ -215,7 +213,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
               ),
               actions: [
                 TextButton(
-                  onPressed: () => Navigator.pop(context, false),
+                  onPressed: () => AppRoutes.pop(false),
                   child: Text(
                     "CANCEL",
                     style: TextStyle(
@@ -227,7 +225,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                 ElevatedButton(
                   onPressed: () {
                     selectedMonth = tempMonth;
-                    Navigator.pop(context, true);
+                    AppRoutes.pop(true);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _accent,
@@ -339,7 +337,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
       );
 
       if (reports.isEmpty) {
-        if (Navigator.canPop(context)) Navigator.pop(context);
+        if (Navigator.canPop(context)) AppRoutes.pop();
         Utils.showSnackBar(
           context,
           "No working records found for this period.",
@@ -363,14 +361,14 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
         brandColor: PdfReportGenerator.brandColorFrom(_accent.toARGB32()),
       );
 
-      if (Navigator.canPop(context)) Navigator.pop(context);
+      if (Navigator.canPop(context)) AppRoutes.pop();
 
       final fileName =
           "${widget.user.userName?.replaceAll(' ', '_')}_${dateRangeText.replaceAll(' ', '_')}.pdf";
 
       _open(PdfPreviewView(pdfBytes: bytes, fileName: fileName));
     } catch (e) {
-      if (Navigator.canPop(context)) Navigator.pop(context);
+      if (Navigator.canPop(context)) AppRoutes.pop();
       Utils.showSnackBar(context, "Error generating monthly report: $e");
     }
   }
@@ -503,8 +501,7 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
       subtitle: user.shopName,
       pills: [
         _statusIndicatorPremium(isOnline: isOnline),
-        if (code.isNotEmpty)
-          SiteBannerPill(code, icon: Icons.badge_outlined),
+        if (code.isNotEmpty) SiteBannerPill(code, icon: Icons.badge_outlined),
         if (dept.isNotEmpty)
           SiteBannerPill(dept, icon: Icons.apartment_rounded),
       ],
@@ -981,7 +978,12 @@ class _EmployeeDetailViewState extends State<EmployeeDetailView> {
                                 width: double.infinity,
                                 height: 20.h,
                                 fit: BoxFit.fill,
-                                placeholder: (c, u) => Center(child: CupertinoActivityIndicator(radius: 8, color: AppColor.grey)),
+                                placeholder: (c, u) => Center(
+                                  child: CupertinoActivityIndicator(
+                                    radius: 8,
+                                    color: AppColor.grey,
+                                  ),
+                                ),
                                 errorWidget: (c, u, e) => Container(
                                   width: double.infinity,
                                   height: 20.h,

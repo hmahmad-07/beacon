@@ -3,6 +3,7 @@ import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
+import '../../core/extensions/routes.dart';
 
 class CustomMonthPicker extends StatelessWidget {
   final String hint;
@@ -131,10 +132,7 @@ class CustomMonthPicker extends StatelessWidget {
                       onTap: isFuture
                           ? null
                           : () {
-                              Navigator.pop(
-                                context,
-                                DateTime(selectedYear, index + 1),
-                              );
+                              AppRoutes.pop(DateTime(selectedYear, index + 1));
                             },
                       child: Container(
                         alignment: Alignment.center,

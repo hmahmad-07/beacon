@@ -63,7 +63,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: "Item Details"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
@@ -437,7 +437,7 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
                 leftTitles: AxisTitles(
                   sideTitles: SideTitles(
                     showTitles: true,
-                    reservedSize: 10.w,
+                    reservedSize: 12.w,
                     getTitlesWidget: (value, meta) {
                       if (value == meta.max || value == meta.min) {
                         return const SizedBox.shrink();
@@ -470,12 +470,20 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
                       }
                       // First, last and a few in between.
                       final step = math.max(1, (lastIndex / 4).ceil());
-                      if (idx != 0 && idx != lastIndex && idx % step != 0) {
+                      if (idx != 0 &&
+                          idx != lastIndex &&
+                          (idx % step != 0 || lastIndex - idx < step)) {
                         return const SizedBox.shrink();
                       }
                       final d = points[idx].dateTime;
-                      return Padding(
-                        padding: EdgeInsets.only(top: 0.8.h),
+                      // The last date stays inside the card.
+                      return SideTitleWidget(
+                        meta: meta,
+                        space: 0.8.h,
+                        fitInside: SideTitleFitInsideData.fromTitleMeta(
+                          meta,
+                          distanceFromEdge: 0,
+                        ),
                         child: Text(
                           d == null ? "" : DateFormat('d MMM').format(d),
                           style: TextStyle(

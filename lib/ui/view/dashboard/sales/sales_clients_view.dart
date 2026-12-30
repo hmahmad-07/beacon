@@ -183,7 +183,8 @@ class _ClientsBodyState extends State<_ClientsBody> {
     final directory = controller.directory;
     if (_kind == SalesClientKind.internal) {
       return [
-        for (final person in directory?.salespersons ?? const <DirectorySalesperson>[])
+        for (final person
+            in directory?.salespersons ?? const <DirectorySalesperson>[])
           SalesPickerOption(
             id: '${person.salespersonId}',
             name: person.name,
@@ -197,7 +198,8 @@ class _ClientsBodyState extends State<_ClientsBody> {
           SalesPickerOption(
             id: booker.orderbookerId!,
             name: booker.name,
-            subtitle: "${booker.clientCount} clients · ${booker.isActive ? 'Active' : 'Inactive'}",
+            subtitle:
+                "${booker.clientCount} clients · ${booker.isActive ? 'Active' : 'Inactive'}",
           ),
     ];
   }
@@ -210,7 +212,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
         final title = _pickName == null ? "Clients" : "Clients · $_pickName";
 
         return Scaffold(
-          backgroundColor: AppColor.scaffold,
+          backgroundColor: AppColor.transparent,
           appBar: CustomAppBar(title: title),
           // Only the loader under the app bar until the list (and the
           // order booker's trend, when one is picked) is in.
@@ -244,7 +246,8 @@ class _ClientsBodyState extends State<_ClientsBody> {
                           Expanded(
                             child: SalesPillButton(
                               icon: Icons.person_search_rounded,
-                              label: _pickName ??
+                              label:
+                                  _pickName ??
                                   (_kind == SalesClientKind.internal
                                       ? "All salespersons"
                                       : "All order bookers"),
@@ -256,7 +259,8 @@ class _ClientsBodyState extends State<_ClientsBody> {
                       ),
                       2.height,
                       _summary(controller, accent),
-                      if (_kind == SalesClientKind.external && _pickId != null) ...[
+                      if (_kind == SalesClientKind.external &&
+                          _pickId != null) ...[
                         2.height,
                         _bookerTrendCard(controller, accent),
                       ],
@@ -300,8 +304,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
     final sales = salesDouble(summary?['sales_amount']);
     final quantity = salesDouble(summary?['sales_quantity']);
 
-    return SizedBox(
-      height: 12.h,
+    return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -347,9 +350,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SalesSectionTitle(
-          "${_pickName ?? 'Order booker'} · monthly sales",
-        ),
+        SalesSectionTitle("${_pickName ?? 'Order booker'} · monthly sales"),
         SalesCard(
           child: SalesBarChart(
             accent: accent,
@@ -363,8 +364,7 @@ class _ClientsBodyState extends State<_ClientsBody> {
   Widget _searchField() {
     return TextField(
       controller: _search,
-      onChanged: (value) =>
-          _c.setClientQuery(value.trim().toLowerCase()),
+      onChanged: (value) => _c.setClientQuery(value.trim().toLowerCase()),
       decoration: InputDecoration(
         hintText: "Search name or ID on this page",
         prefixIcon: const Icon(Icons.search_rounded),
@@ -381,7 +381,9 @@ class _ClientsBodyState extends State<_ClientsBody> {
 
   Widget _list(SalesController controller, Color accent) {
     final internal = _kind == SalesClientKind.internal;
-    final error = internal ? controller.internalError : controller.externalError;
+    final error = internal
+        ? controller.internalError
+        : controller.externalError;
     final hasPage = internal
         ? controller.internalClients != null
         : controller.externalBookers != null;
@@ -439,11 +441,13 @@ class _ClientsBodyState extends State<_ClientsBody> {
     if (_kind == SalesClientKind.internal) {
       return [
         for (final client
-            in controller.internalClients?.items ?? const <InternalClientSales>[])
+            in controller.internalClients?.items ??
+                const <InternalClientSales>[])
           _ClientRow(
             id: client.clientId,
             name: client.clientName,
-            subtitle: "${client.clientId} · ${client.isActive ? 'Active' : 'Inactive'}",
+            subtitle:
+                "${client.clientId} · ${client.isActive ? 'Active' : 'Inactive'}",
             amount: client.totals.salesAmount,
             quantity: client.totals.salesQuantity,
             comparison: client.comparison,
@@ -452,7 +456,8 @@ class _ClientsBodyState extends State<_ClientsBody> {
     }
     return [
       for (final client
-          in controller.externalBookers?.page.items ?? const <ExternalClientSales>[])
+          in controller.externalBookers?.page.items ??
+              const <ExternalClientSales>[])
         _ClientRow(
           id: client.clientId,
           name: client.clientName,

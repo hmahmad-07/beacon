@@ -1,0 +1,8440 @@
+{
+ "/auth/login": {
+  "data": {
+   "token": "test-token",
+   "expires_at": "2027-01-29T07:48:09+00:00",
+   "user": {
+    "id": 1,
+    "name": "Demo Admin",
+    "code": "100",
+    "photo": null,
+    "site": {
+     "id": 1,
+     "name": "Corporate Canteen",
+     "label": "CC",
+     "key": "cc"
+    },
+    "designation": "Quality Officer",
+    "department": "Sales & Marketing",
+    "fieldflo_role": null,
+    "alazeem_role": null,
+    "email": "demo@example.com",
+    "phone": null,
+    "role": "admin",
+    "role_label": "Super Admin",
+    "apps": {
+     "fieldflo": true,
+     "alazeem": true,
+     "corpguard": true,
+     "hr": true,
+     "sales": true,
+     "inventory": true,
+     "costing": true
+    },
+    "is_admin": true
+   }
+  }
+ },
+ "/me": {
+  "data": {
+   "user": {
+    "id": 1,
+    "name": "Demo Admin",
+    "code": "100",
+    "photo": null,
+    "site": {
+     "id": 1,
+     "name": "Corporate Canteen",
+     "label": "CC",
+     "key": "cc"
+    },
+    "designation": "Quality Officer",
+    "department": "Sales & Marketing",
+    "fieldflo_role": null,
+    "alazeem_role": null,
+    "email": "demo@example.com",
+    "phone": null,
+    "role": "admin",
+    "role_label": "Super Admin",
+    "apps": {
+     "fieldflo": true,
+     "alazeem": true,
+     "corpguard": true,
+     "hr": true,
+     "sales": true,
+     "inventory": true,
+     "costing": true
+    },
+    "is_admin": true
+   },
+   "sites": [
+    {
+     "id": 1,
+     "name": "Corporate Canteen",
+     "label": "CC",
+     "key": "cc"
+    },
+    {
+     "id": 2,
+     "name": "Paani",
+     "label": "Paani",
+     "key": "paani"
+    },
+    {
+     "id": 3,
+     "name": "Al Azeem Foundation",
+     "label": "AA",
+     "key": "aa"
+    },
+    {
+     "id": 4,
+     "name": "Rabia Trust Hospital",
+     "label": "RTH",
+     "key": "rth"
+    }
+   ],
+   "fieldflo": {
+    "roles": [
+     {
+      "key": "TSM",
+      "label": "TSM"
+     },
+     {
+      "key": "QC",
+      "label": "QC"
+     },
+     {
+      "key": "STAFF",
+      "label": "Staff"
+     },
+     {
+      "key": "ATTENDANCE",
+      "label": "Attendance only"
+     }
+    ],
+    "people": [
+     {
+      "id": 9,
+      "name": "Adnan Yousaf",
+      "code": "190"
+     },
+     {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151"
+     },
+     {
+      "id": 5,
+      "name": "Farhan Saeed",
+      "code": "163"
+     },
+     {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138"
+     },
+     {
+      "id": 6,
+      "name": "Imran Shahid",
+      "code": "170"
+     },
+     {
+      "id": 7,
+      "name": "Kashif Mehmood",
+      "code": "177"
+     },
+     {
+      "id": 3,
+      "name": "Usman Ghani",
+      "code": "142"
+     },
+     {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181"
+     }
+    ]
+   },
+   "alazeem": {
+    "roles": [
+     {
+      "key": "in_charge",
+      "label": "In-Charge"
+     },
+     {
+      "key": "caretaker",
+      "label": "Caretaker"
+     },
+     {
+      "key": "sweeper",
+      "label": "Sweeper"
+     },
+     {
+      "key": "security_guard",
+      "label": "Security Guard"
+     },
+     {
+      "key": "admin_hod",
+      "label": "Admin / HOD"
+     },
+     {
+      "key": "hr",
+      "label": "HR"
+     },
+     {
+      "key": "cctv_monitor",
+      "label": "CCTV Monitor"
+     },
+     {
+      "key": "iad",
+      "label": "IAD"
+     }
+    ],
+    "people": [
+     {
+      "id": 12,
+      "name": "Nadeem Akhtar",
+      "code": "503"
+     },
+     {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501"
+     },
+     {
+      "id": 13,
+      "name": "Sajid Iqbal",
+      "code": "504"
+     },
+     {
+      "id": 11,
+      "name": "Shabbir Masih",
+      "code": "502"
+     },
+     {
+      "id": 14,
+      "name": "Tahir Abbas",
+      "code": "505"
+     }
+    ]
+   }
+  }
+ },
+ "/home": {
+  "data": {
+   "date": "2026-12-30",
+   "is_today": true,
+   "counts": {
+    "active": 14,
+    "fieldflo": 8,
+    "alazeem": 5,
+    "dashboard": 1
+   },
+   "fieldflo": {
+    "people": 8,
+    "present": 7,
+    "checked_in": 7,
+    "visits": 31,
+    "productive": 10,
+    "value": 108950,
+    "top": [
+     {
+      "person": {
+       "id": 2,
+       "name": "Hamza Tariq",
+       "code": "138",
+       "photo": null,
+       "site": {
+        "id": 2,
+        "name": "Paani",
+        "label": "Paani",
+        "key": "paani"
+       },
+       "designation": "Territory Sales Manager",
+       "department": "Sales & Marketing",
+       "fieldflo_role": "TSM",
+       "alazeem_role": null
+      },
+      "role": "TSM",
+      "date": "2026-12-30",
+      "present": true,
+      "status": {
+       "text": "On duty",
+       "tone": "warn"
+      },
+      "sales": true,
+      "check_in": "09:03 AM",
+      "check_out": null,
+      "on_duty": null,
+      "visits": 6,
+      "productive": 5,
+      "non_productive": 1,
+      "value": 71220,
+      "stay": 2236,
+      "first_visit": "09:27 AM",
+      "last_visit": "11:27 AM"
+     },
+     {
+      "person": {
+       "id": 8,
+       "name": "Zeeshan Ali Muhammad Rafiq",
+       "code": "181",
+       "photo": null,
+       "site": {
+        "id": 2,
+        "name": "Paani",
+        "label": "Paani",
+        "key": "paani"
+       },
+       "designation": "Territory Sales Manager",
+       "department": "Sales & Marketing",
+       "fieldflo_role": "TSM",
+       "alazeem_role": null
+      },
+      "role": "TSM",
+      "date": "2026-12-30",
+      "present": true,
+      "status": {
+       "text": "On duty",
+       "tone": "warn"
+      },
+      "sales": true,
+      "check_in": "09:25 AM",
+      "check_out": null,
+      "on_duty": null,
+      "visits": 5,
+      "productive": 3,
+      "non_productive": 2,
+      "value": 24580,
+      "stay": 2708,
+      "first_visit": "09:49 AM",
+      "last_visit": "11:25 AM"
+     },
+     {
+      "person": {
+       "id": 4,
+       "name": "Bilal Ahmed",
+       "code": "151",
+       "photo": null,
+       "site": {
+        "id": 2,
+        "name": "Paani",
+        "label": "Paani",
+        "key": "paani"
+       },
+       "designation": "Territory Sales Manager",
+       "department": "Sales & Marketing",
+       "fieldflo_role": "TSM",
+       "alazeem_role": null
+      },
+      "role": "TSM",
+      "date": "2026-12-30",
+      "present": true,
+      "status": {
+       "text": "On duty",
+       "tone": "warn"
+      },
+      "sales": true,
+      "check_in": "09:08 AM",
+      "check_out": null,
+      "on_duty": null,
+      "visits": 4,
+      "productive": 2,
+      "non_productive": 2,
+      "value": 13150,
+      "stay": 941,
+      "first_visit": "09:32 AM",
+      "last_visit": "10:44 AM"
+     },
+     {
+      "person": {
+       "id": 9,
+       "name": "Adnan Yousaf",
+       "code": "190",
+       "photo": null,
+       "site": {
+        "id": 4,
+        "name": "Rabia Trust Hospital",
+        "label": "RTH",
+        "key": "rth"
+       },
+       "designation": "Quality Officer",
+       "department": "Sales & Marketing",
+       "fieldflo_role": "Staff",
+       "alazeem_role": null
+      },
+      "role": "Staff",
+      "date": "2026-12-30",
+      "present": true,
+      "status": {
+       "text": "On duty",
+       "tone": "warn"
+      },
+      "sales": false,
+      "check_in": "09:01 AM",
+      "check_out": null,
+      "on_duty": null,
+      "visits": 5,
+      "productive": 0,
+      "non_productive": 0,
+      "value": 0,
+      "stay": 1685,
+      "first_visit": "09:19 AM",
+      "last_visit": "10:55 AM"
+     },
+     {
+      "person": {
+       "id": 6,
+       "name": "Imran Shahid",
+       "code": "170",
+       "photo": null,
+       "site": {
+        "id": 1,
+        "name": "Corporate Canteen",
+        "label": "CC",
+        "key": "cc"
+       },
+       "designation": "Quality Officer",
+       "department": "Sales & Marketing",
+       "fieldflo_role": "Staff",
+       "alazeem_role": null
+      },
+      "role": "Staff",
+      "date": "2026-12-30",
+      "present": true,
+      "status": {
+       "text": "On duty",
+       "tone": "warn"
+      },
+      "sales": false,
+      "check_in": "09:09 AM",
+      "check_out": null,
+      "on_duty": null,
+      "visits": 4,
+      "productive": 0,
+      "non_productive": 0,
+      "value": 0,
+      "stay": 1990,
+      "first_visit": "09:27 AM",
+      "last_visit": "10:39 AM"
+     }
+    ]
+   },
+   "alazeem": {
+    "people": 5,
+    "started": 4,
+    "ticks": 41
+   },
+   "corpguard": {
+    "total": 5,
+    "online": 3,
+    "silent": 1,
+    "attention": 2
+   },
+   "recent": [
+    {
+     "at": "2026-12-30T12:48:09+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    },
+    {
+     "at": "2026-12-30T12:47:04+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    },
+    {
+     "at": "2026-12-30T12:46:57+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    },
+    {
+     "at": "2026-12-30T12:46:57+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    },
+    {
+     "at": "2026-12-30T12:46:57+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    },
+    {
+     "at": "2026-12-30T12:46:51+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    },
+    {
+     "at": "2026-12-30T12:46:51+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    },
+    {
+     "at": "2026-12-30T12:46:50+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin"
+    }
+   ]
+  }
+ },
+ "/people": {
+  "data": {
+   "app": "fieldflo",
+   "month": "2026-12",
+   "rows": [
+    {
+     "person": {
+      "id": 9,
+      "name": "Adnan Yousaf",
+      "code": "190",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "sales": false,
+     "role": "Staff",
+     "days": 24,
+     "visits": 99,
+     "productive": 0,
+     "value": 0
+    },
+    {
+     "person": {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "sales": true,
+     "role": "TSM",
+     "days": 23,
+     "visits": 117,
+     "productive": 66,
+     "value": 758850
+    },
+    {
+     "person": {
+      "id": 5,
+      "name": "Farhan Saeed",
+      "code": "163",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "QC",
+      "alazeem_role": null
+     },
+     "sales": false,
+     "role": "QC",
+     "days": 23,
+     "visits": 117,
+     "productive": 0,
+     "value": 0
+    },
+    {
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "sales": true,
+     "role": "TSM",
+     "days": 22,
+     "visits": 112,
+     "productive": 75,
+     "value": 827940
+    },
+    {
+     "person": {
+      "id": 6,
+      "name": "Imran Shahid",
+      "code": "170",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "sales": false,
+     "role": "Staff",
+     "days": 24,
+     "visits": 129,
+     "productive": 0,
+     "value": 0
+    },
+    {
+     "person": {
+      "id": 7,
+      "name": "Kashif Mehmood",
+      "code": "177",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Attendance only",
+      "alazeem_role": null
+     },
+     "sales": false,
+     "role": "Attendance only",
+     "days": 22,
+     "visits": 0,
+     "productive": 0,
+     "value": 0
+    },
+    {
+     "person": {
+      "id": 3,
+      "name": "Usman Ghani",
+      "code": "142",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "sales": true,
+     "role": "TSM",
+     "days": 22,
+     "visits": 110,
+     "productive": 72,
+     "value": 746540
+    },
+    {
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "sales": true,
+     "role": "TSM",
+     "days": 24,
+     "visits": 122,
+     "productive": 77,
+     "value": 880330
+    }
+   ]
+  }
+ },
+ "/people/2": {
+  "data": {
+   "person": {
+    "id": 2,
+    "name": "Hamza Tariq",
+    "code": "138",
+    "photo": null,
+    "site": {
+     "id": 2,
+     "name": "Paani",
+     "label": "Paani",
+     "key": "paani"
+    },
+    "designation": "Territory Sales Manager",
+    "department": "Sales & Marketing",
+    "fieldflo_role": "TSM",
+    "alazeem_role": null
+   },
+   "app": "fieldflo",
+   "apps": [
+    "fieldflo"
+   ],
+   "month": "2026-12",
+   "sales": true,
+   "attendance_only": false,
+   "days": [
+    {
+     "date": "2026-12-01",
+     "present": true,
+     "status": {
+      "text": "Present",
+      "tone": "ok"
+     },
+     "sales": true,
+     "check_in": "09:23 AM",
+     "check_out": "05:36 PM",
+     "on_duty": 29580,
+     "visits": 3,
+     "productive": 2,
+     "non_productive": 1,
+     "value": 22500,
+     "stay": 1328,
+     "first_visit": "09:47 AM",
+     "last_visit": "10:35 AM"
+    },
+    {
+     "date": "2026-12-02",
+     "present": true,
+     "status": {
+      "text": "Present",
+      "tone": "ok"
+     },
+     "sales": true,
+     "check_in": "09:22 AM",
+     "check_out": "05:28 PM",
+     "on_duty": 29160,
+     "visits": 5,
+     "productive": 5,
+     "non_productive": 0,
+     "value": 38290,
+     "stay": 2989,
+     "first_visit": "09:46 AM",
+     "last_visit": "11:22 AM"
+    },
+    {
+     "date": "2026-12-03",
+     "present": false,
+     "status": {
+      "text": "Absent",
+      "tone": "bad"
+     },
+     "sales": true,
+     "check_in": null,
+     "check_out": null,
+     "on_duty": null,
+     "visits": 0,
+     "productive": 0,
+     "non_productive": 0,
+     "value": 0,
+     "stay": null,
+     "first_visit": null,
+     "last_visit": null
+    },
+    {
+     "date": "2026-12-04",
+     "present": true,
+     "status": {
+      "text": "Present",
+      "tone": "ok"
+     },
+     "sales": true,
+     "check_in": "09:09 AM",
+     "check_out": "05:45 PM",
+     "on_duty": 30960,
+     "visits": 3,
+     "productive": 1,
+     "non_productive": 2,
+     "value": 7000,
+     "stay": 1743,
+     "first_visit": "09:33 AM",
+     "last_visit": "10:21 AM"
+    },
+    {
+     "date": "2026-12-05",
+     "present": true,
+     "status": {
+      "text": "Present",
+      "tone": "ok"
+     },
+     "sales": true,
+     "check_in": "09:12 AM",
+     "check_out": "05:51 PM",
+     "on_duty": 31140,
+     "visits": 4,
+     "productive": 3,
+     "non_productive": 1,
+     "value": 38180,
+     "stay": 2323,
+     "first_visit": "09:36 AM",
+     "last_visit": "10:48 AM"
+    },
+    {
+     "date": "2026-12-06",
+     "present": false,
+     "status": {
+      "text": "Absent",
+      "tone": "bad"
+     },
+     "sales": true,
+     "check_in": null,
+     "check_out": null,
+     "on_duty": null,
+     "visits": 0,
+     "productive": 0,
+     "non_productive": 0,
+     "value": 0,
+     "stay": null,
+     "first_visit": null,
+     "last_visit": null
+    },
+    {
+     "date": "2026-12-07",
+     "present": true,
+     "status": {
+      "text": "Present",
+      "tone": "ok"
+     },
+     "sales": true,
+     "check_in": "09:10 AM",
+     "check_out": "05:19 PM",
+     "on_duty": 29340,
+     "visits": 5,
+     "productive": 3,
+     "non_productive": 2,
+     "value": 22180,
+     "stay": 3011,
+     "first_visit": "09:34 AM",
+     "last_visit": "11:10 AM"
+    },
+    {
+     "date": "2026-12-08",
+     "present": false,
+     "status": {
+      "text": "Absent",
+      "tone": "bad"
+     },
+     "sales": true,
+     "check_in": null,
+     "check_out": null,
+     "on_duty": null,
+     "visits": 0,
+     "productive": 0,
+     "non_productive": 0,
+     "value": 0,
+     "stay": null,
+     "first_visit": null,
+     "last_visit": null
+    }
+   ],
+   "summary": [
+    "Visits: 112 in total, 75 productive and 37 non-productive (67% productive).",
+    "Busiest day: Sat 12 Dec with 7 visits.",
+    "Best booking day: Tue 15 Dec with PKR 76,350.",
+    "Lightest day: Tue 01 Dec with 3 visits.",
+    "Channels: Retail 41 (37%), Wholesale 36 (32%), Horeca 35 (31%).",
+    "Most visited shop: Punjab Cash & Carry (18 visits)."
+   ],
+   "totals": {
+    "days": 30,
+    "present": 22,
+    "visits": 112,
+    "productive": 75,
+    "non_productive": 37,
+    "productivity": 67,
+    "value": 827940,
+    "on_duty": 629760,
+    "stay": 55710,
+    "missing_checkouts": 0
+   }
+  }
+ },
+ "/people/10": {
+  "data": {
+   "person": {
+    "id": 10,
+    "name": "Rizwan Haider",
+    "code": "501",
+    "photo": null,
+    "site": {
+     "id": 3,
+     "name": "Al Azeem Foundation",
+     "label": "AA",
+     "key": "aa"
+    },
+    "designation": "Quality Officer",
+    "department": "Sales & Marketing",
+    "fieldflo_role": null,
+    "alazeem_role": "Caretaker"
+   },
+   "app": "alazeem",
+   "apps": [
+    "alazeem"
+   ],
+   "month": "2026-12",
+   "summary": [
+    "Checklists started on 20 of 30 days; 20 days fully complete.",
+    "Average daily completion: 67%.",
+    "Tasks ticked: 440, with 120 photos.",
+    "Best day: Fri 11 Dec at 100%.",
+    "Not started on: 01 Dec, 02 Dec, 03 Dec, 04 Dec, 05 Dec, 06 Dec, 07 Dec, 08 Dec, 09 Dec, 10 Dec.",
+    "First task usually ticked around 08:00 AM."
+   ],
+   "totals": {
+    "days": 30,
+    "started": 20,
+    "complete": 20,
+    "average": 67,
+    "tasks": 440,
+    "photos": 120
+   },
+   "days": [
+    {
+     "date": "2026-12-01",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    },
+    {
+     "date": "2026-12-02",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    },
+    {
+     "date": "2026-12-03",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    },
+    {
+     "date": "2026-12-04",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    },
+    {
+     "date": "2026-12-05",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    },
+    {
+     "date": "2026-12-06",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    },
+    {
+     "date": "2026-12-07",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    },
+    {
+     "date": "2026-12-08",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 22,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "first_tick": null,
+     "last_tick": null,
+     "sheets": []
+    }
+   ]
+  }
+ },
+ "/people/2/day": {
+  "data": {
+   "person": {
+    "id": 2,
+    "name": "Hamza Tariq",
+    "code": "138",
+    "photo": null,
+    "site": {
+     "id": 2,
+     "name": "Paani",
+     "label": "Paani",
+     "key": "paani"
+    },
+    "designation": "Territory Sales Manager",
+    "department": "Sales & Marketing",
+    "fieldflo_role": "TSM",
+    "alazeem_role": null
+   },
+   "role": "TSM",
+   "date": "2026-12-30",
+   "present": true,
+   "status": {
+    "text": "On duty",
+    "tone": "warn"
+   },
+   "sales": true,
+   "check_in": "09:03 AM",
+   "check_out": null,
+   "on_duty": null,
+   "visits": 6,
+   "productive": 5,
+   "non_productive": 1,
+   "value": 71220,
+   "stay": 2236,
+   "first_visit": "09:27 AM",
+   "last_visit": "11:27 AM",
+   "is_today": true,
+   "in": {
+    "time": "09:03 AM",
+    "photo": null,
+    "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+    "reason": null,
+    "lat": 31.418,
+    "lng": 73.079
+   },
+   "out": null,
+   "rows": [
+    {
+     "id": 1,
+     "time": "09:27 AM",
+     "place": "Canal View Pharmacy",
+     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "channel": "Retail",
+     "status": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "stay": 180,
+     "value": 9660,
+     "remark": "Order done",
+     "lat": 31.418,
+     "lng": 73.079,
+     "photos": [],
+     "items": [
+      {
+       "name": "1.5 LTR",
+       "pcs": 14,
+       "box": 0,
+       "foc": 1,
+       "rate": 330,
+       "amount": 4620
+      },
+      {
+       "name": "500 ML",
+       "pcs": 14,
+       "box": 0,
+       "foc": 1,
+       "rate": 360,
+       "amount": 5040
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "time": "09:51 AM",
+     "place": "City Grill Restaurant",
+     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "channel": "Horeca",
+     "status": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "stay": 339,
+     "value": 8400,
+     "remark": "Order done",
+     "lat": 31.421499999999998,
+     "lng": 73.08399999999999,
+     "photos": [],
+     "items": [
+      {
+       "name": "19L BOTTLE",
+       "pcs": 6,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 8400
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "time": "10:15 AM",
+     "place": "Al Noor General Store",
+     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "channel": "Horeca",
+     "status": {
+      "text": "Non-productive",
+      "tone": "bad"
+     },
+     "stay": 318,
+     "value": 0,
+     "remark": "Owner not present",
+     "lat": 31.425,
+     "lng": 73.089,
+     "photos": [],
+     "items": []
+    },
+    {
+     "id": 4,
+     "time": "10:39 AM",
+     "place": "Bismillah Mart",
+     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "channel": "Wholesale",
+     "status": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "stay": 374,
+     "value": 18820,
+     "remark": "Order done",
+     "lat": 31.4285,
+     "lng": 73.079,
+     "photos": [],
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 12,
+       "box": 0,
+       "foc": 1,
+       "rate": 360,
+       "amount": 4320
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 8,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 11200
+      },
+      {
+       "name": "1.5 LTR",
+       "pcs": 10,
+       "box": 0,
+       "foc": 0,
+       "rate": 330,
+       "amount": 3300
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "time": "11:03 AM",
+     "place": "Bismillah Mart",
+     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "channel": "Retail",
+     "status": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "stay": 640,
+     "value": 24140,
+     "remark": "Order done",
+     "lat": 31.432,
+     "lng": 73.08399999999999,
+     "photos": [],
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 11,
+       "box": 0,
+       "foc": 1,
+       "rate": 360,
+       "amount": 3960
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 13,
+       "box": 0,
+       "foc": 1,
+       "rate": 1400,
+       "amount": 18200
+      },
+      {
+       "name": "1.5 LTR",
+       "pcs": 6,
+       "box": 0,
+       "foc": 0,
+       "rate": 330,
+       "amount": 1980
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "time": "11:27 AM",
+     "place": "City Grill Restaurant",
+     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "channel": "Wholesale",
+     "status": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "stay": 385,
+     "value": 10200,
+     "remark": "Order done",
+     "lat": 31.435499999999998,
+     "lng": 73.089,
+     "photos": [],
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 5,
+       "box": 0,
+       "foc": 0,
+       "rate": 360,
+       "amount": 1800
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 6,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 8400
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Visits: 6 in total, 5 productive and 1 non-productive (83% productive).",
+    "Booked value: PKR 71,220 from 11 order lines, about PKR 14,244 per productive visit.",
+    "Attendance: checked in at 09:03 AM; check-out was not recorded.",
+    "Field time: first visit at 09:27 AM, last visit at 11:27 AM.",
+    "Time in shops: 37m 16s in total, about 6m 12s per visit.",
+    "Channels: Retail 2 (33%), Horeca 2 (33%), Wholesale 2 (33%)."
+   ],
+   "points": [
+    {
+     "lat": 31.418,
+     "lng": 73.079,
+     "kind": "in",
+     "label": "Check-in 09:03 AM"
+    },
+    {
+     "lat": 31.418,
+     "lng": 73.079,
+     "kind": "visit",
+     "n": 1,
+     "label": "1. Canal View Pharmacy · 09:27 AM · Productive"
+    },
+    {
+     "lat": 31.421499999999998,
+     "lng": 73.08399999999999,
+     "kind": "visit",
+     "n": 2,
+     "label": "2. City Grill Restaurant · 09:51 AM · Productive"
+    },
+    {
+     "lat": 31.425,
+     "lng": 73.089,
+     "kind": "visit",
+     "n": 3,
+     "label": "3. Al Noor General Store · 10:15 AM · Non-productive"
+    },
+    {
+     "lat": 31.4285,
+     "lng": 73.079,
+     "kind": "visit",
+     "n": 4,
+     "label": "4. Bismillah Mart · 10:39 AM · Productive"
+    },
+    {
+     "lat": 31.432,
+     "lng": 73.08399999999999,
+     "kind": "visit",
+     "n": 5,
+     "label": "5. Bismillah Mart · 11:03 AM · Productive"
+    },
+    {
+     "lat": 31.435499999999998,
+     "lng": 73.089,
+     "kind": "visit",
+     "n": 6,
+     "label": "6. City Grill Restaurant · 11:27 AM · Productive"
+    }
+   ]
+  }
+ },
+ "/fieldflo/daily": {
+  "data": {
+   "date": "2026-12-30",
+   "totals": {
+    "people": 8,
+    "present": 7,
+    "checked_in": 7,
+    "checked_out": 0,
+    "visits": 31,
+    "productive": 10,
+    "value": 108950,
+    "on_duty": 0
+   },
+   "rows": [
+    {
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "role": "TSM",
+     "date": "2026-12-30",
+     "present": true,
+     "status": {
+      "text": "On duty",
+      "tone": "warn"
+     },
+     "sales": true,
+     "check_in": "09:03 AM",
+     "check_out": null,
+     "on_duty": null,
+     "visits": 6,
+     "productive": 5,
+     "non_productive": 1,
+     "value": 71220,
+     "stay": 2236,
+     "first_visit": "09:27 AM",
+     "last_visit": "11:27 AM"
+    },
+    {
+     "person": {
+      "id": 9,
+      "name": "Adnan Yousaf",
+      "code": "190",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "role": "Staff",
+     "date": "2026-12-30",
+     "present": true,
+     "status": {
+      "text": "On duty",
+      "tone": "warn"
+     },
+     "sales": false,
+     "check_in": "09:01 AM",
+     "check_out": null,
+     "on_duty": null,
+     "visits": 5,
+     "productive": 0,
+     "non_productive": 0,
+     "value": 0,
+     "stay": 1685,
+     "first_visit": "09:19 AM",
+     "last_visit": "10:55 AM"
+    },
+    {
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "role": "TSM",
+     "date": "2026-12-30",
+     "present": true,
+     "status": {
+      "text": "On duty",
+      "tone": "warn"
+     },
+     "sales": true,
+     "check_in": "09:25 AM",
+     "check_out": null,
+     "on_duty": null,
+     "visits": 5,
+     "productive": 3,
+     "non_productive": 2,
+     "value": 24580,
+     "stay": 2708,
+     "first_visit": "09:49 AM",
+     "last_visit": "11:25 AM"
+    },
+    {
+     "person": {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "role": "TSM",
+     "date": "2026-12-30",
+     "present": true,
+     "status": {
+      "text": "On duty",
+      "tone": "warn"
+     },
+     "sales": true,
+     "check_in": "09:08 AM",
+     "check_out": null,
+     "on_duty": null,
+     "visits": 4,
+     "productive": 2,
+     "non_productive": 2,
+     "value": 13150,
+     "stay": 941,
+     "first_visit": "09:32 AM",
+     "last_visit": "10:44 AM"
+    },
+    {
+     "person": {
+      "id": 6,
+      "name": "Imran Shahid",
+      "code": "170",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "role": "Staff",
+     "date": "2026-12-30",
+     "present": true,
+     "status": {
+      "text": "On duty",
+      "tone": "warn"
+     },
+     "sales": false,
+     "check_in": "09:09 AM",
+     "check_out": null,
+     "on_duty": null,
+     "visits": 4,
+     "productive": 0,
+     "non_productive": 0,
+     "value": 0,
+     "stay": 1990,
+     "first_visit": "09:27 AM",
+     "last_visit": "10:39 AM"
+    },
+    {
+     "person": {
+      "id": 5,
+      "name": "Farhan Saeed",
+      "code": "163",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "QC",
+      "alazeem_role": null
+     },
+     "role": "QC",
+     "date": "2026-12-30",
+     "present": true,
+     "status": {
+      "text": "On duty",
+      "tone": "warn"
+     },
+     "sales": false,
+     "check_in": "09:10 AM",
+     "check_out": null,
+     "on_duty": null,
+     "visits": 4,
+     "productive": 0,
+     "non_productive": 0,
+     "value": 0,
+     "stay": 2092,
+     "first_visit": "09:28 AM",
+     "last_visit": "10:40 AM"
+    },
+    {
+     "person": {
+      "id": 3,
+      "name": "Usman Ghani",
+      "code": "142",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "role": "TSM",
+     "date": "2026-12-30",
+     "present": true,
+     "status": {
+      "text": "On duty",
+      "tone": "warn"
+     },
+     "sales": true,
+     "check_in": "09:01 AM",
+     "check_out": null,
+     "on_duty": null,
+     "visits": 3,
+     "productive": 0,
+     "non_productive": 3,
+     "value": 0,
+     "stay": 1689,
+     "first_visit": "09:25 AM",
+     "last_visit": "10:13 AM"
+    },
+    {
+     "person": {
+      "id": 7,
+      "name": "Kashif Mehmood",
+      "code": "177",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Attendance only",
+      "alazeem_role": null
+     },
+     "role": "Attendance only",
+     "date": "2026-12-30",
+     "present": false,
+     "status": {
+      "text": "Absent",
+      "tone": "bad"
+     },
+     "sales": false,
+     "check_in": null,
+     "check_out": null,
+     "on_duty": null,
+     "visits": 0,
+     "productive": 0,
+     "non_productive": 0,
+     "value": 0,
+     "stay": null,
+     "first_visit": null,
+     "last_visit": null
+    }
+   ]
+  }
+ },
+ "/fieldflo/attendance": {
+  "data": {
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 9,
+      "name": "Adnan Yousaf",
+      "code": "190",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Checked in",
+      "tone": "warn"
+     },
+     "in": {
+      "time": "09:01 AM",
+      "photo": null,
+      "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+      "reason": null,
+      "lat": 31.445999999999998,
+      "lng": 73.121
+     },
+     "out": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Checked in",
+      "tone": "warn"
+     },
+     "in": {
+      "time": "09:08 AM",
+      "photo": null,
+      "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+      "reason": null,
+      "lat": 31.426,
+      "lng": 73.091
+     },
+     "out": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 5,
+      "name": "Farhan Saeed",
+      "code": "163",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "QC",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Checked in",
+      "tone": "warn"
+     },
+     "in": {
+      "time": "09:10 AM",
+      "photo": null,
+      "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+      "reason": null,
+      "lat": 31.43,
+      "lng": 73.097
+     },
+     "out": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Checked in",
+      "tone": "warn"
+     },
+     "in": {
+      "time": "09:03 AM",
+      "photo": null,
+      "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+      "reason": null,
+      "lat": 31.418,
+      "lng": 73.079
+     },
+     "out": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 6,
+      "name": "Imran Shahid",
+      "code": "170",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Checked in",
+      "tone": "warn"
+     },
+     "in": {
+      "time": "09:09 AM",
+      "photo": null,
+      "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+      "reason": null,
+      "lat": 31.433999999999997,
+      "lng": 73.103
+     },
+     "out": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 3,
+      "name": "Usman Ghani",
+      "code": "142",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Checked in",
+      "tone": "warn"
+     },
+     "in": {
+      "time": "09:01 AM",
+      "photo": null,
+      "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+      "reason": null,
+      "lat": 31.422,
+      "lng": 73.085
+     },
+     "out": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Checked in",
+      "tone": "warn"
+     },
+     "in": {
+      "time": "09:25 AM",
+      "photo": null,
+      "address": "Kohinoor City, Jaranwala Road, Faisalabad",
+      "reason": null,
+      "lat": 31.442,
+      "lng": 73.115
+     },
+     "out": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 7,
+      "name": "Kashif Mehmood",
+      "code": "177",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Attendance only",
+      "alazeem_role": null
+     },
+     "status": {
+      "text": "Not marked",
+      "tone": "bad"
+     },
+     "in": null,
+     "out": null
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 8,
+   "counts": {
+    "in": 7,
+    "out": 0,
+    "none": 1
+   }
+  }
+ },
+ "/fieldflo/visits": {
+  "data": {
+   "rows": [
+    {
+     "id": 6,
+     "at": "2026-12-30T11:21:00+05:00",
+     "place": "City Grill Restaurant",
+     "channel": "wholesale",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "value": 10200,
+     "stay": "06m25s",
+     "lat": 31.435499999999998,
+     "lng": 73.089
+    },
+    {
+     "id": 26,
+     "at": "2026-12-30T11:19:00+05:00",
+     "place": "City Grill Restaurant",
+     "channel": "horeca",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Not productive",
+      "tone": "bad"
+     },
+     "value": 0,
+     "stay": "10m30s",
+     "lat": 31.456,
+     "lng": 73.11999999999999
+    },
+    {
+     "id": 5,
+     "at": "2026-12-30T10:57:00+05:00",
+     "place": "Bismillah Mart",
+     "channel": "retail",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "value": 24140,
+     "stay": "10m40s",
+     "lat": 31.432,
+     "lng": 73.08399999999999
+    },
+    {
+     "id": 31,
+     "at": "2026-12-30T10:55:00+05:00",
+     "place": "Main Store",
+     "channel": "inspection",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 9,
+      "name": "Adnan Yousaf",
+      "code": "190",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Staff visit",
+      "tone": "info"
+     },
+     "value": 0,
+     "stay": "02m52s",
+     "lat": 31.459999999999997,
+     "lng": 73.12599999999999
+    },
+    {
+     "id": 25,
+     "at": "2026-12-30T10:55:00+05:00",
+     "place": "City Grill Restaurant",
+     "channel": "wholesale",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Productive",
+      "tone": "ok"
+     },
+     "value": 13000,
+     "stay": "09m34s",
+     "lat": 31.4525,
+     "lng": 73.115
+    },
+    {
+     "id": 17,
+     "at": "2026-12-30T10:40:00+05:00",
+     "place": "Rabia Trust Mess",
+     "channel": "inspection",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 5,
+      "name": "Farhan Saeed",
+      "code": "163",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "QC",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Activity",
+      "tone": "gold"
+     },
+     "value": 0,
+     "stay": "05m16s",
+     "lat": 31.4405,
+     "lng": 73.097
+    },
+    {
+     "id": 21,
+     "at": "2026-12-30T10:39:00+05:00",
+     "place": "Kitchen Block A",
+     "channel": "inspection",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 6,
+      "name": "Imran Shahid",
+      "code": "170",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Staff visit",
+      "tone": "info"
+     },
+     "value": 0,
+     "stay": "08m12s",
+     "lat": 31.444499999999998,
+     "lng": 73.103
+    },
+    {
+     "id": 13,
+     "at": "2026-12-30T10:38:00+05:00",
+     "place": "Punjab Cash & Carry",
+     "channel": "horeca",
+     "address": "D Ground, Peoples Colony, Faisalabad",
+     "person": {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "result": {
+      "text": "Not productive",
+      "tone": "bad"
+     },
+     "value": 0,
+     "stay": "02m18s",
+     "lat": 31.4365,
+     "lng": 73.091
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 31,
+   "counts": {
+    "productive": 10,
+    "not_productive": 8,
+    "none": 0,
+    "activity": 4,
+    "staff": 9
+   }
+  }
+ },
+ "/fieldflo/visits/1": {
+  "data": {
+   "id": 803,
+   "at": "2026-12-01T10:13:00+05:00",
+   "place": "Bismillah Mart",
+   "channel": "horeca",
+   "address": "D Ground, Peoples Colony, Faisalabad",
+   "person": {
+    "id": 8,
+    "name": "Zeeshan Ali Muhammad Rafiq",
+    "code": "181",
+    "photo": null,
+    "site": {
+     "id": 2,
+     "name": "Paani",
+     "label": "Paani",
+     "key": "paani"
+    },
+    "designation": "Territory Sales Manager",
+    "department": "Sales & Marketing",
+    "fieldflo_role": "TSM",
+    "alazeem_role": null
+   },
+   "result": {
+    "text": "Productive",
+    "tone": "ok"
+   },
+   "value": 11370,
+   "stay": "09m07s",
+   "lat": 31.449,
+   "lng": 73.125,
+   "owner": "Mr. Aslam",
+   "phone": "0300 5550199",
+   "remarks": "Display checked",
+   "received": "2026-12-30T12:26:15+05:00",
+   "photos": [],
+   "orders": [
+    {
+     "id": 461,
+     "at": "2026-12-01T10:19:00+05:00",
+     "productive": true,
+     "amount": 11370,
+     "remarks": "Order done",
+     "stay": 547,
+     "photos": [],
+     "items": [
+      {
+       "name": "1.5 LTR",
+       "pcs": 9,
+       "box": 0,
+       "foc": 0,
+       "rate": 330,
+       "amount": 2970
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 6,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 8400
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "/fieldflo/orders": {
+  "data": {
+   "rows": [
+    {
+     "id": 6,
+     "visit_id": 6,
+     "at": "2026-12-30T11:27:00+05:00",
+     "place": "City Grill Restaurant",
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": true,
+     "amount": 10200,
+     "remarks": "Order done",
+     "stay": 385,
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 5,
+       "box": 0,
+       "foc": 0,
+       "rate": 360,
+       "amount": 1800
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 6,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 8400
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "visit_id": 26,
+     "at": "2026-12-30T11:25:00+05:00",
+     "place": "City Grill Restaurant",
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": false,
+     "amount": 0,
+     "remarks": "Owner not present",
+     "stay": 630,
+     "items": []
+    },
+    {
+     "id": 5,
+     "visit_id": 5,
+     "at": "2026-12-30T11:03:00+05:00",
+     "place": "Bismillah Mart",
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": true,
+     "amount": 24140,
+     "remarks": "Order done",
+     "stay": 640,
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 11,
+       "box": 0,
+       "foc": 1,
+       "rate": 360,
+       "amount": 3960
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 13,
+       "box": 0,
+       "foc": 1,
+       "rate": 1400,
+       "amount": 18200
+      },
+      {
+       "name": "1.5 LTR",
+       "pcs": 6,
+       "box": 0,
+       "foc": 0,
+       "rate": 330,
+       "amount": 1980
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "visit_id": 25,
+     "at": "2026-12-30T11:01:00+05:00",
+     "place": "City Grill Restaurant",
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": true,
+     "amount": 13000,
+     "remarks": "Order done",
+     "stay": 574,
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 5,
+       "box": 0,
+       "foc": 0,
+       "rate": 360,
+       "amount": 1800
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 8,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 11200
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "visit_id": 13,
+     "at": "2026-12-30T10:44:00+05:00",
+     "place": "Punjab Cash & Carry",
+     "person": {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": false,
+     "amount": 0,
+     "remarks": "Owner not present",
+     "stay": 138,
+     "items": []
+    },
+    {
+     "id": 4,
+     "visit_id": 4,
+     "at": "2026-12-30T10:39:00+05:00",
+     "place": "Bismillah Mart",
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": true,
+     "amount": 18820,
+     "remarks": "Order done",
+     "stay": 374,
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 12,
+       "box": 0,
+       "foc": 1,
+       "rate": 360,
+       "amount": 4320
+      },
+      {
+       "name": "19L BOTTLE",
+       "pcs": 8,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 11200
+      },
+      {
+       "name": "1.5 LTR",
+       "pcs": 10,
+       "box": 0,
+       "foc": 0,
+       "rate": 330,
+       "amount": 3300
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "visit_id": 24,
+     "at": "2026-12-30T10:37:00+05:00",
+     "place": "Bismillah Mart",
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": true,
+     "amount": 9780,
+     "remarks": "Order done",
+     "stay": 539,
+     "items": [
+      {
+       "name": "19L BOTTLE",
+       "pcs": 3,
+       "box": 0,
+       "foc": 0,
+       "rate": 1400,
+       "amount": 4200
+      },
+      {
+       "name": "500 ML",
+       "pcs": 10,
+       "box": 0,
+       "foc": 0,
+       "rate": 360,
+       "amount": 3600
+      },
+      {
+       "name": "1.5 LTR",
+       "pcs": 6,
+       "box": 0,
+       "foc": 0,
+       "rate": 330,
+       "amount": 1980
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "visit_id": 12,
+     "at": "2026-12-30T10:20:00+05:00",
+     "place": "Rehman Super Store",
+     "person": {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "productive": true,
+     "amount": 4680,
+     "remarks": "Order done",
+     "stay": 204,
+     "items": [
+      {
+       "name": "500 ML",
+       "pcs": 13,
+       "box": 0,
+       "foc": 1,
+       "rate": 360,
+       "amount": 4680
+      }
+     ]
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 18,
+   "totals": {
+    "orders": 18,
+    "productive": 10,
+    "not_productive": 8,
+    "amount": 108950
+   },
+   "by_salesman": [
+    {
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "orders": 6,
+     "productive": 5,
+     "amount": 71220
+    },
+    {
+     "person": {
+      "id": 8,
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "code": "181",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "orders": 5,
+     "productive": 3,
+     "amount": 24580
+    },
+    {
+     "person": {
+      "id": 4,
+      "name": "Bilal Ahmed",
+      "code": "151",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "orders": 4,
+     "productive": 2,
+     "amount": 13150
+    },
+    {
+     "person": {
+      "id": 3,
+      "name": "Usman Ghani",
+      "code": "142",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "orders": 3,
+     "productive": 0,
+     "amount": 0
+    }
+   ],
+   "by_sku": [
+    {
+     "name": "19L BOTTLE",
+     "pcs": 46,
+     "box": 0,
+     "foc": 1,
+     "amount": 64400,
+     "low": 1400,
+     "high": 1400,
+     "avg": 1400
+    },
+    {
+     "name": "500 ML",
+     "pcs": 88,
+     "box": 0,
+     "foc": 5,
+     "amount": 31680,
+     "low": 360,
+     "high": 360,
+     "avg": 360
+    },
+    {
+     "name": "1.5 LTR",
+     "pcs": 39,
+     "box": 0,
+     "foc": 1,
+     "amount": 12870,
+     "low": 330,
+     "high": 330,
+     "avg": 330
+    }
+   ]
+  }
+ },
+ "/fieldflo/skus": {
+  "data": {
+   "in_app": 3,
+   "rows": [
+    {
+     "id": 1,
+     "name": "19L BOTTLE",
+     "subtitle": "Refill",
+     "pcs_per_unit": 1,
+     "min_rate": 1300,
+     "max_rate": 1400,
+     "foc": true,
+     "active": true,
+     "photo": null
+    },
+    {
+     "id": 2,
+     "name": "500 ML",
+     "subtitle": null,
+     "pcs_per_unit": 12,
+     "min_rate": 310,
+     "max_rate": 360,
+     "foc": false,
+     "active": true,
+     "photo": null
+    },
+    {
+     "id": 3,
+     "name": "1.5 LTR",
+     "subtitle": null,
+     "pcs_per_unit": 6,
+     "min_rate": 290,
+     "max_rate": 330,
+     "foc": false,
+     "active": true,
+     "photo": null
+    },
+    {
+     "id": 4,
+     "name": "PET JAR",
+     "subtitle": null,
+     "pcs_per_unit": 1,
+     "min_rate": 700,
+     "max_rate": 780,
+     "foc": false,
+     "active": false,
+     "photo": null
+    }
+   ]
+  }
+ },
+ "/fieldflo/shops": {
+  "data": {
+   "rows": [
+    {
+     "id": 1,
+     "name": "Al Noor General Store",
+     "code": "CUS-0588",
+     "address": "Street 3, D Ground, Faisalabad",
+     "phone": "0300 5550100",
+     "contact": null,
+     "salesman": "Hamza Tariq",
+     "active": true,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "id": 3,
+     "name": "Bismillah Mart",
+     "code": "CUS-0590",
+     "address": "Street 5, D Ground, Faisalabad",
+     "phone": "0300 5550102",
+     "contact": null,
+     "salesman": "Bilal Ahmed",
+     "active": true,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "id": 4,
+     "name": "City Grill Restaurant",
+     "code": "CUS-0591",
+     "address": "Street 6, D Ground, Faisalabad",
+     "phone": "0300 5550103",
+     "contact": null,
+     "salesman": "Hamza Tariq",
+     "active": true,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "id": 2,
+     "name": "Madina Traders",
+     "code": "CUS-0589",
+     "address": "Street 4, D Ground, Faisalabad",
+     "phone": "0300 5550101",
+     "contact": null,
+     "salesman": "Usman Ghani",
+     "active": true,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "id": 7,
+     "name": "New Khan Bakers",
+     "code": "CUS-0594",
+     "address": "Street 9, D Ground, Faisalabad",
+     "phone": "0300 5550106",
+     "contact": null,
+     "salesman": "Hamza Tariq",
+     "active": true,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "id": 5,
+     "name": "Punjab Cash & Carry",
+     "code": "CUS-0592",
+     "address": "Street 7, D Ground, Faisalabad",
+     "phone": "0300 5550104",
+     "contact": null,
+     "salesman": "Usman Ghani",
+     "active": true,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "id": 6,
+     "name": "Rehman Super Store",
+     "code": "CUS-0593",
+     "address": "Street 8, D Ground, Faisalabad",
+     "phone": "0300 5550105",
+     "contact": null,
+     "salesman": "Bilal Ahmed",
+     "active": true,
+     "lat": null,
+     "lng": null
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 7
+  }
+ },
+ "/alazeem/daily": {
+  "data": {
+   "rows": [
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 12,
+      "name": "Nadeem Akhtar",
+      "code": "503",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Security Guard"
+     },
+     "role": "Security Guard",
+     "status": {
+      "text": "Not started",
+      "tone": "bad"
+     },
+     "done": 0,
+     "total": 7,
+     "percent": 0,
+     "other": 0,
+     "photos": 0,
+     "last_tick": null,
+     "sheet_id": null
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 13,
+      "name": "Sajid Iqbal",
+      "code": "504",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "In-Charge"
+     },
+     "role": "In-Charge",
+     "status": {
+      "text": "In progress",
+      "tone": "info"
+     },
+     "done": 5,
+     "total": 11,
+     "percent": 45,
+     "other": 0,
+     "photos": 0,
+     "last_tick": "2026-12-30T08:48:00+05:00",
+     "sheet_id": 3
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 11,
+      "name": "Shabbir Masih",
+      "code": "502",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Sweeper"
+     },
+     "role": "Sweeper",
+     "status": {
+      "text": "In progress",
+      "tone": "info"
+     },
+     "done": 9,
+     "total": 19,
+     "percent": 47,
+     "other": 0,
+     "photos": 0,
+     "last_tick": "2026-12-30T09:36:00+05:00",
+     "sheet_id": 2
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 14,
+      "name": "Tahir Abbas",
+      "code": "505",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "CCTV Monitor"
+     },
+     "role": "CCTV Monitor",
+     "status": {
+      "text": "In progress",
+      "tone": "info"
+     },
+     "done": 5,
+     "total": 10,
+     "percent": 50,
+     "other": 0,
+     "photos": 0,
+     "last_tick": "2026-12-30T08:48:00+05:00",
+     "sheet_id": 4
+    },
+    {
+     "date": "2026-12-30",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "status": {
+      "text": "Complete",
+      "tone": "ok"
+     },
+     "done": 22,
+     "total": 22,
+     "percent": 100,
+     "other": 0,
+     "photos": 6,
+     "last_tick": "2026-12-30T12:12:00+05:00",
+     "sheet_id": 1
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 5,
+   "average": 48,
+   "counts": {
+    "complete": 1,
+    "partial": 3,
+    "none": 1
+   }
+  }
+ },
+ "/alazeem/tasks": {
+  "data": {
+   "rows": [
+    {
+     "at": "2026-12-30T12:12:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "08:00 PM Sharp",
+     "task": "Shift Sign-Off & Biometric Out-Scan: Final physical count of all cats, verify doors/windows latched, confirm zero odors, and scan biometric exit.",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    },
+    {
+     "at": "2026-12-30T12:00:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "07:30 PM",
+     "task": "Night Litter Deep-Scoop: Thoroughly scoop all litter boxes across the house; wipe down surrounding litter area.",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    },
+    {
+     "at": "2026-12-30T11:48:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "07:00 PM",
+     "task": "Evening Play & Cuddle Session: Evening relaxation session with wands/ribbons; verify all cats are calm and settled.",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    },
+    {
+     "at": "2026-12-30T11:36:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "05:30 PM - 07:00 PM",
+     "task": "Daily Colony Pram Walks (Rotational): Conduct 30-minute secured push-stroller walks in the colony for scheduled cats (Ensure stroller is 100% zipped & escape-proof).",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    },
+    {
+     "at": "2026-12-30T11:24:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "05:00 PM Sharp",
+     "task": "05:00 PM Mandatory Reporting: Upload evening task photos and individual photos of all cats to WhatsApp group and Salesforce application.",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    },
+    {
+     "at": "2026-12-30T11:12:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "04:30 PM",
+     "task": "Evening Feeding & Evening Supplements: Refresh bowls, dispense evening meal/supplements as prescribed.",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    },
+    {
+     "at": "2026-12-30T11:00:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "04:00 PM",
+     "task": "Afternoon Welfare & Social Check: Conduct gentle interaction, check coat cleanliness, and inspect quarantine cats.",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    },
+    {
+     "at": "2026-12-30T10:48:00+05:00",
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "role": "Caretaker",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "time": "03:00 PM",
+     "task": "Hydration Top-Up & Rest Observation: Refill fresh bottled water in bowls; ensure quiet resting environment.",
+     "frequency": null,
+     "note": null,
+     "photos": [],
+     "sheet_id": 1
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 41,
+   "with_photos": 6,
+   "people": 4
+  }
+ },
+ "/alazeem/checklists": {
+  "data": {
+   "role": "in_charge",
+   "roles": [
+    {
+     "key": "in_charge",
+     "label": "In-Charge"
+    },
+    {
+     "key": "caretaker",
+     "label": "Caretaker"
+    },
+    {
+     "key": "sweeper",
+     "label": "Sweeper"
+    },
+    {
+     "key": "security_guard",
+     "label": "Security Guard"
+    },
+    {
+     "key": "admin_hod",
+     "label": "Admin / HOD"
+    },
+    {
+     "key": "hr",
+     "label": "HR"
+    },
+    {
+     "key": "cctv_monitor",
+     "label": "CCTV Monitor"
+    },
+    {
+     "key": "iad",
+     "label": "IAD"
+    }
+   ],
+   "staff": 1,
+   "name": "Sanctuary In-Charge Daily & Weekly Supervisory Checklist",
+   "reports_to": "Admin HOD",
+   "version": 1,
+   "counts": [
+    {
+     "label": "Daily",
+     "n": 11
+    },
+    {
+     "label": "Ongoing",
+     "n": 4
+    },
+    {
+     "label": "Weekly",
+     "n": 2
+    },
+    {
+     "label": "Twice a month",
+     "n": 1
+    },
+    {
+     "label": "Monthly",
+     "n": 1
+    }
+   ],
+   "sections": [
+    {
+     "title": "1. Morning Staff Supervision, Attendance & Lounge Readiness",
+     "items": [
+      {
+       "time": "09:00 AM Sharp",
+       "task": "Biometric & Grooming Audit: Verify 8 AM biometric scans for Caretaker and Sweeper. Inspect physical hygiene (daily shower, shampoo, deodorant, clean uniform, fresh vest/underwear).",
+       "frequency": "Daily"
+      },
+      {
+       "time": "09:00 AM - 09:30 AM",
+       "task": "Lounge & Overnight Inspection: Physically verify that the cleaning boy's bedding is neatly rolled and stowed upstairs before 07:30 AM; ensure living room sofas are pristine, hair-free, and odor-free.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "08:15 AM",
+       "task": "Feeding & Hydration Oversight: Audit Caretaker's 8:00 AM feeding routine—verify bowls washed in kitchen sink with unscented soap, correct Dr. Usama diet served, and 100% bottled water supplied.",
+       "frequency": "Daily"
+      }
+     ]
+    },
+    {
+     "title": "2. Twice-Daily Environmental Cleanliness Audits (Sweeper Supervision)",
+     "items": [
+      {
+       "time": "11:00 AM Sharp",
+       "task": "Morning Cleanliness Audit (#1): Conduct full walkthrough to audit Sweeper's morning sweeping (jharoo), poocha #1 (luke-warm Surf/Dettol Balti), plant watering, dusting, and sealed WAPDA waste handover.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "04:30 PM Sharp",
+       "task": "Evening Cleanliness Audit (#2): Conduct evening walkthrough to audit afternoon poocha #2, outdoor front/back yard sweeping, kitchen counter reset, trash clearance, and zero-odor compliance across all rooms.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "Ongoing",
+       "task": "Zero-Scrap Enforcement: Verify zero scrap accumulates on sanctuary grounds; inspect and sign off on all useful scrap transfers outbound to 24/D.",
+       "frequency": "Ongoing"
+      }
+     ]
+    },
+    {
+     "title": "3. Caretaker Execution Oversight, Health Logs & Emergency Triage",
+     "items": [
+      {
+       "time": "Throughout Shift",
+       "task": "Caretaker Duties Audit: Supervise and verify continuous litterbox scooping, 09:30 AM medication administration, daily coat brushing (dedicated fungal brush), facial wipes, and 05:30 PM colony pram walks.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "Daily",
+       "task": "Clinical Health Logs & Digital Profiles: Review physical feed/med logs and update 100% of centralized Google Drive cat profiles (vaccines, deworming, daily vitamins, weight tracking).",
+       "frequency": "Daily"
+      },
+      {
+       "time": "Daily",
+       "task": "Veterinary Schedule Coordination: Coordinate appointments and directives with Dr. Usama and Dr. Zia; ensure all vet directives are executed seamlessly without delay.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "Ongoing",
+       "task": "WhatsApp Emergency Triage: Serve as primary responder on Al-Azeem emergency line; acknowledge and triage rescue alerts within 15 minutes.",
+       "frequency": "Ongoing"
+      }
+     ]
+    },
+    {
+     "title": "4. TNVR Campaign Management (Community Dogs & Cats)",
+     "items": [
+      {
+       "time": "Ongoing",
+       "task": "End-to-End TNVR Operations: Plan and execute community cat/dog trapping, sterilization, rabies vaccinations, ear-tipping, 24-48 hr post-op recovery monitoring, and safe release.",
+       "frequency": "Ongoing"
+      },
+      {
+       "time": "Ongoing",
+       "task": "TNVR Digital Mapping & Target Quota: Maintain complete digital mapping/logs (GPS/colony tags, sex, dates, ear-tip photos) and ensure achievement of monthly target quota.",
+       "frequency": "Ongoing"
+      }
+     ]
+    },
+    {
+     "title": "5. Inventory Control, Reporting, Facility Admin & Social Media",
+     "items": [
+      {
+       "time": "Daily",
+       "task": "Stock Level Maintenance: Monitor consumption of food, litter, bottled water, medications, shampoo, cat toothpaste, and cleaning consumables; raise timely purchase requisitions.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "11:00 AM & 05:00 PM",
+       "task": "Daily WhatsApp & Salesforce Dispatches: Verify and ensure on-time submission of morning (11:00 AM) and evening (05:00 PM) task and individual cat photos across WhatsApp and Salesforce.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "Daily",
+       "task": "Social Media & Marketing: Capture daily photos/videos of cats; collaborate with Head Office Marketing to publish 4-5 weekly feed posts/reels and daily stories.",
+       "frequency": "Daily"
+      },
+      {
+       "time": "Weekly",
+       "task": "Facility maintenance and fire safety: log plumbing, electrical and AC repair work orders; verify fire extinguisher compliance tags.",
+       "frequency": "Weekly"
+      },
+      {
+       "time": "Bi-Monthly",
+       "task": "Purrs & Pizza Saturday Socials: Organize and host 2 monthly Saturday sessions (6 PM - 8 PM) for 6-8 corporate women (hospitality, dinner, guided cat socialization).",
+       "frequency": "Twice a month"
+      }
+     ]
+    },
+    {
+     "title": "6. Deep Sanitization Supervision & Compliance Audits",
+     "items": [
+      {
+       "time": "Weekly",
+       "task": "Weekly Sanitization Supervision: Supervise weekly bathtub blanket laundering (hot water + 1 tsp Surf) and weekly complete litterbox deep scrub/sand replacement.",
+       "frequency": "Weekly"
+      },
+      {
+       "time": "Monthly",
+       "task": "Monthly deep wash and fire safety: supervise rooftop scrub, full-day sun-dried carpet washing, plush toy washing and cat tree sanitization; inspect fire extinguishers and verify tags in accordance with the SOP.",
+       "frequency": "Monthly"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "/alazeem/sheet/1": {
+  "data": {
+   "person": {
+    "id": 10,
+    "name": "Rizwan Haider",
+    "code": "501",
+    "photo": null,
+    "site": {
+     "id": 3,
+     "name": "Al Azeem Foundation",
+     "label": "AA",
+     "key": "aa"
+    },
+    "designation": "Quality Officer",
+    "department": "Sales & Marketing",
+    "fieldflo_role": null,
+    "alazeem_role": "Caretaker"
+   },
+   "date": "2026-12-11",
+   "name": "Sanctuary Caretaker Hour-by-Hour Operational Checklist",
+   "role": "Caretaker",
+   "reports_to": "Sanctuary In-Charge",
+   "done": 22,
+   "total": 22,
+   "ticked": 22,
+   "sections": [
+    {
+     "title": "1. Biometric Attendance, Staff Hygiene & Entry Non-Negotiables",
+     "items": [
+      {
+       "time": "Pre-Shift",
+       "task": "Personal Hygiene: Shower with soap & shampoo, apply deodorant, wear clean uniform, fresh vest, and fresh underwear daily.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T08:00:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "08:00 AM Sharp",
+       "task": "Mandatory Morning Biometric Scan: Mark physical attendance via biometric scanner / HRMS system. (No proxy attendance permitted).",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T08:12:00+05:00",
+       "note": "Checked with in-charge",
+       "photos": []
+      },
+      {
+       "time": "08:05 AM",
+       "task": "Entrance Protocol: Remove shoes outside; sanitize hands thoroughly before entering cat living quarters.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T08:24:00+05:00",
+       "note": null,
+       "photos": []
+      }
+     ]
+    },
+    {
+     "title": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "items": [
+      {
+       "time": "08:00 AM",
+       "task": "08:00 AM Sharp Feeding: Wash all food & water bowls in kitchen sink with unscented dishwashing liquid & sponge. Serve Dr. Usama prescribed diet & fresh bottled water.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T08:36:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "09:00 AM",
+       "task": "Morning Litter Deep-Scoop & Check: Scoop urine & feces from all litter boxes across the house; ensure zero morning odor.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T08:48:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "09:30 AM",
+       "task": "Morning Medications & Vitamin Log: Administer prescribed vitamins and medications per Dr. Zia / Dr. Usama. Log written & digital records per cat.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T09:00:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "10:00 AM",
+       "task": "Daily Brushing Routine: Thoroughly brush coats of all cats. (Strictly maintain dedicated separate brush for cats with fungal/skin infections).",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T09:12:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "11:00 AM",
+       "task": "Facial Hygiene: Wipe eyes, mouth, and nose of each cat daily using warm-water-soaked cotton pads.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T09:24:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "11:00 AM Sharp",
+       "task": "11:00 AM Mandatory Reporting: Upload morning task photos and individual photos of all cats to WhatsApp group and Salesforce application.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T09:36:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "11:30 AM",
+       "task": "Social Media Content Support: Assist Sanctuary In-Charge in daily photo/video capture by handling, positioning, and engaging cats with wands/toys.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T09:48:00+05:00",
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "12:00 PM",
+       "task": "Mid-Day Free-Roaming & Welfare Check: Ensure cats are free-roaming, comfortable, and resting peacefully across living areas.",
+       "frequency": null,
+       "state": "done",
+       "at": "2026-12-11T10:00:00+05:00",
+       "note": null,
+       "photos": []
+      }
+     ]
+    },
+    {
+     "title": "3. Weekly, Monthly & Quarantine Specialized Protocols",
+     "items": [
+      {
+       "time": "Weekly",
+       "task": "Ear, Teeth & Coat Inspection: Clean ears with cat-certified wipes (no liquid/deep entry), brush teeth with pet toothpaste, inspect for fleas/ticks.",
+       "frequency": "Weekly",
+       "state": "open",
+       "at": null,
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "Weekly",
+       "task": "Weekly Litter Box Wash: Discard 100% sand and wash trays with unscented dish soap + pinch of Surf Excel before refilling with fresh sand.",
+       "frequency": "Weekly",
+       "state": "open",
+       "at": null,
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "Monthly",
+       "task": "Monthly Grooming & Baths: Coordinate monthly nail trims with Dr. Usama. Shower cats with certified pet shampoo/conditioner, blow-dry immediately (dry ears/face).",
+       "frequency": "Monthly",
+       "state": "open",
+       "at": null,
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "Monthly",
+       "task": "Kitchen Sponge Replacement: Discard cat bowl dishwashing sponge monthly and replace with fresh sponge.",
+       "frequency": "Monthly",
+       "state": "open",
+       "at": null,
+       "note": null,
+       "photos": []
+      },
+      {
+       "time": "As Needed",
+       "task": "Quarantine and death protocols: isolate new or sick cats in quarantine using full PPE (gloves, mask, shoe covers, body suit) and a dedicated sponge. If a cat dies, notify Dr. Usama or Dr. Zia and the In-Charge immediately, do not move the body, and ensure the veterinarian records the cause within 24 hours.",
+       "frequency": "As needed",
+       "state": "open",
+       "at": null,
+       "note": null,
+       "photos": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "/corpguard": {
+  "data": {
+   "totals": {
+    "phones": 5,
+    "online": 3,
+    "offline": 1,
+    "silent": 1,
+    "attention": 2,
+    "codes_open": 0,
+    "low_storage": 1,
+    "low_battery": 2
+   },
+   "sites": [
+    {
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "total": 1,
+     "online": 0,
+     "attention": 1
+    },
+    {
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "total": 2,
+     "online": 2,
+     "attention": 0
+    },
+    {
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "total": 1,
+     "online": 1,
+     "attention": 0
+    },
+    {
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "total": 1,
+     "online": 0,
+     "attention": 1
+    }
+   ],
+   "android": [
+    {
+     "label": "Android 15",
+     "n": 1
+    },
+    {
+     "label": "Android 14",
+     "n": 2
+    },
+    {
+     "label": "Android 13",
+     "n": 2
+    }
+   ],
+   "patches": [
+    {
+     "label": "Up to 3 months",
+     "n": 2
+    },
+    {
+     "label": "3–6 months",
+     "n": 1
+    },
+    {
+     "label": "Older than 6 months",
+     "n": 2
+    },
+    {
+     "label": "Unknown",
+     "n": 0
+    }
+   ],
+   "attention": [
+    {
+     "id": 5,
+     "title": "RTH office phone",
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "person": {
+      "id": 9,
+      "name": "Adnan Yousaf",
+      "code": "190",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "state": {
+      "key": "silent",
+      "text": "Not checking in",
+      "tone": "bad"
+     },
+     "compliance": {
+      "key": "attention",
+      "text": "Needs attention",
+      "tone": "warn"
+     },
+     "issues": [
+      "USB debugging is on",
+      "Security update is 332 days old (01 Feb 2026)"
+     ],
+     "model": "Vivo Vivo Y17s",
+     "android": "13",
+     "battery": 8,
+     "charging": false,
+     "storage_free": 42949672960,
+     "storage_total": 137438953472,
+     "apps": 148,
+     "last_seen": "2026-12-27T04:26:16+05:00"
+    },
+    {
+     "id": 3,
+     "title": "CC store phone",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "person": {
+      "id": 6,
+      "name": "Imran Shahid",
+      "code": "170",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "state": {
+      "key": "offline",
+      "text": "Offline",
+      "tone": "warn"
+     },
+     "compliance": {
+      "key": "attention",
+      "text": "Needs attention",
+      "tone": "warn"
+     },
+     "issues": [
+      "No screen lock",
+      "Security update is 304 days old (01 Mar 2026)",
+      "Storage almost full (6% free)"
+     ],
+     "model": "Infinix Infinix Hot 40",
+     "android": "14",
+     "battery": 17,
+     "charging": false,
+     "storage_free": 8589934592,
+     "storage_total": 137438953472,
+     "apps": 148,
+     "last_seen": "2026-12-30T03:26:16+05:00"
+    }
+   ],
+   "events": [
+    {
+     "at": "2026-12-30T11:26:16+05:00",
+     "severity": "info",
+     "text": "Policy accepted",
+     "device_id": 1,
+     "device": "Paani sales phone 1",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T10:26:16+05:00",
+     "severity": "info",
+     "text": "Checked in after 3 hours offline",
+     "device_id": 2,
+     "device": "Paani sales phone 2",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T09:26:16+05:00",
+     "severity": "warning",
+     "text": "Screen lock turned off",
+     "device_id": 3,
+     "device": "CC store phone",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T08:26:16+05:00",
+     "severity": "info",
+     "text": "Phone enrolled",
+     "device_id": 4,
+     "device": "AA caretaker phone",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T07:26:16+05:00",
+     "severity": "critical",
+     "text": "USB debugging turned on",
+     "device_id": 5,
+     "device": "RTH office phone",
+     "from": "Phone"
+    }
+   ],
+   "top_apps": [
+    {
+     "package": "com.android.chrome",
+     "label": "Chrome",
+     "n": 5
+    },
+    {
+     "package": "com.example.fieldflo",
+     "label": "FieldFlo",
+     "n": 5
+    },
+    {
+     "package": "com.google.android.gm",
+     "label": "Gmail",
+     "n": 5
+    },
+    {
+     "package": "com.google.android.youtube",
+     "label": "YouTube",
+     "n": 5
+    },
+    {
+     "package": "com.whatsapp",
+     "label": "WhatsApp",
+     "n": 5
+    }
+   ],
+   "top_usage": [
+    {
+     "package": "com.google.android.youtube",
+     "label": "YouTube",
+     "seconds": 101427
+    },
+    {
+     "package": "com.example.fieldflo",
+     "label": "FieldFlo",
+     "seconds": 96518
+    },
+    {
+     "package": "com.google.android.gm",
+     "label": "Gmail",
+     "seconds": 93628
+    },
+    {
+     "package": "com.whatsapp",
+     "label": "WhatsApp",
+     "seconds": 92070
+    },
+    {
+     "package": "com.android.chrome",
+     "label": "Chrome",
+     "seconds": 91532
+    }
+   ]
+  }
+ },
+ "/corpguard/devices": {
+  "data": {
+   "rows": [
+    {
+     "id": 3,
+     "title": "CC store phone",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "person": {
+      "id": 6,
+      "name": "Imran Shahid",
+      "code": "170",
+      "photo": null,
+      "site": {
+       "id": 1,
+       "name": "Corporate Canteen",
+       "label": "CC",
+       "key": "cc"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "state": {
+      "key": "offline",
+      "text": "Offline",
+      "tone": "warn"
+     },
+     "compliance": {
+      "key": "attention",
+      "text": "Needs attention",
+      "tone": "warn"
+     },
+     "issues": [
+      "No screen lock",
+      "Security update is 304 days old (01 Mar 2026)",
+      "Storage almost full (6% free)"
+     ],
+     "model": "Infinix Infinix Hot 40",
+     "android": "14",
+     "battery": 17,
+     "charging": false,
+     "storage_free": 8589934592,
+     "storage_total": 137438953472,
+     "apps": 148,
+     "last_seen": "2026-12-30T03:26:16+05:00"
+    },
+    {
+     "id": 1,
+     "title": "Paani sales phone 1",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "person": {
+      "id": 2,
+      "name": "Hamza Tariq",
+      "code": "138",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "state": {
+      "key": "online",
+      "text": "Online",
+      "tone": "ok"
+     },
+     "compliance": {
+      "key": "compliant",
+      "text": "Compliant",
+      "tone": "ok"
+     },
+     "issues": [],
+     "model": "Samsung Galaxy A15",
+     "android": "14",
+     "battery": 82,
+     "charging": false,
+     "storage_free": 55834574848,
+     "storage_total": 137438953472,
+     "apps": 148,
+     "last_seen": "2026-12-30T12:24:16+05:00"
+    },
+    {
+     "id": 2,
+     "title": "Paani sales phone 2",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "person": {
+      "id": 3,
+      "name": "Usman Ghani",
+      "code": "142",
+      "photo": null,
+      "site": {
+       "id": 2,
+       "name": "Paani",
+       "label": "Paani",
+       "key": "paani"
+      },
+      "designation": "Territory Sales Manager",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "TSM",
+      "alazeem_role": null
+     },
+     "state": {
+      "key": "online",
+      "text": "Online",
+      "tone": "ok"
+     },
+     "compliance": {
+      "key": "compliant",
+      "text": "Compliant",
+      "tone": "ok"
+     },
+     "issues": [],
+     "model": "Xiaomi Redmi 13C",
+     "android": "13",
+     "battery": 46,
+     "charging": true,
+     "storage_free": 33285996544,
+     "storage_total": 137438953472,
+     "apps": 148,
+     "last_seen": "2026-12-30T12:12:16+05:00"
+    },
+    {
+     "id": 4,
+     "title": "AA caretaker phone",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "person": {
+      "id": 10,
+      "name": "Rizwan Haider",
+      "code": "501",
+      "photo": null,
+      "site": {
+       "id": 3,
+       "name": "Al Azeem Foundation",
+       "label": "AA",
+       "key": "aa"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": null,
+      "alazeem_role": "Caretaker"
+     },
+     "state": {
+      "key": "online",
+      "text": "Online",
+      "tone": "ok"
+     },
+     "compliance": {
+      "key": "compliant",
+      "text": "Compliant",
+      "tone": "ok"
+     },
+     "issues": [],
+     "model": "Samsung Galaxy A05",
+     "android": "15",
+     "battery": 64,
+     "charging": false,
+     "storage_free": 96636764160,
+     "storage_total": 137438953472,
+     "apps": 148,
+     "last_seen": "2026-12-30T11:56:16+05:00"
+    },
+    {
+     "id": 5,
+     "title": "RTH office phone",
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "person": {
+      "id": 9,
+      "name": "Adnan Yousaf",
+      "code": "190",
+      "photo": null,
+      "site": {
+       "id": 4,
+       "name": "Rabia Trust Hospital",
+       "label": "RTH",
+       "key": "rth"
+      },
+      "designation": "Quality Officer",
+      "department": "Sales & Marketing",
+      "fieldflo_role": "Staff",
+      "alazeem_role": null
+     },
+     "state": {
+      "key": "silent",
+      "text": "Not checking in",
+      "tone": "bad"
+     },
+     "compliance": {
+      "key": "attention",
+      "text": "Needs attention",
+      "tone": "warn"
+     },
+     "issues": [
+      "USB debugging is on",
+      "Security update is 332 days old (01 Feb 2026)"
+     ],
+     "model": "Vivo Vivo Y17s",
+     "android": "13",
+     "battery": 8,
+     "charging": false,
+     "storage_free": 42949672960,
+     "storage_total": 137438953472,
+     "apps": 148,
+     "last_seen": "2026-12-27T04:26:16+05:00"
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 5
+  }
+ },
+ "/corpguard/devices/5": {
+  "data": {
+   "id": 5,
+   "title": "RTH office phone",
+   "site": {
+    "id": 4,
+    "name": "Rabia Trust Hospital",
+    "label": "RTH",
+    "key": "rth"
+   },
+   "person": {
+    "id": 9,
+    "name": "Adnan Yousaf",
+    "code": "190",
+    "photo": null,
+    "site": {
+     "id": 4,
+     "name": "Rabia Trust Hospital",
+     "label": "RTH",
+     "key": "rth"
+    },
+    "designation": "Quality Officer",
+    "department": "Sales & Marketing",
+    "fieldflo_role": "Staff",
+    "alazeem_role": null
+   },
+   "state": {
+    "key": "silent",
+    "text": "Not checking in",
+    "tone": "bad"
+   },
+   "compliance": {
+    "key": "attention",
+    "text": "Needs attention",
+    "tone": "warn"
+   },
+   "issues": [
+    "USB debugging is on",
+    "Security update is 332 days old (01 Feb 2026)"
+   ],
+   "model": "Vivo Vivo Y17s",
+   "android": "13",
+   "battery": 8,
+   "charging": false,
+   "storage_free": 42949672960,
+   "storage_total": 137438953472,
+   "apps": 148,
+   "last_seen": "2026-12-27T04:26:16+05:00",
+   "device_name": null,
+   "sdk": 34,
+   "network": "wifi",
+   "security_patch": "2026-02-01",
+   "battery_health": null,
+   "ram_total": 6442450944,
+   "ram_free": null,
+   "sim": null,
+   "agent": "1.0.3",
+   "enrolled": "2026-12-30T12:26:16+05:00",
+   "reported": null,
+   "revoked": null,
+   "notes": null,
+   "user_apps": 5,
+   "security": {
+    "screen_lock": true,
+    "encrypted": true,
+    "usb_debugging": true,
+    "developer_options": true,
+    "usage_access": true
+   },
+   "capabilities": [
+    {
+     "label": "Device details",
+     "state": "No data",
+     "tone": "plain"
+    },
+    {
+     "label": "Battery",
+     "state": "No data",
+     "tone": "plain"
+    },
+    {
+     "label": "Storage",
+     "state": "No data",
+     "tone": "plain"
+    },
+    {
+     "label": "Network type",
+     "state": "No data",
+     "tone": "plain"
+    },
+    {
+     "label": "Security settings",
+     "state": "No data",
+     "tone": "plain"
+    },
+    {
+     "label": "Installed apps",
+     "state": "No data",
+     "tone": "plain"
+    },
+    {
+     "label": "App usage (Usage access)",
+     "state": "Granted",
+     "tone": "ok"
+    },
+    {
+     "label": "Notifications",
+     "state": "No data",
+     "tone": "plain"
+    }
+   ],
+   "usage_total": 88850,
+   "usage_days": [
+    {
+     "date": "2026-12-24",
+     "seconds": 15756
+    },
+    {
+     "date": "2026-12-25",
+     "seconds": 13783
+    },
+    {
+     "date": "2026-12-26",
+     "seconds": 14815
+    },
+    {
+     "date": "2026-12-27",
+     "seconds": 11983
+    },
+    {
+     "date": "2026-12-28",
+     "seconds": 16153
+    },
+    {
+     "date": "2026-12-29",
+     "seconds": 7626
+    },
+    {
+     "date": "2026-12-30",
+     "seconds": 8734
+    }
+   ],
+   "usage_apps": [
+    {
+     "package": "com.android.chrome",
+     "label": "Chrome",
+     "icon": null,
+     "seconds": 21275,
+     "opened": 134
+    },
+    {
+     "package": "com.whatsapp",
+     "label": "WhatsApp",
+     "icon": null,
+     "seconds": 18031,
+     "opened": 183
+    },
+    {
+     "package": "com.example.fieldflo",
+     "label": "FieldFlo",
+     "icon": null,
+     "seconds": 17837,
+     "opened": 160
+    },
+    {
+     "package": "com.google.android.gm",
+     "label": "Gmail",
+     "icon": null,
+     "seconds": 16052,
+     "opened": 94
+    },
+    {
+     "package": "com.google.android.youtube",
+     "label": "YouTube",
+     "icon": null,
+     "seconds": 15655,
+     "opened": 144
+    }
+   ],
+   "app_list": [
+    {
+     "package": "com.android.chrome",
+     "label": "Chrome",
+     "icon": null,
+     "version": "2.0.1",
+     "system": false,
+     "enabled": true,
+     "updated": "2026-12-30T12:26:16+05:00",
+     "size": 32505856,
+     "from": "Play Store",
+     "permissions": 2
+    },
+    {
+     "package": "com.example.fieldflo",
+     "label": "FieldFlo",
+     "icon": null,
+     "version": "2.0.1",
+     "system": false,
+     "enabled": true,
+     "updated": "2026-12-30T12:26:16+05:00",
+     "size": 120586240,
+     "from": "Play Store",
+     "permissions": 2
+    },
+    {
+     "package": "com.google.android.gm",
+     "label": "Gmail",
+     "icon": null,
+     "version": "2.0.1",
+     "system": false,
+     "enabled": true,
+     "updated": "2026-12-30T12:26:16+05:00",
+     "size": 184549376,
+     "from": "Play Store",
+     "permissions": 2
+    },
+    {
+     "package": "com.whatsapp",
+     "label": "WhatsApp",
+     "icon": null,
+     "version": "2.0.1",
+     "system": false,
+     "enabled": true,
+     "updated": "2026-12-30T12:26:16+05:00",
+     "size": 103809024,
+     "from": "Play Store",
+     "permissions": 2
+    },
+    {
+     "package": "com.google.android.youtube",
+     "label": "YouTube",
+     "icon": null,
+     "version": "2.0.1",
+     "system": false,
+     "enabled": true,
+     "updated": "2026-12-30T12:26:16+05:00",
+     "size": 105906176,
+     "from": "Play Store",
+     "permissions": 2
+    }
+   ],
+   "removed_apps": [],
+   "events": [
+    {
+     "at": "2026-12-30T07:26:16+05:00",
+     "severity": "critical",
+     "text": "USB debugging turned on",
+     "device_id": 5,
+     "device": "RTH office phone",
+     "from": "Phone"
+    }
+   ],
+   "syncs": [
+    {
+     "at": "2026-12-30T12:26:16+05:00",
+     "kind": "Device details",
+     "items": 21,
+     "bytes": 1800,
+     "status": "ok",
+     "device": "RTH office phone",
+     "device_id": 5
+    },
+    {
+     "at": "2026-12-30T12:26:16+05:00",
+     "kind": "App list",
+     "items": 41,
+     "bytes": 2700,
+     "status": "ok",
+     "device": "RTH office phone",
+     "device_id": 5
+    },
+    {
+     "at": "2026-12-30T12:26:16+05:00",
+     "kind": "Check-in",
+     "items": 1,
+     "bytes": 900,
+     "status": "ok",
+     "device": "RTH office phone",
+     "device_id": 5
+    },
+    {
+     "at": "2026-12-30T12:26:16+05:00",
+     "kind": "App usage",
+     "items": 61,
+     "bytes": 3600,
+     "status": "ok",
+     "device": "RTH office phone",
+     "device_id": 5
+    }
+   ],
+   "commands": [],
+   "policy": {
+    "name": "Company-wide policy",
+    "version": 1
+   },
+   "notices": []
+  }
+ },
+ "/corpguard/apps": {
+  "data": {
+   "rows": [
+    {
+     "package": "com.android.chrome",
+     "label": "Chrome",
+     "icon": null,
+     "phones": 5,
+     "newest": "2.1.1",
+     "outdated": 3,
+     "system": false
+    },
+    {
+     "package": "com.example.fieldflo",
+     "label": "FieldFlo",
+     "icon": null,
+     "phones": 5,
+     "newest": "2.1.1",
+     "outdated": 3,
+     "system": false
+    },
+    {
+     "package": "com.google.android.gm",
+     "label": "Gmail",
+     "icon": null,
+     "phones": 5,
+     "newest": "2.1.1",
+     "outdated": 3,
+     "system": false
+    },
+    {
+     "package": "com.whatsapp",
+     "label": "WhatsApp",
+     "icon": null,
+     "phones": 5,
+     "newest": "2.1.1",
+     "outdated": 3,
+     "system": false
+    },
+    {
+     "package": "com.google.android.youtube",
+     "label": "YouTube",
+     "icon": null,
+     "phones": 5,
+     "newest": "2.1.1",
+     "outdated": 3,
+     "system": false
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 5
+  }
+ },
+ "/corpguard/apps/com.whatsapp": {
+  "data": {
+   "package": "com.whatsapp",
+   "label": "WhatsApp",
+   "icon": null,
+   "versions": [
+    {
+     "label": "2.0.1",
+     "n": 3
+    },
+    {
+     "label": "2.1.1",
+     "n": 2
+    }
+   ],
+   "rows": [
+    {
+     "device_id": 2,
+     "device": "Paani sales phone 2",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "version": "2.1.1",
+     "seconds": 21199
+    },
+    {
+     "device_id": 4,
+     "device": "AA caretaker phone",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "version": "2.1.1",
+     "seconds": 20749
+    },
+    {
+     "device_id": 1,
+     "device": "Paani sales phone 1",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "version": "2.0.1",
+     "seconds": 16476
+    },
+    {
+     "device_id": 3,
+     "device": "CC store phone",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "version": "2.0.1",
+     "seconds": 15615
+    },
+    {
+     "device_id": 5,
+     "device": "RTH office phone",
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "version": "2.0.1",
+     "seconds": 18031
+    }
+   ]
+  }
+ },
+ "/corpguard/usage": {
+  "data": {
+   "rows": [
+    {
+     "package": "com.google.android.youtube",
+     "label": "YouTube",
+     "icon": null,
+     "seconds": 101427,
+     "opened": 703,
+     "phones": 5
+    },
+    {
+     "package": "com.example.fieldflo",
+     "label": "FieldFlo",
+     "icon": null,
+     "seconds": 96518,
+     "opened": 690,
+     "phones": 5
+    },
+    {
+     "package": "com.google.android.gm",
+     "label": "Gmail",
+     "icon": null,
+     "seconds": 93628,
+     "opened": 739,
+     "phones": 5
+    },
+    {
+     "package": "com.whatsapp",
+     "label": "WhatsApp",
+     "icon": null,
+     "seconds": 92070,
+     "opened": 603,
+     "phones": 5
+    },
+    {
+     "package": "com.android.chrome",
+     "label": "Chrome",
+     "icon": null,
+     "seconds": 91532,
+     "opened": 671,
+     "phones": 5
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 5,
+   "from": "2026-12-24",
+   "to": "2026-12-30",
+   "with_access": 5,
+   "device_count": 5,
+   "phones": [
+    {
+     "id": 4,
+     "title": "AA caretaker phone",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "seconds": 106885
+    },
+    {
+     "id": 2,
+     "title": "Paani sales phone 2",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "seconds": 106853
+    },
+    {
+     "id": 1,
+     "title": "Paani sales phone 1",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "seconds": 95980
+    },
+    {
+     "id": 5,
+     "title": "RTH office phone",
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "seconds": 88850
+    },
+    {
+     "id": 3,
+     "title": "CC store phone",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "seconds": 76607
+    }
+   ]
+  }
+ },
+ "/corpguard/events": {
+  "data": {
+   "rows": [
+    {
+     "at": "2026-12-30T11:26:16+05:00",
+     "severity": "info",
+     "text": "Policy accepted",
+     "device_id": 1,
+     "device": "Paani sales phone 1",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T10:26:16+05:00",
+     "severity": "info",
+     "text": "Checked in after 3 hours offline",
+     "device_id": 2,
+     "device": "Paani sales phone 2",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T09:26:16+05:00",
+     "severity": "warning",
+     "text": "Screen lock turned off",
+     "device_id": 3,
+     "device": "CC store phone",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T08:26:16+05:00",
+     "severity": "info",
+     "text": "Phone enrolled",
+     "device_id": 4,
+     "device": "AA caretaker phone",
+     "from": "Phone"
+    },
+    {
+     "at": "2026-12-30T07:26:16+05:00",
+     "severity": "critical",
+     "text": "USB debugging turned on",
+     "device_id": 5,
+     "device": "RTH office phone",
+     "from": "Phone"
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 5,
+   "view": "events"
+  }
+ },
+ "/corpguard/enroll": {
+  "data": {
+   "rows": [],
+   "page": 1,
+   "pages": 1,
+   "total": 0
+  }
+ },
+ "/corpguard/policies": {
+  "data": {
+   "company": {
+    "id": 1,
+    "name": "Company-wide policy",
+    "site": null,
+    "version": 1,
+    "phones": 5,
+    "updated": "2026-12-30T12:26:14+05:00"
+   },
+   "sites": [
+    {
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "policy": null
+    },
+    {
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "policy": null
+    },
+    {
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "policy": null
+    },
+    {
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "policy": null
+    }
+   ]
+  }
+ },
+ "/corpguard/policies/1": {
+  "data": {
+   "id": 1,
+   "name": "Company-wide policy",
+   "version": 1,
+   "settings": {
+    "heartbeat_minutes": 60,
+    "inventory_hours": 6,
+    "apps_hours": 24,
+    "app_inventory": true,
+    "usage_summary": true,
+    "usage_days": 7,
+    "modules": {
+     "contacts": false,
+     "sms": false,
+     "call_log": false,
+     "location": false,
+     "files": false
+    },
+    "compliance": {
+     "require_screen_lock": true,
+     "require_encryption": true,
+     "allow_usb_debugging": false,
+     "max_patch_age_days": 180,
+     "min_free_storage_pct": 10,
+     "max_offline_hours": 48
+    },
+    "blocked_apps": [],
+    "required_apps": [],
+    "support": {
+     "name": "IT Department",
+     "phone": "",
+     "email": ""
+    },
+    "retention": {
+     "inventory_days": 90,
+     "usage_days": 180,
+     "events_days": 365,
+     "sync_days": 90
+    }
+   },
+   "notice": "This phone is company property and is enrolled in CorpGuard, the company's device management system.\n\nWhy: the IT department keeps a list of company phones so they can be kept secure, up to date and working, and so a lost or faulty phone can be found in the records quickly.\n\nWhat is sent: the phone's make, model and Android version, security update level, battery, storage and memory, network type (Wi-Fi or mobile data), whether a screen lock and encryption are on, the list of installed apps with their versions, and (if you allow usage access) how long each app was used per day.\n\nWhat is never collected: your messages, calls, contacts, photos, files, location, passwords or anything you type.\n\nWho can see it: the CEO, the IT department and your subsidiary's CorpGuard administrator, on the company dashboard. Every view and export is logged.\n\nHow long it is kept: device details for 90 days, app usage for 180 days, security events for one year. When the phone is returned or removed from CorpGuard, collection stops.\n\nYou can see exactly what CorpGuard sends in the app under \"What CorpGuard sends\". Questions: contact the IT department.",
+   "updated": "2026-12-30T12:26:14+05:00"
+  }
+ },
+ "/admin/users": {
+  "data": {
+   "rows": [
+    {
+     "id": 1,
+     "name": "Demo Admin",
+     "code": "100",
+     "photo": null,
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "designation": "Quality Officer",
+     "department": "Sales & Marketing",
+     "fieldflo_role": null,
+     "alazeem_role": null,
+     "email": "demo@example.com",
+     "phone": null,
+     "dashboard": "admin",
+     "dashboard_label": "Super Admin",
+     "views": [
+      "fieldflo",
+      "alazeem",
+      "corpguard"
+     ],
+     "last_app_login": null,
+     "last_dashboard_login": "2026-12-30T12:48:09+05:00"
+    },
+    {
+     "id": 9,
+     "name": "Adnan Yousaf",
+     "code": "190",
+     "photo": null,
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "designation": "Quality Officer",
+     "department": "Sales & Marketing",
+     "fieldflo_role": "Staff",
+     "alazeem_role": null,
+     "email": null,
+     "phone": null,
+     "dashboard": "none",
+     "dashboard_label": "No dashboard access",
+     "views": [],
+     "last_app_login": null,
+     "last_dashboard_login": null
+    },
+    {
+     "id": 4,
+     "name": "Bilal Ahmed",
+     "code": "151",
+     "photo": null,
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "designation": "Territory Sales Manager",
+     "department": "Sales & Marketing",
+     "fieldflo_role": "TSM",
+     "alazeem_role": null,
+     "email": null,
+     "phone": null,
+     "dashboard": "none",
+     "dashboard_label": "No dashboard access",
+     "views": [],
+     "last_app_login": null,
+     "last_dashboard_login": null
+    },
+    {
+     "id": 5,
+     "name": "Farhan Saeed",
+     "code": "163",
+     "photo": null,
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "designation": "Quality Officer",
+     "department": "Sales & Marketing",
+     "fieldflo_role": "QC",
+     "alazeem_role": null,
+     "email": null,
+     "phone": null,
+     "dashboard": "none",
+     "dashboard_label": "No dashboard access",
+     "views": [],
+     "last_app_login": null,
+     "last_dashboard_login": null
+    },
+    {
+     "id": 2,
+     "name": "Hamza Tariq",
+     "code": "138",
+     "photo": null,
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "designation": "Territory Sales Manager",
+     "department": "Sales & Marketing",
+     "fieldflo_role": "TSM",
+     "alazeem_role": null,
+     "email": null,
+     "phone": null,
+     "dashboard": "none",
+     "dashboard_label": "No dashboard access",
+     "views": [],
+     "last_app_login": null,
+     "last_dashboard_login": null
+    },
+    {
+     "id": 6,
+     "name": "Imran Shahid",
+     "code": "170",
+     "photo": null,
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "designation": "Quality Officer",
+     "department": "Sales & Marketing",
+     "fieldflo_role": "Staff",
+     "alazeem_role": null,
+     "email": null,
+     "phone": null,
+     "dashboard": "none",
+     "dashboard_label": "No dashboard access",
+     "views": [],
+     "last_app_login": null,
+     "last_dashboard_login": null
+    },
+    {
+     "id": 7,
+     "name": "Kashif Mehmood",
+     "code": "177",
+     "photo": null,
+     "site": {
+      "id": 4,
+      "name": "Rabia Trust Hospital",
+      "label": "RTH",
+      "key": "rth"
+     },
+     "designation": "Quality Officer",
+     "department": "Sales & Marketing",
+     "fieldflo_role": "Attendance only",
+     "alazeem_role": null,
+     "email": null,
+     "phone": null,
+     "dashboard": "none",
+     "dashboard_label": "No dashboard access",
+     "views": [],
+     "last_app_login": null,
+     "last_dashboard_login": null
+    },
+    {
+     "id": 12,
+     "name": "Nadeem Akhtar",
+     "code": "503",
+     "photo": null,
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "designation": "Quality Officer",
+     "department": "Sales & Marketing",
+     "fieldflo_role": null,
+     "alazeem_role": "Security Guard",
+     "email": null,
+     "phone": null,
+     "dashboard": "none",
+     "dashboard_label": "No dashboard access",
+     "views": [],
+     "last_app_login": null,
+     "last_dashboard_login": null
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 14
+  }
+ },
+ "/admin/lists/sites": {
+  "data": {
+   "kind": "sites",
+   "rows": [
+    {
+     "id": 3,
+     "name": "Al Azeem Foundation",
+     "short": "AA",
+     "active": true,
+     "people": 5
+    },
+    {
+     "id": 1,
+     "name": "Corporate Canteen",
+     "short": "CC",
+     "active": true,
+     "people": 3
+    },
+    {
+     "id": 2,
+     "name": "Paani",
+     "short": "Paani",
+     "active": true,
+     "people": 4
+    },
+    {
+     "id": 4,
+     "name": "Rabia Trust Hospital",
+     "short": "RTH",
+     "active": true,
+     "people": 2
+    }
+   ]
+  }
+ },
+ "/admin/activity": {
+  "data": {
+   "rows": [
+    {
+     "at": "2026-12-30T12:48:09+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    },
+    {
+     "at": "2026-12-30T12:47:04+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    },
+    {
+     "at": "2026-12-30T12:46:57+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    },
+    {
+     "at": "2026-12-30T12:46:57+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    },
+    {
+     "at": "2026-12-30T12:46:57+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    },
+    {
+     "at": "2026-12-30T12:46:51+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    },
+    {
+     "at": "2026-12-30T12:46:51+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    },
+    {
+     "at": "2026-12-30T12:46:50+05:00",
+     "text": "Demo Admin logged in to the PARC app",
+     "by": "Demo Admin",
+     "changed": [],
+     "ip": "127.0.0.1"
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 38
+  }
+ },
+ "/notifications": {
+  "data": {
+   "rows": [
+    {
+     "id": 9,
+     "kind": "ff_order",
+     "app": "fieldflo",
+     "title": "Hamza Tariq booked an order",
+     "body": "PKR 10,200 · City Grill Restaurant",
+     "at": "2026-12-30T13:58:00+05:00",
+     "read": false,
+     "person": {
+      "name": "Hamza Tariq",
+      "photo": null
+     },
+     "link": "visit",
+     "link_id": 1,
+     "link_date": null
+    },
+    {
+     "id": 8,
+     "kind": "cg_alert",
+     "app": "corpguard",
+     "title": "RTH office phone",
+     "body": "Adnan Yousaf: USB debugging was turned on",
+     "at": "2026-12-30T13:51:00+05:00",
+     "read": false,
+     "person": null,
+     "link": "device",
+     "link_id": 5,
+     "link_date": null
+    },
+    {
+     "id": 7,
+     "kind": "erp_sales",
+     "app": "sales",
+     "title": "Paani: 5 new sales bills",
+     "body": "PKR 184,500 · Allied Hospital, Madina Traders, Al Noor General Store and 2 more",
+     "at": "2026-12-30T13:45:00+05:00",
+     "read": false,
+     "person": null,
+     "link": "sales",
+     "link_id": null,
+     "link_date": null
+    },
+    {
+     "id": 6,
+     "kind": "aa_complete",
+     "app": "alazeem",
+     "title": "Rizwan Haider finished today's checklist",
+     "body": "Caretaker checklist",
+     "at": "2026-12-30T12:50:00+05:00",
+     "read": true,
+     "person": {
+      "name": "Rizwan Haider",
+      "photo": null
+     },
+     "link": "sheet",
+     "link_id": 1,
+     "link_date": null
+    },
+    {
+     "id": 5,
+     "kind": "ff_check_in",
+     "app": "fieldflo",
+     "title": "Zeeshan Ali Muhammad Rafiq checked in",
+     "body": "09:25 AM · Kohinoor City, Jaranwala Road, Faisalabad",
+     "at": "2026-12-30T09:10:00+05:00",
+     "read": true,
+     "person": {
+      "name": "Zeeshan Ali Muhammad Rafiq",
+      "photo": null
+     },
+     "link": "day",
+     "link_id": 2,
+     "link_date": "2026-12-30"
+    },
+    {
+     "id": 4,
+     "kind": "erp_stock",
+     "app": "inventory",
+     "title": "Stock received: 2 documents",
+     "body": "14 items · Main Store",
+     "at": "2026-12-29T13:00:00+05:00",
+     "read": true,
+     "person": null,
+     "link": "inventory",
+     "link_id": null,
+     "link_date": null
+    },
+    {
+     "id": 21,
+     "kind": "cc_order",
+     "app": "costing",
+     "title": "Order confirmed: Rafhan Maize Products",
+     "body": "PKR 250,000 · margin 34.1% · advance PKR 150,000 · 04 Jan 2027",
+     "at": "2026-12-29T13:00:00+05:00",
+     "read": true,
+     "person": null,
+     "link": "quote",
+     "link_id": 1,
+     "link_date": null
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 7,
+   "unread": 3,
+   "apps": [
+    "alazeem",
+    "corpguard",
+    "costing",
+    "fieldflo",
+    "hr",
+    "inventory",
+    "sales"
+   ]
+  }
+ },
+ "/notifications/count": {
+  "data": {
+   "unread": 3
+  }
+ },
+ "/costing/overview": {
+  "data": {
+   "month": "2026-12",
+   "quotations": 9,
+   "quoted": 1489660.0,
+   "won": 378400.0,
+   "conversion": 67.0,
+   "margin_pct": 30.4,
+   "min_margin_pct": 15.0,
+   "counts": {
+    "draft": 1,
+    "pending_approval": 2,
+    "approved": 2,
+    "sent": 4,
+    "confirmed": 7,
+    "lost": 1,
+    "cancelled": 0
+   },
+   "low_count": 1,
+   "rates_to_check": 10,
+   "rates_updated": "2026-12-30T08:42:39+05:00",
+   "open_requests": 2,
+   "dishes": 134,
+   "items": 196,
+   "trend": [
+    {
+     "month": "2026-07",
+     "quoted": 0.0,
+     "won": 0.0,
+     "count": 0
+    },
+    {
+     "month": "2026-08",
+     "quoted": 525000.0,
+     "won": 378000.0,
+     "count": 2
+    },
+    {
+     "month": "2026-09",
+     "quoted": 315200.0,
+     "won": 158400.0,
+     "count": 2
+    },
+    {
+     "month": "2026-10",
+     "quoted": 539200.0,
+     "won": 539200.0,
+     "count": 2
+    },
+    {
+     "month": "2026-11",
+     "quoted": 288000.0,
+     "won": 192000.0,
+     "count": 2
+    },
+    {
+     "month": "2026-12",
+     "quoted": 1489660.0,
+     "won": 378400.0,
+     "count": 8
+    }
+   ],
+   "to_approve": [
+    {
+     "id": 5,
+     "number": "CCQ-2026-0005",
+     "status": {
+      "text": "With Finance",
+      "tone": "warn"
+     },
+     "customer": "University of Agriculture",
+     "event": "Alumni reunion",
+     "event_date": "2027-01-17",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 400,
+     "per_head": 990.0,
+     "total": 396000.0,
+     "margin": 136880.24,
+     "margin_pct": 34.6,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 6,
+     "number": "CCQ-2026-0006",
+     "status": {
+      "text": "With Finance",
+      "tone": "warn"
+     },
+     "customer": "Kohinoor Weaving",
+     "event": "Iftar order",
+     "event_date": "2027-01-06",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": true,
+     "guests": 150,
+     "per_head": null,
+     "total": 93460.0,
+     "margin": 41072.93,
+     "margin_pct": 43.9,
+     "low": false,
+     "reason": null
+    }
+   ],
+   "coming": [
+    {
+     "id": 1,
+     "number": "CCQ-2026-0001",
+     "status": {
+      "text": "Confirmed",
+      "tone": "ok"
+     },
+     "customer": "Rafhan Maize Products",
+     "event": "Annual staff lunch",
+     "event_date": "2027-01-04",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 250,
+     "per_head": 1000.0,
+     "total": 250000.0,
+     "margin": 85145.65,
+     "margin_pct": 34.1,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 2,
+     "number": "CCQ-2026-0002",
+     "status": {
+      "text": "Confirmed",
+      "tone": "ok"
+     },
+     "customer": "Masood Textile Mills",
+     "event": "Buyers dinner",
+     "event_date": "2027-01-08",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 120,
+     "per_head": 1070.0,
+     "total": 128400.0,
+     "margin": 44159.97,
+     "margin_pct": 34.4,
+     "low": false,
+     "reason": null
+    }
+   ],
+   "recent": [
+    {
+     "id": 9,
+     "number": "CCQ-2026-0009",
+     "status": {
+      "text": "Approved",
+      "tone": "gold"
+     },
+     "customer": "Sitara Chemicals",
+     "event": "Board lunch",
+     "event_date": "2027-01-05",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": false,
+     "guests": 40,
+     "per_head": 1650.0,
+     "total": 66000.0,
+     "margin": 14586.66,
+     "margin_pct": 22.1,
+     "low": false,
+     "reason": "Margin 13.8% is below the CEO minimum of 15% — Finance: Regular customer, agreed by phone"
+    },
+    {
+     "id": 8,
+     "number": "CCQ-2026-0008",
+     "status": {
+      "text": "Lost",
+      "tone": "bad"
+     },
+     "customer": "Al Karam Fabrics",
+     "event": "Farewell lunch",
+     "event_date": "2027-01-09",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": false,
+     "guests": 90,
+     "per_head": 740.0,
+     "total": 66600.0,
+     "margin": 23707.0,
+     "margin_pct": 35.6,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 7,
+     "number": "CCQ-2026-0007",
+     "status": {
+      "text": "Sent back",
+      "tone": "bad"
+     },
+     "customer": "Punjab Medical College",
+     "event": "Seminar tea",
+     "event_date": "2027-01-02",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": false,
+     "guests": 60,
+     "per_head": 720.0,
+     "total": 43200.0,
+     "margin": 16136.38,
+     "margin_pct": 37.4,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 6,
+     "number": "CCQ-2026-0006",
+     "status": {
+      "text": "With Finance",
+      "tone": "warn"
+     },
+     "customer": "Kohinoor Weaving",
+     "event": "Iftar order",
+     "event_date": "2027-01-06",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": true,
+     "guests": 150,
+     "per_head": null,
+     "total": 93460.0,
+     "margin": 41072.93,
+     "margin_pct": 43.9,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 5,
+     "number": "CCQ-2026-0005",
+     "status": {
+      "text": "With Finance",
+      "tone": "warn"
+     },
+     "customer": "University of Agriculture",
+     "event": "Alumni reunion",
+     "event_date": "2027-01-17",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 400,
+     "per_head": 990.0,
+     "total": 396000.0,
+     "margin": 136880.24,
+     "margin_pct": 34.6,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 4,
+     "number": "CCQ-2026-0004",
+     "status": {
+      "text": "Approved",
+      "tone": "gold"
+     },
+     "customer": "Chenab Club Faisalabad",
+     "event": "Family gala",
+     "event_date": "2027-01-20",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 300,
+     "per_head": 1340.0,
+     "total": 402000.0,
+     "margin": 148043.11,
+     "margin_pct": 36.8,
+     "low": false,
+     "reason": null
+    }
+   ],
+   "movers": [
+    {
+     "id": 31,
+     "name": "COOKING OIL",
+     "unit": "ltr",
+     "old": 565.0,
+     "new": 689.0,
+     "change": 21.9,
+     "source": "Manual update",
+     "note": "Updated by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00"
+    },
+    {
+     "id": 60,
+     "name": "CHICKEN POWDER",
+     "unit": "kg",
+     "old": 1650.0,
+     "new": 1402.0,
+     "change": -15.0,
+     "source": "Manual update",
+     "note": "Updated by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00"
+    },
+    {
+     "id": 4,
+     "name": "RICE SAILA",
+     "unit": "kg",
+     "old": 320.0,
+     "new": 358.0,
+     "change": 11.9,
+     "source": "Manual update",
+     "note": "Updated by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00"
+    },
+    {
+     "id": 72,
+     "name": "CHICKEN BREAST (CHICKEN BREAST (BONELESS))",
+     "unit": "kg",
+     "old": 780.0,
+     "new": 850.0,
+     "change": 9.0,
+     "source": "Manual update",
+     "note": "Updated by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00"
+    },
+    {
+     "id": 14,
+     "name": "ONION",
+     "unit": "kg",
+     "old": 150.0,
+     "new": 138.0,
+     "change": -8.0,
+     "source": "Manual update",
+     "note": "Updated by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00"
+    },
+    {
+     "id": 29,
+     "name": "CHICKEN FRESH",
+     "unit": "kg",
+     "old": 680.0,
+     "new": 714.0,
+     "change": 5.0,
+     "source": "Manual update",
+     "note": "Updated by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00"
+    }
+   ],
+   "top_dishes": [
+    {
+     "name": "Naan",
+     "count": 12
+    },
+    {
+     "name": "Chicken Biryani",
+     "count": 11
+    },
+    {
+     "name": "Chicken Fresh Karahi",
+     "count": 8
+    },
+    {
+     "name": "Gajar Halwa",
+     "count": 8
+    },
+    {
+     "name": "Chicken Fresh Kabab",
+     "count": 8
+    },
+    {
+     "name": "Sole Fish BBQ",
+     "count": 2
+    }
+   ]
+  }
+ },
+ "/costing/quotations": {
+  "data": {
+   "rows": [
+    {
+     "id": 9,
+     "number": "CCQ-2026-0009",
+     "status": {
+      "text": "Approved",
+      "tone": "gold"
+     },
+     "customer": "Sitara Chemicals",
+     "event": "Board lunch",
+     "event_date": "2027-01-05",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": false,
+     "guests": 40,
+     "per_head": 1650.0,
+     "total": 66000.0,
+     "margin": 14586.66,
+     "margin_pct": 22.1,
+     "low": false,
+     "reason": "Margin 13.8% is below the CEO minimum of 15% — Finance: Regular customer, agreed by phone"
+    },
+    {
+     "id": 8,
+     "number": "CCQ-2026-0008",
+     "status": {
+      "text": "Lost",
+      "tone": "bad"
+     },
+     "customer": "Al Karam Fabrics",
+     "event": "Farewell lunch",
+     "event_date": "2027-01-09",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": false,
+     "guests": 90,
+     "per_head": 740.0,
+     "total": 66600.0,
+     "margin": 23707.0,
+     "margin_pct": 35.6,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 7,
+     "number": "CCQ-2026-0007",
+     "status": {
+      "text": "Sent back",
+      "tone": "bad"
+     },
+     "customer": "Punjab Medical College",
+     "event": "Seminar tea",
+     "event_date": "2027-01-02",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": false,
+     "guests": 60,
+     "per_head": 720.0,
+     "total": 43200.0,
+     "margin": 16136.38,
+     "margin_pct": 37.4,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 6,
+     "number": "CCQ-2026-0006",
+     "status": {
+      "text": "With Finance",
+      "tone": "warn"
+     },
+     "customer": "Kohinoor Weaving",
+     "event": "Iftar order",
+     "event_date": "2027-01-06",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "by_quantity": true,
+     "guests": 150,
+     "per_head": null,
+     "total": 93460.0,
+     "margin": 41072.93,
+     "margin_pct": 43.9,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 5,
+     "number": "CCQ-2026-0005",
+     "status": {
+      "text": "With Finance",
+      "tone": "warn"
+     },
+     "customer": "University of Agriculture",
+     "event": "Alumni reunion",
+     "event_date": "2027-01-17",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 400,
+     "per_head": 990.0,
+     "total": 396000.0,
+     "margin": 136880.24,
+     "margin_pct": 34.6,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 4,
+     "number": "CCQ-2026-0004",
+     "status": {
+      "text": "Approved",
+      "tone": "gold"
+     },
+     "customer": "Chenab Club Faisalabad",
+     "event": "Family gala",
+     "event_date": "2027-01-20",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 300,
+     "per_head": 1340.0,
+     "total": 402000.0,
+     "margin": 148043.11,
+     "margin_pct": 36.8,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 3,
+     "number": "CCQ-2026-0003",
+     "status": {
+      "text": "Sent",
+      "tone": "info"
+     },
+     "customer": "Interloop Limited",
+     "event": "Training day",
+     "event_date": "2027-01-11",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 80,
+     "per_head": 1090.0,
+     "total": 87200.0,
+     "margin": 21628.45,
+     "margin_pct": 24.8,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 2,
+     "number": "CCQ-2026-0002",
+     "status": {
+      "text": "Confirmed",
+      "tone": "ok"
+     },
+     "customer": "Masood Textile Mills",
+     "event": "Buyers dinner",
+     "event_date": "2027-01-08",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Bilal Raza",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 120,
+     "per_head": 1070.0,
+     "total": 128400.0,
+     "margin": 44159.97,
+     "margin_pct": 34.4,
+     "low": false,
+     "reason": null
+    },
+    {
+     "id": 1,
+     "number": "CCQ-2026-0001",
+     "status": {
+      "text": "Confirmed",
+      "tone": "ok"
+     },
+     "customer": "Rafhan Maize Products",
+     "event": "Annual staff lunch",
+     "event_date": "2027-01-04",
+     "venue": "Head office lawn, Faisalabad",
+     "by": "Sana Malik",
+     "updated": "2026-12-30T15:32:25+05:00",
+     "by_quantity": false,
+     "guests": 250,
+     "per_head": 1000.0,
+     "total": 250000.0,
+     "margin": 85145.65,
+     "margin_pct": 34.1,
+     "low": false,
+     "reason": null
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 17,
+   "counts": {
+    "draft": 1,
+    "pending_approval": 2,
+    "approved": 2,
+    "sent": 4,
+    "confirmed": 7,
+    "lost": 1,
+    "cancelled": 0
+   },
+   "min_margin_pct": 15.0
+  }
+ },
+ "/costing/quotations/1": {
+  "data": {
+   "id": 1,
+   "number": "CCQ-2026-0001",
+   "status": {
+    "text": "Confirmed",
+    "tone": "ok"
+   },
+   "customer": "Rafhan Maize Products",
+   "event": "Annual staff lunch",
+   "event_date": "2027-01-04",
+   "venue": "Head office lawn, Faisalabad",
+   "by": "Sana Malik",
+   "updated": "2026-12-30T15:32:25+05:00",
+   "by_quantity": false,
+   "guests": 250,
+   "per_head": 1000.0,
+   "total": 250000.0,
+   "margin": 85145.65,
+   "margin_pct": 34.1,
+   "low": false,
+   "reason": null,
+   "status_text": "Confirmed order",
+   "invoice": "CCI-2026-0001",
+   "valid_until": null,
+   "document": "invoice",
+   "blockers": [],
+   "returned_note": null,
+   "bill": {
+    "total": 250000.0,
+    "tax_pct": 0.0,
+    "tax": 0.0,
+    "grand_total": null,
+    "advance": 150000.0,
+    "balance": 100000.0
+   },
+   "cost": {
+    "parts": [
+     {
+      "label": "Material cost",
+      "amount": 120854.35
+     },
+     {
+      "label": "Factory overheads (FOH)",
+      "amount": 18000.0
+     },
+     {
+      "label": "Labour",
+      "amount": 26000.0
+     }
+    ],
+    "margin": 85145.65,
+    "margin_pct": 34.1,
+    "min_margin_pct": 15.0,
+    "low": false,
+    "lowest_per_head": 880.0
+   },
+   "options": [],
+   "customer_info": {
+    "name": "Rafhan Maize Products",
+    "contact": "Mr. Asif",
+    "phone": "0300 555 0117",
+    "email": null,
+    "address": "Jaranwala Road, Faisalabad"
+   },
+   "facts": {
+    "order": "Menu for guests",
+    "time": "1:30 PM",
+    "service": "Delivery + catering",
+    "place_label": "Venue",
+    "guest_mix": "175 men · 75 women",
+    "inquiry": "WhatsApp",
+    "note": null,
+    "internal_note": null
+   },
+   "lines": [
+    {
+     "name": "Chicken Fresh Karahi",
+     "recipe_id": 1,
+     "note": "Chicken Karahi & Curry",
+     "per_head": "0.933 serving",
+     "qty": "69.5 kg",
+     "unit": "serving",
+     "sale_rate": 310.0,
+     "cost_rate": 188.33,
+     "amount": 87970.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Chicken Biryani",
+     "recipe_id": 80,
+     "note": "Rice",
+     "per_head": "0.502 serving",
+     "qty": "43.5 kg",
+     "unit": "serving",
+     "sale_rate": 340.0,
+     "cost_rate": 180.25,
+     "amount": 51920.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Gajar Halwa",
+     "recipe_id": 44,
+     "note": "Desserts",
+     "per_head": "1 serving",
+     "qty": "54 kg",
+     "unit": "serving",
+     "sale_rate": 310.0,
+     "cost_rate": 184.95,
+     "amount": 94290.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Naan",
+     "recipe_id": 129,
+     "note": "Bread",
+     "per_head": "1 piece",
+     "qty": "250 pcs",
+     "unit": "pcs",
+     "sale_rate": 52.0,
+     "cost_rate": 32.27,
+     "amount": 15820.0,
+     "rate_kind": "Rate"
+    }
+   ],
+   "ingredients": [
+    {
+     "name": "CHICKEN FRESH",
+     "qty": "57.63 kg",
+     "rate": 714.0,
+     "unit": "kg",
+     "amount": 41148.96,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "KHOYA",
+     "qty": "7.5 kg",
+     "rate": 2500.0,
+     "unit": "kg",
+     "amount": 18750.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "COCONUT POWDER",
+     "qty": "2.5 kg",
+     "rate": 3958.0,
+     "unit": "kg",
+     "amount": 9895.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "COOKING OIL",
+     "qty": "8.84 ltr",
+     "rate": 689.0,
+     "unit": "ltr",
+     "amount": 6088.93,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani, Gajar Halwa"
+    },
+    {
+     "name": "MAIDA",
+     "qty": "41.75 kg",
+     "rate": 140.0,
+     "unit": "kg",
+     "amount": 5845.0,
+     "dishes": "Naan"
+    },
+    {
+     "name": "RICE SAILA",
+     "qty": "15.69 kg",
+     "rate": 358.0,
+     "unit": "kg",
+     "amount": 5616.3,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FRESH CARROT",
+     "qty": "25 kg",
+     "rate": 130.0,
+     "unit": "kg",
+     "amount": 3250.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "MAWA KISHMISH(RAISIN)",
+     "qty": "2.5 kg",
+     "rate": 1100.0,
+     "unit": "kg",
+     "amount": 2750.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "ONION",
+     "qty": "16.2 kg",
+     "rate": 138.0,
+     "unit": "kg",
+     "amount": 2235.54,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "BIRYANI MASALA",
+     "qty": "0.63 kg",
+     "rate": 2800.0,
+     "unit": "kg",
+     "amount": 1757.06,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "MILK (FRESH)",
+     "qty": "5 ltr",
+     "rate": 200.0,
+     "unit": "ltr",
+     "amount": 1000.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "MIX MASALA POWDER",
+     "qty": "0.23 kg",
+     "rate": 4000.0,
+     "unit": "kg",
+     "amount": 933.0,
+     "dishes": "Chicken Fresh Karahi"
+    },
+    {
+     "name": "YEAST",
+     "qty": "0.75 kg",
+     "rate": 1222.22,
+     "unit": "kg",
+     "amount": 916.66,
+     "dishes": "Naan"
+    },
+    {
+     "name": "ALU BUKHARA",
+     "qty": "0.63 kg",
+     "rate": 1400.0,
+     "unit": "kg",
+     "amount": 878.53,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "SUGAR",
+     "qty": "6.25 kg",
+     "rate": 136.0,
+     "unit": "kg",
+     "amount": 850.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "ZEERA WHITE(CUMIN SEEDS)",
+     "qty": "0.7 kg",
+     "rate": 1150.0,
+     "unit": "kg",
+     "amount": 804.71,
+     "dishes": "Chicken Fresh Karahi"
+    },
+    {
+     "name": "FRESH CORIANDER (GREEN)",
+     "qty": "1.95 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 585.2,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "ALAICHI SMALL(CARDAMOMS GREEN)",
+     "qty": "0.05 kg",
+     "rate": 10800.0,
+     "unit": "kg",
+     "amount": 540.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "TOMATO",
+     "qty": "5 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 500.36,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "GINGER",
+     "qty": "1.64 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 491.07,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "FRESH GARLIC",
+     "qty": "1.64 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 491.07,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "GARM MASALA (SABAT)",
+     "qty": "0.24 kg",
+     "rate": 1480.0,
+     "unit": "kg",
+     "amount": 348.27,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "BLACK PEPPER",
+     "qty": "0.14 kg",
+     "rate": 2400.0,
+     "unit": "kg",
+     "amount": 335.88,
+     "dishes": "Chicken Fresh Karahi"
+    },
+    {
+     "name": "IMLI",
+     "qty": "0.78 kg",
+     "rate": 380.0,
+     "unit": "kg",
+     "amount": 298.07,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "RED CHILLI POWDER",
+     "qty": "0.42 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 227.61,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "CORIANDER WHOLE (DRY)",
+     "qty": "0.34 kg",
+     "rate": 600.0,
+     "unit": "kg",
+     "amount": 205.84,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "FRESH GREEN CHILI",
+     "qty": "1.4 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 140.36,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "GHEE",
+     "qty": "0.25 kg",
+     "rate": 550.0,
+     "unit": "kg",
+     "amount": 137.5,
+     "dishes": "Naan"
+    },
+    {
+     "name": "HALDI (TURMERIC)POWDER",
+     "qty": "0.25 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 134.87,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani"
+    },
+    {
+     "name": "KEWRA ESSENCE",
+     "qty": "0.03 ltr",
+     "rate": 4107.0,
+     "unit": "ltr",
+     "amount": 128.86,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "RED CHILLI CRUSHED",
+     "qty": "0.16 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 84.72,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FRESH LEMON",
+     "qty": "0.47 kg",
+     "rate": 120.0,
+     "unit": "kg",
+     "amount": 56.48,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "SODA",
+     "qty": "0.5 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 50.0,
+     "dishes": "Naan"
+    },
+    {
+     "name": "SALT(REFINED)",
+     "qty": "1.97 kg",
+     "rate": 24.0,
+     "unit": "kg",
+     "amount": 47.27,
+     "dishes": "Chicken Fresh Karahi, Chicken Biryani, Naan"
+    },
+    {
+     "name": "SIRKA(VINEGAR)",
+     "qty": "0.47 ltr",
+     "rate": 100.0,
+     "unit": "ltr",
+     "amount": 47.06,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FOOD COLOR",
+     "qty": "0.08 kg",
+     "rate": 500.0,
+     "unit": "kg",
+     "amount": 39.22,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "YOGURT",
+     "qty": "0.14 kg",
+     "rate": 220.0,
+     "unit": "kg",
+     "amount": 30.79,
+     "dishes": "Chicken Fresh Karahi"
+    },
+    {
+     "name": "MINT (PODINA)",
+     "qty": "0.08 kg",
+     "rate": 40.0,
+     "unit": "kg",
+     "amount": 3.14,
+     "dishes": "Chicken Biryani"
+    }
+   ],
+   "ingredient_total": 107643.34,
+   "food_kg": 209.8,
+   "steps": [
+    {
+     "text": "Created",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:25+05:00",
+     "tone": "plain",
+     "note": null
+    },
+    {
+     "text": "Sent to Finance",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:25+05:00",
+     "tone": "warn",
+     "note": null
+    },
+    {
+     "text": "Approved by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:25+05:00",
+     "tone": "gold",
+     "note": null
+    },
+    {
+     "text": "Sent to the customer",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:25+05:00",
+     "tone": "info",
+     "note": null
+    },
+    {
+     "text": "Order confirmed",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:25+05:00",
+     "tone": "ok",
+     "note": "Invoice CCI-2026-0001"
+    }
+   ],
+   "messages": []
+  }
+ },
+ "/costing/quotations/6": {
+  "data": {
+   "id": 6,
+   "number": "CCQ-2026-0006",
+   "status": {
+    "text": "With Finance",
+    "tone": "warn"
+   },
+   "customer": "Kohinoor Weaving",
+   "event": "Iftar order",
+   "event_date": "2027-01-06",
+   "venue": "Head office lawn, Faisalabad",
+   "by": "Bilal Raza",
+   "updated": "2026-12-30T15:32:26+05:00",
+   "by_quantity": true,
+   "guests": 150,
+   "per_head": null,
+   "total": 93460.0,
+   "margin": 41072.93,
+   "margin_pct": 43.9,
+   "low": false,
+   "reason": null,
+   "status_text": "With Finance",
+   "invoice": null,
+   "valid_until": null,
+   "document": "quotation",
+   "blockers": [],
+   "returned_note": null,
+   "bill": {
+    "total": 93460.0,
+    "tax_pct": 0.0,
+    "tax": null,
+    "grand_total": null,
+    "advance": null,
+    "balance": null
+   },
+   "cost": {
+    "parts": [
+     {
+      "label": "Material cost",
+      "amount": 52387.07
+     }
+    ],
+    "margin": 41072.93,
+    "margin_pct": 43.9,
+    "min_margin_pct": 15.0,
+    "low": false,
+    "lowest_per_head": null
+   },
+   "options": [],
+   "customer_info": {
+    "name": "Kohinoor Weaving",
+    "contact": "Mr. Asif",
+    "phone": "0300 555 0119",
+    "email": null,
+    "address": "Jaranwala Road, Faisalabad"
+   },
+   "facts": {
+    "order": "Customer gives quantities",
+    "time": "1:30 PM",
+    "service": "Delivery only",
+    "place_label": "Delivery address",
+    "guest_mix": null,
+    "inquiry": "WhatsApp",
+    "note": null,
+    "internal_note": null
+   },
+   "lines": [
+    {
+     "name": "Chicken Biryani",
+     "recipe_id": 80,
+     "note": "Rice",
+     "per_head": null,
+     "qty": "25 kg",
+     "unit": "serving",
+     "sale_rate": 340.0,
+     "cost_rate": 180.25,
+     "amount": 24660.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Chicken Fresh Kabab",
+     "recipe_id": 14,
+     "note": "BBQ & Kabab",
+     "per_head": null,
+     "qty": "80 plates",
+     "unit": "plate",
+     "sale_rate": 860.0,
+     "cost_rate": 491.45,
+     "amount": 68800.0,
+     "rate_kind": "Rate"
+    }
+   ],
+   "ingredients": [
+    {
+     "name": "CHICKEN BREAST (CHICKEN BREAST (BONELESS))",
+     "qty": "26.67 kg",
+     "rate": 850.0,
+     "unit": "kg",
+     "amount": 22666.95,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "FAT",
+     "qty": "6.67 kg",
+     "rate": 1250.0,
+     "unit": "kg",
+     "amount": 8333.44,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "CHICKEN FRESH",
+     "qty": "6.35 kg",
+     "rate": 714.0,
+     "unit": "kg",
+     "amount": 4530.69,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "RICE SAILA",
+     "qty": "9.06 kg",
+     "rate": 358.0,
+     "unit": "kg",
+     "amount": 3245.27,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "MIX MASALA POWDER",
+     "qty": "0.53 kg",
+     "rate": 4000.0,
+     "unit": "kg",
+     "amount": 2133.36,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "ONION",
+     "qty": "9.81 kg",
+     "rate": 138.0,
+     "unit": "kg",
+     "amount": 1354.21,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "COOKING OIL",
+     "qty": "1.81 ltr",
+     "rate": 689.0,
+     "unit": "ltr",
+     "amount": 1249.16,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "BIRYANI MASALA",
+     "qty": "0.36 kg",
+     "rate": 2800.0,
+     "unit": "kg",
+     "amount": 1015.28,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "ALU BUKHARA",
+     "qty": "0.36 kg",
+     "rate": 1400.0,
+     "unit": "kg",
+     "amount": 507.64,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "CORIANDER WHOLE (DRY)",
+     "qty": "0.6 kg",
+     "rate": 600.0,
+     "unit": "kg",
+     "amount": 358.08,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "FRESH CORIANDER (GREEN)",
+     "qty": "0.99 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 295.98,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "GINGER",
+     "qty": "0.81 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 241.59,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "FRESH GARLIC",
+     "qty": "0.81 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 241.59,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "RED CHILLI POWDER",
+     "qty": "0.38 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 202.74,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "GARM MASALA (SABAT)",
+     "qty": "0.14 kg",
+     "rate": 1480.0,
+     "unit": "kg",
+     "amount": 201.24,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "RED CHILLI CRUSHED",
+     "qty": "0.36 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 192.95,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "TOMATO",
+     "qty": "1.81 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 181.3,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "HALDI (TURMERIC)POWDER",
+     "qty": "0.33 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 178.27,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "IMLI",
+     "qty": "0.45 kg",
+     "rate": 380.0,
+     "unit": "kg",
+     "amount": 172.23,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FRESH GREEN CHILI",
+     "qty": "1.61 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 160.53,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "KEWRA ESSENCE",
+     "qty": "0.02 ltr",
+     "rate": 4107.0,
+     "unit": "ltr",
+     "amount": 74.46,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "AJWAIN(CAROM)",
+     "qty": "0.05 kg",
+     "rate": 950.0,
+     "unit": "kg",
+     "amount": 50.67,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "FRESH LEMON",
+     "qty": "0.27 kg",
+     "rate": 120.0,
+     "unit": "kg",
+     "amount": 32.63,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "SIRKA(VINEGAR)",
+     "qty": "0.27 ltr",
+     "rate": 100.0,
+     "unit": "ltr",
+     "amount": 27.19,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FOOD COLOR",
+     "qty": "0.05 kg",
+     "rate": 500.0,
+     "unit": "kg",
+     "amount": 22.66,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "SALT(REFINED)",
+     "qty": "0.86 kg",
+     "rate": 24.0,
+     "unit": "kg",
+     "amount": 20.54,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "MEETHA SODA (BAKING SODA)",
+     "qty": "0.03 kg",
+     "rate": 150.0,
+     "unit": "kg",
+     "amount": 4.0,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "MINT (PODINA)",
+     "qty": "0.05 kg",
+     "rate": 40.0,
+     "unit": "kg",
+     "amount": 1.81,
+     "dishes": "Chicken Biryani"
+    }
+   ],
+   "ingredient_total": 47696.46,
+   "food_kg": 71.5,
+   "steps": [
+    {
+     "text": "Created",
+     "by": "Bilal Raza",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "plain",
+     "note": null
+    },
+    {
+     "text": "Sent to Finance",
+     "by": "Bilal Raza",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "warn",
+     "note": null
+    }
+   ],
+   "messages": []
+  }
+ },
+ "/costing/quotations/7": {
+  "data": {
+   "id": 7,
+   "number": "CCQ-2026-0007",
+   "status": {
+    "text": "Sent back",
+    "tone": "bad"
+   },
+   "customer": "Punjab Medical College",
+   "event": "Seminar tea",
+   "event_date": "2027-01-02",
+   "venue": "Head office lawn, Faisalabad",
+   "by": "Sana Malik",
+   "updated": "2026-12-30T15:32:26+05:00",
+   "by_quantity": false,
+   "guests": 60,
+   "per_head": 720.0,
+   "total": 43200.0,
+   "margin": 16136.38,
+   "margin_pct": 37.4,
+   "low": false,
+   "reason": null,
+   "status_text": "Sent back by Finance",
+   "invoice": null,
+   "valid_until": null,
+   "document": "quotation",
+   "blockers": [],
+   "returned_note": "Guest count and menu do not match the customer message. Please confirm.",
+   "bill": {
+    "total": 43200.0,
+    "tax_pct": 0.0,
+    "tax": null,
+    "grand_total": null,
+    "advance": null,
+    "balance": null
+   },
+   "cost": {
+    "parts": [
+     {
+      "label": "Material cost",
+      "amount": 19928.66
+     },
+     {
+      "label": "Labour and operations (estimate, 20%)",
+      "amount": 7134.96
+     }
+    ],
+    "margin": 16136.38,
+    "margin_pct": 37.4,
+    "min_margin_pct": 15.0,
+    "low": false,
+    "lowest_per_head": 640.0
+   },
+   "options": [],
+   "customer_info": {
+    "name": "Punjab Medical College",
+    "contact": "Mr. Asif",
+    "phone": "0300 555 0178",
+    "email": null,
+    "address": "Jaranwala Road, Faisalabad"
+   },
+   "facts": {
+    "order": "Menu for guests",
+    "time": "1:30 PM",
+    "service": "Delivery + catering",
+    "place_label": "Venue",
+    "guest_mix": "42 men · 18 women",
+    "inquiry": "WhatsApp",
+    "note": null,
+    "internal_note": null
+   },
+   "lines": [
+    {
+     "name": "Chicken Biryani",
+     "recipe_id": 80,
+     "note": "Rice",
+     "per_head": "0.725 serving",
+     "qty": "15.5 kg",
+     "unit": "serving",
+     "sale_rate": 340.0,
+     "cost_rate": 180.25,
+     "amount": 17910.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Chicken Fresh Kabab",
+     "recipe_id": 14,
+     "note": "BBQ & Kabab",
+     "per_head": "0.344 plate",
+     "qty": "83 pcs",
+     "unit": "plate",
+     "sale_rate": 860.0,
+     "cost_rate": 491.45,
+     "amount": 21510.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Naan",
+     "recipe_id": 129,
+     "note": "Bread",
+     "per_head": "1 piece",
+     "qty": "60 pcs",
+     "unit": "pcs",
+     "sale_rate": 52.0,
+     "cost_rate": 32.27,
+     "amount": 3780.0,
+     "rate_kind": "Rate"
+    }
+   ],
+   "ingredients": [
+    {
+     "name": "CHICKEN BREAST (CHICKEN BREAST (BONELESS))",
+     "qty": "6.88 kg",
+     "rate": 850.0,
+     "unit": "kg",
+     "amount": 5851.4,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "CHICKEN FRESH",
+     "qty": "3.81 kg",
+     "rate": 714.0,
+     "unit": "kg",
+     "amount": 2718.41,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FAT",
+     "qty": "1.72 kg",
+     "rate": 1250.0,
+     "unit": "kg",
+     "amount": 2151.25,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "RICE SAILA",
+     "qty": "5.44 kg",
+     "rate": 358.0,
+     "unit": "kg",
+     "amount": 1947.16,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "MAIDA",
+     "qty": "10.02 kg",
+     "rate": 140.0,
+     "unit": "kg",
+     "amount": 1402.8,
+     "dishes": "Naan"
+    },
+    {
+     "name": "COOKING OIL",
+     "qty": "1.09 ltr",
+     "rate": 689.0,
+     "unit": "ltr",
+     "amount": 749.49,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "BIRYANI MASALA",
+     "qty": "0.22 kg",
+     "rate": 2800.0,
+     "unit": "kg",
+     "amount": 609.17,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "MIX MASALA POWDER",
+     "qty": "0.14 kg",
+     "rate": 4000.0,
+     "unit": "kg",
+     "amount": 550.72,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "ONION",
+     "qty": "3.15 kg",
+     "rate": 138.0,
+     "unit": "kg",
+     "amount": 435.11,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "ALU BUKHARA",
+     "qty": "0.22 kg",
+     "rate": 1400.0,
+     "unit": "kg",
+     "amount": 304.58,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "YEAST",
+     "qty": "0.18 kg",
+     "rate": 1222.22,
+     "unit": "kg",
+     "amount": 220.0,
+     "dishes": "Naan"
+    },
+    {
+     "name": "FRESH CORIANDER (GREEN)",
+     "qty": "0.41 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 122.89,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "GARM MASALA (SABAT)",
+     "qty": "0.08 kg",
+     "rate": 1480.0,
+     "unit": "kg",
+     "amount": 120.75,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "TOMATO",
+     "qty": "1.09 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 108.78,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "CORIANDER WHOLE (DRY)",
+     "qty": "0.18 kg",
+     "rate": 600.0,
+     "unit": "kg",
+     "amount": 105.45,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "IMLI",
+     "qty": "0.27 kg",
+     "rate": 380.0,
+     "unit": "kg",
+     "amount": 103.34,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "GINGER",
+     "qty": "0.3 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 90.25,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "FRESH GARLIC",
+     "qty": "0.3 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 90.25,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "RED CHILLI POWDER",
+     "qty": "0.13 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 72.42,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "RED CHILLI CRUSHED",
+     "qty": "0.12 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 66.54,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "HALDI (TURMERIC)POWDER",
+     "qty": "0.11 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 57.73,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "FRESH GREEN CHILI",
+     "qty": "0.51 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 50.74,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab"
+    },
+    {
+     "name": "KEWRA ESSENCE",
+     "qty": "0.01 ltr",
+     "rate": 4107.0,
+     "unit": "ltr",
+     "amount": 44.68,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "GHEE",
+     "qty": "0.06 kg",
+     "rate": 550.0,
+     "unit": "kg",
+     "amount": 33.0,
+     "dishes": "Naan"
+    },
+    {
+     "name": "FRESH LEMON",
+     "qty": "0.16 kg",
+     "rate": 120.0,
+     "unit": "kg",
+     "amount": 19.58,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "SIRKA(VINEGAR)",
+     "qty": "0.16 ltr",
+     "rate": 100.0,
+     "unit": "ltr",
+     "amount": 16.32,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FOOD COLOR",
+     "qty": "0.03 kg",
+     "rate": 500.0,
+     "unit": "kg",
+     "amount": 13.6,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "AJWAIN(CAROM)",
+     "qty": "0.01 kg",
+     "rate": 950.0,
+     "unit": "kg",
+     "amount": 13.08,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "SODA",
+     "qty": "0.12 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 12.0,
+     "dishes": "Naan"
+    },
+    {
+     "name": "SALT(REFINED)",
+     "qty": "0.48 kg",
+     "rate": 24.0,
+     "unit": "kg",
+     "amount": 11.58,
+     "dishes": "Chicken Biryani, Chicken Fresh Kabab, Naan"
+    },
+    {
+     "name": "MINT (PODINA)",
+     "qty": "0.03 kg",
+     "rate": 40.0,
+     "unit": "kg",
+     "amount": 1.09,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "MEETHA SODA (BAKING SODA)",
+     "qty": "0.01 kg",
+     "rate": 150.0,
+     "unit": "kg",
+     "amount": 1.03,
+     "dishes": "Chicken Fresh Kabab"
+    }
+   ],
+   "ingredient_total": 18095.2,
+   "food_kg": 37.4,
+   "steps": [
+    {
+     "text": "Created",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "plain",
+     "note": null
+    },
+    {
+     "text": "Sent to Finance",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "warn",
+     "note": null
+    },
+    {
+     "text": "Sent back by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "bad",
+     "note": "Guest count and menu do not match the customer message. Please confirm."
+    }
+   ],
+   "messages": []
+  }
+ },
+ "/costing/quotations/9": {
+  "data": {
+   "id": 9,
+   "number": "CCQ-2026-0009",
+   "status": {
+    "text": "Approved",
+    "tone": "gold"
+   },
+   "customer": "Sitara Chemicals",
+   "event": "Board lunch",
+   "event_date": "2027-01-05",
+   "venue": "Head office lawn, Faisalabad",
+   "by": "Sana Malik",
+   "updated": "2026-12-30T15:32:26+05:00",
+   "by_quantity": false,
+   "guests": 40,
+   "per_head": 1650.0,
+   "total": 66000.0,
+   "margin": 14586.66,
+   "margin_pct": 22.1,
+   "low": false,
+   "reason": "Margin 13.8% is below the CEO minimum of 15% — Finance: Regular customer, agreed by phone",
+   "status_text": "Approved · ready to send",
+   "invoice": null,
+   "valid_until": "2027-01-06",
+   "document": "quotation",
+   "blockers": [],
+   "returned_note": null,
+   "bill": {
+    "total": 66000.0,
+    "tax_pct": 0.0,
+    "tax": null,
+    "grand_total": null,
+    "advance": null,
+    "balance": null
+   },
+   "cost": {
+    "parts": [
+     {
+      "label": "Material cost",
+      "amount": 20413.34
+     },
+     {
+      "label": "Factory overheads (FOH)",
+      "amount": 9000.0
+     },
+     {
+      "label": "Labour",
+      "amount": 22000.0
+     }
+    ],
+    "margin": 14586.66,
+    "margin_pct": 22.1,
+    "min_margin_pct": 15.0,
+    "low": false,
+    "lowest_per_head": 1520.0
+   },
+   "options": [],
+   "customer_info": {
+    "name": "Sitara Chemicals",
+    "contact": "Mr. Asif",
+    "phone": "0300 555 0156",
+    "email": null,
+    "address": "Jaranwala Road, Faisalabad"
+   },
+   "facts": {
+    "order": "Menu for guests",
+    "time": "1:30 PM",
+    "service": "Delivery + catering",
+    "place_label": "Venue",
+    "guest_mix": "28 men · 12 women",
+    "inquiry": "WhatsApp",
+    "note": null,
+    "internal_note": null
+   },
+   "lines": [
+    {
+     "name": "Chicken Fresh Kabab",
+     "recipe_id": 14,
+     "note": "BBQ & Kabab",
+     "per_head": "0.182 plate",
+     "qty": "30 pcs",
+     "unit": "plate",
+     "sale_rate": 860.0,
+     "cost_rate": 491.45,
+     "amount": 11880.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Chicken Biryani",
+     "recipe_id": 80,
+     "note": "Rice",
+     "per_head": "0.384 serving",
+     "qty": "5.5 kg",
+     "unit": "serving",
+     "sale_rate": 340.0,
+     "cost_rate": 180.25,
+     "amount": 9900.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Chicken Fresh Karahi",
+     "recipe_id": 1,
+     "note": "Chicken Karahi & Curry",
+     "per_head": "0.714 serving",
+     "qty": "8.5 kg",
+     "unit": "serving",
+     "sale_rate": 310.0,
+     "cost_rate": 188.33,
+     "amount": 16770.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Gajar Halwa",
+     "recipe_id": 44,
+     "note": "Desserts",
+     "per_head": "1 serving",
+     "qty": "9 kg",
+     "unit": "serving",
+     "sale_rate": 310.0,
+     "cost_rate": 184.95,
+     "amount": 23510.0,
+     "rate_kind": "Rate"
+    },
+    {
+     "name": "Naan",
+     "recipe_id": 129,
+     "note": "Bread",
+     "per_head": "1 piece",
+     "qty": "40 pcs",
+     "unit": "pcs",
+     "sale_rate": 52.0,
+     "cost_rate": 32.27,
+     "amount": 3940.0,
+     "rate_kind": "Rate"
+    }
+   ],
+   "ingredients": [
+    {
+     "name": "CHICKEN FRESH",
+     "qty": "7.05 kg",
+     "rate": 714.0,
+     "unit": "kg",
+     "amount": 5035.13,
+     "dishes": "Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "KHOYA",
+     "qty": "1.2 kg",
+     "rate": 2500.0,
+     "unit": "kg",
+     "amount": 3000.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "CHICKEN BREAST (CHICKEN BREAST (BONELESS))",
+     "qty": "2.43 kg",
+     "rate": 850.0,
+     "unit": "kg",
+     "amount": 2064.65,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "COCONUT POWDER",
+     "qty": "0.4 kg",
+     "rate": 3958.0,
+     "unit": "kg",
+     "amount": 1583.2,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "MAIDA",
+     "qty": "6.68 kg",
+     "rate": 140.0,
+     "unit": "kg",
+     "amount": 935.2,
+     "dishes": "Naan"
+    },
+    {
+     "name": "COOKING OIL",
+     "qty": "1.27 ltr",
+     "rate": 689.0,
+     "unit": "ltr",
+     "amount": 874.77,
+     "dishes": "Chicken Biryani, Chicken Fresh Karahi, Gajar Halwa"
+    },
+    {
+     "name": "FAT",
+     "qty": "0.61 kg",
+     "rate": 1250.0,
+     "unit": "kg",
+     "amount": 759.06,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "RICE SAILA",
+     "qty": "1.92 kg",
+     "rate": 358.0,
+     "unit": "kg",
+     "amount": 687.36,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FRESH CARROT",
+     "qty": "4 kg",
+     "rate": 130.0,
+     "unit": "kg",
+     "amount": 520.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "MAWA KISHMISH(RAISIN)",
+     "qty": "0.4 kg",
+     "rate": 1100.0,
+     "unit": "kg",
+     "amount": 440.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "ONION",
+     "qty": "2.71 kg",
+     "rate": 138.0,
+     "unit": "kg",
+     "amount": 374.11,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "MIX MASALA POWDER",
+     "qty": "0.08 kg",
+     "rate": 4000.0,
+     "unit": "kg",
+     "amount": 308.48,
+     "dishes": "Chicken Fresh Kabab, Chicken Fresh Karahi"
+    },
+    {
+     "name": "BIRYANI MASALA",
+     "qty": "0.08 kg",
+     "rate": 2800.0,
+     "unit": "kg",
+     "amount": 215.04,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "MILK (FRESH)",
+     "qty": "0.8 ltr",
+     "rate": 200.0,
+     "unit": "ltr",
+     "amount": 160.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "YEAST",
+     "qty": "0.12 kg",
+     "rate": 1222.22,
+     "unit": "kg",
+     "amount": 146.67,
+     "dishes": "Naan"
+    },
+    {
+     "name": "SUGAR",
+     "qty": "1 kg",
+     "rate": 136.0,
+     "unit": "kg",
+     "amount": 136.0,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "ALU BUKHARA",
+     "qty": "0.08 kg",
+     "rate": 1400.0,
+     "unit": "kg",
+     "amount": 107.52,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "ZEERA WHITE(CUMIN SEEDS)",
+     "qty": "0.09 kg",
+     "rate": 1150.0,
+     "unit": "kg",
+     "amount": 98.46,
+     "dishes": "Chicken Fresh Karahi"
+    },
+    {
+     "name": "ALAICHI SMALL(CARDAMOMS GREEN)",
+     "qty": "0.01 kg",
+     "rate": 10800.0,
+     "unit": "kg",
+     "amount": 86.4,
+     "dishes": "Gajar Halwa"
+    },
+    {
+     "name": "FRESH CORIANDER (GREEN)",
+     "qty": "0.29 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 86.18,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "GINGER",
+     "qty": "0.25 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 74.66,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "FRESH GARLIC",
+     "qty": "0.25 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 74.66,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "TOMATO",
+     "qty": "0.61 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 61.23,
+     "dishes": "Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "CORIANDER WHOLE (DRY)",
+     "qty": "0.09 kg",
+     "rate": 600.0,
+     "unit": "kg",
+     "amount": 54.34,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "GARM MASALA (SABAT)",
+     "qty": "0.03 kg",
+     "rate": 1480.0,
+     "unit": "kg",
+     "amount": 42.62,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "BLACK PEPPER",
+     "qty": "0.02 kg",
+     "rate": 2400.0,
+     "unit": "kg",
+     "amount": 41.1,
+     "dishes": "Chicken Fresh Karahi"
+    },
+    {
+     "name": "RED CHILLI POWDER",
+     "qty": "0.08 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 40.97,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "IMLI",
+     "qty": "0.1 kg",
+     "rate": 380.0,
+     "unit": "kg",
+     "amount": 36.48,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "HALDI (TURMERIC)POWDER",
+     "qty": "0.05 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 29.62,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "FRESH GREEN CHILI",
+     "qty": "0.29 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 29.32,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi"
+    },
+    {
+     "name": "RED CHILLI CRUSHED",
+     "qty": "0.04 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 23.48,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani"
+    },
+    {
+     "name": "GHEE",
+     "qty": "0.04 kg",
+     "rate": 550.0,
+     "unit": "kg",
+     "amount": 22.0,
+     "dishes": "Naan"
+    },
+    {
+     "name": "KEWRA ESSENCE",
+     "qty": "0 ltr",
+     "rate": 4107.0,
+     "unit": "ltr",
+     "amount": 15.77,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "SODA",
+     "qty": "0.08 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 8.0,
+     "dishes": "Naan"
+    },
+    {
+     "name": "FRESH LEMON",
+     "qty": "0.06 kg",
+     "rate": 120.0,
+     "unit": "kg",
+     "amount": 6.91,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "SALT(REFINED)",
+     "qty": "0.27 kg",
+     "rate": 24.0,
+     "unit": "kg",
+     "amount": 6.59,
+     "dishes": "Chicken Fresh Kabab, Chicken Biryani, Chicken Fresh Karahi, Naan"
+    },
+    {
+     "name": "SIRKA(VINEGAR)",
+     "qty": "0.06 ltr",
+     "rate": 100.0,
+     "unit": "ltr",
+     "amount": 5.76,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "FOOD COLOR",
+     "qty": "0.01 kg",
+     "rate": 500.0,
+     "unit": "kg",
+     "amount": 4.8,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "AJWAIN(CAROM)",
+     "qty": "0 kg",
+     "rate": 950.0,
+     "unit": "kg",
+     "amount": 4.62,
+     "dishes": "Chicken Fresh Kabab"
+    },
+    {
+     "name": "YOGURT",
+     "qty": "0.02 kg",
+     "rate": 220.0,
+     "unit": "kg",
+     "amount": 3.77,
+     "dishes": "Chicken Fresh Karahi"
+    },
+    {
+     "name": "MINT (PODINA)",
+     "qty": "0.01 kg",
+     "rate": 40.0,
+     "unit": "kg",
+     "amount": 0.38,
+     "dishes": "Chicken Biryani"
+    },
+    {
+     "name": "MEETHA SODA (BAKING SODA)",
+     "qty": "0 kg",
+     "rate": 150.0,
+     "unit": "kg",
+     "amount": 0.36,
+     "dishes": "Chicken Fresh Kabab"
+    }
+   ],
+   "ingredient_total": 18205.69,
+   "food_kg": 33.6,
+   "steps": [
+    {
+     "text": "Created",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "plain",
+     "note": null
+    },
+    {
+     "text": "Sent to Finance",
+     "by": "Sana Malik",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "warn",
+     "note": null
+    },
+    {
+     "text": "Approved by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00",
+     "tone": "gold",
+     "note": "Regular customer, agreed by phone"
+    }
+   ],
+   "messages": [
+    {
+     "by": "Imran Finance",
+     "role": "Finance",
+     "text": "Labour is high for a small group. Approved as agreed, please confirm.",
+     "at": "2026-12-30T15:32:26+05:00"
+    },
+    {
+     "by": "Demo CEO",
+     "role": "CEO",
+     "text": "Fine for this one. Keep the next above 15%.",
+     "at": "2026-12-30T15:32:26+05:00"
+    }
+   ]
+  }
+ },
+ "/costing/dishes": {
+  "data": {
+   "rows": [
+    {
+     "id": 115,
+     "code": "R115",
+     "name": "Aloo Bhujia with Roti",
+     "category": "Daal & Vegetables",
+     "unit": "serving",
+     "cost": 26.19,
+     "rate": 42.0,
+     "gp_pct": 32.9,
+     "target_gp_pct": 32.7,
+     "low": false,
+     "check": false
+    },
+    {
+     "id": 88,
+     "code": "R088",
+     "name": "Aloo Chicken with Roti",
+     "category": "Chicken Karahi & Curry",
+     "unit": "serving",
+     "cost": 105.81,
+     "rate": 180.0,
+     "gp_pct": 33.9,
+     "target_gp_pct": 32.5,
+     "low": false,
+     "check": false
+    },
+    {
+     "id": 95,
+     "code": "R095",
+     "name": "Aloo Matar with Roti",
+     "category": "Daal & Vegetables",
+     "unit": "serving",
+     "cost": 64.31,
+     "rate": 110.0,
+     "gp_pct": 33.0,
+     "target_gp_pct": 32.7,
+     "low": false,
+     "check": false
+    },
+    {
+     "id": 73,
+     "code": "R073",
+     "name": "Aloo Palak with Roti",
+     "category": "Daal & Vegetables",
+     "unit": "serving",
+     "cost": 88.9,
+     "rate": 160.0,
+     "gp_pct": 36.5,
+     "target_gp_pct": 32.7,
+     "low": false,
+     "check": false
+    },
+    {
+     "id": 120,
+     "code": "R120",
+     "name": "Aloo Tahari with Raita",
+     "category": "Rice",
+     "unit": "serving",
+     "cost": 92.59,
+     "rate": 180.0,
+     "gp_pct": 42.1,
+     "target_gp_pct": 40.1,
+     "low": false,
+     "check": false
+    },
+    {
+     "id": 53,
+     "code": "R053",
+     "name": "Batair Fried",
+     "category": "Starters & Fried",
+     "unit": "serving",
+     "cost": 387.87,
+     "rate": 690.0,
+     "gp_pct": 39.4,
+     "target_gp_pct": 38.6,
+     "low": false,
+     "check": false
+    },
+    {
+     "id": 112,
+     "code": "R112",
+     "name": "Beef Biryani",
+     "category": "Rice",
+     "unit": "serving",
+     "cost": 251.94,
+     "rate": 470.0,
+     "gp_pct": 41.4,
+     "target_gp_pct": 40.1,
+     "low": false,
+     "check": false
+    },
+    {
+     "id": 97,
+     "code": "R097",
+     "name": "Beef Kabab Masala with Roti",
+     "category": "Beef",
+     "unit": "serving",
+     "cost": 367.63,
+     "rate": 600.0,
+     "gp_pct": 33.2,
+     "target_gp_pct": 32.7,
+     "low": false,
+     "check": false
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 134,
+   "counts": {
+    "all": 134,
+    "low": 0,
+    "check": 0
+   },
+   "categories": [
+    "Chicken Karahi & Curry",
+    "Chinese & Continental",
+    "Rice",
+    "BBQ & Kabab",
+    "Mutton",
+    "Fish & Seafood",
+    "Starters & Fried",
+    "Soup",
+    "Desserts",
+    "Sauces & Dips",
+    "Beverages",
+    "Bread",
+    "Snacks & Chaat",
+    "Daal & Vegetables",
+    "Beef",
+    "Pasta, Sandwiches & Wraps"
+   ]
+  }
+ },
+ "/costing/dishes/1": {
+  "data": {
+   "id": 1,
+   "code": "R001",
+   "name": "Chicken Fresh Karahi",
+   "category": "Chicken Karahi & Curry",
+   "unit": "serving",
+   "serving": "1 serving",
+   "grams": 297,
+   "rate": 330.0,
+   "standard": 300.0,
+   "price_basis": "Target GP",
+   "cost": 195.87,
+   "material": 168.85,
+   "other": 27.02,
+   "other_pct": 16.0,
+   "gp_pct": 34.7,
+   "target_gp_pct": 32.5,
+   "low": false,
+   "warnings": [],
+   "description": null,
+   "updated": "2026-12-30T15:32:14+05:00",
+   "quoted": 8,
+   "batch": {
+    "cost": 844.27,
+    "yield": "5",
+    "weight": 1.48
+   },
+   "lines": [
+    {
+     "name": "CHICKEN FRESH",
+     "qty": "1 kg",
+     "rate": 714.0,
+     "unit": "kg",
+     "amount": 714.0
+    },
+    {
+     "name": "ZEERA WHITE(CUMIN SEEDS)",
+     "qty": "0.015 kg",
+     "rate": 1150.0,
+     "unit": "kg",
+     "amount": 17.25
+    },
+    {
+     "name": "MIX MASALA POWDER",
+     "qty": "0.005 kg",
+     "rate": 4000.0,
+     "unit": "kg",
+     "amount": 20.0
+    },
+    {
+     "name": "RED CHILLI POWDER",
+     "qty": "0.005 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 2.7
+    },
+    {
+     "name": "HALDI (TURMERIC)POWDER",
+     "qty": "0.003 kg",
+     "rate": 540.0,
+     "unit": "kg",
+     "amount": 1.62
+    },
+    {
+     "name": "BLACK PEPPER",
+     "qty": "0.003 kg",
+     "rate": 2400.0,
+     "unit": "kg",
+     "amount": 7.2
+    },
+    {
+     "name": "YOGURT",
+     "qty": "0.003 kg",
+     "rate": 220.0,
+     "unit": "kg",
+     "amount": 0.66
+    },
+    {
+     "name": "CORIANDER WHOLE (DRY)",
+     "qty": "0.005 kg",
+     "rate": 600.0,
+     "unit": "kg",
+     "amount": 3.0
+    },
+    {
+     "name": "FRESH CORIANDER (GREEN)",
+     "qty": "0.025 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 7.5
+    },
+    {
+     "name": "SALT(REFINED)",
+     "qty": "0.015 kg",
+     "rate": 24.0,
+     "unit": "kg",
+     "amount": 0.36
+    },
+    {
+     "name": "COOKING OIL",
+     "qty": "0.015 ltr",
+     "rate": 689.0,
+     "unit": "ltr",
+     "amount": 10.33
+    },
+    {
+     "name": "FRESH GREEN CHILI",
+     "qty": "0.02 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 2.0
+    },
+    {
+     "name": "TOMATO",
+     "qty": "0.04 kg",
+     "rate": 100.0,
+     "unit": "kg",
+     "amount": 4.0
+    },
+    {
+     "name": "ONION",
+     "qty": "0.28 kg",
+     "rate": 138.0,
+     "unit": "kg",
+     "amount": 38.64
+    },
+    {
+     "name": "GINGER",
+     "qty": "0.025 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 7.5
+    },
+    {
+     "name": "FRESH GARLIC",
+     "qty": "0.025 kg",
+     "rate": 300.0,
+     "unit": "kg",
+     "amount": 7.5
+    }
+   ],
+   "sources": [
+    {
+     "name": "DC Office Faisalabad (notified rates)",
+     "kind": "Government official",
+     "covered": 4,
+     "of": 16,
+     "cost": 195.87
+    },
+    {
+     "name": "Agriculture Dept Punjab (Faisalabad market committee)",
+     "kind": "Government official",
+     "covered": 3,
+     "of": 16,
+     "cost": 195.87
+    },
+    {
+     "name": "Metro (Faisalabad)",
+     "kind": "Retail / store",
+     "covered": 2,
+     "of": 16,
+     "cost": 195.87
+    },
+    {
+     "name": "Carrefour Pakistan",
+     "kind": "Retail / store",
+     "covered": 1,
+     "of": 16,
+     "cost": 195.87
+    }
+   ]
+  }
+ },
+ "/costing/rates": {
+  "data": {
+   "rows": [
+    {
+     "id": 13,
+     "code": "ING-0013",
+     "name": "ATTA (WHEAT FLOUR)",
+     "category": "Grains & Pulses",
+     "unit": "kg",
+     "rate": 163.0,
+     "source": "Master list",
+     "updated": "2026-12-30T15:32:13+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "Carrefour Pakistan",
+       "kind": "Retail / store",
+       "rate": 135.71,
+       "unit": "kg",
+       "change": -16.7,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Atta (Wheat Flour)",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "code": "ING-0037",
+     "name": "BARI ELAICHI (BROWN CARDAMOM)",
+     "category": "Spices",
+     "unit": "kg",
+     "rate": 15000.0,
+     "source": "Master list",
+     "updated": "2026-12-30T15:32:13+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "Imtiaz Super Market",
+       "kind": "Retail / store",
+       "rate": 14927.11,
+       "unit": "kg",
+       "change": -0.5,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Bari Elaichi (Brown Cardamom)",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "code": "ING-0001",
+     "name": "BEEF",
+     "category": "Meat",
+     "unit": "kg",
+     "rate": 1300.0,
+     "source": "Master list",
+     "updated": "2026-12-30T15:32:13+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "Metro (Faisalabad)",
+       "kind": "Retail / store",
+       "rate": 1229.44,
+       "unit": "kg",
+       "change": -5.4,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Beef",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "code": "ING-0009",
+     "name": "CHANA WHITE (WHITE GRAM)",
+     "category": "Grains & Pulses",
+     "unit": "kg",
+     "rate": 220.0,
+     "source": "Master list",
+     "updated": "2026-12-30T15:32:13+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "DC Office Faisalabad (notified rates)",
+       "kind": "Government official",
+       "rate": 240.44,
+       "unit": "kg",
+       "change": 9.3,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Chana White (White Gram)",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "code": "ING-0029",
+     "name": "CHICKEN FRESH",
+     "category": "Meat",
+     "unit": "kg",
+     "rate": 714.0,
+     "source": "Manual update",
+     "updated": "2026-12-30T15:32:26+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "DC Office Faisalabad (notified rates)",
+       "kind": "Government official",
+       "rate": 734.24,
+       "unit": "kg",
+       "change": 2.8,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Chicken Fresh",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "code": "ING-0005",
+     "name": "DAAL MOONG (GREEN GRAM)",
+     "category": "Grains & Pulses",
+     "unit": "kg",
+     "rate": 300.0,
+     "source": "Master list",
+     "updated": "2026-12-30T15:32:13+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "Agriculture Dept Punjab (Faisalabad market committee)",
+       "kind": "Government official",
+       "rate": 260.36,
+       "unit": "kg",
+       "change": -13.2,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Daal Moong (Green Gram)",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "code": "ING-0033",
+     "name": "EGG",
+     "category": "Dairy & Oil",
+     "unit": "kg",
+     "rate": 317.0,
+     "source": "Master list",
+     "updated": "2026-12-30T15:32:13+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "Carrefour Pakistan",
+       "kind": "Retail / store",
+       "rate": 258.95,
+       "unit": "kg",
+       "change": -18.3,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Egg",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "code": "ING-0025",
+     "name": "FRESH CARROT",
+     "category": "Vegetables",
+     "unit": "kg",
+     "rate": 130.0,
+     "source": "Master list",
+     "updated": "2026-12-30T15:32:13+05:00",
+     "waiting": true,
+     "fetched": [
+      {
+       "source": "Agriculture Dept Punjab (Faisalabad market committee)",
+       "kind": "Government official",
+       "rate": 107.39,
+       "unit": "kg",
+       "change": -17.4,
+       "status": {
+        "text": "To check",
+        "tone": "warn"
+       },
+       "product": "Fresh Carrot",
+       "note": null,
+       "at": "2026-12-30T08:32:39+05:00"
+      }
+     ]
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 196,
+   "counts": {
+    "all": 196,
+    "check": 10,
+    "changed": 7
+   },
+   "categories": [
+    "Dairy & Oil",
+    "Grains & Pulses",
+    "Meat",
+    "Packaged",
+    "Spices",
+    "Vegetables"
+   ],
+   "updated": "2026-12-30T08:42:39+05:00",
+   "message": "6 of 7 sources updated · 10 items to check",
+   "schedule": "Monday and Thursday at 8:00 AM"
+  }
+ },
+ "/costing/rates/29": {
+  "data": {
+   "id": 29,
+   "code": "ING-0029",
+   "name": "CHICKEN FRESH",
+   "category": "Meat",
+   "unit": "kg",
+   "rate": 714.0,
+   "source": "Manual update",
+   "updated": "2026-12-30T15:32:26+05:00",
+   "waiting": true,
+   "fetched": [
+    {
+     "source": "DC Office Faisalabad (notified rates)",
+     "kind": "Government official",
+     "rate": 734.24,
+     "unit": "kg",
+     "change": 2.8,
+     "status": {
+      "text": "To check",
+      "tone": "warn"
+     },
+     "product": "Chicken Fresh",
+     "note": null,
+     "at": "2026-12-30T08:32:39+05:00"
+    }
+   ],
+   "history": [
+    {
+     "id": 29,
+     "name": "CHICKEN FRESH",
+     "unit": "kg",
+     "old": 680.0,
+     "new": 714.0,
+     "change": 5.0,
+     "source": "Manual update",
+     "note": "Updated by Finance",
+     "by": "Imran Finance",
+     "at": "2026-12-30T15:32:26+05:00"
+    },
+    {
+     "id": 29,
+     "name": "CHICKEN FRESH",
+     "unit": "kg",
+     "old": 0.0,
+     "new": 680.0,
+     "change": null,
+     "source": "Master list",
+     "note": "Added",
+     "by": "system",
+     "at": "2026-12-30T15:32:13+05:00"
+    }
+   ],
+   "dishes": [
+    {
+     "id": 88,
+     "name": "Aloo Chicken with Roti"
+    },
+    {
+     "id": 25,
+     "name": "Boti Kabab Masala"
+    },
+    {
+     "id": 80,
+     "name": "Chicken Biryani"
+    },
+    {
+     "id": 6,
+     "name": "Chicken Fresh Achari Karahi"
+    },
+    {
+     "id": 4,
+     "name": "Chicken Fresh Black Pepper"
+    },
+    {
+     "id": 23,
+     "name": "Chicken Fresh Ginger"
+    },
+    {
+     "id": 1,
+     "name": "Chicken Fresh Karahi"
+    },
+    {
+     "id": 27,
+     "name": "Chicken Fresh Piece Masala"
+    },
+    {
+     "id": 16,
+     "name": "Chicken Fresh Tikka Boti"
+    },
+    {
+     "id": 26,
+     "name": "Chicken Fresh Tikka Kebab Masala"
+    },
+    {
+     "id": 22,
+     "name": "Chicken Fresh Tikka Piece"
+    },
+    {
+     "id": 3,
+     "name": "Chicken Fresh White Karahi"
+    },
+    {
+     "id": 77,
+     "name": "Chicken Haleem with Naan"
+    },
+    {
+     "id": 50,
+     "name": "Chicken Haryali Boti"
+    },
+    {
+     "id": 51,
+     "name": "Chicken Haryali Boti - V2"
+    },
+    {
+     "id": 124,
+     "name": "Chicken Kabuli Pulao"
+    },
+    {
+     "id": 74,
+     "name": "Chicken Pulao with Shami Kebab"
+    },
+    {
+     "id": 85,
+     "name": "Chicken Qorma with Naan"
+    },
+    {
+     "id": 54,
+     "name": "Chicken Turkish Kabab"
+    },
+    {
+     "id": 107,
+     "name": "Chicken Yakhni Pulao"
+    },
+    {
+     "id": 28,
+     "name": "Malai Boti"
+    },
+    {
+     "id": 2,
+     "name": "Peshawari Chicken Fresh Karahi"
+    },
+    {
+     "id": 96,
+     "name": "Sindhi Biryani"
+    }
+   ]
+  }
+ },
+ "/costing/requests": {
+  "data": {
+   "rows": [
+    {
+     "id": 2,
+     "number": "REQ-0002",
+     "dish": "Kashmiri Chai",
+     "details": null,
+     "status": {
+      "text": "New",
+      "tone": "warn"
+     },
+     "by": "Bilal Raza",
+     "handled_by": null,
+     "note": null,
+     "at": "2026-12-30T15:32:26+05:00",
+     "done": null,
+     "quote_id": null,
+     "quote": null,
+     "recipe_id": null
+    },
+    {
+     "id": 1,
+     "number": "REQ-0001",
+     "dish": "Mutton Sajji",
+     "details": "Whole, for 40 guests",
+     "status": {
+      "text": "New",
+      "tone": "warn"
+     },
+     "by": "Sana Malik",
+     "handled_by": null,
+     "note": null,
+     "at": "2026-12-30T15:32:26+05:00",
+     "done": null,
+     "quote_id": null,
+     "quote": null,
+     "recipe_id": null
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 2,
+   "counts": {
+    "open": 2,
+    "done": 0
+   }
+  }
+ },
+ "/costing/policy": {
+  "data": {
+   "min_margin_pct": 15.0,
+   "max_discount_pct": 5.0,
+   "catering_pct": 20.0,
+   "other_cost_pct": 16.0,
+   "tax_pct": 0.0,
+   "advance_pct": 50.0,
+   "valid_days": 7,
+   "round_to": 10,
+   "premium_uplift_pct": 15.0,
+   "categories": [
+    {
+     "name": "Chicken Karahi & Curry",
+     "target_gp_pct": 32.5
+    },
+    {
+     "name": "Chinese & Continental",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Rice",
+     "target_gp_pct": 40.1
+    },
+    {
+     "name": "BBQ & Kabab",
+     "target_gp_pct": 38.1
+    },
+    {
+     "name": "Mutton",
+     "target_gp_pct": 21.2
+    },
+    {
+     "name": "Fish & Seafood",
+     "target_gp_pct": 40.9
+    },
+    {
+     "name": "Starters & Fried",
+     "target_gp_pct": 38.6
+    },
+    {
+     "name": "Soup",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Desserts",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Sauces & Dips",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Beverages",
+     "target_gp_pct": 24.9
+    },
+    {
+     "name": "Bread",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Snacks & Chaat",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Daal & Vegetables",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Beef",
+     "target_gp_pct": 32.7
+    },
+    {
+     "name": "Pasta, Sandwiches & Wraps",
+     "target_gp_pct": 32.7
+    }
+   ]
+  }
+ }
+}

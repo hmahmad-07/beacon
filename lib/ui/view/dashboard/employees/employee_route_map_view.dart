@@ -14,6 +14,7 @@ import 'package:beacon/core/utils/utils.dart';
 import 'package:provider/provider.dart';
 import '../../../components/site_design.dart';
 import '../../../../core/constants/constants.dart';
+import '../../../../core/extensions/routes.dart';
 
 class EmployeeRouteMapView extends StatefulWidget {
   final EmployesWorkingDetailModel detail;
@@ -320,7 +321,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
                       Icons.keyboard_arrow_down_rounded,
                       color: AppColor.grey,
                     ),
-                    onPressed: () => Navigator.pop(ctx),
+                    onPressed: () => AppRoutes.pop(),
                   ),
                 ],
               ),
@@ -657,7 +658,7 @@ class _EmployeeRouteMapViewState extends State<EmployeeRouteMapView> {
               padding: EdgeInsets.only(bottom: 3.h),
               child: GestureDetector(
                 onTap: () {
-                  Navigator.pop(sheetContext);
+                  AppRoutes.pop();
                   _controller.animateCamera(
                     CameraUpdate.newLatLngZoom(pos!, 16.5),
                   );

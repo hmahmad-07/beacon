@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/WMS/inventory_dashboard_model.dart';
@@ -11,11 +9,9 @@ import 'package:beacon/ui/view/dashboard/WMS/inventory_stock_report_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_stores_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/widgets/inventory_ui.dart';
 import 'package:beacon/ui/components/site_design.dart';
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 /// Inventory home: a live overview of every store, what needs attention,
@@ -122,9 +118,15 @@ class _InventoryHubViewState extends State<InventoryHubView> {
       children: [
         invEnter(i++, _hero(data, stores)),
         2.4.height,
-        if ((data?.movementLast6Months ?? const []).isNotEmpty)
-          invEnter(i++, _trendPanel(data!.movementLast6Months!)),
-        1.height,
+        invEnter(i++, const SiteSectionTitle("Reports")),
+        _moduleGrid(
+          startIndex: i,
+          items: kpis?.totalItems,
+          zeroStock: zeroStock,
+          expiring: expiry == null ? null : expired + soon,
+          stores: stores,
+        ),
+        1.6.height,
         invEnter(i++, const SiteSectionTitle("Needs attention")),
         if (zeroStock > 0)
           invEnter(
@@ -191,15 +193,6 @@ class _InventoryHubViewState extends State<InventoryHubView> {
               subtitle: "No negative stock or expiring batches",
             ),
           ),
-        1.6.height,
-        invEnter(i++, const SiteSectionTitle("Reports")),
-        _moduleGrid(
-          startIndex: i,
-          items: kpis?.totalItems,
-          zeroStock: zeroStock,
-          expiring: expiry == null ? null : expired + soon,
-          stores: stores,
-        ),
       ],
     );
   }
@@ -247,282 +240,6 @@ class _InventoryHubViewState extends State<InventoryHubView> {
               InventoryHeroButton(
                 label: "Open dashboard",
                 onTap: openDashboard,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Received and issued over the last six months, with a tap readout.
-  Widget _trendPanel(List<MonthlyMovement> months) {
-    final received = months.fold<num>(0, (s, m) => s + (m.received ?? 0));
-    final issued = months.fold<num>(0, (s, m) => s + (m.issued ?? 0));
-    final net = received - issued;
-    final values = [
-      for (final m in months) ...[
-        (m.received ?? 0).toDouble(),
-        (m.issued ?? 0).toDouble(),
-      ],
-    ];
-    final maxV = values.fold<double>(0, math.max);
-    final step = invNiceStep(maxV);
-    // Round top with a little headroom above the highest point.
-    final top = maxV <= 0 ? 4.0 : ((maxV * 1.08) / step).ceil() * step;
-    final lastIndex = months.length - 1;
-
-    String monthName(String? raw, String pattern) {
-      if (raw == null || raw.isEmpty) return "";
-      try {
-        return DateFormat(pattern).format(DateFormat('yyyy-MM').parse(raw));
-      } catch (_) {
-        return raw;
-      }
-    }
-
-    LineChartBarData line(
-      Color color,
-      num? Function(MonthlyMovement) pick,
-      double t, {
-      bool area = false,
-    }) => LineChartBarData(
-      isCurved: true,
-      preventCurveOverShooting: true,
-      color: color,
-      barWidth: 2.4,
-      dotData: FlDotData(
-        show: true,
-        checkToShowDot: (spot, bar) => spot.x == lastIndex,
-        getDotPainter: (spot, percent, bar, index) => FlDotCirclePainter(
-          radius: 4,
-          color: Colors.white,
-          strokeWidth: 2.6,
-          strokeColor: color,
-        ),
-      ),
-      belowBarData: BarAreaData(
-        show: area,
-        gradient: LinearGradient(
-          colors: [color.withValues(alpha: 0.2), color.withValues(alpha: 0)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
-      spots: [
-        for (var i = 0; i < months.length; i++)
-          FlSpot(i.toDouble(), (pick(months[i]) ?? 0).toDouble() * t),
-      ],
-    );
-
-    return InventoryPanel(
-      margin: EdgeInsets.zero,
-      icon: Icons.show_chart_rounded,
-      title: "Stock movement",
-      subtitle: "Received and issued, last 6 months",
-      trailing: InventoryLink(
-        label: "Details",
-        onTap: () => _open(InventoryDashboardView(accentColor: _accent)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: InventoryFigure(
-                  label: "Received",
-                  value: invCompact(received),
-                  icon: Icons.square_rounded,
-                  iconColor: InventoryPalette.received,
-                ),
-              ),
-              Expanded(
-                child: InventoryFigure(
-                  label: "Issued",
-                  value: invCompact(issued),
-                  icon: Icons.square_rounded,
-                  iconColor: InventoryPalette.issued,
-                ),
-              ),
-              InventoryFigure(
-                label: "Net change",
-                value:
-                    "${net > 0
-                        ? '+'
-                        : net < 0
-                        ? '−'
-                        : ''}${invCompact(net.abs())}",
-                color: net < 0
-                    ? InventoryPalette.stockOut
-                    : InventoryPalette.stockIn,
-                alignEnd: true,
-              ),
-            ],
-          ),
-          2.height,
-          SizedBox(
-            height: 19.h,
-            child: TweenAnimationBuilder<double>(
-              key: ValueKey('trend_${months.length}_$maxV'),
-              tween: Tween(begin: 0, end: 1),
-              duration: const Duration(milliseconds: 1000),
-              curve: Curves.easeOutCubic,
-              builder: (context, t, _) => LineChart(
-                LineChartData(
-                  minX: 0,
-                  maxX: lastIndex.toDouble(),
-                  minY: 0,
-                  maxY: top,
-                  gridData: FlGridData(
-                    show: true,
-                    drawVerticalLine: false,
-                    horizontalInterval: step,
-                    getDrawingHorizontalLine: (_) => const FlLine(
-                      color: InventoryPalette.grid,
-                      strokeWidth: 1,
-                      dashArray: [4, 4],
-                    ),
-                  ),
-                  borderData: FlBorderData(show: false),
-                  titlesData: FlTitlesData(
-                    topTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    rightTitles: const AxisTitles(
-                      sideTitles: SideTitles(showTitles: false),
-                    ),
-                    leftTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        reservedSize: 9.w,
-                        interval: step,
-                        getTitlesWidget: (value, meta) {
-                          if (value == meta.max) return const SizedBox();
-                          return Padding(
-                            padding: EdgeInsets.only(right: 1.5.w),
-                            child: Text(
-                              invCompact(value),
-                              textAlign: TextAlign.right,
-                              style: TextStyle(
-                                fontSize: 2.5.sp,
-                                color: AppColor.grey,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        interval: 1,
-                        reservedSize: 3.4.h,
-                        getTitlesWidget: (value, meta) {
-                          final idx = value.round();
-                          if (value != idx.toDouble() ||
-                              idx < 0 ||
-                              idx > lastIndex) {
-                            return const SizedBox();
-                          }
-                          return Padding(
-                            padding: EdgeInsets.only(top: 0.8.h),
-                            child: Text(
-                              monthName(months[idx].month, 'MMM'),
-                              style: TextStyle(
-                                fontSize: 2.6.sp,
-                                fontWeight: idx == lastIndex
-                                    ? FontWeight.w800
-                                    : FontWeight.w500,
-                                color: idx == lastIndex
-                                    ? InventoryPalette.deep
-                                    : AppColor.grey,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                  lineTouchData: LineTouchData(
-                    getTouchedSpotIndicator: (bar, indexes) => [
-                      for (final _ in indexes)
-                        TouchedSpotIndicatorData(
-                          FlLine(
-                            color: AppColor.grey.withValues(alpha: 0.35),
-                            strokeWidth: 1.4,
-                            dashArray: [3, 3],
-                          ),
-                          FlDotData(
-                            getDotPainter: (spot, percent, bar, index) =>
-                                FlDotCirclePainter(
-                                  radius: 4.5,
-                                  color: Colors.white,
-                                  strokeWidth: 2.8,
-                                  strokeColor: bar.color ?? _accent,
-                                ),
-                          ),
-                        ),
-                    ],
-                    touchTooltipData: LineTouchTooltipData(
-                      getTooltipColor: (_) => AppColor.appDarkColor,
-                      tooltipBorderRadius: BorderRadius.circular(10),
-                      fitInsideHorizontally: true,
-                      fitInsideVertically: true,
-                      getTooltipItems: (spots) => [
-                        for (final (k, s) in spots.indexed)
-                          LineTooltipItem(
-                            k == 0
-                                ? "${monthName(months[s.x.round()].month, 'MMM yyyy')}\n"
-                                : "",
-                            TextStyle(
-                              fontSize: 2.6.sp,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white.withValues(alpha: 0.8),
-                            ),
-                            children: [
-                              TextSpan(
-                                text:
-                                    "${s.barIndex == 0 ? 'Received' : 'Issued'} "
-                                    "${invQty(s.y)}",
-                                style: TextStyle(
-                                  fontSize: 3.sp,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
-                      ],
-                    ),
-                  ),
-                  lineBarsData: [
-                    line(
-                      InventoryPalette.received,
-                      (m) => m.received,
-                      t,
-                      area: true,
-                    ),
-                    line(InventoryPalette.issued, (m) => m.issued, t),
-                  ],
-                ),
-                duration: Duration.zero,
-              ),
-            ),
-          ),
-          1.2.height,
-          const Wrap(
-            spacing: 16,
-            children: [
-              InventoryLegendDot(
-                color: InventoryPalette.received,
-                label: "Received",
-                square: true,
-              ),
-              InventoryLegendDot(
-                color: InventoryPalette.issued,
-                label: "Issued",
-                square: true,
               ),
             ],
           ),

@@ -66,7 +66,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: "Items"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {

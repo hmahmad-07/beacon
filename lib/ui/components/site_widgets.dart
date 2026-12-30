@@ -4,6 +4,7 @@ import 'package:beacon/core/resources/app_colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/extensions/routes.dart';
 
 class SiteLogo extends StatelessWidget {
   const SiteLogo({super.key, this.asset, required this.accent, this.size});
@@ -223,12 +224,12 @@ Future<void> confirmLogout(BuildContext context) async {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
+          onPressed: () => AppRoutes.pop(false),
           child: Text("Cancel", style: TextStyle(color: AppColor.grey)),
         ),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppColor.red),
-          onPressed: () => Navigator.pop(dialogContext, true),
+          onPressed: () => AppRoutes.pop(true),
           child: const Text("Logout"),
         ),
       ],

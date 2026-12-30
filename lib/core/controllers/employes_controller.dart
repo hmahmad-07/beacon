@@ -3,11 +3,13 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:nominatim_flutter/model/request/request.dart';
 import 'package:nominatim_flutter/model/response/response.dart';
 import 'package:nominatim_flutter/nominatim_flutter.dart';
+import 'parc_session.dart';
 import '../constants/constants.dart';
 import '../network/api_client.dart';
 import 'package:intl/intl.dart';
@@ -63,7 +65,9 @@ class EmployesController extends ChangeNotifier {
         if (sitesDetailModel?.error == 0) {
           succeeded = true;
           log("Sites Fetched Successfully: ${sitesDetailModel?.totalShops}");
-          _prefetchActiveEmployeeCounts();
+          if (context.mounted && context.read<ParcSession>().canOpen('hr')) {
+            _prefetchActiveEmployeeCounts();
+          }
         } else {
           if (context.mounted) {
             Utils.showSnackBar(

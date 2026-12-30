@@ -51,7 +51,7 @@ class _DashboardBody extends StatelessWidget {
       builder: (context, controller, _) {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
-          backgroundColor: AppColor.scaffold,
+          backgroundColor: AppColor.transparent,
           appBar: CustomAppBar(title: "Sales Dashboard"),
           body: _body(context, controller, accent),
         );

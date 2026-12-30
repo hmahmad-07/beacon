@@ -3,6 +3,7 @@ import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
+import '../../core/extensions/routes.dart';
 
 class CustomDateRangePicker extends StatelessWidget {
   final String hint;
@@ -371,7 +372,7 @@ class _CustomCalendarDialogState extends State<_CustomCalendarDialog> {
           children: [
             if (widget.showReset && widget.initialRange != null)
               TextButton(
-                onPressed: () => Navigator.pop(context, _cleared),
+                onPressed: () => AppRoutes.pop(_cleared),
                 child: Text(
                   "RESET",
                   style: TextStyle(
@@ -383,7 +384,7 @@ class _CustomCalendarDialogState extends State<_CustomCalendarDialog> {
               ),
             const Spacer(),
             TextButton(
-              onPressed: () => Navigator.pop(context, _cancelled),
+              onPressed: () => AppRoutes.pop(_cancelled),
               child: Text(
                 "CANCEL",
                 style: TextStyle(
@@ -396,8 +397,7 @@ class _CustomCalendarDialogState extends State<_CustomCalendarDialog> {
             TextButton(
               onPressed: _canConfirm
                   ? () {
-                      Navigator.pop(
-                        context,
+                      AppRoutes.pop(
                         // One date on its own is a one-day range.
                         DateTimeRange(
                           start: startDate!,

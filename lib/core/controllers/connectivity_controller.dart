@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../constants/constants.dart';
 import '../extensions/routes.dart';
 import 'employes_controller.dart';
 
@@ -58,7 +59,7 @@ class ConnectivityController extends ChangeNotifier {
   void _bestEffortRefreshAfterReconnect() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final ctx = AppRoutes.navigatorKey.currentContext;
-      if (ctx == null || !ctx.mounted) return;
+      if (ctx == null || !ctx.mounted || Constants.token.isEmpty) return;
       try {
         ctx.read<EmployesController>().getSites(ctx);
       } catch (_) {}

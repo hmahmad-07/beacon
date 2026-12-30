@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class OnboardingStore {
   OnboardingStore._();
 
-  static const String _key = 'parc_onboarding_done_v1';
+  static const String _key = 'parc_onboarding_done_v2';
 
   static Future<bool> isDone() async {
     try {

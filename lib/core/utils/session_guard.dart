@@ -40,7 +40,7 @@ class SessionGuard {
             ),
             actions: [
               FilledButton(
-                onPressed: () => Navigator.pop(dialogContext),
+                onPressed: () => AppRoutes.pop(),
                 child: const Text("OK"),
               ),
             ],

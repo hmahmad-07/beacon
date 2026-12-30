@@ -15,6 +15,7 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:beacon/core/utils/utils.dart';
+import '../../../../core/extensions/routes.dart';
 
 class ExternalOrdersView extends StatefulWidget {
   const ExternalOrdersView({super.key});
@@ -238,7 +239,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
               ),
               actions: [
                 TextButton(
-                  onPressed: () => Navigator.pop(context, false),
+                  onPressed: () => AppRoutes.pop(false),
                   child: Text(
                     "CANCEL",
                     style: TextStyle(
@@ -250,7 +251,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
                 ElevatedButton(
                   onPressed: () {
                     selectedMonth = tempMonth;
-                    Navigator.pop(context, true);
+                    AppRoutes.pop(true);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: context.siteAccent,
@@ -354,7 +355,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
         },
       );
 
-      if (Navigator.canPop(context)) Navigator.pop(context);
+      if (Navigator.canPop(context)) AppRoutes.pop();
 
       if (reports.isEmpty) {
         Utils.showSnackBar(
@@ -377,7 +378,7 @@ class _ExternalOrdersViewState extends State<ExternalOrdersView> {
 
       context.pushSite(PdfPreviewView(pdfBytes: bytes, fileName: fileName));
     } catch (e) {
-      if (Navigator.canPop(context)) Navigator.pop(context);
+      if (Navigator.canPop(context)) AppRoutes.pop();
       Utils.showSnackBar(context, "Error: $e");
     }
   }

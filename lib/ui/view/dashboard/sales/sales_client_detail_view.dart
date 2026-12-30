@@ -70,7 +70,7 @@ class _ClientDetailBody extends StatelessWidget {
       builder: (context, controller, _) {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
-          backgroundColor: AppColor.scaffold,
+          backgroundColor: AppColor.transparent,
           appBar: CustomAppBar(title: clientName),
           // Only the loader under the app bar until the client is in.
           body: controller.clientLoading && controller.clientDashboard == null
@@ -148,8 +148,7 @@ class _ClientDetailBody extends StatelessWidget {
           comparison: d.comparison,
         ),
         2.height,
-        SizedBox(
-          height: 12.h,
+        IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

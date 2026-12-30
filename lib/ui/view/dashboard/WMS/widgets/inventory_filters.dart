@@ -8,6 +8,7 @@ import 'package:beacon/ui/components/site_design.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../../../../core/extensions/routes.dart';
 
 // Compact filter system shared by every inventory screen:
 //
@@ -483,7 +484,7 @@ Future<void> showInventoryFilterSheet({
                       ),
                     ),
                     onPressed: () {
-                      Navigator.pop(sheetContext);
+                      AppRoutes.pop();
                       onApply();
                     },
                     icon: Icon(Icons.check_rounded, size: 5.w),
@@ -923,8 +924,7 @@ class _StorePickerSheetState extends State<_StorePickerSheet> {
                               subtitle:
                                   "${controller.activeStores.length} active stores",
                               selected: widget.selectedStoreId == null,
-                              onTap: () =>
-                                  Navigator.pop(context, (storeId: null)),
+                              onTap: () => AppRoutes.pop((storeId: null)),
                             ),
                           for (final s in stores) _storeRow(context, s),
                           if (stores.isEmpty && q.isNotEmpty)
@@ -956,7 +956,7 @@ class _StorePickerSheetState extends State<_StorePickerSheet> {
       title: s.name ?? "",
       subtitle: (s.code ?? "").isEmpty ? null : s.code,
       selected: s.id == widget.selectedStoreId,
-      onTap: () => Navigator.pop(context, (storeId: s.id)),
+      onTap: () => AppRoutes.pop((storeId: s.id)),
     );
   }
 

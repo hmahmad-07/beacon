@@ -1,0 +1,317 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/extensions/sizer.dart';
+import '../../../core/extensions/routes.dart';
+import '../../../core/utils/json_x.dart';
+import '../../parc/filters.dart';
+import '../../parc/page.dart';
+import '../../parc/theme.dart';
+import '../../parc/widgets.dart';
+import '../people/people_view.dart';
+import '../people/person_widgets.dart';
+import 'sheet_view.dart';
+
+const _eyebrow = 'Al Azeem';
+
+/// Al Azeem: how far today's checklists are, and every report.
+class AlAzeemView extends StatelessWidget {
+  const AlAzeemView({super.key});
+
+  @override
+  Widget build(BuildContext context) => ApiPage(
+    path: '/alazeem/daily',
+    params: const {'range': 'today'},
+    fresh: true,
+    title: 'Al Azeem',
+    eyebrow: 'Daily checklists',
+    filters: (context, q) => [
+      OptionChips(q, 'range', const [('today', 'Today', null), ('yesterday', 'Yesterday', null)]),
+    ],
+    blocks: (context, q, d) {
+      final c = d.j('counts');
+      final range = q.param('range');
+      return [
+        NightHero(
+          colors: (Section.alazeem.light, const Color(0xFF4F6B5A)),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Average progress', style: P.small.copyWith(color: Colors.white.withValues(alpha: .7))),
+                        SizedBox(height: 0.3.h),
+                        Text(
+                          '${c.i('complete')} of ${d.i('total')} finished',
+                          style: P.h1.copyWith(color: Colors.white, fontSize: 7.05.sp),
+                        ),
+                        SizedBox(height: 0.59.h),
+                        Text(
+                          c.i('none') == 0
+                              ? 'Everyone has started.'
+                              : '${c.i('none')} ${c.i('none') == 1 ? 'person has' : 'people have'} not started yet.',
+                          style: P.body.copyWith(color: Colors.white.withValues(alpha: .85)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  PercentRing(d.i('average'), size: 25.r, dark: true),
+                ],
+              ),
+              SizedBox(height: 2.37.h),
+              MiniStats(dark: true, [
+                ('${c.i('complete')}', 'Complete'),
+                ('${c.i('partial')}', 'In progress'),
+                ('${c.i('none')}', 'Not started'),
+              ]),
+            ],
+          ),
+        ),
+        const Heading('Reports'),
+        MenuGrid(section: Section.alazeem, [
+          MenuTile(
+            Icons.trending_up_rounded,
+            'Daily progress',
+            'Every person, any dates',
+            () => ProgressView(range: range),
+          ),
+          MenuTile(Icons.photo_library_rounded, 'Task log', 'Ticked tasks with photos', () => TasksView(range: range)),
+          MenuTile(
+            Icons.calendar_month_rounded,
+            'People and months',
+            'Each person, day by day, PDF',
+            () => const PeopleView(app: 'alazeem'),
+          ),
+          MenuTile(Icons.rule_rounded, 'Role checklists', 'What each role has to do', () => const ChecklistsView()),
+        ]),
+      ];
+    },
+  );
+}
+
+class ProgressRow extends StatelessWidget {
+  const ProgressRow(this.r, {super.key, this.showDate = false});
+
+  final J r;
+  final bool showDate;
+
+  @override
+  Widget build(BuildContext context) => ParcCard(
+    onTap: r.has('sheet_id') ? () => AppRoutes.push(SheetView(id: r.i('sheet_id'))) : null,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        PersonHead(
+          r.j('person'),
+          line: [
+            r.j('person').s('code'),
+            r.s('role'),
+            if (showDate) dayText(r.s('date'), 'd MMM'),
+          ].whereType<String>().join(' · '),
+          end: ToneTag.of(r.j('status')),
+        ),
+        SizedBox(height: 1.78.h),
+        ProgressLine(r.i('percent') / 100),
+        SizedBox(height: 1.04.h),
+        Row(
+          children: [
+            Expanded(child: Text('${r.i('done')} of ${r.i('total')} tasks · ${r.i('percent')}%', style: P.small)),
+            if (r.i('photos') > 0) ...[
+              Icon(Icons.photo_camera_rounded, size: 4.49.r, color: P.muted),
+              Text(' ${r.i('photos')}   ', style: P.small),
+            ],
+            if (r.has('last_tick')) Text('last ${when(r.s('last_tick'), 'hh:mm a')}', style: P.small),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+class ProgressView extends StatelessWidget {
+  const ProgressView({super.key, this.range = 'today'});
+
+  final String range;
+
+  @override
+  Widget build(BuildContext context) => ApiPage(
+    path: '/alazeem/daily',
+    params: {'range': range},
+    title: 'Daily progress',
+    eyebrow: _eyebrow,
+    export: 'alazeem-daily',
+    filters: (context, q) {
+      final c = q.data?.j('counts') ?? const J({});
+      int? n(String key) => q.param('result').isEmpty && !c.isEmpty ? c.i(key) : null;
+      return [
+        SearchFilterBar(
+          query: q,
+          hint: 'Name or employee code',
+          sites: true,
+          roles: true,
+          people: true,
+          dates: true,
+          app: 'alazeem',
+        ),
+        RangeChips(q),
+        OptionChips(q, 'result', [
+          ('', 'All', null),
+          ('complete', 'Complete', n('complete')),
+          ('partial', 'In progress', n('partial')),
+          ('none', 'Not started', n('none')),
+        ]),
+      ];
+    },
+    blocks: (context, q, d) => [
+      Padding(
+        padding: EdgeInsets.only(bottom: 1.48.h),
+        child: Text('Average daily progress ${d.i('average')}%', style: P.title),
+      ),
+    ],
+    row: (context, r) => ProgressRow(r, showDate: true),
+    empty: 'No checklists for these filters.',
+  );
+}
+
+class TasksView extends StatelessWidget {
+  const TasksView({super.key, this.range = 'today'});
+
+  final String range;
+
+  @override
+  Widget build(BuildContext context) => ApiPage(
+    path: '/alazeem/tasks',
+    params: {'range': range},
+    title: 'Task log',
+    eyebrow: _eyebrow,
+    export: 'alazeem-tasks',
+    filters: (context, q) => [
+      SearchFilterBar(
+        query: q,
+        hint: 'Task, note, name or code',
+        sites: true,
+        roles: true,
+        people: true,
+        dates: true,
+        app: 'alazeem',
+      ),
+      RangeChips(q),
+      OptionChips(q, 'result', const [
+        ('', 'All', null),
+        ('photos', 'With photos', null),
+        ('nophotos', 'Without photos', null),
+      ]),
+    ],
+    blocks: (context, q, d) => [
+      Padding(
+        padding: EdgeInsets.only(bottom: 1.78.h),
+        child: ParcCard(
+          margin: EdgeInsets.zero,
+          child: MiniStats([
+            (money(d.n('total')), 'Tasks ticked'),
+            (money(d.n('with_photos')), 'With photos'),
+            ('${d.i('people')}', 'People'),
+          ]),
+        ),
+      ),
+    ],
+    empty: 'No ticked tasks for these filters.',
+    row: (context, r) => ParcCard(
+      onTap: () => AppRoutes.push(SheetView(id: r.i('sheet_id'))),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          PersonHead(
+            r.j('person'),
+            size: 11.54.r,
+            line: '${r.s('role') ?? ''} · ${when(r.s('at'))}',
+            end: Icon(Icons.check_circle_rounded, color: P.ok, size: 6.73.r),
+          ),
+          SizedBox(height: 1.48.h),
+          Text(r.s('task') ?? '', style: P.body.copyWith(color: P.ink)),
+          Text([r.s('section'), r.s('time'), r.s('frequency')].whereType<String>().join(' · '), style: P.small),
+          if (r.s('note') != null) Text('Note: ${r.s('note')}', style: P.small.copyWith(color: P.goldText)),
+          if (r.strings('photos').isNotEmpty) ...[
+            SizedBox(height: 1.48.h),
+            PhotoStrip(r.strings('photos'), size: 24.36.r),
+          ],
+        ],
+      ),
+    ),
+  );
+}
+
+class ChecklistsView extends StatelessWidget {
+  const ChecklistsView({super.key});
+
+  @override
+  Widget build(BuildContext context) => ApiPage(
+    path: '/alazeem/checklists',
+    title: 'Role checklists',
+    eyebrow: _eyebrow,
+    filters: (context, q) => [
+      if (q.data != null)
+        ChipRow(
+          children: [
+            for (final r in q.data!.l('roles'))
+              ParcChip(
+                r.s('label') ?? '',
+                on: r.s('key') == q.data!.s('role'),
+                onTap: () => q.set({'role': r.s('key') ?? ''}),
+              ),
+          ],
+        ),
+    ],
+    blocks: (context, q, d) => d.s('name') == null
+        ? [const Message('No checklists are loaded on the server yet.')]
+        : [
+            ParcCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(d.s('name')!, style: P.h2),
+                  SizedBox(height: 0.59.h),
+                  Facts([
+                    ('Reports to', d.s('reports_to')),
+                    ('Staff with this role', '${d.i('staff')}'),
+                    ('Tasks', [for (final c in d.l('counts')) '${c.i('n')} ${c.s('label')!.toLowerCase()}'].join(', ')),
+                  ]),
+                ],
+              ),
+            ),
+            for (final s in d.l('sections')) ...[
+              Heading(s.s('title') ?? '', note: '${s.l('items').length} tasks'),
+              ParcCard(
+                padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 0.59.h),
+                child: Column(
+                  children: [
+                    for (final (n, i) in s.l('items').indexed)
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(vertical: 1.63.h),
+                        decoration: BoxDecoration(
+                          border: n == 0 ? null : const Border(top: BorderSide(color: P.line)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              i.s('task') ?? '',
+                              style: P.body.copyWith(color: P.ink, fontSize: 3.9.sp),
+                            ),
+                            Text(
+                              '${i.s('time') ?? ''} · ${i.s('frequency') ?? ''}',
+                              style: P.small.copyWith(fontSize: 3.03.sp),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+  );
+}

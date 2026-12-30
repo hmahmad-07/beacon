@@ -10,6 +10,7 @@ import 'package:beacon/ui/view/dashboard/HR/employee_salary_detail_view.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:beacon/ui/components/site_design.dart';
+import 'package:beacon/ui/parc/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
@@ -38,7 +39,7 @@ class SalaryCostReportView extends StatefulWidget {
 
 class _SalaryCostReportViewState extends State<SalaryCostReportView>
     with SingleTickerProviderStateMixin {
-  static const Color _salaryColor = Color(0xFF696D75);
+  static const Color _salaryColor = Color(0xFFC8942A);
   Color get _paidColor => context.siteAccent;
   Color get _pendingColor => siteShade(context.siteAccent, 0.25);
   Color get _accentBlue => context.siteAccent;
@@ -151,12 +152,12 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: "Salary Cost Report",
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -311,20 +312,13 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
       padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: EdgeInsets.all(2.w),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 4.w),
-          ),
+          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
           1.height,
           AnimatedBuilder(
             animation: _safeChartAnim,
@@ -383,10 +377,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
       margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -444,14 +435,12 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
                         duration: const Duration(milliseconds: 250),
                         padding: EdgeInsets.symmetric(vertical: 0.7.h),
                         decoration: BoxDecoration(
-                          color: isSelected
-                              ? tab.color.withValues(alpha: 0.12)
-                              : AppColor.scaffold,
-                          borderRadius: BorderRadius.circular(10),
+                          color: isSelected ? P.night : AppColor.scaffold,
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isSelected
-                                ? tab.color.withValues(alpha: 0.4)
-                                : AppColor.appLightColor.withValues(alpha: 0.5),
+                                ? P.gold.withValues(alpha: .6)
+                                : P.line,
                           ),
                         ),
                         child: Column(
@@ -460,7 +449,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
                             Icon(
                               tab.icon,
                               size: 4.w,
-                              color: isSelected ? tab.color : AppColor.grey,
+                              color: isSelected ? P.goldLight : AppColor.grey,
                             ),
                             0.4.height,
                             Text(
@@ -472,7 +461,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
                                     ? FontWeight.bold
                                     : FontWeight.w600,
                                 color: isSelected
-                                    ? tab.color
+                                    ? AppColor.white
                                     : AppColor.appDarkColor,
                               ),
                             ),
@@ -1172,7 +1161,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
 
     return Material(
       color: AppColor.white,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () {
@@ -1413,7 +1402,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -1437,7 +1426,7 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             label: const Text(
               "Reload Report",
               style: TextStyle(

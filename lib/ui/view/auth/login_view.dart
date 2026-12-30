@@ -1,153 +1,91 @@
-// ignore_for_file: use_build_context_synchronously
-
-import 'package:beacon/ui/components/loading_view.dart';
-import 'package:beacon/core/controllers/employes_controller.dart';
-import 'package:beacon/core/extensions/routes.dart';
-import 'package:beacon/core/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import '../../../core/controllers/auth_controller.dart';
+
 import '../../../core/extensions/sizer.dart';
-import '../../../core/resources/app_colors.dart';
-import '../../components/custom_button.dart';
-import '../../components/custom_field.dart';
+import '../../../core/extensions/routes.dart';
+import '../../../core/controllers/auth_controller.dart';
+import '../../../core/utils/utils.dart';
+import '../../parc/theme.dart';
+import '../../parc/widgets.dart';
 
-// The same dark ground and gold accent as the splash and onboarding.
-const _ink = Color(0xFF0B0E14);
-const _slate = Color(0xFF1F2A37);
-const _gold = Color(0xFFE0A447);
-const _sapphire = Color(0xFF3B82F6);
-
-class LoginView extends StatefulWidget {
+/// Sign-in: the PARC night header, then the form on cream.
+class LoginView extends StatelessWidget implements EdgeToEdge {
   const LoginView({super.key});
 
-  @override
-  State<LoginView> createState() => _LoginViewState();
-}
-
-class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
-  late AuthController authVC;
-
-  late AnimationController _fadeController;
-  late AnimationController _floatingController;
-
-  late Animation<double> _fadeAnimation;
-  late Animation<double> _floatingAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _fadeController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
-
-    _floatingController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 3),
-    )..repeat(reverse: true);
-
-    _fadeAnimation = CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeInOut,
-    );
-
-    _floatingAnimation = Tween<double>(begin: -6, end: 6).animate(
-      CurvedAnimation(parent: _floatingController, curve: Curves.easeInOut),
-    );
-
-    _fadeController.forward();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    authVC = context.watch<AuthController>();
-  }
-
-  @override
-  void dispose() {
-    _fadeController.dispose();
-    _floatingController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _signIn() async {
-    if (authVC.employeeCodeController.text.isEmpty ||
-        authVC.passwordController.text.isEmpty) {
-      Utils.showSnackBar(context, "Please enter credentials");
+  Future<void> _signIn(BuildContext context) async {
+    final auth = context.read<AuthController>();
+    if (auth.employeeCodeController.text.trim().isEmpty || auth.passwordController.text.trim().isEmpty) {
+      Utils.showSnackBar(context, 'Enter your code and password.');
       return;
     }
-
-    AppRoutes.push(const LoadingView(title: "Authenticating..."));
-
-    final success = await authVC.login(context);
-
-    if (!success && context.mounted) {
-      Navigator.pop(context);
-    }
-
-    if (success && context.mounted) {
-      final empController = context.read<EmployesController>();
-      await empController.getSites(context);
-    }
+    FocusScope.of(context).unfocus();
+    await auth.login(context);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _ink,
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [_ink, _ink, _slate],
-                ),
+    final auth = context.watch<AuthController>();
+    final height = MediaQuery.sizeOf(context).height;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: P.cream,
+        body: CreamBackdrop(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              ClipPath(
+                clipper: const _CurveClipper(),
+                child: SizedBox(height: (height * .4).clamp(280, 380), child: const _NightTop()),
               ),
-            ),
-          ),
-          Positioned(top: -10.h, right: -14.w, child: _orb(40.h, _gold, 0.08)),
-          Positioned(
-            bottom: -14.h,
-            left: -16.w,
-            child: _orb(44.h, _sapphire, 0.08),
-          ),
-          SafeArea(
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: SingleChildScrollView(
-                physics: const ClampingScrollPhysics(),
+              Center(
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight:
-                        MediaQuery.of(context).size.height -
-                        MediaQuery.of(context).padding.top,
-                  ),
-                  child: IntrinsicHeight(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 7.w),
+                  constraints: BoxConstraints(maxWidth: 147.44.r),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(7.05.w, 0.59.h, 7.05.w, 4.15.h),
+                    child: AutofillGroup(
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          8.height,
-                          _brand(),
-                          const Spacer(),
-                          _card(),
-                          const Spacer(),
-                          Padding(
-                            padding: EdgeInsets.only(bottom: 3.h),
-                            child: Text(
-                              "Secure Enterprise Access",
-                              style: TextStyle(
-                                color: AppColor.appLightColor,
-                                fontSize: 3.5.sp,
-                                letterSpacing: 1,
-                              ),
-                            ),
+                          Text('Welcome back', style: P.h1.copyWith(fontSize: 8.97.sp)),
+                          SizedBox(height: 0.59.h),
+                          Text('Sign in to see every PARC unit in one place.', style: P.body),
+                          SizedBox(height: 3.26.h),
+                          LoginField(
+                            controller: auth.employeeCodeController,
+                            label: 'Employee code or email',
+                            icon: Icons.badge_outlined,
+                          ),
+                          SizedBox(height: 2.07.h),
+                          LoginField(
+                            controller: auth.passwordController,
+                            label: 'Password',
+                            icon: Icons.lock_outline_rounded,
+                            secret: true,
+                            onDone: () => _signIn(context),
+                          ),
+                          SizedBox(height: 3.26.h),
+                          PillButton(
+                            auth.isLoading ? 'Signing in…' : 'Sign in',
+                            wide: true,
+                            busy: auth.isLoading,
+                            trailing: auth.isLoading ? null : Icons.arrow_forward_rounded,
+                            onTap: () => _signIn(context),
+                          ),
+                          SizedBox(height: 3.85.h),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              for (final key in ['cc', 'paani', 'aa', 'rth'])
+                                Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 1.6.w),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(3.53.r),
+                                    child: Image.asset('assets/units/$key.png', width: 11.54.r, height: 11.54.r),
+                                  ),
+                                ),
+                            ],
                           ),
                         ],
                       ),
@@ -155,116 +93,135 @@ class _LoginViewState extends State<LoginView> with TickerProviderStateMixin {
                   ),
                 ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
-    );
-  }
-
-  /// The real PARC lockup from the app icon: monogram, wordmark, IMPACT and
-  /// the tagline. It floats gently.
-  Widget _brand() {
-    return AnimatedBuilder(
-      animation: _floatingAnimation,
-      builder: (context, child) {
-        return Transform.translate(
-          offset: Offset(0, _floatingAnimation.value * 0.5),
-          child: child,
-        );
-      },
-      child: Image.asset(
-        "assets/parc-logo.png",
-        width: 62.w,
-        fit: BoxFit.contain,
-      ),
-    );
-  }
-
-  /// The sign-in card: a white panel with a gold accent, holding the form.
-  Widget _card() {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
-            blurRadius: 40,
-            offset: const Offset(0, 16),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 10.w,
-            height: 0.5.h,
-            decoration: BoxDecoration(
-              color: _gold,
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-          2.height,
-          Text(
-            "Welcome Back",
-            style: TextStyle(
-              color: AppColor.appDarkColor,
-              fontSize: 8.sp,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          1.height,
-          Text(
-            "Login with your credentials to continue.",
-            style: TextStyle(
-              color: AppColor.grey,
-              fontSize: 3.8.sp,
-              height: 1.5,
-            ),
-          ),
-          4.height,
-          CustomField(
-            controller: authVC.employeeCodeController,
-            fieldTitle: 'Code',
-            isLabel: false,
-            hintText: "Enter Code",
-            keyType: TextInputType.number,
-          ),
-          CustomField(
-            controller: authVC.passwordController,
-            fieldTitle: 'Password',
-            isLabel: false,
-            hintText: "Enter Password",
-            obscureText: true,
-            keyType: TextInputType.visiblePassword,
-          ),
-          10.height,
-          RoundButton(
-            width: double.infinity,
-            height: 7.h,
-            title: "SIGN IN",
-            isLoading: authVC.isLoading,
-            buttonColor: _gold,
-            textColor: _ink,
-            onPress: _signIn,
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-Widget _orb(double size, Color color, double alpha) {
-  return Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: color.withValues(alpha: alpha),
+class _NightTop extends StatelessWidget {
+  const _NightTop();
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(colors: [P.night, P.night2], begin: Alignment.topLeft, end: Alignment.bottomRight),
+    ),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: RadialGradient(
+          center: const Alignment(.9, -1),
+          radius: 0.35.r,
+          colors: const [Color(0x66E5B952), Color(0x00E5B952)],
+        ),
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(-1, .9),
+            radius: 0.32.r,
+            colors: const [Color(0x471C91B5), Color(0x001C91B5)],
+          ),
+        ),
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: 5.92.h),
+            child: Center(
+              child: Image.asset('assets/parc-logo.png', width: 67.31.r, fit: BoxFit.contain, semanticLabel: 'PARC'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _CurveClipper extends CustomClipper<Path> {
+  const _CurveClipper();
+
+  @override
+  Path getClip(Size s) => Path()
+    ..lineTo(0, s.height - 26)
+    ..cubicTo(s.width * .3, s.height + 22, s.width * .62, s.height - 74, s.width, s.height - 34)
+    ..lineTo(s.width, 0)
+    ..close();
+
+  @override
+  bool shouldReclip(_CurveClipper oldClipper) => false;
+}
+
+/// Rounded text field of the sign-in forms.
+class LoginField extends StatefulWidget {
+  const LoginField({
+    super.key,
+    required this.controller,
+    required this.label,
+    required this.icon,
+    this.secret = false,
+    this.onDone,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final IconData icon;
+  final bool secret;
+  final VoidCallback? onDone;
+
+  @override
+  State<LoginField> createState() => _LoginFieldState();
+}
+
+class _LoginFieldState extends State<LoginField> {
+  late final ValueNotifier<bool> _hidden = ValueNotifier(widget.secret);
+
+  @override
+  void dispose() {
+    _hidden.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: _hidden,
+    builder: (context, hidden, _) => TextField(
+      controller: widget.controller,
+      obscureText: hidden,
+      autocorrect: false,
+      enableSuggestions: false,
+      keyboardType: widget.secret ? TextInputType.visiblePassword : TextInputType.emailAddress,
+      autofillHints: [widget.secret ? AutofillHints.password : AutofillHints.username],
+      textInputAction: widget.secret ? TextInputAction.done : TextInputAction.next,
+      onSubmitted: (_) => widget.onDone?.call(),
+      style: P.title.copyWith(fontSize: 4.81.sp),
+      decoration: InputDecoration(
+        labelText: widget.label,
+        labelStyle: P.body,
+        prefixIcon: Icon(widget.icon, color: P.goldDeep, size: 6.73.r),
+        suffixIcon: widget.secret
+            ? IconButton(
+                tooltip: hidden ? 'Show password' : 'Hide password',
+                icon: Icon(
+                  hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                  color: P.muted,
+                  size: 6.41.r,
+                ),
+                onPressed: () => _hidden.value = !hidden,
+              )
+            : null,
+        filled: true,
+        fillColor: const Color(0xFFFBF9F4),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5.13.r),
+          borderSide: const BorderSide(color: P.line),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5.13.r),
+          borderSide: const BorderSide(color: P.gold, width: 1.6),
+        ),
+      ),
     ),
   );
 }

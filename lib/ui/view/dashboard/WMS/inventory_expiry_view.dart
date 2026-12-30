@@ -160,7 +160,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: "Expiry Report"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
@@ -379,27 +379,33 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
               ),
             ),
           ),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                big,
-                style: TextStyle(
-                  fontSize: 4.4.sp,
-                  fontWeight: FontWeight.w800,
-                  color: AppColor.appDarkColor,
-                  height: 1,
-                ),
+          Padding(
+            padding: EdgeInsets.all(1.8.w),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    big,
+                    style: TextStyle(
+                      fontSize: 4.4.sp,
+                      fontWeight: FontWeight.w800,
+                      color: AppColor.appDarkColor,
+                      height: 1,
+                    ),
+                  ),
+                  Text(
+                    small,
+                    style: TextStyle(
+                      fontSize: 2.1.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.grey,
+                    ),
+                  ),
+                ],
               ),
-              Text(
-                small,
-                style: TextStyle(
-                  fontSize: 2.1.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.grey,
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),

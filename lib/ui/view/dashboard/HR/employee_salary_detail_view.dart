@@ -31,7 +31,7 @@ class EmployeeSalaryDetailView extends StatefulWidget {
 
 class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
     with SingleTickerProviderStateMixin {
-  static const Color _salaryColor = Color(0xFF696D75);
+  static const Color _salaryColor = Color(0xFFC8942A);
   Color get _paidColor => context.siteAccent;
   Color get _pendingColor => siteShade(context.siteAccent, 0.25);
 
@@ -86,7 +86,7 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
     final pendingRatio = salary > 0 ? (balance / salary).clamp(0.0, 1.0) : 0.0;
 
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(title: emp.name ?? "Salary Detail"),
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -181,20 +181,13 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
       padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: EdgeInsets.all(2.w),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 4.w),
-          ),
+          SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
           1.height,
           AnimatedBuilder(
             animation: _safeAnim,
@@ -244,10 +237,7 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -255,17 +245,11 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
         children: [
           Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(1.8.w),
-                decoration: BoxDecoration(
-                  color: _salaryColor.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  BoxIcons.bxs_doughnut_chart,
-                  color: _salaryColor,
-                  size: 4.5.w,
-                ),
+              SiteIconBadge(
+                BoxIcons.bxs_doughnut_chart,
+                color: _salaryColor,
+                size: 11.r,
+                radius: 3.6.r,
               ),
               2.width,
               Expanded(

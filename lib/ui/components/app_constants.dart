@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
 

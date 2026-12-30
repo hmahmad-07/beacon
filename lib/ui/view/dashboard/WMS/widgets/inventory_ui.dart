@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/ui/components/site_design.dart';
+import 'package:beacon/ui/parc/theme.dart';
+import 'package:beacon/ui/parc/widgets.dart' show NightHero;
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:intl/intl.dart';
@@ -222,133 +224,85 @@ class InventoryHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hero = Container(
-      width: double.infinity,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
-        gradient: const LinearGradient(
-          colors: [
-            InventoryPalette.light,
-            InventoryPalette.accent,
-            InventoryPalette.deep,
-          ],
-          stops: [0, 0.45, 1],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: InventoryPalette.accent.withValues(alpha: 0.34),
-            blurRadius: 24,
-            offset: const Offset(0, 12),
-          ),
-        ],
-      ),
-      child: Stack(
+    final hero = NightHero(
+      colors: (InventoryPalette.light, InventoryPalette.deep),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          // Soft rings and a glow give the card depth without noise.
-          Positioned(right: -14.w, top: -16.w, child: _ring(44.w, 0.12)),
-          Positioned(right: 6.w, top: 4.w, child: _ring(16.w, 0.10)),
-          Positioned(
-            left: -20.w,
-            bottom: -26.w,
-            child: Container(
-              width: 60.w,
-              height: 60.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    const Color(0xFF8FE3FF).withValues(alpha: 0.22),
-                    const Color(0xFF8FE3FF).withValues(alpha: 0),
+          Row(
+            children: [
+              if (leading != null) ...[
+                leading!,
+                3.5.width,
+              ] else if (icon != null) ...[
+                Container(
+                  padding: EdgeInsets.all(2.8.w),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: Icon(icon, color: Colors.white, size: 6.2.w),
+                ),
+                3.5.width,
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (eyebrow != null) ...[
+                      Text(
+                        eyebrow!.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 2.6.sp,
+                          letterSpacing: 1,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white.withValues(alpha: 0.78),
+                        ),
+                      ),
+                      0.4.height,
+                    ],
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: titleSize ?? 5.4.sp,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                        height: 1.12,
+                      ),
+                    ),
+                    if (subtitle != null) ...[
+                      0.5.height,
+                      Text(
+                        subtitle!,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 3.1.sp,
+                          height: 1.3,
+                          color: Colors.white.withValues(alpha: 0.86),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
-            ),
+              if (trailing != null) ...[2.width, trailing!],
+            ],
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(5.w, 2.4.h, 5.w, 2.4.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    if (leading != null) ...[
-                      leading!,
-                      3.5.width,
-                    ] else if (icon != null) ...[
-                      Container(
-                        padding: EdgeInsets.all(2.8.w),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.22),
-                          ),
-                        ),
-                        child: Icon(icon, color: Colors.white, size: 6.2.w),
-                      ),
-                      3.5.width,
-                    ],
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (eyebrow != null) ...[
-                            Text(
-                              eyebrow!.toUpperCase(),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 2.6.sp,
-                                letterSpacing: 1,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white.withValues(alpha: 0.78),
-                              ),
-                            ),
-                            0.4.height,
-                          ],
-                          Text(
-                            title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: titleSize ?? 5.4.sp,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              height: 1.12,
-                            ),
-                          ),
-                          if (subtitle != null) ...[
-                            0.5.height,
-                            Text(
-                              subtitle!,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 3.1.sp,
-                                height: 1.3,
-                                color: Colors.white.withValues(alpha: 0.86),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    if (trailing != null) ...[2.width, trailing!],
-                  ],
-                ),
-                if (pills.isNotEmpty) ...[
-                  1.6.height,
-                  Wrap(spacing: 2.w, runSpacing: 1.h, children: pills),
-                ],
-                if (child != null) ...[2.height, child!],
-              ],
-            ),
-          ),
+          if (pills.isNotEmpty) ...[
+            1.6.height,
+            Wrap(spacing: 2.w, runSpacing: 1.h, children: pills),
+          ],
+          if (child != null) ...[2.height, child!],
         ],
       ),
     );
@@ -363,14 +317,9 @@ class InventoryHero extends StatelessWidget {
       flightShuttleBuilder: (context, animation, direction, from, to) =>
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(26),
+              borderRadius: BorderRadius.circular(24),
               gradient: const LinearGradient(
-                colors: [
-                  InventoryPalette.light,
-                  InventoryPalette.accent,
-                  InventoryPalette.deep,
-                ],
-                stops: [0, 0.45, 1],
+                colors: [P.night, P.night2],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -379,18 +328,6 @@ class InventoryHero extends StatelessWidget {
       child: Material(type: MaterialType.transparency, child: card),
     );
   }
-
-  Widget _ring(double size, double alpha) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      border: Border.all(
-        color: Colors.white.withValues(alpha: alpha),
-        width: size * 0.12,
-      ),
-    ),
-  );
 }
 
 /// A row of figures inside an [InventoryHero], split by thin lines.
@@ -478,8 +415,8 @@ class InventoryHeroButton extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 3.6.w, vertical: 0.9.h),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(30),
+          gradient: P.goldFill,
+          borderRadius: BorderRadius.circular(99),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -489,11 +426,11 @@ class InventoryHeroButton extends StatelessWidget {
               style: TextStyle(
                 fontSize: 3.sp,
                 fontWeight: FontWeight.w800,
-                color: InventoryPalette.deep,
+                color: const Color(0xFF1A1205),
               ),
             ),
             1.5.width,
-            Icon(icon, size: 3.8.w, color: InventoryPalette.deep),
+            Icon(icon, size: 3.8.w, color: const Color(0xFF1A1205)),
           ],
         ),
       ),
@@ -534,14 +471,7 @@ class InventoryPanel extends StatelessWidget {
           Row(
             children: [
               if (icon != null) ...[
-                Container(
-                  padding: EdgeInsets.all(2.w),
-                  decoration: BoxDecoration(
-                    color: accent.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(icon, size: 4.6.w, color: accent),
-                ),
+                SiteIconBadge(icon!, size: 36, radius: 12, color: accent),
                 3.width,
               ],
               Expanded(
@@ -593,14 +523,13 @@ class InventoryLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.siteAccent;
     return SitePressable(
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.7.h),
         decoration: BoxDecoration(
-          color: accent.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(30),
+          color: P.goldSoft,
+          borderRadius: BorderRadius.circular(99),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -610,11 +539,11 @@ class InventoryLink extends StatelessWidget {
               style: TextStyle(
                 fontSize: 2.9.sp,
                 fontWeight: FontWeight.w800,
-                color: accent,
+                color: P.goldText,
               ),
             ),
             1.width,
-            Icon(Icons.arrow_forward_rounded, size: 3.6.w, color: accent),
+            Icon(Icons.arrow_forward_rounded, size: 3.6.w, color: P.goldText),
           ],
         ),
       ),

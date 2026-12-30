@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
+import '../../core/extensions/routes.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool hasLeading;
@@ -23,16 +24,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        color: AppColor.white,
-        border: Border(bottom: BorderSide(color: AppColor.appLightColor)),
-      ),
+      color: AppColor.transparent,
       child: AppBar(
         automaticallyImplyLeading: true,
         centerTitle: true,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: AppColor.white,
+        backgroundColor: AppColor.transparent,
         surfaceTintColor: AppColor.transparent,
         foregroundColor: AppColor.appDarkColor,
         iconTheme: IconThemeData(color: AppColor.appDarkColor),
@@ -44,19 +42,25 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         leading: hasLeading
             ? IconButton(
                 tooltip: "Back",
+                style: IconButton.styleFrom(
+                  backgroundColor: AppColor.white,
+                  shape: CircleBorder(
+                    side: BorderSide(color: AppColor.appLightColor),
+                  ),
+                ),
                 icon: Icon(
                   icon ?? CupertinoIcons.back,
                   color: AppColor.appDarkColor,
                 ),
                 onPressed: icon == null
-                    ? onTap ?? () => Navigator.pop(context)
+                    ? onTap ?? () => AppRoutes.pop()
                     : onTap,
               )
             : null,
         title: Text(
           title,
           style: TextStyle(
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w800,
             fontSize: 5.8.sp,
             color: AppColor.appDarkColor,
           ),

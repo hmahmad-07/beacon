@@ -62,12 +62,13 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: "Inventory Dashboard"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final data = controller.dashboardModel?.data;
-          final loading = !controller.dashboardReady || controller.isDashboardLoading;
+          final loading =
+              !controller.dashboardReady || controller.isDashboardLoading;
 
           return RefreshIndicator(
             color: widget.accentColor,
@@ -258,9 +259,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
                 2.height,
                 SizedBox(
                   height: 24.h,
-                  child: mode == 0
-                      ? _compareChart(months)
-                      : _netChart(months),
+                  child: mode == 0 ? _compareChart(months) : _netChart(months),
                 ),
                 1.4.height,
                 Wrap(
@@ -298,8 +297,10 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
   }
 
   int _selectedMonth(List<MonthlyMovement> months) =>
-      (context.read<WMSController>().dashboardMonth ?? months.length - 1)
-          .clamp(0, months.length - 1);
+      (context.read<WMSController>().dashboardMonth ?? months.length - 1).clamp(
+        0,
+        months.length - 1,
+      );
 
   Widget _movementReadout(List<MonthlyMovement> months) {
     final m = months[_selectedMonth(months)];
@@ -388,7 +389,7 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
       leftTitles: AxisTitles(
         sideTitles: SideTitles(
           showTitles: true,
-          reservedSize: 10.w,
+          reservedSize: 12.w,
           interval: interval,
           getTitlesWidget: (value, meta) {
             if (value == meta.max || value == meta.min && value != 0) {

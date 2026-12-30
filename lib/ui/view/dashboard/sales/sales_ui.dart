@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -6,12 +5,14 @@ import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/Sales/sales_models.dart';
 import '../../../../core/resources/app_colors.dart';
-import '../../../components/app_constants.dart';
 import '../../../components/site_design.dart';
+import 'package:beacon/ui/parc/theme.dart';
+import 'package:beacon/ui/parc/widgets.dart' show NightHero;
 import '../../../components/custom_date_picker.dart';
 import '../../../components/custom_date_range_picker.dart';
 import '../../../components/custom_month_picker.dart';
 import 'sales_widgets.dart';
+import '../../../../core/extensions/routes.dart';
 
 // ============================================================ Formatting
 
@@ -123,58 +124,11 @@ class SalesHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final deep = siteShade(accent, -0.12);
-
-    return Container(
-      width: double.infinity,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [accent, deep],
-        ),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withValues(alpha: 0.32),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          _heroBubble(32.w, 0.10, right: -8.w, top: -8.w),
-          _heroBubble(22.w, 0.08, right: 14.w, bottom: -12.w),
-          Padding(
-            padding: EdgeInsets.all(5.w),
-            child: _heroContent(),
-          ),
-        ],
-      ),
+    return NightHero(
+      colors: (accent, siteNight(accent)),
+      child: SizedBox(width: double.infinity, child: _heroContent()),
     );
   }
-
-  Widget _heroBubble(
-    double size,
-    double alpha, {
-    double? right,
-    double? top,
-    double? bottom,
-  }) => Positioned(
-    right: right,
-    top: top,
-    bottom: bottom,
-    child: Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: alpha),
-      ),
-    ),
-  );
 
   Widget _heroContent() {
     return Column(
@@ -200,9 +154,10 @@ class SalesHero extends StatelessWidget {
             value,
             maxLines: 1,
             style: TextStyle(
-              fontSize: 7.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColor.white,
+              fontSize: 28,
+              letterSpacing: -.5,
+              fontWeight: FontWeight.w800,
+              color: P.goldLight,
             ),
           ),
         ),
@@ -297,14 +252,7 @@ class SalesKpi extends StatelessWidget {
       child: Row(
         children: [
           if (icon != null) ...[
-            Container(
-              padding: EdgeInsets.all(2.2.w),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: accent.withValues(alpha: 0.12),
-              ),
-              child: Icon(icon!, size: 4.5.w, color: accent),
-            ),
+            SiteIconBadge(icon!, size: 36, radius: 12, color: accent),
             2.5.width,
           ],
           Expanded(
@@ -368,30 +316,12 @@ class SalesSegmentedControl<T extends Object> extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: CupertinoSlidingSegmentedControl<T>(
-        groupValue: value,
-        backgroundColor: AppColor.appLightColor,
-        thumbColor: AppColor.white,
-        children: {
-          for (final entry in options.entries)
-            entry.key: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 1.h),
-              child: Text(
-                entry.value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 3.4.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.appDarkColor,
-                ),
-              ),
-            ),
-        },
-        onValueChanged: (next) {
-          if (next == null || next == value) return;
-          onChanged(next);
+      child: SiteSegmented(
+        labels: options.values.toList(),
+        selected: options.keys.toList().indexOf(value),
+        onChanged: (i) {
+          final next = options.keys.elementAt(i);
+          if (next != value) onChanged(next);
         },
       ),
     );
@@ -425,12 +355,12 @@ class SalesPillButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColor.white,
             borderRadius: BorderRadius.circular(10.r),
-            boxShadow: AppShadow.soft,
+            border: Border.all(color: P.line),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 4.w, color: accent),
+              Icon(icon, size: 4.w, color: P.goldDeep),
               2.width,
               Flexible(
                 child: Text(
@@ -607,7 +537,11 @@ class SalesRankRow extends StatelessWidget {
                 ),
               ),
             ),
-            SalesAmount(value: salesMoney(amount), color: accent, fontSize: 3.1),
+            SalesAmount(
+              value: salesMoney(amount),
+              color: accent,
+              fontSize: 3.1,
+            ),
           ],
         ),
         0.6.height,
@@ -646,7 +580,7 @@ Future<T?> showSalesSheet<T>(
         decoration: BoxDecoration(
           color: AppColor.white,
           borderRadius: BorderRadius.circular(6.w),
-          boxShadow: AppShadow.soft,
+          border: Border.all(color: P.line),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -677,7 +611,7 @@ Future<T?> showSalesSheet<T>(
                 ),
                 IconButton(
                   tooltip: "Close",
-                  onPressed: () => Navigator.pop(sheetContext),
+                  onPressed: () => AppRoutes.pop(),
                   icon: Icon(Icons.close_rounded, color: AppColor.grey),
                 ),
               ],
@@ -799,8 +733,7 @@ class _PeriodOptions extends StatelessWidget {
     CustomMonthPicker.showMonthPickerDialog(
       context: context,
       selectedMonth: month,
-      onMonthSelected: (picked) => Navigator.pop(
-        context,
+      onMonthSelected: (picked) => AppRoutes.pop(
         current.copyWith(
           month: picked.month,
           year: picked.year,
@@ -822,8 +755,7 @@ class _PeriodOptions extends StatelessWidget {
     );
     final range = result.range;
     if (range == null || !context.mounted) return;
-    Navigator.pop(
-      context,
+    AppRoutes.pop(
       current.copyWith(
         dateFrom: range.start,
         dateTo: range.end,
@@ -839,7 +771,7 @@ class _PeriodOptions extends StatelessWidget {
       firstDate: DateTime(now.year - 3),
       lastDate: now,
       onDateSelected: (day) {
-        Navigator.pop(context, current.copyWith(date: day, clearRange: true));
+        AppRoutes.pop(current.copyWith(date: day, clearRange: true));
       },
     );
     await picker.pickDate(context);
@@ -897,10 +829,7 @@ Future<SalesPickerChoice?> showSalesPickerSheet(
             trailing: selected == null
                 ? Icon(Icons.check_rounded, color: accent)
                 : null,
-            onTap: () => Navigator.pop(
-              sheetContext,
-              const SalesPickerChoice(null),
-            ),
+            onTap: () => AppRoutes.pop(const SalesPickerChoice(null)),
           ),
           for (final option in options)
             ListTile(
@@ -922,10 +851,7 @@ Future<SalesPickerChoice?> showSalesPickerSheet(
               trailing: selected == option.id
                   ? Icon(Icons.check_rounded, color: accent)
                   : null,
-              onTap: () => Navigator.pop(
-                sheetContext,
-                SalesPickerChoice(option),
-              ),
+              onTap: () => AppRoutes.pop(SalesPickerChoice(option)),
             ),
         ],
       );

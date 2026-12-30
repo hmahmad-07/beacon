@@ -5,6 +5,7 @@ import 'package:iconsx_plus/iconsx_plus.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/resources/app_colors.dart';
 import 'custom_field.dart';
+import '../../core/extensions/routes.dart';
 
 class CustomSearchDropdown extends StatefulWidget {
   final String hintText;
@@ -179,7 +180,7 @@ class _CustomSearchDropdownState extends State<CustomSearchDropdown> {
                                     borderRadius: BorderRadius.circular(2.r),
                                     onTap: () {
                                       widget.onChange(item);
-                                      Navigator.pop(context);
+                                      AppRoutes.pop();
                                     },
                                     child: Padding(
                                       padding: EdgeInsets.symmetric(

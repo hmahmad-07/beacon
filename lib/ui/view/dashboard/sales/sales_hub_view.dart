@@ -181,8 +181,7 @@ class SalesHubView extends StatelessWidget {
           comparison: d.comparison,
         ),
         2.height,
-        SizedBox(
-          height: 12.h,
+        IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

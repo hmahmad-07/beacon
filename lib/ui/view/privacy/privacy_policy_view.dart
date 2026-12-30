@@ -56,7 +56,7 @@ class PrivacyPolicyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.white,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: "Privacy policy"),
       body: ListView(
         padding: EdgeInsets.fromLTRB(5.w, 2.h, 5.w, 4.h),

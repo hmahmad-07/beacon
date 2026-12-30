@@ -36,7 +36,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
   Color get _accent => context.siteAccent;
   Color get _paidColor => siteShade(context.siteAccent, 0.18);
   Color get _joinersColor => context.siteAccent;
-  static const Color _leaversColor = Color(0xFF696D75);
+  static const Color _leaversColor = Color(0xFFC8942A);
 
   AnimationController? _chartAnimController;
   Animation<double>? _chartAnim;
@@ -108,12 +108,12 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: "Monthly HR Report",
         actions: [
           IconButton(
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             tooltip: "Refresh Data",
             onPressed: _fetchReportData,
           ),
@@ -181,46 +181,58 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
   Widget _buildKpiGrid(HRSummaryKpiCards kpis) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.h),
-      child: Wrap(
-        spacing: 2.5.w,
-        runSpacing: 1.5.h,
-        children: [
-          _kpiCard(
-            "Headcount",
-            (kpis.totalHeadcount ?? 0).toDouble(),
-            (v) => v.round().toString(),
-            BoxIcons.bxs_group,
-            _accent,
-          ),
-          _kpiCard(
-            "Gross Salary",
-            (kpis.totalGrossSalary ?? 0).toDouble(),
-            _formatCompactCurrency,
-            BoxIcons.bxs_wallet,
-            const Color(0xFF696D75),
-          ),
-          _kpiCard(
-            "Salary Paid",
-            (kpis.totalSalaryPaid ?? 0).toDouble(),
-            _formatCompactCurrency,
-            BoxIcons.bxs_check_circle,
-            _paidColor,
-          ),
-          _kpiCard(
-            "New Joiners",
-            (kpis.newJoiners ?? 0).toDouble(),
-            (v) => v.round().toString(),
-            BoxIcons.bx_user_plus,
-            _joinersColor,
-          ),
-          _kpiCard(
-            "Leavers",
-            (kpis.totalLeavers ?? 0).toDouble(),
-            (v) => v.round().toString(),
-            BoxIcons.bx_user_minus,
-            _leaversColor,
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // Three cards, then two wider ones, so each row fills the width.
+          final third = (box.maxWidth - 5.w - 1) / 3;
+          final half = (box.maxWidth - 2.5.w - 1) / 2;
+          return Wrap(
+            spacing: 2.5.w,
+            runSpacing: 1.5.h,
+            children: [
+              _kpiCard(
+                "Headcount",
+                (kpis.totalHeadcount ?? 0).toDouble(),
+                (v) => v.round().toString(),
+                BoxIcons.bxs_group,
+                _accent,
+                third,
+              ),
+              _kpiCard(
+                "Gross Salary",
+                (kpis.totalGrossSalary ?? 0).toDouble(),
+                _formatCompactCurrency,
+                BoxIcons.bxs_wallet,
+                const Color(0xFFC8942A),
+                third,
+              ),
+              _kpiCard(
+                "Salary Paid",
+                (kpis.totalSalaryPaid ?? 0).toDouble(),
+                _formatCompactCurrency,
+                BoxIcons.bxs_check_circle,
+                _paidColor,
+                third,
+              ),
+              _kpiCard(
+                "New Joiners",
+                (kpis.newJoiners ?? 0).toDouble(),
+                (v) => v.round().toString(),
+                BoxIcons.bx_user_plus,
+                _joinersColor,
+                half,
+              ),
+              _kpiCard(
+                "Leavers",
+                (kpis.totalLeavers ?? 0).toDouble(),
+                (v) => v.round().toString(),
+                BoxIcons.bx_user_minus,
+                _leaversColor,
+                half,
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -231,27 +243,21 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
     String Function(num) format,
     IconData icon,
     Color color,
+    double width,
   ) {
     return SizedBox(
-      width: (100.w - 15.w) / 3,
+      width: width,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 2.5.w, vertical: 1.5.h),
         decoration: BoxDecoration(
           color: AppColor.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(20),
           boxShadow: siteCardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              padding: EdgeInsets.all(1.8.w),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: color, size: 3.8.w),
-            ),
+            SiteIconBadge(icon, color: color, size: 11.r, radius: 3.6.r),
             1.height,
             AnimatedBuilder(
               animation: _safeChartAnim,
@@ -315,10 +321,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
       padding: EdgeInsets.all(4.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColor.appLightColor.withValues(alpha: 0.7),
-        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -326,17 +329,11 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
         children: [
           Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(1.8.w),
-                decoration: BoxDecoration(
-                  color: _accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  BoxIcons.bx_scatter_chart,
-                  color: _accent,
-                  size: 4.5.w,
-                ),
+              SiteIconBadge(
+                BoxIcons.bx_scatter_chart,
+                color: _accent,
+                size: 11.r,
+                radius: 3.6.r,
               ),
               2.width,
               Expanded(
@@ -370,7 +367,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
                   minX: -0.6,
                   maxX: 1.6,
                   minY: 0,
-                  maxY: axisMax,
+                  maxY: axisMax * 1.5,
                   showingTooltipIndicators: const [0, 1],
                   scatterTouchData: ScatterTouchData(
                     enabled: false,
@@ -387,7 +384,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
                         return ScatterTooltipItem(
                           '${categories[idx]}\n${values[idx].round()}',
                           textStyle: TextStyle(
-                            color: colors[idx],
+                            color: Colors.white,
                             fontWeight: FontWeight.bold,
                             fontSize: 2.2.sp,
                           ),
@@ -557,7 +554,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: siteCardShadow,
       ),
       child: Column(
@@ -581,7 +578,7 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
           3.height,
           ElevatedButton.icon(
             onPressed: _fetchReportData,
-            icon: Icon(BoxIcons.bx_refresh, color: AppColor.white),
+            icon: Icon(BoxIcons.bx_refresh, color: AppColor.appDarkColor),
             label: Text(
               "Reload Report",
               style: TextStyle(

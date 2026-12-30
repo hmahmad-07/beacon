@@ -19,6 +19,7 @@ import 'package:beacon/ui/view/dashboard/employees/pdf_preview_view.dart';
 import 'employee_detail_view.dart';
 import 'package:intl/intl.dart';
 import 'external_orders_view.dart';
+import '../../../../core/extensions/routes.dart';
 
 /// Employees of one department of one site, in that site's colour.
 class EmployeeListView extends StatelessWidget {
@@ -145,7 +146,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
               ),
               actions: [
                 TextButton(
-                  onPressed: () => Navigator.pop(context, false),
+                  onPressed: () => AppRoutes.pop(false),
                   child: Text(
                     "CANCEL",
                     style: TextStyle(
@@ -157,7 +158,7 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
                 ElevatedButton(
                   onPressed: () {
                     selectedAuditDate = tempDate;
-                    Navigator.pop(context, true);
+                    AppRoutes.pop(true);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: context.siteAccent,
@@ -270,14 +271,14 @@ class _EmployeeListViewState extends State<_EmployeeListBody> {
         brandColor: brandColor,
       );
 
-      if (Navigator.canPop(context)) Navigator.pop(context);
+      if (Navigator.canPop(context)) AppRoutes.pop();
 
       final fileName =
           "Daily_Sales_Audit_${DateFormat('dd_MM_yy').format(selectedAuditDate)}.pdf";
 
       context.pushSite(PdfPreviewView(pdfBytes: bytes, fileName: fileName));
     } catch (e) {
-      if (Navigator.canPop(context)) Navigator.pop(context);
+      if (Navigator.canPop(context)) AppRoutes.pop();
 
       Utils.showSnackBar(context, "Error generating daily sales report: $e");
     }

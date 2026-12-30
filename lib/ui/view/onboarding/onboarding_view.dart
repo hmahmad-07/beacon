@@ -1,468 +1,453 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/controllers/onboarding_controller.dart';
+import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
-import '../../../core/models/project_model.dart';
-import '../../../core/resources/app_colors.dart';
 import '../../../core/utils/onboarding_store.dart';
+import '../../parc/theme.dart';
+import '../../parc/widgets.dart';
+import '../splash_view.dart';
 import '../startup_flow.dart';
 
-const _ink = Color(0xFF0B0E14);
-const _gold = Color(0xFFE0A447);
-const _sapphire = Color(0xFF3B82F6);
+typedef _Page = ({String title, String text, Widget picture});
 
-/// One site slide: the logo comes from the project, the copy is set here.
-class _Site {
-  const _Site({
-    required this.project,
-    required this.logo,
-    required this.tagline,
-    required this.description,
-  });
-
-  final AppProject project;
-  final String logo;
-  final String tagline;
-  final String description;
-}
-
-/// First-run introduction to PARC. Shown once, after the splash.
-class OnboardingView extends StatefulWidget {
+/// First-run introduction, shown once after the splash: a picture of the app
+/// on the night colour, and what it means below it.
+class OnboardingView extends StatefulWidget implements EdgeToEdge {
   const OnboardingView({super.key});
 
   @override
   State<OnboardingView> createState() => _OnboardingViewState();
 }
 
-class _OnboardingViewState extends State<OnboardingView>
-    with SingleTickerProviderStateMixin {
+class _OnboardingViewState extends State<OnboardingView> {
   final PageController _pages = PageController();
-  late final AnimationController _float;
 
-  static final List<_Site> _sites = [
-    _Site(
-      project: AppProject.paani,
-      logo: "assets/paani.png",
-      tagline: "Bottled drinking water",
-      description:
-          "We deliver clean, consistent bottled drinking water across Faisalabad, from 19-litre dispenser bottles to 500 ml bottles and 200 ml cups. Homes, offices, schools, institutions and distributors are all served, with doorstep delivery for regular and bulk orders. Clean water and prompt service are at the heart of what we do.",
+  static const List<_Page> _content = [
+    (
+      title: 'All of PARC in one app',
+      text: 'Corporate Canteen, Paani, Al Azeem Foundation and Rabia Trust Hospital, together on your phone.',
+      picture: _UnitsPicture(),
     ),
-    _Site(
-      project: AppProject.alAzeem,
-      logo: "assets/Al-Azeem.jpeg",
-      tagline: "Animal welfare foundation",
-      description:
-          "Al Azeem Foundation rescues, treats and rehabilitates abandoned, injured and vulnerable animals and wildlife. Our work covers medical care, shelter, nutrition and recovery support. Our Shelter House offers supervised pet boarding for families who are travelling. We also support clean water, education, healthcare and emergency aid for communities in need.",
+    (
+      title: 'Every module, one tap away',
+      text: 'Field visits, checklists, phones, costing, sales, stock and staff. Open a module and see its day.',
+      picture: _ModulesPicture(),
     ),
-    _Site(
-      project: AppProject.rabiaTrust,
-      logo: "assets/Rabia-Trust.png",
-      tagline: "Hospital and community health",
-      description:
-          "Rabia Trust Hospital on Satiana Road, Batala Colony, offers 24/7 emergency care, laboratory and radiology services, a pharmacy, blood bank and dialysis, in a 200-plus-bed facility. Its immunization centre provides EPI, HPV and polio vaccination. The trust also runs free medical camps in rural areas and community health awareness programmes.",
+    (
+      title: 'Know as it happens',
+      text: 'A check-in, an order or an approval reaches you as a notification, also when the app is closed.',
+      picture: _NoticesPicture(),
     ),
-    _Site(
-      project: AppProject.corporateCanteen,
-      logo: "assets/corporate-canteen.jpg",
-      tagline: "Catering and mess services",
-      description:
-          "Corporate Canteen provides catering for offices, factories, hospitals, hostels and institutions across Faisalabad. Daily mess services offer weekly or monthly lunch plans on rotating menus, with corporate catering for buffets, boxed lunches and plated meals. Event catering covers live counters and full setups. Quality, hygiene and on-time delivery are the standard.",
+    (
+      title: 'Made for you',
+      text: 'Sign in once with your employee code. You see only the modules you are allowed to open.',
+      picture: _LoginPicture(),
     ),
   ];
 
-  /// One page per site.
-  int get _pageCount => _sites.length;
-
-  double get _pageValue =>
-      _pages.hasClients ? (_pages.page ?? _pages.initialPage.toDouble()) : 0.0;
-
-  @override
-  void initState() {
-    super.initState();
-    _float = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 12),
-    )..repeat();
-  }
-
   @override
   void dispose() {
-    _float.dispose();
     _pages.dispose();
     super.dispose();
   }
 
   Future<void> _finish() async {
     await OnboardingStore.markDone();
-    if (!mounted) return;
-    await continueStartup(context);
-  }
-
-  void _next(OnboardingController ob) {
-    if (ob.isLast) {
-      _finish();
-      return;
-    }
-    _pages.nextPage(
-      duration: const Duration(milliseconds: 650),
-      curve: Curves.easeOutCubic,
-    );
+    if (mounted) await continueStartup(context);
   }
 
   @override
-  Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => OnboardingController(pageCount: _pageCount),
-      child: Builder(
-        builder: (context) {
-          final ob = context.watch<OnboardingController>();
-          return Scaffold(
-            backgroundColor: _ink,
-            body: Stack(
-              children: [
-                Positioned.fill(child: _Backdrop(float: _float)),
-                SafeArea(
-                  child: Column(
-                    children: [
-                      _topBar(ob),
-                      Expanded(
-                        child: PageView.builder(
-                          controller: _pages,
-                          itemCount: _pageCount,
-                          onPageChanged: (i) =>
-                              context.read<OnboardingController>().setPage(i),
-                          itemBuilder: (_, i) => _page(i, ob),
-                        ),
+  Widget build(BuildContext context) => ChangeNotifierProvider(
+    create: (_) => OnboardingController(pageCount: _content.length),
+    child: Consumer<OnboardingController>(
+      builder: (context, ob, _) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light.copyWith(
+          statusBarColor: Colors.transparent,
+          systemNavigationBarColor: P.cream,
+          systemNavigationBarIconBrightness: Brightness.dark,
+        ),
+        child: Scaffold(
+          backgroundColor: SplashView.night,
+          body: Column(
+            children: [
+              Expanded(flex: 19, child: _pictures(ob)),
+              Expanded(flex: 11, child: _words(ob)),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _pictures(OnboardingController ob) => DecoratedBox(
+    decoration: const BoxDecoration(
+      gradient: RadialGradient(center: Alignment.topRight, radius: 1.3, colors: [Color(0x38E5B952), Color(0x00E5B952)]),
+    ),
+    child: DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: RadialGradient(
+          center: Alignment.bottomLeft,
+          radius: 1.1,
+          colors: [Color(0x331C91B5), Color(0x001C91B5)],
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(5.77.w, 1.18.h, 3.21.w, 0),
+              child: Row(
+                children: [
+                  Image.asset('assets/units/parc-mark.png', height: 8.33.r, semanticLabel: 'PARC'),
+                  const Spacer(),
+                  AnimatedOpacity(
+                    opacity: ob.isLast ? 0 : 1,
+                    duration: const Duration(milliseconds: 250),
+                    child: TextButton(
+                      onPressed: ob.isLast ? null : _finish,
+                      child: Text(
+                        'Skip',
+                        style: P.body.copyWith(color: Colors.white.withValues(alpha: .8), fontWeight: FontWeight.w700),
                       ),
-                      _bottomBar(ob),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: PageView.builder(
+                controller: _pages,
+                itemCount: _content.length,
+                onPageChanged: ob.setPage,
+                itemBuilder: (context, i) => Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      // A fixed drawing that is only scaled, never laid out again.
+                      child: MediaQuery.withNoTextScaling(
+                        child: SizedBox(width: 320, height: 300, child: _content[i].picture),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _words(OnboardingController ob) {
+    final page = _content[ob.page];
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: P.cream,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(9.62.r)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(7.05.w, 3.55.h, 7.05.w, 2.37.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 320),
+                  layoutBuilder: (current, previous) =>
+                      Stack(alignment: Alignment.topLeft, children: [...previous, ?current]),
+                  child: SingleChildScrollView(
+                    key: ValueKey(ob.page),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(page.title, style: P.h1.copyWith(fontSize: 8.33.sp)),
+                        SizedBox(height: 1.48.h),
+                        Text(page.text, style: P.body.copyWith(fontSize: 4.49.sp)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 1.48.h),
+              Row(
+                children: [
+                  for (var i = 0; i < ob.pageCount; i++)
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 280),
+                      margin: EdgeInsets.only(right: 1.6.w),
+                      width: i == ob.page ? 7.69.r : 2.24.r,
+                      height: 2.24.r,
+                      decoration: BoxDecoration(
+                        color: i == ob.page ? P.goldDeep : const Color(0xFFD9D4C7),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                    ),
+                  const Spacer(),
+                  PillButton(
+                    ob.isLast ? 'Get started' : 'Next',
+                    look: ob.isLast ? ButtonLook.gold : ButtonLook.dark,
+                    trailing: Icons.arrow_forward_rounded,
+                    onTap: ob.isLast
+                        ? _finish
+                        : () =>
+                              _pages.nextPage(duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ pictures, drawn on 320 x 300
+
+/// The four units around the PARC mark.
+class _UnitsPicture extends StatelessWidget {
+  const _UnitsPicture();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget logo(String key) => Container(
+      width: 92,
+      height: 92,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(color: Colors.white.withValues(alpha: .22), width: 1.5),
+        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 22, offset: Offset(0, 12))],
+        image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
+      ),
+    );
+    Widget ring(double size) => Center(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: P.gold.withValues(alpha: .16)),
+        ),
+      ),
+    );
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ring(292),
+        ring(204),
+        Positioned(left: 22, top: 12, child: logo('cc')),
+        Positioned(right: 22, top: 12, child: logo('paani')),
+        Positioned(left: 22, bottom: 12, child: logo('aa')),
+        Positioned(right: 22, bottom: 12, child: logo('rth')),
+        Center(
+          child: Container(
+            width: 104,
+            height: 104,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: const Color(0xFF111111),
+              border: Border.all(color: P.gold, width: 1.5),
+              boxShadow: [BoxShadow(color: P.gold.withValues(alpha: .35), blurRadius: 34)],
+            ),
+            child: Image.asset('assets/units/parc-mark.png', height: 54),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// White card used in the pictures.
+class _Card extends StatelessWidget {
+  const _Card({required this.child, this.padding = const EdgeInsets.all(14)});
+
+  final Widget child;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: padding,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: const [BoxShadow(color: Color(0x59000000), blurRadius: 24, offset: Offset(0, 12))],
+    ),
+    child: child,
+  );
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge(this.icon, this.light, this.dark, {this.size = 46});
+
+  _Badge.of(Section s) : icon = s.icon, light = s.light, dark = s.dark, size = 46;
+
+  final IconData icon;
+  final Color light, dark;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(size * .32),
+      gradient: LinearGradient(colors: [light, dark], begin: Alignment.topLeft, end: Alignment.bottomRight),
+    ),
+    child: Icon(icon, size: size * .52, color: Colors.white),
+  );
+}
+
+const _title = TextStyle(fontSize: 13.5, height: 1.25, fontWeight: FontWeight.w700, color: P.ink);
+const _note = TextStyle(fontSize: 11.5, height: 1.35, color: P.muted);
+
+/// A piece of Home: six module tiles.
+class _ModulesPicture extends StatelessWidget {
+  const _ModulesPicture();
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    runAlignment: WrapAlignment.center,
+    spacing: 12,
+    runSpacing: 12,
+    children: [
+      for (final (label, badge) in [
+        ('FieldFlo', _Badge.of(Section.fieldflo)),
+        ('Al Azeem', _Badge.of(Section.alazeem)),
+        ('CorpGuard', _Badge.of(Section.corpguard)),
+        ('Costing', _Badge.of(Section.costing)),
+        ('Sales', const _Badge(Icons.bar_chart_rounded, Color(0xFF38BDF8), Color(0xFF1D4ED8))),
+        ('Inventory', const _Badge(Icons.inventory_2_rounded, Color(0xFFE5B952), Color(0xFFA5741D))),
+      ])
+        SizedBox(
+          width: 98,
+          child: _Card(
+            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 6),
+            child: Column(
+              children: [
+                badge,
+                const SizedBox(height: 10),
+                Text(label, maxLines: 1, style: _title),
+              ],
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
+/// Three notifications, the newest in front.
+class _NoticesPicture extends StatelessWidget {
+  const _NoticesPicture();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      for (final (i, (section, icon, title, note)) in const [
+        (Section.fieldflo, Icons.login_rounded, 'Checked in', 'Field staff, 9:03 AM'),
+        (Section.costing, Icons.task_alt_rounded, 'Order confirmed', 'Corporate Canteen, 250 guests'),
+        (Section.alazeem, Icons.fact_check_rounded, 'Checklist complete', 'Al Azeem, every task done'),
+      ].indexed)
+        Padding(
+          padding: EdgeInsets.only(left: i.isOdd ? 28 : 0, right: i.isOdd ? 0 : 28, bottom: i == 2 ? 0 : 14),
+          child: _Card(
+            child: Row(
+              children: [
+                _Badge(icon, section.light, section.dark, size: 42),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: _title),
+                      Text(note, style: _note),
                     ],
                   ),
                 ),
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(shape: BoxShape.circle, color: P.goldDeep),
+                ),
               ],
             ),
-          );
-        },
-      ),
-    );
-  }
+          ),
+        ),
+    ],
+  );
+}
 
-  // ─────────────────────────── Chrome
+/// One login that opens the person's own modules.
+class _LoginPicture extends StatelessWidget {
+  const _LoginPicture();
 
-  Widget _topBar(OnboardingController ob) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(6.w, 1.h, 4.w, 0),
+  @override
+  Widget build(BuildContext context) {
+    Widget line(String text, {bool open = true}) => Padding(
+      padding: const EdgeInsets.only(top: 12),
       child: Row(
         children: [
-          Text(
-            "PARC",
-            style: TextStyle(
-              color: _gold,
-              fontSize: 3.4.sp,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 4,
-            ),
+          Icon(
+            open ? Icons.check_circle_rounded : Icons.lock_rounded,
+            size: 20,
+            color: open ? P.ok : const Color(0xFFB6BCC7),
           ),
-          const Spacer(),
-          AnimatedOpacity(
-            duration: const Duration(milliseconds: 300),
-            opacity: ob.isLast ? 0 : 1,
-            child: IgnorePointer(
-              ignoring: ob.isLast,
-              child: TextButton(
-                onPressed: () => _pages.animateToPage(
-                  _pageCount - 1,
-                  duration: const Duration(milliseconds: 800),
-                  curve: Curves.easeInOutCubic,
-                ),
-                child: Text(
-                  "Skip",
-                  style: TextStyle(
-                    color: AppColor.appLightColor,
-                    fontSize: 4.sp,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          const SizedBox(width: 10),
+          Text(text, style: _title.copyWith(color: open ? P.ink : const Color(0xFF9AA2B1))),
         ],
       ),
     );
-  }
-
-  Widget _bottomBar(OnboardingController ob) {
-    final last = ob.isLast;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(6.w, 1.h, 6.w, 3.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                for (var i = 0; i < ob.pageCount; i++) _dot(i == ob.page),
-              ],
-            ),
-          ),
-          GestureDetector(
-            onTap: () => _next(ob),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 350),
-              curve: Curves.easeOutCubic,
-              padding: EdgeInsets.symmetric(
-                horizontal: last ? 7.w : 6.w,
-                vertical: 1.7.h,
-              ),
-              decoration: BoxDecoration(
-                color: _gold,
-                borderRadius: BorderRadius.circular(40),
-                boxShadow: [
-                  BoxShadow(
-                    color: _gold.withValues(alpha: 0.35),
-                    blurRadius: 24,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+    return Center(
+      child: SizedBox(
+        width: 250,
+        child: _Card(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Text(
-                    last ? "Get started" : "Next",
-                    style: TextStyle(
-                      color: _ink,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 4.sp,
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: P.goldFill,
+                      boxShadow: [BoxShadow(color: P.gold.withValues(alpha: .4), blurRadius: 16)],
+                    ),
+                    child: const Icon(Icons.person_rounded, color: P.night, size: 28),
+                  ),
+                  const SizedBox(width: 14),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Your account', style: _title),
+                        Text('One login for everything', style: _note),
+                      ],
                     ),
                   ),
-                  1.5.width,
-                  Icon(
-                    last
-                        ? Icons.arrow_forward_rounded
-                        : Icons.chevron_right_rounded,
-                    color: _ink,
-                    size: 5.w,
-                  ),
                 ],
               ),
-            ),
+              const SizedBox(height: 8),
+              const Divider(color: P.line),
+              line('FieldFlo'),
+              line('Costing'),
+              line('HR', open: false),
+            ],
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _dot(bool active) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutCubic,
-      margin: EdgeInsets.only(right: 1.w),
-      width: active ? 6.w : 1.6.w,
-      height: 0.9.h,
-      decoration: BoxDecoration(
-        color: active ? _gold : Colors.white.withValues(alpha: 0.25),
-        borderRadius: BorderRadius.circular(10),
-      ),
-    );
-  }
-
-  // ─────────────────────────── Pages
-
-  /// Each page fades and scales as it moves away from the centre, and its
-  /// content re-plays its entrance when it becomes the active page.
-  Widget _page(int i, OnboardingController ob) {
-    final active = ob.page == i;
-    final token = ob.entrance;
-
-    final Widget content = _sitePage(_sites[i], active, token);
-
-    return AnimatedBuilder(
-      animation: _pages,
-      child: content,
-      builder: (context, child) {
-        final d = (_pageValue - i).abs().clamp(0.0, 1.0);
-        return Opacity(
-          opacity: 1 - 0.55 * d,
-          child: Transform.scale(scale: 1 - 0.1 * d, child: child),
-        );
-      },
-    );
-  }
-
-  Widget _sitePage(_Site s, bool active, int token) {
-    final light =
-        Color.lerp(s.project.accent, Colors.white, 0.35) ?? s.project.accent;
-
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 7.w),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _Reveal(
-            active: active,
-            token: token,
-            delay: 0.0,
-            offset: 40,
-            child: _LogoCard(logo: s.logo, pulse: _float),
-          ),
-          4.height,
-          _Reveal(
-            active: active,
-            token: token,
-            delay: 0.2,
-            child: Text(
-              s.project.name,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 6.sp,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-          1.height,
-          _Reveal(
-            active: active,
-            token: token,
-            delay: 0.28,
-            child: Text(
-              s.tagline.toUpperCase(),
-              style: TextStyle(
-                color: light,
-                fontSize: 3.2.sp,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 2,
-              ),
-            ),
-          ),
-          2.5.height,
-          _Reveal(
-            active: active,
-            token: token,
-            delay: 0.36,
-            child: Text(
-              s.description,
-              textAlign: TextAlign.center,
-              style: _bodyStyle(),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ─────────────────────────── Helpers
-
-  TextStyle _bodyStyle() =>
-      TextStyle(color: AppColor.appLightColor, fontSize: 4.sp, height: 1.5);
-}
-
-/// Fades and slides its child in when its page becomes active. Each child
-/// starts at [delay] (0 to 1) along the entrance, which staggers the page.
-class _Reveal extends StatelessWidget {
-  const _Reveal({
-    required this.active,
-    required this.token,
-    required this.delay,
-    required this.child,
-    this.offset = 24,
-  });
-
-  final bool active;
-  final int token;
-  final double delay;
-  final double offset;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      key: ValueKey(active ? 'on-$token' : 'off'),
-      tween: Tween<double>(begin: active ? 0 : 1, end: 1),
-      duration: const Duration(milliseconds: 1100),
-      child: child,
-      builder: (context, t, child) {
-        final a = Interval(delay, 1, curve: Curves.easeOutCubic).transform(t);
-        return Opacity(
-          opacity: a.clamp(0.0, 1.0),
-          child: Transform.translate(
-            offset: Offset(0, (1 - a) * offset),
-            child: child,
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// Floating colour orbs behind every page. They drift on a slow loop.
-class _Backdrop extends StatelessWidget {
-  const _Backdrop({required this.float});
-
-  final Animation<double> float;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: float,
-      builder: (context, _) {
-        final t = float.value * 2 * math.pi;
-        return Stack(
-          children: [
-            Positioned(
-              top: -12.h + math.sin(t) * 3.h,
-              right: -14.w + math.cos(t) * 4.w,
-              child: _orb(40.h, _gold, 0.10),
-            ),
-            Positioned(
-              bottom: -16.h + math.cos(t) * 3.h,
-              left: -18.w + math.sin(t) * 4.w,
-              child: _orb(46.h, _sapphire, 0.09),
-            ),
-            Positioned(
-              top: 40.h + math.sin(t * 2) * 2.h,
-              left: 8.w,
-              child: _orb(12.h, _gold, 0.06),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _orb(double size, Color color, double alpha) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color.withValues(alpha: alpha),
-      ),
-    );
-  }
-}
-
-/// The large logo for a site page. It is shown on its own, with no frame,
-/// and breathes gently.
-class _LogoCard extends StatelessWidget {
-  const _LogoCard({required this.logo, required this.pulse});
-
-  final String logo;
-  final Animation<double> pulse;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: pulse,
-      builder: (context, child) {
-        final s = 1 + 0.02 * math.sin(pulse.value * 2 * math.pi);
-        return Transform.scale(scale: s, child: child);
-      },
-      child: ClipRRect(
-        borderRadius: BorderRadiusGeometry.circular(4.r),
-        child: Image.asset(logo, fit: BoxFit.contain, width: 75.w),
+        ),
       ),
     );
   }

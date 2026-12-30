@@ -1,0 +1,5694 @@
+{
+ "inventory_dashboard.php": {
+  "error": 0,
+  "data": {
+   "store_id": "",
+   "kpis": {
+    "total_items": 1284,
+    "stock_value": 8450300,
+    "negative_stock_items": 6
+   },
+   "value_by_category": [
+    {
+     "category": "Food",
+     "value": 3400000
+    },
+    {
+     "category": "Packaging",
+     "value": 2100000
+    },
+    {
+     "category": "Medical",
+     "value": 1500000
+    },
+    {
+     "category": "Cleaning",
+     "value": 900000
+    },
+    {
+     "category": "Office",
+     "value": 550300
+    }
+   ],
+   "movement_last_6_months": [
+    {
+     "month": "2026-07",
+     "received": 6652,
+     "issued": 4235
+    },
+    {
+     "month": "2026-08",
+     "received": 7234,
+     "issued": 3395
+    },
+    {
+     "month": "2026-09",
+     "received": 4593,
+     "issued": 7389
+    },
+    {
+     "month": "2026-10",
+     "received": 4771,
+     "issued": 5995
+    },
+    {
+     "month": "2026-11",
+     "received": 8774,
+     "issued": 3475
+    },
+    {
+     "month": "2026-12",
+     "received": 8156,
+     "issued": 4758
+    }
+   ],
+   "balance_by_store": [
+    {
+     "store_id": "1",
+     "store_name": "Main Store",
+     "balance": 5200
+    },
+    {
+     "store_id": "2",
+     "store_name": "Kitchen Store CC",
+     "balance": 3100
+    },
+    {
+     "store_id": "3",
+     "store_name": "Paani Warehouse",
+     "balance": 2700
+    },
+    {
+     "store_id": "4",
+     "store_name": "RTH Pharmacy Store",
+     "balance": 900
+    }
+   ],
+   "negative_stock": [
+    {
+     "item_id": "0",
+     "name": "Rice Basmati 25kg",
+     "on_hand": -2
+    },
+    {
+     "item_id": "1",
+     "name": "Cooking Oil 5L",
+     "on_hand": -3
+    },
+    {
+     "item_id": "2",
+     "name": "PET Preform 19L",
+     "on_hand": -4
+    },
+    {
+     "item_id": "3",
+     "name": "Caps Blue 1000pc",
+     "on_hand": -5
+    }
+   ],
+   "recent_movements": [
+    {
+     "type": "OUT",
+     "item_id": "0",
+     "item_name": "Rice Basmati 25kg",
+     "qty": 20,
+     "document_type": "ISSUE",
+     "document_no": "D-100",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "date": "2026-12-30 10:20:00"
+    },
+    {
+     "type": "IN",
+     "item_id": "1",
+     "item_name": "Cooking Oil 5L",
+     "qty": 21,
+     "document_type": "GRN",
+     "document_no": "D-101",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "date": "2026-12-30 10:20:00"
+    },
+    {
+     "type": "OUT",
+     "item_id": "2",
+     "item_name": "PET Preform 19L",
+     "qty": 22,
+     "document_type": "ISSUE",
+     "document_no": "D-102",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "date": "2026-12-30 10:20:00"
+    },
+    {
+     "type": "IN",
+     "item_id": "3",
+     "item_name": "Caps Blue 1000pc",
+     "qty": 23,
+     "document_type": "GRN",
+     "document_no": "D-103",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "date": "2026-12-30 10:20:00"
+    },
+    {
+     "type": "OUT",
+     "item_id": "4",
+     "item_name": "Sugar 50kg",
+     "qty": 24,
+     "document_type": "ISSUE",
+     "document_no": "D-104",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "date": "2026-12-30 10:20:00"
+    },
+    {
+     "type": "IN",
+     "item_id": "5",
+     "item_name": "Milk Pack 1L",
+     "qty": 25,
+     "document_type": "GRN",
+     "document_no": "D-105",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "date": "2026-12-30 10:20:00"
+    }
+   ]
+  }
+ },
+ "inventory_expiry.php": {
+  "error": 0,
+  "data": [
+   {
+    "item_id": "1",
+    "item_name": "Rice Basmati 25kg",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-40",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2026-12-18",
+    "days_remaining": -12,
+    "status": "expired",
+    "modified_date": "2026-12-20"
+   },
+   {
+    "item_id": "2",
+    "item_name": "Cooking Oil 5L",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-41",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2026-12-28",
+    "days_remaining": -2,
+    "status": "expired",
+    "modified_date": "2026-12-20"
+   },
+   {
+    "item_id": "3",
+    "item_name": "PET Preform 19L",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-42",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2027-01-04",
+    "days_remaining": 5,
+    "status": "expiring_soon",
+    "modified_date": "2026-12-20"
+   },
+   {
+    "item_id": "4",
+    "item_name": "Caps Blue 1000pc",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-43",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2027-01-17",
+    "days_remaining": 18,
+    "status": "expiring_soon",
+    "modified_date": "2026-12-20"
+   },
+   {
+    "item_id": "5",
+    "item_name": "Sugar 50kg",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-44",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2027-01-28",
+    "days_remaining": 29,
+    "status": "expiring_soon",
+    "modified_date": "2026-12-20"
+   },
+   {
+    "item_id": "6",
+    "item_name": "Milk Pack 1L",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-45",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2027-03-30",
+    "days_remaining": 90,
+    "status": "ok",
+    "modified_date": "2026-12-20"
+   },
+   {
+    "item_id": "7",
+    "item_name": "Surgical Gloves",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-46",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2027-06-08",
+    "days_remaining": 160,
+    "status": "ok",
+    "modified_date": "2026-12-20"
+   },
+   {
+    "item_id": "8",
+    "item_name": "Detergent 10kg",
+    "store_id": "1",
+    "store_name": "Main Store",
+    "grn_no": "GRN-47",
+    "received_qty": 100,
+    "issued_qty": 60,
+    "remaining_qty": 40,
+    "expiry_date": "2027-10-26",
+    "days_remaining": 300,
+    "status": "ok",
+    "modified_date": "2026-12-20"
+   }
+  ],
+  "summary": {
+   "expired": 2,
+   "expiring_soon": 3,
+   "tracked": 8
+  }
+ },
+ "inventory_items.php": {
+  "error": 0,
+  "data": [
+   {
+    "id": "1",
+    "name": "Rice Basmati 25kg",
+    "barcode": "89600",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 1200,
+    "stock": 120,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "2",
+    "name": "Cooking Oil 5L",
+    "barcode": "89601",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 1500,
+    "stock": 45,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "3",
+    "name": "PET Preform 19L",
+    "barcode": "89602",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 1800,
+    "stock": -3,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "4",
+    "name": "Caps Blue 1000pc",
+    "barcode": "89603",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 2100,
+    "stock": 0,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "5",
+    "name": "Sugar 50kg",
+    "barcode": "89604",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 2400,
+    "stock": 88,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "6",
+    "name": "Milk Pack 1L",
+    "barcode": "89605",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 2700,
+    "stock": 210,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "7",
+    "name": "Surgical Gloves",
+    "barcode": "89606",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 3000,
+    "stock": 12,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "8",
+    "name": "Detergent 10kg",
+    "barcode": "89607",
+    "type": "Raw",
+    "class": "Food",
+    "uom": "bag",
+    "cost_price": 3300,
+    "stock": 60,
+    "status": "A",
+    "modified_date": "2026-12-29"
+   }
+  ],
+  "meta": {
+   "current_page": 1,
+   "per_page": 20,
+   "total": 8,
+   "last_page": 1
+  }
+ },
+ "inventory_stock.php": {
+  "error": 0,
+  "data": [
+   {
+    "id": "1",
+    "name": "Rice Basmati 25kg",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": 140,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 6,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 19,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 108,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "2",
+    "name": "Cooking Oil 5L",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": 45,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 104,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 14,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 58,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "3",
+    "name": "PET Preform 19L",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": -3,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 20,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 138,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 105,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "4",
+    "name": "Caps Blue 1000pc",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": 0,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 12,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 208,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 141,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "5",
+    "name": "Sugar 50kg",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": 88,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 28,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 54,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 158,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "6",
+    "name": "Milk Pack 1L",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": 210,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 157,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 146,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 12,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "7",
+    "name": "Surgical Gloves",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": 12,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 144,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 146,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 98,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   },
+   {
+    "id": "8",
+    "name": "Detergent 10kg",
+    "uom": "bag",
+    "type": "Raw",
+    "class": "Food",
+    "cost_price": 1200,
+    "total_in": 400,
+    "total_out": 260,
+    "balance": 60,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 9,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 53,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 8,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ],
+    "modified_date": "2026-12-29"
+   }
+  ],
+  "meta": {
+   "current_page": 1,
+   "per_page": 20,
+   "total": 8,
+   "last_page": 1
+  },
+  "summary": {
+   "total_items": 8,
+   "zero_or_below_stock": 2,
+   "total_value": 842000
+  }
+ },
+ "inventory_stores.php": {
+  "error": 0,
+  "data": [
+   {
+    "id": "1",
+    "name": "Main Store",
+    "code": "ST-1",
+    "status": "A",
+    "total_in": 12400,
+    "total_out": 9800,
+    "balance": 2600
+   },
+   {
+    "id": "2",
+    "name": "Kitchen Store CC",
+    "code": "ST-2",
+    "status": "A",
+    "total_in": 12400,
+    "total_out": 9800,
+    "balance": 2600
+   },
+   {
+    "id": "3",
+    "name": "Paani Warehouse",
+    "code": "ST-3",
+    "status": "A",
+    "total_in": 12400,
+    "total_out": 9800,
+    "balance": 2600
+   },
+   {
+    "id": "4",
+    "name": "RTH Pharmacy Store",
+    "code": "ST-4",
+    "status": "A",
+    "total_in": 12400,
+    "total_out": 9800,
+    "balance": 2600
+   }
+  ]
+ },
+ "report_attendance.php": {
+  "error": 0,
+  "filters": {
+   "month": "12",
+   "year": "2026",
+   "shop_id": "POS-0003"
+  },
+  "data": {
+   "table_data": [
+    {
+     "status": "P",
+     "total_days": 208
+    },
+    {
+     "status": "A",
+     "total_days": 13
+    },
+    {
+     "status": "H",
+     "total_days": 36
+    },
+    {
+     "status": "PL",
+     "total_days": 13
+    }
+   ],
+   "chart_data": {
+    "labels": [
+     "P",
+     "A",
+     "H",
+     "PL"
+    ],
+    "datasets": [
+     {
+      "label": "Days",
+      "data": [
+       208,
+       13,
+       36,
+       13
+      ]
+     }
+    ]
+   }
+  },
+  "employee": {
+   "id": 1,
+   "employee_code": "130",
+   "name": "Hamza Tariq",
+   "designation": "Officer",
+   "gender": "M",
+   "mobile": "0300 5550100",
+   "job_type": "Permanent",
+   "join_date": "2023-03-01",
+   "shop_id": "POS-0003",
+   "shop_name": "Paani.",
+   "department_id": 1,
+   "department": "Management",
+   "status": "A",
+   "profile_pic": null,
+   "attendance": [
+    {
+     "status": "P",
+     "total_days": 25
+    },
+    {
+     "status": "A",
+     "total_days": 1
+    },
+    {
+     "status": "H",
+     "total_days": 4
+    },
+    {
+     "status": "PL",
+     "total_days": 0
+    }
+   ],
+   "total_days": 30,
+   "daily_attendance": [
+    {
+     "date": "01-Dec-2026",
+     "date_iso": "2026-12-01",
+     "day": "Tue",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "02-Dec-2026",
+     "date_iso": "2026-12-02",
+     "day": "Wed",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "03-Dec-2026",
+     "date_iso": "2026-12-03",
+     "day": "Thu",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "04-Dec-2026",
+     "date_iso": "2026-12-04",
+     "day": "Fri",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "05-Dec-2026",
+     "date_iso": "2026-12-05",
+     "day": "Sat",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "06-Dec-2026",
+     "date_iso": "2026-12-06",
+     "day": "Sun",
+     "status_code": "H",
+     "status": "Holiday",
+     "time_in": null,
+     "time_out": null
+    },
+    {
+     "date": "07-Dec-2026",
+     "date_iso": "2026-12-07",
+     "day": "Mon",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "08-Dec-2026",
+     "date_iso": "2026-12-08",
+     "day": "Tue",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "09-Dec-2026",
+     "date_iso": "2026-12-09",
+     "day": "Wed",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "10-Dec-2026",
+     "date_iso": "2026-12-10",
+     "day": "Thu",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "11-Dec-2026",
+     "date_iso": "2026-12-11",
+     "day": "Fri",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "12-Dec-2026",
+     "date_iso": "2026-12-12",
+     "day": "Sat",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "13-Dec-2026",
+     "date_iso": "2026-12-13",
+     "day": "Sun",
+     "status_code": "H",
+     "status": "Holiday",
+     "time_in": null,
+     "time_out": null
+    },
+    {
+     "date": "14-Dec-2026",
+     "date_iso": "2026-12-14",
+     "day": "Mon",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "15-Dec-2026",
+     "date_iso": "2026-12-15",
+     "day": "Tue",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "16-Dec-2026",
+     "date_iso": "2026-12-16",
+     "day": "Wed",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "17-Dec-2026",
+     "date_iso": "2026-12-17",
+     "day": "Thu",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "18-Dec-2026",
+     "date_iso": "2026-12-18",
+     "day": "Fri",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "19-Dec-2026",
+     "date_iso": "2026-12-19",
+     "day": "Sat",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "20-Dec-2026",
+     "date_iso": "2026-12-20",
+     "day": "Sun",
+     "status_code": "H",
+     "status": "Holiday",
+     "time_in": null,
+     "time_out": null
+    },
+    {
+     "date": "21-Dec-2026",
+     "date_iso": "2026-12-21",
+     "day": "Mon",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "22-Dec-2026",
+     "date_iso": "2026-12-22",
+     "day": "Tue",
+     "status_code": "A",
+     "status": "Absent",
+     "time_in": null,
+     "time_out": null
+    },
+    {
+     "date": "23-Dec-2026",
+     "date_iso": "2026-12-23",
+     "day": "Wed",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "24-Dec-2026",
+     "date_iso": "2026-12-24",
+     "day": "Thu",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "25-Dec-2026",
+     "date_iso": "2026-12-25",
+     "day": "Fri",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "26-Dec-2026",
+     "date_iso": "2026-12-26",
+     "day": "Sat",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "27-Dec-2026",
+     "date_iso": "2026-12-27",
+     "day": "Sun",
+     "status_code": "H",
+     "status": "Holiday",
+     "time_in": null,
+     "time_out": null
+    },
+    {
+     "date": "28-Dec-2026",
+     "date_iso": "2026-12-28",
+     "day": "Mon",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "29-Dec-2026",
+     "date_iso": "2026-12-29",
+     "day": "Tue",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    },
+    {
+     "date": "30-Dec-2026",
+     "date_iso": "2026-12-30",
+     "day": "Wed",
+     "status_code": "P",
+     "status": "Present",
+     "time_in": "09:05",
+     "time_out": "17:32"
+    }
+   ]
+  },
+  "department_employees": [
+   {
+    "id": 1,
+    "employee_code": "130",
+    "name": "Hamza Tariq",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 25
+     },
+     {
+      "status": "A",
+      "total_days": 1
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 0
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "employee_code": "131",
+    "name": "Usman Ghani",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 24
+     },
+     {
+      "status": "A",
+      "total_days": 1
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 1
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "employee_code": "132",
+    "name": "Bilal Ahmed",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 22
+     },
+     {
+      "status": "A",
+      "total_days": 3
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 1
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "employee_code": "133",
+    "name": "Farhan Saeed",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 24
+     },
+     {
+      "status": "A",
+      "total_days": 0
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 2
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "employee_code": "134",
+    "name": "Imran Shahid",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 22
+     },
+     {
+      "status": "A",
+      "total_days": 1
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 3
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "employee_code": "135",
+    "name": "Kashif Mehmood",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 23
+     },
+     {
+      "status": "A",
+      "total_days": 2
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 1
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "employee_code": "136",
+    "name": "Zeeshan Ali Muhammad Rafiq",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 22
+     },
+     {
+      "status": "A",
+      "total_days": 1
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 3
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "employee_code": "137",
+    "name": "Adnan Yousaf",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 22
+     },
+     {
+      "status": "A",
+      "total_days": 3
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 1
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "employee_code": "138",
+    "name": "Rizwan Haider",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "attendance": [
+     {
+      "status": "P",
+      "total_days": 24
+     },
+     {
+      "status": "A",
+      "total_days": 1
+     },
+     {
+      "status": "H",
+      "total_days": 4
+     },
+     {
+      "status": "PL",
+      "total_days": 1
+     }
+    ],
+    "total_days": 30,
+    "daily_attendance": [
+     {
+      "date": "01-Dec-2026",
+      "date_iso": "2026-12-01",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "02-Dec-2026",
+      "date_iso": "2026-12-02",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "03-Dec-2026",
+      "date_iso": "2026-12-03",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "04-Dec-2026",
+      "date_iso": "2026-12-04",
+      "day": "Fri",
+      "status_code": "PL",
+      "status": "PL",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "05-Dec-2026",
+      "date_iso": "2026-12-05",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "06-Dec-2026",
+      "date_iso": "2026-12-06",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "07-Dec-2026",
+      "date_iso": "2026-12-07",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "08-Dec-2026",
+      "date_iso": "2026-12-08",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "09-Dec-2026",
+      "date_iso": "2026-12-09",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "10-Dec-2026",
+      "date_iso": "2026-12-10",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "11-Dec-2026",
+      "date_iso": "2026-12-11",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "12-Dec-2026",
+      "date_iso": "2026-12-12",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "13-Dec-2026",
+      "date_iso": "2026-12-13",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "14-Dec-2026",
+      "date_iso": "2026-12-14",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "15-Dec-2026",
+      "date_iso": "2026-12-15",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "16-Dec-2026",
+      "date_iso": "2026-12-16",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "17-Dec-2026",
+      "date_iso": "2026-12-17",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "18-Dec-2026",
+      "date_iso": "2026-12-18",
+      "day": "Fri",
+      "status_code": "A",
+      "status": "Absent",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "19-Dec-2026",
+      "date_iso": "2026-12-19",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "20-Dec-2026",
+      "date_iso": "2026-12-20",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "21-Dec-2026",
+      "date_iso": "2026-12-21",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "22-Dec-2026",
+      "date_iso": "2026-12-22",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "23-Dec-2026",
+      "date_iso": "2026-12-23",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "24-Dec-2026",
+      "date_iso": "2026-12-24",
+      "day": "Thu",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "25-Dec-2026",
+      "date_iso": "2026-12-25",
+      "day": "Fri",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "26-Dec-2026",
+      "date_iso": "2026-12-26",
+      "day": "Sat",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "27-Dec-2026",
+      "date_iso": "2026-12-27",
+      "day": "Sun",
+      "status_code": "H",
+      "status": "Holiday",
+      "time_in": null,
+      "time_out": null
+     },
+     {
+      "date": "28-Dec-2026",
+      "date_iso": "2026-12-28",
+      "day": "Mon",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "29-Dec-2026",
+      "date_iso": "2026-12-29",
+      "day": "Tue",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     },
+     {
+      "date": "30-Dec-2026",
+      "date_iso": "2026-12-30",
+      "day": "Wed",
+      "status_code": "P",
+      "status": "Present",
+      "time_in": "09:05",
+      "time_out": "17:32"
+     }
+    ]
+   }
+  ],
+  "total_department_employees": 9
+ },
+ "report_budget_headcount.php": {
+  "error": 0,
+  "filters": {
+   "month": "12",
+   "year": "2026",
+   "shop_id": "POS-0003"
+  },
+  "data": {
+   "table_data": [
+    {
+     "department": "Management",
+     "actual_headcount": 9,
+     "budget_headcount": 10
+    },
+    {
+     "department": "IT",
+     "actual_headcount": 4,
+     "budget_headcount": 4
+    },
+    {
+     "department": "Kitchen",
+     "actual_headcount": 22,
+     "budget_headcount": 25
+    },
+    {
+     "department": "Production",
+     "actual_headcount": 31,
+     "budget_headcount": 28
+    }
+   ],
+   "chart_data": {
+    "labels": [
+     "Management",
+     "IT",
+     "Kitchen",
+     "Production"
+    ],
+    "datasets": [
+     {
+      "label": "Actual",
+      "data": [
+       9,
+       4,
+       22,
+       31
+      ]
+     },
+     {
+      "label": "Budget",
+      "data": [
+       10,
+       4,
+       25,
+       28
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "report_dept_cost.php": {
+  "error": 0,
+  "filters": {
+   "month": "12",
+   "year": "2026",
+   "shop_id": "POS-0003"
+  },
+  "data": {
+   "table_data": [
+    {
+     "department": "Management",
+     "total_salary": 466000
+    }
+   ],
+   "chart_data": {
+    "labels": [
+     "Management"
+    ],
+    "datasets": [
+     {
+      "data": [
+       466000
+      ]
+     }
+    ]
+   }
+  },
+  "department_employees": [
+   {
+    "id": 1,
+    "employee_code": "130",
+    "name": "Hamza Tariq",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 95000,
+    "paid_salary": 47500
+   },
+   {
+    "id": 2,
+    "employee_code": "131",
+    "name": "Usman Ghani",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 72000,
+    "paid_salary": 72000
+   },
+   {
+    "id": 3,
+    "employee_code": "132",
+    "name": "Bilal Ahmed",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 64000,
+    "paid_salary": 64000
+   },
+   {
+    "id": 4,
+    "employee_code": "133",
+    "name": "Farhan Saeed",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 58000,
+    "paid_salary": 58000
+   },
+   {
+    "id": 5,
+    "employee_code": "134",
+    "name": "Imran Shahid",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 41000,
+    "paid_salary": 20500
+   },
+   {
+    "id": 6,
+    "employee_code": "135",
+    "name": "Kashif Mehmood",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 38000,
+    "paid_salary": 38000
+   },
+   {
+    "id": 7,
+    "employee_code": "136",
+    "name": "Zeeshan Ali Muhammad Rafiq",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 36000,
+    "paid_salary": 36000
+   },
+   {
+    "id": 8,
+    "employee_code": "137",
+    "name": "Adnan Yousaf",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 32000,
+    "paid_salary": 32000
+   },
+   {
+    "id": 9,
+    "employee_code": "138",
+    "name": "Rizwan Haider",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null,
+    "salary": 30000,
+    "paid_salary": 15000
+   }
+  ],
+  "total_department_employees": 9,
+  "department_totals": {
+   "total_salary": 466000
+  }
+ },
+ "report_dept_headcount.php": {
+  "error": 0,
+  "filters": {
+   "month": "12",
+   "year": "2026",
+   "shop_id": "POS-0003"
+  },
+  "data": {
+   "table_data": [
+    {
+     "department": "Management",
+     "headcount": 9
+    },
+    {
+     "department": "IT",
+     "headcount": 4
+    },
+    {
+     "department": "Kitchen",
+     "headcount": 22
+    },
+    {
+     "department": "Production",
+     "headcount": 31
+    }
+   ],
+   "chart_data": {
+    "labels": [
+     "Management",
+     "IT",
+     "Kitchen",
+     "Production"
+    ],
+    "datasets": [
+     {
+      "label": "Headcount",
+      "data": [
+       9,
+       4,
+       22,
+       31
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "report_hr_summary.php": {
+  "error": 0,
+  "filters": {
+   "month": "12",
+   "year": "2026",
+   "shop_id": "POS-0003"
+  },
+  "data": {
+   "kpi_cards": {
+    "total_headcount": 66,
+    "total_salary_paid": 2140000,
+    "total_gross_salary": 2365000,
+    "new_joiners": 4,
+    "total_leavers": 2
+   }
+  }
+ },
+ "report_salary_type.php": {
+  "error": 0,
+  "filters": {
+   "month": "12",
+   "year": "2026",
+   "shop_id": "POS-0003"
+  },
+  "data": {
+   "table_data": [
+    {
+     "job_type": "Permanent",
+     "total_salary": 200000
+    },
+    {
+     "job_type": "Contract",
+     "total_salary": 168000
+    },
+    {
+     "job_type": "Daily Wages",
+     "total_salary": 98000
+    }
+   ],
+   "chart_data": {
+    "labels": [
+     "Permanent",
+     "Contract",
+     "Daily Wages"
+    ],
+    "datasets": [
+     {
+      "data": [
+       200000,
+       168000,
+       98000
+      ]
+     }
+    ]
+   }
+  },
+  "department_employees": [
+   {
+    "id": 1,
+    "employee_code": "130",
+    "name": "Hamza Tariq",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 2,
+    "employee_code": "131",
+    "name": "Usman Ghani",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 3,
+    "employee_code": "132",
+    "name": "Bilal Ahmed",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 4,
+    "employee_code": "133",
+    "name": "Farhan Saeed",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 5,
+    "employee_code": "134",
+    "name": "Imran Shahid",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 6,
+    "employee_code": "135",
+    "name": "Kashif Mehmood",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 7,
+    "employee_code": "136",
+    "name": "Zeeshan Ali Muhammad Rafiq",
+    "designation": "Officer",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Permanent",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 8,
+    "employee_code": "137",
+    "name": "Adnan Yousaf",
+    "designation": "Manager",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Contract",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   },
+   {
+    "id": 9,
+    "employee_code": "138",
+    "name": "Rizwan Haider",
+    "designation": "Assistant",
+    "gender": "M",
+    "mobile": "0300 5550100",
+    "job_type": "Daily Wages",
+    "join_date": "2023-03-01",
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "department_id": 1,
+    "department": "Management",
+    "status": "A",
+    "profile_pic": null
+   }
+  ],
+  "total_department_employees": 9
+ },
+ "shop_departments.php": {
+  "error": 0,
+  "total_shops": 4,
+  "shops": [
+   {
+    "shop_id": "POS-0003",
+    "shop_name": "Paani.",
+    "departments": [
+     {
+      "department_id": 1,
+      "department_name": "Management",
+      "employee_count": 9
+     },
+     {
+      "department_id": 2,
+      "department_name": "IT",
+      "employee_count": 9
+     },
+     {
+      "department_id": 3,
+      "department_name": "Kitchen",
+      "employee_count": 9
+     },
+     {
+      "department_id": 4,
+      "department_name": "Production",
+      "employee_count": 9
+     },
+     {
+      "department_id": 5,
+      "department_name": "Human Resource",
+      "employee_count": 9
+     },
+     {
+      "department_id": 6,
+      "department_name": "Main Store",
+      "employee_count": 9
+     },
+     {
+      "department_id": 7,
+      "department_name": "Sales & Marketing",
+      "employee_count": 9
+     }
+    ]
+   },
+   {
+    "shop_id": "POS-0011",
+    "shop_name": "Al Azeem Foundation",
+    "departments": [
+     {
+      "department_id": 1,
+      "department_name": "Management",
+      "employee_count": 9
+     },
+     {
+      "department_id": 2,
+      "department_name": "IT",
+      "employee_count": 9
+     },
+     {
+      "department_id": 3,
+      "department_name": "Kitchen",
+      "employee_count": 9
+     },
+     {
+      "department_id": 4,
+      "department_name": "Production",
+      "employee_count": 9
+     },
+     {
+      "department_id": 5,
+      "department_name": "Human Resource",
+      "employee_count": 9
+     },
+     {
+      "department_id": 6,
+      "department_name": "Main Store",
+      "employee_count": 9
+     },
+     {
+      "department_id": 7,
+      "department_name": "Sales & Marketing",
+      "employee_count": 9
+     }
+    ]
+   },
+   {
+    "shop_id": "POS-0010",
+    "shop_name": "Rabia Trust Hospital",
+    "departments": [
+     {
+      "department_id": 1,
+      "department_name": "Management",
+      "employee_count": 9
+     },
+     {
+      "department_id": 2,
+      "department_name": "IT",
+      "employee_count": 9
+     },
+     {
+      "department_id": 3,
+      "department_name": "Kitchen",
+      "employee_count": 9
+     },
+     {
+      "department_id": 4,
+      "department_name": "Production",
+      "employee_count": 9
+     },
+     {
+      "department_id": 5,
+      "department_name": "Human Resource",
+      "employee_count": 9
+     },
+     {
+      "department_id": 6,
+      "department_name": "Main Store",
+      "employee_count": 9
+     },
+     {
+      "department_id": 7,
+      "department_name": "Sales & Marketing",
+      "employee_count": 9
+     }
+    ]
+   },
+   {
+    "shop_id": "POS-0002",
+    "shop_name": "Corporate Canteen",
+    "departments": [
+     {
+      "department_id": 1,
+      "department_name": "Management",
+      "employee_count": 9
+     },
+     {
+      "department_id": 2,
+      "department_name": "IT",
+      "employee_count": 9
+     },
+     {
+      "department_id": 3,
+      "department_name": "Kitchen",
+      "employee_count": 9
+     },
+     {
+      "department_id": 4,
+      "department_name": "Production",
+      "employee_count": 9
+     },
+     {
+      "department_id": 5,
+      "department_name": "Human Resource",
+      "employee_count": 9
+     },
+     {
+      "department_id": 6,
+      "department_name": "Main Store",
+      "employee_count": 9
+     },
+     {
+      "department_id": 7,
+      "department_name": "Sales & Marketing",
+      "employee_count": 9
+     }
+    ]
+   }
+  ]
+ },
+ "sales_paani_internal_clients.php": {
+  "error": 0,
+  "data": [
+   {
+    "client_id": "1",
+    "client_name": "Allied Hospital",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 812000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 812000,
+     "previous_sales_amount": 847259,
+     "growth_amount": -35259,
+     "growth_percent": -4.2
+    }
+   },
+   {
+    "client_id": "2",
+    "client_name": "Serena Hotel",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 640500,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 640500,
+     "previous_sales_amount": 711221,
+     "growth_amount": -70721,
+     "growth_percent": -9.9
+    }
+   },
+   {
+    "client_id": "3",
+    "client_name": "Punjab Medical College",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 455000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 455000,
+     "previous_sales_amount": 391264,
+     "growth_amount": 63736,
+     "growth_percent": 16.3
+    }
+   },
+   {
+    "client_id": "4",
+    "client_name": "Interloop Ltd",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 390250,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 390250,
+     "previous_sales_amount": 334297,
+     "growth_amount": 55953,
+     "growth_percent": 16.7
+    }
+   },
+   {
+    "client_id": "5",
+    "client_name": "Masood Textile",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 281000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 281000,
+     "previous_sales_amount": 294387,
+     "growth_amount": -13387,
+     "growth_percent": -4.5
+    }
+   },
+   {
+    "client_id": "6",
+    "client_name": "Kohinoor City",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 198400,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 198400,
+     "previous_sales_amount": 168270,
+     "growth_amount": 30130,
+     "growth_percent": 17.9
+    }
+   },
+   {
+    "client_id": "7",
+    "client_name": "Data Karyana",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 120900,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 120900,
+     "previous_sales_amount": 99706,
+     "growth_amount": 21194,
+     "growth_percent": 21.3
+    }
+   },
+   {
+    "client_id": "8",
+    "client_name": "Madina Traders",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 64200,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 64200,
+     "previous_sales_amount": 68882,
+     "growth_amount": -4682,
+     "growth_percent": -6.8
+    }
+   }
+  ],
+  "summary": {
+   "sales_amount": 2962250,
+   "sales_quantity": 812,
+   "gross_sales_amount": 2,
+   "order_count": 96,
+   "active_clients": 8,
+   "no_sales_clients": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 8,
+   "last_page": 1
+  }
+ },
+ "sales_paani_external_bookers.php": {
+  "error": 0,
+  "data": [
+   {
+    "client_id": "1",
+    "client_name": "Allied Hospital",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 812000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 812000,
+     "previous_sales_amount": 821980,
+     "growth_amount": -9980,
+     "growth_percent": -1.2
+    }
+   },
+   {
+    "client_id": "2",
+    "client_name": "Serena Hotel",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 640500,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 640500,
+     "previous_sales_amount": 636013,
+     "growth_amount": 4487,
+     "growth_percent": 0.7
+    }
+   },
+   {
+    "client_id": "3",
+    "client_name": "Punjab Medical College",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 455000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 455000,
+     "previous_sales_amount": 505321,
+     "growth_amount": -50321,
+     "growth_percent": -10.0
+    }
+   },
+   {
+    "client_id": "4",
+    "client_name": "Interloop Ltd",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 390250,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 390250,
+     "previous_sales_amount": 450072,
+     "growth_amount": -59822,
+     "growth_percent": -13.3
+    }
+   },
+   {
+    "client_id": "5",
+    "client_name": "Masood Textile",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 281000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 281000,
+     "previous_sales_amount": 231187,
+     "growth_amount": 49813,
+     "growth_percent": 21.5
+    }
+   },
+   {
+    "client_id": "6",
+    "client_name": "Kohinoor City",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 198400,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 198400,
+     "previous_sales_amount": 173902,
+     "growth_amount": 24498,
+     "growth_percent": 14.1
+    }
+   },
+   {
+    "client_id": "7",
+    "client_name": "Data Karyana",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 120900,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 120900,
+     "previous_sales_amount": 98761,
+     "growth_amount": 22139,
+     "growth_percent": 22.4
+    }
+   },
+   {
+    "client_id": "8",
+    "client_name": "Madina Traders",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 64200,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 64200,
+     "previous_sales_amount": 53870,
+     "growth_amount": 10330,
+     "growth_percent": 19.2
+    }
+   }
+  ],
+  "summary": {
+   "sales_amount": 2962250,
+   "sales_quantity": 812,
+   "gross_sales_amount": 2,
+   "order_count": 96,
+   "active_clients": 8,
+   "no_sales_clients": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 8,
+   "last_page": 1
+  }
+ },
+ "sales_paani_client_skus.php": {
+  "error": 0,
+  "data": [
+   {
+    "sku": "WTR-19L",
+    "product_name": "19L BOTTLE",
+    "item_type": "Water",
+    "sales_amount": 812000,
+    "sales_quantity": 900,
+    "previous_sales_amount": 803000,
+    "previous_sales_quantity": 700,
+    "comparison": {
+     "current_sales_amount": 812000,
+     "previous_sales_amount": 796467,
+     "growth_amount": 15533,
+     "growth_percent": 2.0
+    }
+   },
+   {
+    "sku": "WTR-500",
+    "product_name": "500 ML x12",
+    "item_type": "Water",
+    "sales_amount": 640500,
+    "sales_quantity": 900,
+    "previous_sales_amount": 631500,
+    "previous_sales_quantity": 700,
+    "comparison": {
+     "current_sales_amount": 640500,
+     "previous_sales_amount": 519539,
+     "growth_amount": 120961,
+     "growth_percent": 23.3
+    }
+   },
+   {
+    "sku": "WTR-1500",
+    "product_name": "1.5 LTR x6",
+    "item_type": "Water",
+    "sales_amount": 455000,
+    "sales_quantity": 900,
+    "previous_sales_amount": 446000,
+    "previous_sales_quantity": 700,
+    "comparison": {
+     "current_sales_amount": 455000,
+     "previous_sales_amount": 526710,
+     "growth_amount": -71710,
+     "growth_percent": -13.6
+    }
+   },
+   {
+    "sku": "CUP-200",
+    "product_name": "200 ML CUP",
+    "item_type": "Water",
+    "sales_amount": 390250,
+    "sales_quantity": 900,
+    "previous_sales_amount": 381250,
+    "previous_sales_quantity": 700,
+    "comparison": {
+     "current_sales_amount": 390250,
+     "previous_sales_amount": 322092,
+     "growth_amount": 68158,
+     "growth_percent": 21.2
+    }
+   }
+  ],
+  "summary": {
+   "sales_amount": 2297750,
+   "sales_quantity": 812,
+   "gross_sales_amount": 2,
+   "order_count": 96,
+   "active_clients": 4,
+   "no_sales_clients": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 4,
+   "last_page": 1
+  },
+  "client": {
+   "client_id": "1",
+   "client_name": "Allied Hospital",
+   "client_type": "external"
+  }
+ },
+ "sales_paani_salespersons.php": {
+  "error": 0,
+  "data": [
+   {
+    "salesperson_id": 1,
+    "employee_code": "130",
+    "salesperson_name": "Hamza Tariq",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 812000,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 812000,
+     "previous_sales_amount": 755359,
+     "growth_amount": 56641,
+     "growth_percent": 7.5
+    }
+   },
+   {
+    "salesperson_id": 2,
+    "employee_code": "131",
+    "salesperson_name": "Usman Ghani",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 640500,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 640500,
+     "previous_sales_amount": 761775,
+     "growth_amount": -121275,
+     "growth_percent": -15.9
+    }
+   },
+   {
+    "salesperson_id": 3,
+    "employee_code": "132",
+    "salesperson_name": "Bilal Ahmed",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 455000,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 455000,
+     "previous_sales_amount": 474317,
+     "growth_amount": -19317,
+     "growth_percent": -4.1
+    }
+   },
+   {
+    "salesperson_id": 4,
+    "employee_code": "133",
+    "salesperson_name": "Farhan Saeed",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 390250,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 390250,
+     "previous_sales_amount": 343327,
+     "growth_amount": 46923,
+     "growth_percent": 13.7
+    }
+   },
+   {
+    "salesperson_id": 5,
+    "employee_code": "134",
+    "salesperson_name": "Imran Shahid",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 281000,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 281000,
+     "previous_sales_amount": 255956,
+     "growth_amount": 25044,
+     "growth_percent": 9.8
+    }
+   },
+   {
+    "salesperson_id": 6,
+    "employee_code": "135",
+    "salesperson_name": "Kashif Mehmood",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 198400,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 198400,
+     "previous_sales_amount": 199047,
+     "growth_amount": -647,
+     "growth_percent": -0.3
+    }
+   }
+  ],
+  "summary": {
+   "sales_amount": 2777150,
+   "sales_quantity": 812,
+   "gross_sales_amount": 2,
+   "order_count": 96,
+   "active_clients": 6,
+   "no_sales_clients": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 6,
+   "last_page": 1
+  }
+ },
+ "sales_paani_dashboard.php": {
+  "error": 0,
+  "data": {
+   "kpis": {
+    "sales_amount": 2962250,
+    "sales_quantity": 18240,
+    "order_count": 964,
+    "discount_amount": 42000,
+    "return_amount": 18500,
+    "tax_amount": 0,
+    "gross_sales_amount": 3004250
+   },
+   "comparison": {
+    "current_sales_amount": 2962250,
+    "previous_sales_amount": 2610000,
+    "growth_amount": 352250,
+    "growth_percent": 13.5
+   },
+   "client_type_comparison": {
+    "internal": {
+     "sales_amount": 1240000,
+     "sales_quantity": 7300
+    },
+    "external": {
+     "sales_amount": 1722250,
+     "sales_quantity": 10940
+    }
+   },
+   "clients": {
+    "active_internal": 4,
+    "active_external": 118,
+    "no_sales_internal": 1,
+    "no_sales_external": 23
+   },
+   "top_salespersons": [
+    {
+     "id": 0,
+     "name": "Hamza Tariq",
+     "sales_amount": 812000,
+     "sales_quantity": 900
+    },
+    {
+     "id": 1,
+     "name": "Usman Ghani",
+     "sales_amount": 640500,
+     "sales_quantity": 900
+    },
+    {
+     "id": 2,
+     "name": "Bilal Ahmed",
+     "sales_amount": 455000,
+     "sales_quantity": 900
+    },
+    {
+     "id": 3,
+     "name": "Farhan Saeed",
+     "sales_amount": 390250,
+     "sales_quantity": 900
+    },
+    {
+     "id": 4,
+     "name": "Imran Shahid",
+     "sales_amount": 281000,
+     "sales_quantity": 900
+    }
+   ],
+   "top_clients": [
+    {
+     "id": 0,
+     "name": "Allied Hospital",
+     "sales_amount": 812000,
+     "sales_quantity": 700
+    },
+    {
+     "id": 1,
+     "name": "Serena Hotel",
+     "sales_amount": 640500,
+     "sales_quantity": 700
+    },
+    {
+     "id": 2,
+     "name": "Punjab Medical College",
+     "sales_amount": 455000,
+     "sales_quantity": 700
+    },
+    {
+     "id": 3,
+     "name": "Interloop Ltd",
+     "sales_amount": 390250,
+     "sales_quantity": 700
+    },
+    {
+     "id": 4,
+     "name": "Masood Textile",
+     "sales_amount": 281000,
+     "sales_quantity": 700
+    },
+    {
+     "id": 5,
+     "name": "Kohinoor City",
+     "sales_amount": 198400,
+     "sales_quantity": 700
+    }
+   ],
+   "top_skus": [
+    {
+     "sku": "WTR-19L",
+     "name": "19L BOTTLE",
+     "sales_amount": 812000,
+     "sales_quantity": 4000
+    },
+    {
+     "sku": "WTR-500",
+     "name": "500 ML x12",
+     "sales_amount": 640500,
+     "sales_quantity": 4000
+    },
+    {
+     "sku": "WTR-1500",
+     "name": "1.5 LTR x6",
+     "sales_amount": 455000,
+     "sales_quantity": 4000
+    },
+    {
+     "sku": "CUP-200",
+     "name": "200 ML CUP",
+     "sales_amount": 390250,
+     "sales_quantity": 4000
+    }
+   ],
+   "daily_trend": [
+    {
+     "date": "2026-12-01",
+     "sales_amount": 145822,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-02",
+     "sales_amount": 102657,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-03",
+     "sales_amount": 106552,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-04",
+     "sales_amount": 72460,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-05",
+     "sales_amount": 131647,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-06",
+     "sales_amount": 108578,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-07",
+     "sales_amount": 154889,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-08",
+     "sales_amount": 154816,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-09",
+     "sales_amount": 74025,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-10",
+     "sales_amount": 113336,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-11",
+     "sales_amount": 157015,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-12",
+     "sales_amount": 66553,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-13",
+     "sales_amount": 150100,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-14",
+     "sales_amount": 98658,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-15",
+     "sales_amount": 57974,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-16",
+     "sales_amount": 94609,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-17",
+     "sales_amount": 55941,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-18",
+     "sales_amount": 91427,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-19",
+     "sales_amount": 97949,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-20",
+     "sales_amount": 81416,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-21",
+     "sales_amount": 49508,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-22",
+     "sales_amount": 127969,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-23",
+     "sales_amount": 71541,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-24",
+     "sales_amount": 96143,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-25",
+     "sales_amount": 49584,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-26",
+     "sales_amount": 67877,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-27",
+     "sales_amount": 127749,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-28",
+     "sales_amount": 79685,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-29",
+     "sales_amount": 142752,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-30",
+     "sales_amount": 56036,
+     "sales_quantity": 300
+    }
+   ],
+   "monthly_trend": [
+    {
+     "month": "2026-07",
+     "sales_amount": 2123898,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-08",
+     "sales_amount": 2567942,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-09",
+     "sales_amount": 2099848,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-10",
+     "sales_amount": 2330805,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-11",
+     "sales_amount": 2087843,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-12",
+     "sales_amount": 2780913,
+     "sales_quantity": 9000
+    }
+   ]
+  }
+ },
+ "sales_paani_client_detail.php": {
+  "error": 0,
+  "data": [
+   {
+    "client_id": "1",
+    "client_name": "Allied Hospital",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 812000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 812000,
+     "previous_sales_amount": 720922,
+     "growth_amount": 91078,
+     "growth_percent": 12.6
+    }
+   },
+   {
+    "client_id": "2",
+    "client_name": "Serena Hotel",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 640500,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 640500,
+     "previous_sales_amount": 756432,
+     "growth_amount": -115932,
+     "growth_percent": -15.3
+    }
+   },
+   {
+    "client_id": "3",
+    "client_name": "Punjab Medical College",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 455000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 455000,
+     "previous_sales_amount": 436483,
+     "growth_amount": 18517,
+     "growth_percent": 4.2
+    }
+   },
+   {
+    "client_id": "4",
+    "client_name": "Interloop Ltd",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 390250,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 390250,
+     "previous_sales_amount": 388261,
+     "growth_amount": 1989,
+     "growth_percent": 0.5
+    }
+   },
+   {
+    "client_id": "5",
+    "client_name": "Masood Textile",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 281000,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 281000,
+     "previous_sales_amount": 336062,
+     "growth_amount": -55062,
+     "growth_percent": -16.4
+    }
+   },
+   {
+    "client_id": "6",
+    "client_name": "Kohinoor City",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 198400,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 198400,
+     "previous_sales_amount": 224783,
+     "growth_amount": -26383,
+     "growth_percent": -11.7
+    }
+   },
+   {
+    "client_id": "7",
+    "client_name": "Data Karyana",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 120900,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 120900,
+     "previous_sales_amount": 104528,
+     "growth_amount": 16372,
+     "growth_percent": 15.7
+    }
+   },
+   {
+    "client_id": "8",
+    "client_name": "Madina Traders",
+    "client_status": 1,
+    "orderbooker_id": "1",
+    "orderbooker_name": "Hamza Tariq",
+    "sales_amount": 64200,
+    "sales_quantity": 900,
+    "order_count": 22,
+    "comparison": {
+     "current_sales_amount": 64200,
+     "previous_sales_amount": 62441,
+     "growth_amount": 1759,
+     "growth_percent": 2.8
+    }
+   }
+  ],
+  "summary": {
+   "sales_amount": 2962250,
+   "sales_quantity": 812,
+   "gross_sales_amount": 2,
+   "order_count": 96,
+   "active_clients": 8,
+   "no_sales_clients": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 8,
+   "last_page": 1
+  }
+ },
+ "sales_paani_client_ledger.php": {
+  "error": 0,
+  "data": [
+   {
+    "client_id": "1",
+    "client_name": "Allied Hospital",
+    "client_type": "external",
+    "client_status": 1,
+    "orderbooker_name": "Hamza Tariq",
+    "rows": [
+     {
+      "period": "2026-07",
+      "sales_amount": 118000,
+      "sales_quantity": 300,
+      "return_amount": 0,
+      "order_count": 12
+     },
+     {
+      "period": "2026-08",
+      "sales_amount": 122000,
+      "sales_quantity": 300,
+      "return_amount": 0,
+      "order_count": 12
+     },
+     {
+      "period": "2026-09",
+      "sales_amount": 126000,
+      "sales_quantity": 300,
+      "return_amount": 0,
+      "order_count": 12
+     },
+     {
+      "period": "2026-10",
+      "sales_amount": 130000,
+      "sales_quantity": 300,
+      "return_amount": 0,
+      "order_count": 12
+     },
+     {
+      "period": "2026-11",
+      "sales_amount": 134000,
+      "sales_quantity": 300,
+      "return_amount": 0,
+      "order_count": 12
+     },
+     {
+      "period": "2026-12",
+      "sales_amount": 138000,
+      "sales_quantity": 300,
+      "return_amount": 0,
+      "order_count": 12
+     }
+    ]
+   }
+  ]
+ },
+ "sales_paani_directory.php": {
+  "error": 0,
+  "data": {
+   "salespersons": [],
+   "order_bookers": []
+  }
+ },
+ "inventory_items.php?id": {
+  "error": 0,
+  "data": {
+   "id": "1",
+   "name": "Rice Basmati 25kg",
+   "barcode": "896000111",
+   "type": "Raw",
+   "class": "Food",
+   "cost_price": 8600,
+   "status": "A",
+   "modified_date": "2026-12-29",
+   "stock": {
+    "total": 340,
+    "by_store": [
+     {
+      "store_id": "1",
+      "store_name": "Main Store",
+      "balance": 128,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "2",
+      "store_name": "Kitchen Store CC",
+      "balance": 100,
+      "total_in": 400,
+      "total_out": 250
+     },
+     {
+      "store_id": "3",
+      "store_name": "Paani Warehouse",
+      "balance": 83,
+      "total_in": 400,
+      "total_out": 250
+     }
+    ]
+   },
+   "movements": [
+    {
+     "date": "2026-12-28",
+     "document_type": "ISSUE",
+     "document_no": "D-200",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 0,
+     "out_qty": 22,
+     "running_balance": 300
+    },
+    {
+     "date": "2026-12-27",
+     "document_type": "GRN",
+     "document_no": "D-201",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 40,
+     "out_qty": 0,
+     "running_balance": 305
+    },
+    {
+     "date": "2026-12-26",
+     "document_type": "ISSUE",
+     "document_no": "D-202",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 0,
+     "out_qty": 22,
+     "running_balance": 310
+    },
+    {
+     "date": "2026-12-25",
+     "document_type": "GRN",
+     "document_no": "D-203",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 40,
+     "out_qty": 0,
+     "running_balance": 315
+    },
+    {
+     "date": "2026-12-24",
+     "document_type": "ISSUE",
+     "document_no": "D-204",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 0,
+     "out_qty": 22,
+     "running_balance": 320
+    },
+    {
+     "date": "2026-12-23",
+     "document_type": "GRN",
+     "document_no": "D-205",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 40,
+     "out_qty": 0,
+     "running_balance": 325
+    },
+    {
+     "date": "2026-12-22",
+     "document_type": "ISSUE",
+     "document_no": "D-206",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 0,
+     "out_qty": 22,
+     "running_balance": 330
+    },
+    {
+     "date": "2026-12-21",
+     "document_type": "GRN",
+     "document_no": "D-207",
+     "store_id": "1",
+     "store_name": "Main Store",
+     "in_qty": 40,
+     "out_qty": 0,
+     "running_balance": 335
+    }
+   ]
+  }
+ }
+}

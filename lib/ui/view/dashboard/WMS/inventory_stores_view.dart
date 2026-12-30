@@ -58,7 +58,7 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColor.scaffold,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: "Stores"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
@@ -71,7 +71,8 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
             (s, e) => s + math.max(0, e.balance ?? 0),
           );
 
-          if (!controller.isScreenReady('stores') || controller.isStoresLoading) {
+          if (!controller.isScreenReady('stores') ||
+              controller.isStoresLoading) {
             return RefreshIndicator(
               color: widget.accentColor,
               onRefresh: () => controller.getStores(context),
