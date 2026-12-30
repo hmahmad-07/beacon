@@ -23,7 +23,6 @@ class DeviceView extends StatelessWidget {
     params: const {'apps': 'user'},
     title: 'Phone',
     loading: 'Loading the phone…',
-    eyebrow: 'CorpGuard',
     blocks: (context, q, d) {
       final sec = d.j('security');
       final used = d.l('usage_apps');
@@ -353,7 +352,6 @@ class AppView extends StatelessWidget {
     path: '/corpguard/apps/$package',
     title: 'App',
     loading: 'Loading the app…',
-    eyebrow: 'CorpGuard',
     blocks: (context, q, d) => [
       ParcCard(
         child: Row(
@@ -415,7 +413,6 @@ class AppsView extends StatelessWidget {
     path: '/corpguard/apps',
     params: const {'type': 'user'},
     title: 'Installed apps',
-    eyebrow: 'CorpGuard',
     export: 'corpguard-apps',
     filters: (context, q) => [
       SearchFilterBar(query: q, hint: 'App name or package', sites: true),

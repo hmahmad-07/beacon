@@ -216,95 +216,77 @@ class _ClientsBodyState extends State<_ClientsBody> {
 
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: title, eyebrow: 'Sales'),
-          // Only the loader under the app bar until the list (and the
-          // order booker's trend, when one is picked) is in.
-          body: _listLoading(controller) || _trendLoading(controller)
-              ? const SalesLoadingState(label: 'Loading clients…')
-              : PullRefresh(
-                  onRefresh: () async => _load(),
-                  child: ListView(
-                    padding: EdgeInsets.fromLTRB(
-                      5.77.w,
-                      1.93.h,
-                      5.77.w,
-                      4.15.h,
-                    ),
-                    children: entering([
-                      SalesSegmentedControl<SalesClientKind>(
-                        value: _kind,
-                        options: {
-                          SalesClientKind.internal: "Internal clients",
-                          SalesClientKind.external: "External clients",
-                        },
-                        onChanged: (kind) => _setKind(controller, kind),
-                      ),
-                      2.height,
-                      Row(
-                        children: [
-                          Expanded(
-                            child: SalesPillButton(
-                              icon: CupertinoIcons.calendar,
-                              label: salesPeriodLabel(controller.filters),
-                              accent: accent,
-                              onTap: () => _changePeriod(controller),
-                            ),
-                          ),
-                          2.width,
-                          Expanded(
-                            child: SalesPillButton(
-                              icon: CupertinoIcons.person_crop_circle,
-                              label:
-                                  _pickName ??
-                                  (_kind == SalesClientKind.internal
-                                      ? "All salespersons"
-                                      : "All order bookers"),
-                              accent: accent,
-                              onTap: () => _changeSalesperson(controller),
-                            ),
-                          ),
-                        ],
-                      ),
-                      2.height,
-                      _summary(controller, accent),
-                      if (_kind == SalesClientKind.external &&
-                          _pickId != null) ...[
-                        2.height,
-                        _bookerTrendCard(controller, accent),
-                      ],
-                      2.height,
-                      _searchField(),
-                      2.height,
-                      _list(controller, accent),
-                      _pagination(controller),
-                    ]),
+          appBar: CustomAppBar(title: title),
+          body: FirstLoading<SalesController>(
+            loading: (c) =>
+                c.internalLoading || c.externalLoading || c.bookerLoading,
+            label: 'Loading clients…',
+            child: PullRefresh(
+              onRefresh: () async => _load(),
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+                children: entering([
+                  SalesSegmentedControl<SalesClientKind>(
+                    value: _kind,
+                    options: {
+                      SalesClientKind.internal: "Internal clients",
+                      SalesClientKind.external: "External clients",
+                    },
+                    onChanged: (kind) => _setKind(controller, kind),
                   ),
-                ),
+                  2.height,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SalesPillButton(
+                          icon: CupertinoIcons.calendar,
+                          label: salesPeriodLabel(controller.filters),
+                          accent: accent,
+                          onTap: () => _changePeriod(controller),
+                        ),
+                      ),
+                      2.width,
+                      Expanded(
+                        child: SalesPillButton(
+                          icon: CupertinoIcons.person_crop_circle,
+                          label:
+                              _pickName ??
+                              (_kind == SalesClientKind.internal
+                                  ? "All salespersons"
+                                  : "All order bookers"),
+                          accent: accent,
+                          onTap: () => _changeSalesperson(controller),
+                        ),
+                      ),
+                    ],
+                  ),
+                  2.height,
+                  _summary(controller, accent),
+                  if (_kind == SalesClientKind.external && _pickId != null) ...[
+                    2.height,
+                    _bookerTrendCard(controller, accent),
+                  ],
+                  2.height,
+                  _searchField(),
+                  2.height,
+                  _list(controller, accent),
+                  _pagination(controller),
+                ]),
+              ),
+            ),
+          ),
         );
       },
     );
   }
 
-  bool _listLoading(SalesController controller) {
-    final internal = _kind == SalesClientKind.internal;
-    final loading = internal
-        ? controller.internalLoading
-        : controller.externalLoading;
-    final hasPage = internal
-        ? controller.internalClients != null
-        : controller.externalBookers != null;
-    return loading && !hasPage;
-  }
-
-  bool _trendLoading(SalesController controller) {
-    final bookerId = _pickId;
-    if (_kind != SalesClientKind.external || bookerId == null) return false;
-    final loaded = controller.bookerTrendId == bookerId;
-    final d = loaded ? controller.bookerDashboard : null;
-    return controller.bookerLoading && (!loaded || d == null);
-  }
+  /// Whether the chosen list was loaded at least once.
+  bool _hasPage(SalesController c) => _kind == SalesClientKind.internal
+      ? c.internalClients != null
+      : c.externalBookers != null;
 
   Widget _summary(SalesController controller, Color accent) {
+    if (!_hasPage(controller)) return const SizedBox.shrink();
     final summary = _kind == SalesClientKind.internal
         ? controller.internalClients?.summary
         : controller.externalBookers?.page.summary;
@@ -383,13 +365,12 @@ class _ClientsBodyState extends State<_ClientsBody> {
     final error = internal
         ? controller.internalError
         : controller.externalError;
-    final hasPage = internal
-        ? controller.internalClients != null
-        : controller.externalBookers != null;
+    final hasPage = _hasPage(controller);
 
     if (error != null && !hasPage) {
       return SalesErrorState(message: error, onRetry: _load);
     }
+    if (!hasPage) return const SizedBox.shrink(); // the line under the app bar
 
     final all = _rows(controller);
     if (all.isEmpty) {

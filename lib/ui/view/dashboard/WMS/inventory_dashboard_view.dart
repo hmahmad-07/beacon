@@ -64,47 +64,49 @@ class _InventoryDashboardViewState extends State<InventoryDashboardView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: 'Dashboard', eyebrow: 'Inventory'),
+      appBar: const CustomAppBar(title: 'Inventory dashboard'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final data = controller.dashboardModel?.data;
-          final loading =
-              !controller.dashboardReady || controller.isDashboardLoading;
+          final loading = !controller.dashboardReady;
 
-          return PullRefresh(
-            onRefresh: _fetch,
-            child: loading
-                ? const InventoryLoadingView(
-                    key: ValueKey('dash-loading'),
-                    label: "Loading dashboard…",
-                  )
-                : AnimationLimiter(
-                    key: ValueKey('dash-${controller.dashboardStoreId}'),
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(
-                        parent: BouncingScrollPhysics(),
+          return LoadingLine(
+            on: controller.isDashboardLoading && !loading,
+            child: PullRefresh(
+              onRefresh: _fetch,
+              child: loading
+                  ? const InventoryLoadingView(
+                      key: ValueKey('dash-loading'),
+                      label: "Loading dashboard…",
+                    )
+                  : AnimationLimiter(
+                      key: ValueKey('dash-${controller.dashboardStoreId}'),
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
+                        ),
+                        padding: EdgeInsets.fromLTRB(
+                          5.77.w,
+                          1.93.h,
+                          5.77.w,
+                          4.15.h,
+                        ),
+                        children: [
+                          invEnter(0, _toolbar(controller)),
+                          2.height,
+                          if (data == null)
+                            SiteEmptyState(
+                              icon: BoxIcons.bxs_dashboard,
+                              title: "No dashboard data",
+                              message: "Pull down to load the dashboard again.",
+                              onRetry: _fetch,
+                            )
+                          else
+                            ..._content(controller, data),
+                        ],
                       ),
-                      padding: EdgeInsets.fromLTRB(
-                        5.77.w,
-                        1.93.h,
-                        5.77.w,
-                        4.15.h,
-                      ),
-                      children: [
-                        invEnter(0, _toolbar(controller)),
-                        2.height,
-                        if (data == null)
-                          SiteEmptyState(
-                            icon: BoxIcons.bxs_dashboard,
-                            title: "No dashboard data",
-                            message: "Pull down to load the dashboard again.",
-                            onRetry: _fetch,
-                          )
-                        else
-                          ..._content(controller, data),
-                      ],
                     ),
-                  ),
+            ),
           );
         },
       ),

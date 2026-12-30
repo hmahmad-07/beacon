@@ -60,7 +60,7 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Stores", eyebrow: 'Inventory'),
+      appBar: const CustomAppBar(title: "Stores"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final active = controller.activeStores;
@@ -72,8 +72,7 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
             (s, e) => s + math.max(0, e.balance ?? 0),
           );
 
-          if (!controller.isScreenReady('stores') ||
-              controller.isStoresLoading) {
+          if (!controller.isScreenReady('stores')) {
             return PullRefresh(
               onRefresh: () => controller.getStores(context),
               child: InventoryLoadingView(
@@ -83,75 +82,78 @@ class _InventoryStoresViewState extends State<InventoryStoresView> {
             );
           }
 
-          return PullRefresh(
-            onRefresh: () => controller.getStores(context),
-            child: AnimationLimiter(
-              key: const ValueKey('stores-content'),
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
-                children: [
-                  if (active.isNotEmpty) ...[
-                    invEnter(
-                      0,
-                      InventoryHero(
+          return LoadingLine(
+            on: controller.isStoresLoading,
+            child: PullRefresh(
+              onRefresh: () => controller.getStores(context),
+              child: AnimationLimiter(
+                key: const ValueKey('stores-content'),
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(
+                    parent: BouncingScrollPhysics(),
+                  ),
+                  padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+                  children: [
+                    if (active.isNotEmpty) ...[
+                      invEnter(
+                        0,
+                        InventoryHero(
+                          icon: BoxIcons.bxs_store,
+                          eyebrow: "Active stores",
+                          title: "${active.length} stores",
+                          subtitle: "Stock received, issued and on hand",
+                          child: InventoryHeroStats(
+                            stats: [
+                              ("Received", invCompact(totalIn)),
+                              ("Issued", invCompact(totalOut)),
+                              ("On hand", invCompact(totalBalance)),
+                            ],
+                          ),
+                        ),
+                      ),
+                      2.4.height,
+                    ],
+                    invEnter(1, _searchField()),
+                    if (filtered.isEmpty)
+                      SiteEmptyState(
                         icon: BoxIcons.bxs_store,
-                        eyebrow: "Active stores",
-                        title: "${active.length} stores",
-                        subtitle: "Stock received, issued and on hand",
-                        child: InventoryHeroStats(
-                          stats: [
-                            ("Received", invCompact(totalIn)),
-                            ("Issued", invCompact(totalOut)),
-                            ("On hand", invCompact(totalBalance)),
-                          ],
-                        ),
-                      ),
-                    ),
-                    2.4.height,
-                  ],
-                  invEnter(1, _searchField()),
-                  if (filtered.isEmpty)
-                    SiteEmptyState(
-                      icon: BoxIcons.bxs_store,
-                      title: "No stores found",
-                      message: controller.storesQuery.isEmpty
-                          ? "No active store is set up yet."
-                          : "Nothing matches \"${controller.storesQuery}\".",
-                    )
-                  else ...[
-                    invEnter(
-                      2,
-                      InventoryResultLine(
-                        text:
-                            "${filtered.length} ${filtered.length == 1 ? 'store' : 'stores'}",
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              BoxIcons.bxs_check_shield,
-                              size: 3.6.w,
-                              color: InventoryPalette.stockIn,
-                            ),
-                            1.width,
-                            Text(
-                              "Active only",
-                              style: TextStyle(
-                                fontSize: 2.8.sp,
-                                color: AppColor.grey,
+                        title: "No stores found",
+                        message: controller.storesQuery.isEmpty
+                            ? "No active store is set up yet."
+                            : "Nothing matches \"${controller.storesQuery}\".",
+                      )
+                    else ...[
+                      invEnter(
+                        2,
+                        InventoryResultLine(
+                          text:
+                              "${filtered.length} ${filtered.length == 1 ? 'store' : 'stores'}",
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                BoxIcons.bxs_check_shield,
+                                size: 3.6.w,
+                                color: InventoryPalette.stockIn,
                               ),
-                            ),
-                          ],
+                              1.width,
+                              Text(
+                                "Active only",
+                                style: TextStyle(
+                                  fontSize: 2.8.sp,
+                                  color: AppColor.grey,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    1.height,
-                    for (final (i, store) in filtered.indexed)
-                      invEnter(3 + i, _storeCard(store, totalBalance)),
+                      1.height,
+                      for (final (i, store) in filtered.indexed)
+                        invEnter(3 + i, _storeCard(store, totalBalance)),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           );

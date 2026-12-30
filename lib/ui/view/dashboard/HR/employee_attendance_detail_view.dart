@@ -92,7 +92,9 @@ class _EmployeeAttendanceDetailViewState
       month: DateFormat('MM').format(_selectedMonth),
       year: DateFormat('yyyy').format(_selectedMonth),
       shopId: widget.siteID,
-      deptId: widget.deptID.toString(),
+      deptId: widget.deptID == 0
+          ? null
+          : '${widget.deptID}', // 0: the whole site
       employeeId: _employeeIdParam,
       forEmployeeDetail: true,
     );
@@ -171,7 +173,6 @@ class _EmployeeAttendanceDetailViewState
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: widget.employee.name ?? "Attendance",
-        eyebrow: 'HR',
         actions: [
           IconButton(
             icon: const Icon(CupertinoIcons.arrow_clockwise),
@@ -179,59 +180,58 @@ class _EmployeeAttendanceDetailViewState
           ),
         ],
       ),
-      body: Consumer<HRController>(
-        builder: (context, controller, child) {
-          final model = controller.employeeAttendanceModel;
-          final isLoading = controller.isEmployeeAttendanceLoading;
-          final employee = _resolvedEmployee(model);
-          final counts = _statusCounts(model);
+      body: FirstLoading<HRController>(
+        loading: (c) => c.isEmployeeAttendanceLoading,
+        label: 'Loading attendance…',
+        child: Consumer<HRController>(
+          builder: (context, controller, child) {
+            final model = controller.employeeAttendanceModel;
+            final isLoading = controller.isEmployeeAttendanceLoading;
+            final employee = _resolvedEmployee(model);
+            final counts = _statusCounts(model);
 
-          if (!isLoading &&
-              model != null &&
-              (counts.isNotEmpty ||
-                  (employee?.dailyAttendance ?? []).isNotEmpty)) {
-            final key =
-                '${_selectedMonth.millisecondsSinceEpoch}_${employee?.employeeCode}';
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _triggerChartAnimation(key);
-            });
-          }
+            if (!isLoading &&
+                model != null &&
+                (counts.isNotEmpty ||
+                    (employee?.dailyAttendance ?? []).isNotEmpty)) {
+              final key =
+                  '${_selectedMonth.millisecondsSinceEpoch}_${employee?.employeeCode}';
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _triggerChartAnimation(key);
+              });
+            }
 
-          // Only the loader under the app bar until the data is in.
-          if (isLoading) {
-            return const AppLoadingView(label: 'Loading attendance…');
-          }
-
-          return PullRefresh(
-            onRefresh: () async => _fetchData(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
+            return PullRefresh(
+              onRefresh: () async => _fetchData(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: entering([
+                    _buildProfileHeader(employee),
+                    if (model == null ||
+                        (counts.isEmpty &&
+                            (employee?.dailyAttendance ?? []).isEmpty))
+                      _buildEmpty()
+                    else ...[
+                      _buildStatusMetrics(
+                        counts,
+                        (employee?.dailyAttendance ?? []).isNotEmpty
+                            ? employee!.dailyAttendance!.length
+                            : employee?.totalDays,
+                      ),
+                      _buildCharts(counts, model),
+                      _buildDailyList(employee?.dailyAttendance ?? []),
+                      4.height,
+                    ],
+                  ]),
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: entering([
-                  _buildProfileHeader(employee),
-                  if (model == null ||
-                      (counts.isEmpty &&
-                          (employee?.dailyAttendance ?? []).isEmpty))
-                    _buildEmpty()
-                  else ...[
-                    _buildStatusMetrics(
-                      counts,
-                      (employee?.dailyAttendance ?? []).isNotEmpty
-                          ? employee!.dailyAttendance!.length
-                          : employee?.totalDays,
-                    ),
-                    _buildCharts(counts, model),
-                    _buildDailyList(employee?.dailyAttendance ?? []),
-                    4.height,
-                  ],
-                ]),
-              ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

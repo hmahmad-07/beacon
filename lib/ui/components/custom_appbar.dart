@@ -7,17 +7,15 @@ import '../../core/extensions/sizer.dart';
 import '../parc/theme.dart';
 import '../parc/widgets.dart';
 
-/// The one app bar of the whole app: white running into soft gold, behind the
-/// phone's status bar, with the title in the middle as on an iPhone. A screen
-/// gives its title and, when it has them, a small heading above it and its
-/// buttons.
+/// The one app bar of the whole app: one title in the middle, as on an iPhone,
+/// and the screen's buttons. It has no colour of its own, so the page's curves
+/// ([CreamBackdrop]) run through it into the body.
 ///
-///     Scaffold(appBar: CustomAppBar(title: 'Orders', eyebrow: 'FieldFlo', actions: [...]))
+///     Scaffold(appBar: CustomAppBar(title: 'Orders', actions: [...]))
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({
     super.key,
     required this.title,
-    this.eyebrow,
     this.actions,
     this.hasLeading = true,
     this.menu = false,
@@ -25,9 +23,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final String title;
-
-  /// Small gold line above the title, e.g. the module.
-  final String? eyebrow;
 
   /// [RoundIcon]s or [IconButton]s; both take the bar's look by themselves.
   final List<Widget>? actions;
@@ -65,7 +60,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         toolbarHeight: height,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: P.card,
+        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: P.ink,
         centerTitle: true,
@@ -78,7 +73,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           systemNavigationBarColor: P.cream,
           systemNavigationBarIconBrightness: Brightness.dark,
         ),
-        flexibleSpace: const _BarBack(),
         leading: hasLeading
             ? Padding(
                 padding: EdgeInsets.only(left: 5.13.w, right: 3.21.w),
@@ -95,35 +89,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               )
             : null,
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (eyebrow != null)
-              Text(
-                eyebrow!.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 2.3.sp,
-                  height: 1.25,
-                  letterSpacing: 1.1,
-                  fontWeight: FontWeight.w800,
-                  color: P.goldText,
-                ),
-              ),
-            Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 5.45.sp,
-                height: 1.25,
-                letterSpacing: -.2,
-                fontWeight: FontWeight.w800,
-                color: P.ink,
-              ),
-            ),
-          ],
+        title: Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 5.45.sp,
+            height: 1.25,
+            letterSpacing: -.2,
+            fontWeight: FontWeight.w800,
+            color: P.ink,
+          ),
         ),
         actions: [
           for (final a in actions ?? const <Widget>[])
@@ -140,24 +116,5 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
     ),
-  );
-}
-
-class _BarBack extends StatelessWidget {
-  const _BarBack();
-
-  @override
-  Widget build(BuildContext context) => const DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        colors: [Color(0xFFFFFFFF), Color(0xFFFDF8EC), Color(0xFFF6E3B4)],
-        stops: [0, .55, 1],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      border: Border(bottom: BorderSide(color: Color(0x66D4A843))),
-      boxShadow: [BoxShadow(color: Color(0x0F0F172A), blurRadius: 14, offset: Offset(0, 5))],
-    ),
-    child: SizedBox.expand(),
   );
 }

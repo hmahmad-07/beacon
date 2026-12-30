@@ -33,6 +33,16 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        AppBadge.forget(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        AppBadge.remind(this)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Used by lib/core/services/push_service.dart
@@ -41,6 +51,10 @@ class MainActivity : FlutterActivity() {
                 "clear" -> {
                     val id = call.arguments as Int?
                     if (id == null) notifications.cancelAll() else notifications.cancel("notice-$id", 0)
+                    result.success(null)
+                }
+                "badge" -> {
+                    AppBadge.set(applicationContext, call.arguments as Int)
                     result.success(null)
                 }
                 "openPopups" -> {

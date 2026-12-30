@@ -92,7 +92,9 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
       month: DateFormat('MM').format(hrController.attendanceSelectedDate),
       year: DateFormat('yyyy').format(hrController.attendanceSelectedDate),
       shopId: widget.siteID,
-      deptId: widget.deptID.toString(),
+      deptId: widget.deptID == 0
+          ? null
+          : '${widget.deptID}', // 0: the whole site
     );
   }
 
@@ -110,7 +112,6 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: 'Attendance',
-        eyebrow: 'HR',
         actions: [
           IconButton(
             icon: const Icon(CupertinoIcons.arrow_clockwise),
@@ -119,50 +120,49 @@ class _AttendanceReportViewState extends State<AttendanceReportView>
           ),
         ],
       ),
-      body: Consumer<HRController>(
-        builder: (context, controller, child) {
-          final model = controller.attendanceReportModel;
-          final isLoading = controller.isAttendanceReportLoading;
-          final employees = model?.departmentEmployees ?? [];
+      body: FirstLoading<HRController>(
+        loading: (c) => c.isAttendanceReportLoading,
+        label: 'Loading attendance…',
+        child: Consumer<HRController>(
+          builder: (context, controller, child) {
+            final model = controller.attendanceReportModel;
+            final isLoading = controller.isAttendanceReportLoading;
+            final employees = model?.departmentEmployees ?? [];
 
-          if (!isLoading && employees.isNotEmpty) {
-            final animKey =
-                '${controller.attendanceSelectedDate.millisecondsSinceEpoch}_'
-                '${employees.length}';
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _triggerChartAnimation(animKey);
-            });
-          }
+            if (!isLoading && employees.isNotEmpty) {
+              final animKey =
+                  '${controller.attendanceSelectedDate.millisecondsSinceEpoch}_'
+                  '${employees.length}';
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _triggerChartAnimation(animKey);
+              });
+            }
 
-          // Only the loader under the app bar until the data is in.
-          if (isLoading) {
-            return const AppLoadingView(label: 'Loading attendance…');
-          }
-
-          return PullRefresh(
-            onRefresh: () async => _fetchReportData(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeaderBanner(controller),
-                  if (employees.isEmpty)
-                    _buildEmptyState(controller)
-                  else ...[
-                    _buildMetricsRow(model!, employees),
-                    if (_statusCounts(model).isNotEmpty)
-                      _buildStatusChart(model),
-                    _buildEmployeeList(controller, employees),
-                    4.height,
+            return PullRefresh(
+              onRefresh: () async => _fetchReportData(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeaderBanner(controller),
+                    if (employees.isEmpty)
+                      _buildEmptyState(controller)
+                    else ...[
+                      _buildMetricsRow(model!, employees),
+                      if (_statusCounts(model).isNotEmpty)
+                        _buildStatusChart(model),
+                      _buildEmployeeList(controller, employees),
+                      4.height,
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

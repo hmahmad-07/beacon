@@ -29,7 +29,7 @@ class ProfileView extends StatelessWidget {
     ];
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: const CustomAppBar(title: 'My profile', eyebrow: 'Your account'),
+      appBar: const CustomAppBar(title: 'My profile'),
       body: ListView(
         padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
         children: entering([

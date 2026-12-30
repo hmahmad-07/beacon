@@ -9,6 +9,7 @@ import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/ui/components/site_widgets.dart';
 import 'package:beacon/ui/view/dashboard/department_picker_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_hub_view.dart';
+import 'package:beacon/ui/view/dashboard/sales/sales_widgets.dart';
 import 'package:beacon/core/controllers/ui_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
@@ -110,7 +111,11 @@ void openSiteModule(BuildContext context, SiteEntry site, AppModule m) {
   AppRoutes.push(
     Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: CustomAppBar(title: m.title, eyebrow: site.name),
+      appBar: CustomAppBar(
+        title: m.id == AppModule.sales.id && project != null
+            ? salesTitle(SalesHubView.salesBusinessFor(project))
+            : m.title,
+      ),
       body: body,
     ),
   );

@@ -113,7 +113,6 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: 'Monthly HR report',
-        eyebrow: 'HR',
         actions: [
           IconButton(
             icon: const Icon(CupertinoIcons.arrow_clockwise),
@@ -122,39 +121,37 @@ class _MonthlyHRReportViewState extends State<MonthlyHRReportView>
           ),
         ],
       ),
-      body: Consumer<HRController>(
-        builder: (context, controller, child) {
-          final model = controller.hrSummaryModel;
-          final isLoading = controller.isHrSummaryLoading;
-          final kpis = model?.data?.kpiCards;
+      body: FirstLoading<HRController>(
+        loading: (c) => c.isHrSummaryLoading,
+        label: 'Loading the HR report…',
+        child: Consumer<HRController>(
+          builder: (context, controller, child) {
+            final model = controller.hrSummaryModel;
+            final kpis = model?.data?.kpiCards;
 
-          // Only the loader under the app bar until the data is in.
-          if (isLoading) {
-            return const AppLoadingView(label: 'Loading the HR report…');
-          }
-
-          return PullRefresh(
-            onRefresh: () async => _fetchReportData(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
+            return PullRefresh(
+              onRefresh: () async => _fetchReportData(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: entering([
+                    _buildHeaderBanner(controller),
+                    if (kpis == null)
+                      _buildEmptyState(controller)
+                    else ...[
+                      _buildKpiGrid(kpis),
+                      _buildWorkforceScatter(kpis),
+                      4.height,
+                    ],
+                  ]),
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: entering([
-                  _buildHeaderBanner(controller),
-                  if (kpis == null)
-                    _buildEmptyState(controller)
-                  else ...[
-                    _buildKpiGrid(kpis),
-                    _buildWorkforceScatter(kpis),
-                    4.height,
-                  ],
-                ]),
-              ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

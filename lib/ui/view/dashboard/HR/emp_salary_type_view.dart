@@ -340,7 +340,6 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: 'Employment types',
-        eyebrow: 'HR',
         actions: [
           IconButton(
             icon: const Icon(CupertinoIcons.arrow_clockwise),
@@ -349,42 +348,40 @@ class _EmpSalaryTypeViewState extends State<EmpSalaryTypeView>
           ),
         ],
       ),
-      body: Consumer<HRController>(
-        builder: (context, controller, child) {
-          final model = controller.salaryTypeReportModel;
-          final isLoading = controller.isSalaryReportLoading;
+      body: FirstLoading<HRController>(
+        loading: (c) => c.isSalaryReportLoading,
+        label: 'Loading employment types…',
+        child: Consumer<HRController>(
+          builder: (context, controller, child) {
+            final model = controller.salaryTypeReportModel;
 
-          // Only the loader under the app bar until the data is in.
-          if (isLoading) {
-            return const AppLoadingView(label: 'Loading employment types…');
-          }
-
-          return PullRefresh(
-            onRefresh: () async => _fetchReportData(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeaderBanner(controller),
-                  if (model == null ||
-                      model.departmentEmployees == null ||
-                      model.departmentEmployees!.isEmpty)
-                    _buildEmptyState()
-                  else ...[
-                    _buildMetricsRow(model),
-                    _buildGraphSection(controller, model),
-                    _buildJobTypeFilterChips(controller, model),
-                    _buildEmployeeList(controller, model),
-                    4.height,
+            return PullRefresh(
+              onRefresh: () async => _fetchReportData(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeaderBanner(controller),
+                    if (model == null ||
+                        model.departmentEmployees == null ||
+                        model.departmentEmployees!.isEmpty)
+                      _buildEmptyState()
+                    else ...[
+                      _buildMetricsRow(model),
+                      _buildGraphSection(controller, model),
+                      _buildJobTypeFilterChips(controller, model),
+                      _buildEmployeeList(controller, model),
+                      4.height,
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

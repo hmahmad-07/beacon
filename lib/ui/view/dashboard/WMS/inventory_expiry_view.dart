@@ -162,7 +162,7 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: 'Expiry', eyebrow: 'Inventory'),
+      appBar: const CustomAppBar(title: 'Expiry'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final allBatches = controller.expiryModel?.data ?? [];
@@ -185,95 +185,98 @@ class _InventoryExpiryViewState extends State<InventoryExpiryView> {
           );
 
           var i = 0;
-          return PullRefresh(
-            onRefresh: () => controller.getExpiryReport(context),
-            child: !controller.isScreenReady('expiry') || loading
-                ? InventoryLoadingView(
-                    key: const ValueKey('expiry-loading'),
-                    label: "Loading batches…",
-                  )
-                : AnimationLimiter(
-                    key: const ValueKey('expiry-content'),
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(
-                        parent: BouncingScrollPhysics(),
-                      ),
-                      padding: EdgeInsets.fromLTRB(
-                        5.77.w,
-                        1.93.h,
-                        5.77.w,
-                        4.15.h,
-                      ),
-                      children: [
-                        invEnter(
-                          i++,
-                          InventorySearchBar(
-                            controller: _searchController,
-                            hintText: "Search item, GRN or store…",
-                            accentColor: widget.accentColor,
-                            onChanged: controller.setExpiryQuery,
-                            onFilterTap: () => _openFilters(controller),
-                            activeFilterCount:
-                                controller.expiryActiveFilterCount,
-                          ),
+          return LoadingLine(
+            on: loading && controller.isScreenReady('expiry'),
+            child: PullRefresh(
+              onRefresh: () => controller.getExpiryReport(context),
+              child: !controller.isScreenReady('expiry')
+                  ? InventoryLoadingView(
+                      key: const ValueKey('expiry-loading'),
+                      label: "Loading batches…",
+                    )
+                  : AnimationLimiter(
+                      key: const ValueKey('expiry-content'),
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
                         ),
-                        InventoryActiveFilterChips(
-                          accentColor: widget.accentColor,
-                          filters: _activeFilters(controller),
-                          onClearAll: () => controller.applyExpiryFilters(
-                            context,
-                            storeId: null,
-                            range: null,
-                            sortLatest: controller.expirySortLatest,
-                          ),
+                        padding: EdgeInsets.fromLTRB(
+                          5.77.w,
+                          1.93.h,
+                          5.77.w,
+                          4.15.h,
                         ),
-                        2.height,
-                        _summaryRow(expired, expiringSoon, tracked, i),
-                        2.height,
-                        invEnter(
-                          i += 4,
-                          SiteSegmented(
-                            labels: const [
-                              "Latest date first",
-                              "Expiring soonest",
-                            ],
-                            icons: const [
-                              CupertinoIcons.arrow_down,
-                              CupertinoIcons.hourglass,
-                            ],
-                            selected: latest ? 0 : 1,
-                            onChanged: (v) =>
-                                controller.setExpirySortLatest(v == 0),
-                          ),
-                        ),
-                        if (allBatches.isEmpty)
-                          _emptyState()
-                        else if (batches.isEmpty)
-                          SiteEmptyState(
-                            icon: CupertinoIcons.search,
-                            title: "No match",
-                            message:
-                                "No batch matches \"${controller.expiryQuery}\".",
-                          )
-                        else
-                          for (final g in groups) ...[
-                            invEnter(
-                              ++i,
-                              InventoryDateHeader(
-                                day: g.key,
-                                count: g.value.length,
-                                countLabel: g.value.length == 1
-                                    ? "batch expiring"
-                                    : "batches expiring",
-                                accentColor: widget.accentColor,
-                              ),
+                        children: [
+                          invEnter(
+                            i++,
+                            InventorySearchBar(
+                              controller: _searchController,
+                              hintText: "Search item, GRN or store…",
+                              accentColor: widget.accentColor,
+                              onChanged: controller.setExpiryQuery,
+                              onFilterTap: () => _openFilters(controller),
+                              activeFilterCount:
+                                  controller.expiryActiveFilterCount,
                             ),
-                            for (final b in g.value)
-                              invEnter(++i, _batchTile(b)),
-                          ],
-                      ],
+                          ),
+                          InventoryActiveFilterChips(
+                            accentColor: widget.accentColor,
+                            filters: _activeFilters(controller),
+                            onClearAll: () => controller.applyExpiryFilters(
+                              context,
+                              storeId: null,
+                              range: null,
+                              sortLatest: controller.expirySortLatest,
+                            ),
+                          ),
+                          2.height,
+                          _summaryRow(expired, expiringSoon, tracked, i),
+                          2.height,
+                          invEnter(
+                            i += 4,
+                            SiteSegmented(
+                              labels: const [
+                                "Latest date first",
+                                "Expiring soonest",
+                              ],
+                              icons: const [
+                                CupertinoIcons.arrow_down,
+                                CupertinoIcons.hourglass,
+                              ],
+                              selected: latest ? 0 : 1,
+                              onChanged: (v) =>
+                                  controller.setExpirySortLatest(v == 0),
+                            ),
+                          ),
+                          if (allBatches.isEmpty)
+                            _emptyState()
+                          else if (batches.isEmpty)
+                            SiteEmptyState(
+                              icon: CupertinoIcons.search,
+                              title: "No match",
+                              message:
+                                  "No batch matches \"${controller.expiryQuery}\".",
+                            )
+                          else
+                            for (final g in groups) ...[
+                              invEnter(
+                                ++i,
+                                InventoryDateHeader(
+                                  day: g.key,
+                                  count: g.value.length,
+                                  countLabel: g.value.length == 1
+                                      ? "batch expiring"
+                                      : "batches expiring",
+                                  accentColor: widget.accentColor,
+                                ),
+                              ),
+                              for (final b in g.value)
+                                invEnter(++i, _batchTile(b)),
+                            ],
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           );
         },
       ),

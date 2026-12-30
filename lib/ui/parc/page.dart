@@ -24,7 +24,6 @@ class ApiPage extends StatelessWidget {
     required this.path,
     this.params = const {},
     required this.title,
-    this.eyebrow,
     this.section = Section.parc,
     this.fresh = false,
     this.filters,
@@ -39,7 +38,6 @@ class ApiPage extends StatelessWidget {
   final String path;
   final Map<String, String> params;
   final String title;
-  final String? eyebrow;
   final Section section;
 
   /// Loads again when the page is shown again after a while or the app returns
@@ -77,12 +75,14 @@ class ApiPage extends StatelessWidget {
     create: (_) => ApiQuery(path, params)..load(),
     child: Consumer<ApiQuery>(
       builder: (context, q, _) {
-        final page = SafeArea(child: _body(context, q));
+        final page = LoadingLine(
+          on: q.loading && !q.quiet && q.data != null,
+          child: SafeArea(child: _body(context, q)),
+        );
         return Scaffold(
           backgroundColor: Colors.transparent,
           appBar: CustomAppBar(
             title: title,
-            eyebrow: eyebrow,
             actions: [
               ...?actions?.call(context, q),
               if (export != null)
@@ -128,17 +128,7 @@ class ApiPage extends StatelessWidget {
                 ),
               ),
             SliverToBoxAdapter(
-              child: AnimatedSize(
-                duration: Motion.of(context, Motion.change),
-                curve: Motion.curve,
-                alignment: Alignment.topCenter,
-                child: q.loading && !q.quiet && data != null
-                    ? Padding(
-                        padding: EdgeInsets.fromLTRB(5.77.w, 1.78.h, 5.77.w, 1.48.h),
-                        child: Center(child: LoadingPill(_loading)),
-                      )
-                    : SizedBox(height: 1.93.h, width: double.infinity),
-              ),
+              child: SizedBox(height: 1.93.h, width: double.infinity),
             ),
             if (q.error != null)
               SliverToBoxAdapter(

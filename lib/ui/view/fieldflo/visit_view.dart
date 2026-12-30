@@ -23,7 +23,6 @@ class VisitView extends StatelessWidget {
     path: '/fieldflo/visits/$id',
     title: 'Visit',
     loading: 'Loading the visit…',
-    eyebrow: 'FieldFlo',
     blocks: (context, q, v) {
       final person = v.j('person');
       final lat = v.n('lat'), lng = v.n('lng');

@@ -61,7 +61,6 @@ class HRController extends ChangeNotifier {
   }) async {
     try {
       isSalaryReportLoading = true;
-      salaryTypeReportModel = null;
       notifyListeners();
 
       final dio = ApiClient.dio;
@@ -107,6 +106,7 @@ class HRController extends ChangeNotifier {
         }
       }
     } on DioException catch (e) {
+      salaryTypeReportModel = null;
       log('Dio error fetching salary report: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -115,6 +115,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      salaryTypeReportModel = null;
       log('Unexpected error fetching salary report: $e');
       if (context.mounted) {
         Utils.showSnackBar(context, 'Something went wrong. Please try again.');
@@ -152,7 +153,6 @@ class HRController extends ChangeNotifier {
   }) async {
     try {
       isSalaryCostReportLoading = true;
-      salaryCostReportModel = null;
       notifyListeners();
 
       final dio = ApiClient.dio;
@@ -194,6 +194,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } on DioException catch (e) {
+      salaryCostReportModel = null;
       log('Dio error fetching salary cost report: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -202,6 +203,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      salaryCostReportModel = null;
       log('Unexpected error fetching salary cost report: $e');
       if (context.mounted) {
         Utils.showSnackBar(context, 'Something went wrong. Please try again.');
@@ -275,10 +277,8 @@ class HRController extends ChangeNotifier {
     try {
       if (forEmployeeDetail) {
         isEmployeeAttendanceLoading = true;
-        employeeAttendanceModel = null;
       } else {
         isAttendanceReportLoading = true;
-        attendanceReportModel = null;
       }
       notifyListeners();
 
@@ -308,7 +308,7 @@ class HRController extends ChangeNotifier {
           employeeAttendanceModel = parsed;
         } else {
           attendanceReportModel = parsed;
-          if ((parsed.departmentEmployees ?? []).isEmpty) {
+          if (deptId != null && (parsed.departmentEmployees ?? []).isEmpty) {
             await _loadDepartmentEmployeesForAttendance(
               month: month,
               year: year,
@@ -330,6 +330,9 @@ class HRController extends ChangeNotifier {
         );
       }
     } on DioException catch (e) {
+      forEmployeeDetail
+          ? employeeAttendanceModel = null
+          : attendanceReportModel = null;
       log('Dio error fetching attendance report: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -338,6 +341,9 @@ class HRController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      forEmployeeDetail
+          ? employeeAttendanceModel = null
+          : attendanceReportModel = null;
       log('Unexpected error fetching attendance report: $e');
       if (context.mounted) {
         Utils.showSnackBar(context, 'Something went wrong. Please try again.');
@@ -359,10 +365,6 @@ class HRController extends ChangeNotifier {
     String? deptId,
   }) async {
     try {
-      if (salaryTypeReportModel?.departmentEmployees?.isNotEmpty == true) {
-        _mapSalaryEmployeesToAttendance();
-        return;
-      }
       final dio = ApiClient.dio;
       final response = await dio.request(
         '${Constants.baseUrl}report_salary_type.php',
@@ -436,7 +438,6 @@ class HRController extends ChangeNotifier {
   }) async {
     try {
       isHeadcountReportLoading = true;
-      headcountReportModel = null;
       notifyListeners();
 
       final dio = ApiClient.dio;
@@ -472,6 +473,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } on DioException catch (e) {
+      headcountReportModel = null;
       log('Dio error fetching headcount report: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -480,6 +482,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      headcountReportModel = null;
       log('Unexpected error fetching headcount report: $e');
       if (context.mounted) {
         Utils.showSnackBar(context, 'Something went wrong. Please try again.');
@@ -510,7 +513,6 @@ class HRController extends ChangeNotifier {
   }) async {
     try {
       isHrSummaryLoading = true;
-      hrSummaryModel = null;
       notifyListeners();
 
       final dio = ApiClient.dio;
@@ -546,6 +548,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } on DioException catch (e) {
+      hrSummaryModel = null;
       log('Dio error fetching HR summary: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -554,6 +557,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      hrSummaryModel = null;
       log('Unexpected error fetching HR summary: $e');
       if (context.mounted) {
         Utils.showSnackBar(context, 'Something went wrong. Please try again.');
@@ -584,7 +588,6 @@ class HRController extends ChangeNotifier {
   }) async {
     try {
       isBudgetHeadcountLoading = true;
-      budgetHeadcountModel = null;
       notifyListeners();
 
       final dio = ApiClient.dio;
@@ -620,6 +623,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } on DioException catch (e) {
+      budgetHeadcountModel = null;
       log('Dio error fetching budget headcount report: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -628,6 +632,7 @@ class HRController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      budgetHeadcountModel = null;
       log('Unexpected error fetching budget headcount report: $e');
       if (context.mounted) {
         Utils.showSnackBar(context, 'Something went wrong. Please try again.');

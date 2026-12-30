@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/extensions/sizer.dart';
 import 'motion.dart';
@@ -49,6 +50,80 @@ class AppSpinner extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       CupertinoActivityIndicator(radius: radius ?? 2.9.r, color: color ?? (dark ? Colors.white : P.goldDeep));
+}
+
+/// A page that is already on screen loads something again (another day, a
+/// filter): a thin line under the app bar, and what was there stays.
+class LoadingLine extends StatelessWidget {
+  const LoadingLine({super.key, required this.on, required this.child});
+
+  final bool on;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.passthrough,
+    children: [
+      child,
+      if (on)
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: LinearProgressIndicator(
+            minHeight: .77.r,
+            color: P.goldDeep,
+            backgroundColor: P.goldDeep.withValues(alpha: .14),
+            semanticsLabel: 'Loading',
+          ),
+        ),
+    ],
+  );
+}
+
+/// The round indicator until a page's first data is in, then the page with
+/// [LoadingLine]. [loading] is read from the controller [T].
+class FirstLoading<T extends Listenable> extends StatefulWidget {
+  const FirstLoading({super.key, required this.loading, required this.label, required this.child});
+
+  final bool Function(T controller) loading;
+  final String label;
+  final Widget child;
+
+  @override
+  State<FirstLoading<T>> createState() => _FirstLoadingState<T>();
+}
+
+class _FirstLoadingState<T extends Listenable> extends State<FirstLoading<T>> {
+  late final T _controller = context.read<T>();
+  bool _open = false, _was = false, _on = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_look);
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_look);
+    super.dispose();
+  }
+
+  /// Not in build: a quick answer can come and go between two frames.
+  void _look() {
+    final on = widget.loading(_controller);
+    if (on == _on) return;
+    _was = _was || on;
+    setState(() {
+      _on = on;
+      _open = _open || (_was && !on);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _open ? LoadingLine(on: _on, child: widget.child) : AppLoadingView(label: widget.label);
 }
 
 /// Indicator and words in one line, when there is already something on screen.

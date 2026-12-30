@@ -60,7 +60,6 @@ class PrivacyPolicyView extends StatelessWidget {
       backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(
         title: "Privacy policy",
-        eyebrow: 'About PARC',
       ),
       body: ListView(
         padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),

@@ -14,14 +14,6 @@ import '../network/parc_api.dart';
 /// allowed by the phone.
 enum PushState { on, off, notAllowed }
 
-/// A notification came while the app was closed or in the background: the phone
-/// shows it, this puts the unread number on the app icon. An iPhone does that itself.
-@pragma('vm:entry-point')
-Future<void> _arrivedOutside(RemoteMessage message) async {
-  final unread = int.tryParse('${message.data['unread']}');
-  if (unread != null) await AppBadgePlus.updateBadge(unread);
-}
-
 /// Notifications on the phone, through Firebase. The phone shows them itself
 /// while the app is in the background or closed; while it is open, [start]'s
 /// onArrived gets them. Android and iPhone only.
@@ -41,16 +33,12 @@ class PushService {
 
   static bool get _isIPhone => defaultTargetPlatform == TargetPlatform.iOS;
 
-  /// Before the app is drawn.
-  static void prepare() {
-    if (enabled) FirebaseMessaging.onBackgroundMessage(_arrivedOutside);
-  }
-
-  /// The number on the app icon. Android phones differ: some show only a dot.
+  /// The number on the app icon. Android: AppBadge.kt, which also takes it from
+  /// a notification that arrives while the app is closed.
   static Future<void> badge(int unread) async {
     if (!enabled) return;
     try {
-      await AppBadgePlus.updateBadge(unread);
+      _isIPhone ? await AppBadgePlus.updateBadge(unread) : await _phone.invokeMethod<void>('badge', unread);
       if (unread == 0) await clear();
     } catch (e) {
       log('App icon number: $e');

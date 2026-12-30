@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:beacon/ui/view/notices/day_activity.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/Employees/employes_model.dart';
@@ -37,24 +38,41 @@ class DepartmentGrid extends StatelessWidget {
     final depts = shop.departments ?? [];
     final name = siteName ?? shop.shopName ?? "this project";
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SiteScope.wrap(
-          accent: accentColor,
-          child: SiteHeaderCard(
-            title: module.title,
-            subtitle: name,
-            description: description,
-            logoAsset: siteImage,
-            heroTag: heroTag,
-            badge: "${depts.length} ${depts.length == 1 ? 'dept' : 'depts'}",
+    return AnimationLimiter(
+      child: CustomScrollView(
+        physics: const BouncingScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(
+            child: SiteScope.wrap(
+              accent: accentColor,
+              child: SiteHeaderCard(
+                title: module.title,
+                subtitle: name,
+                description: description,
+                logoAsset: siteImage,
+                heroTag: heroTag,
+                badge:
+                    "${depts.length} ${depts.length == 1 ? 'dept' : 'depts'}",
+              ),
+            ),
           ),
-        ),
-        Expanded(
-          child: depts.isEmpty ? _emptyState(name) : _grid(context, depts),
-        ),
-      ],
+          if (module.id == AppModule.hr.id)
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: 5.77.w),
+              sliver: SliverToBoxAdapter(
+                child: DayActivity.office('hr', shop: shop.shopId),
+              ),
+            ),
+          SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 5.77.w),
+            sliver: const SliverToBoxAdapter(child: Heading('Departments')),
+          ),
+          if (depts.isEmpty)
+            SliverToBoxAdapter(child: _emptyState(name))
+          else
+            _grid(context, depts),
+        ],
+      ),
     );
   }
 
@@ -83,10 +101,9 @@ class DepartmentGrid extends StatelessWidget {
   }
 
   Widget _grid(BuildContext context, List<Department> depts) {
-    return AnimationLimiter(
-      child: GridView.builder(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+    return SliverPadding(
+      padding: EdgeInsets.fromLTRB(5.77.w, 0, 5.77.w, 4.15.h),
+      sliver: SliverGrid.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 3,
           mainAxisSpacing: 3.21.r,

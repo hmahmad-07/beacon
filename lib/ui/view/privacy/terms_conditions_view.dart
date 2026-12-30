@@ -63,7 +63,6 @@ class TermsConditionsView extends StatelessWidget {
       backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(
         title: "Terms & conditions",
-        eyebrow: 'About PARC',
       ),
       body: ListView(
         padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),

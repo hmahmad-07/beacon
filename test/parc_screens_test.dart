@@ -129,10 +129,10 @@ void main() {
       }
 
       for (final (title, text) in const [
-        ('FieldFlo', 'Field activity'),
-        ('Al Azeem', 'Daily checklists'),
-        ('CorpGuard', 'Company phones'),
-        ('Costing', 'Corporate Canteen'),
+        ('FieldFlo', 'City Grill Restaurant'),
+        ('Al Azeem', 'activity'),
+        ('CorpGuard', "Today's activity"),
+        ('Costing', 'Allied Hospital'),
         ('Admin', 'All users'),
       ]) {
         final tile = find.descendant(of: find.byType(ModuleGrid), matching: find.text(title));

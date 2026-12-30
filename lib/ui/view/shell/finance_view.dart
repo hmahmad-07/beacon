@@ -20,7 +20,7 @@ class FinanceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.transparent,
-    appBar: const CustomAppBar(title: 'Finance', eyebrow: 'Coming soon'),
+    appBar: const CustomAppBar(title: 'Finance'),
     body: SafeArea(
       child: ListView(
         padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),

@@ -23,7 +23,6 @@ class DishesView extends StatelessWidget {
     path: '/costing/dishes',
     params: {if (show.isNotEmpty) 'show': show},
     title: 'Dishes and costs',
-    eyebrow: 'Costing',
     filters: (context, q) {
       final c = q.data?.j('counts');
       return [
@@ -87,7 +86,6 @@ class DishView extends StatelessWidget {
     path: '/costing/dishes/$id',
     title: 'Dish',
     loading: 'Loading the dish…',
-    eyebrow: 'Costing',
     blocks: (context, q, d) {
       final unit = d.s('unit') ?? '';
       final batch = d.j('batch');
@@ -190,7 +188,6 @@ class DishRequestsView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/requests',
     title: 'Dish requests',
-    eyebrow: 'Costing',
     filters: (context, q) {
       final c = q.data?.j('counts');
       return [

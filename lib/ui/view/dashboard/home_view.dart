@@ -76,7 +76,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: const CustomAppBar(title: 'PARC', eyebrow: 'All in one place', menu: true, actions: homeActions),
+        appBar: const CustomAppBar(title: 'PARC', menu: true, actions: homeActions),
         drawer: const AppDrawer(),
         drawerScrimColor: P.night2.withValues(alpha: .55),
         // A new login starts Home afresh.

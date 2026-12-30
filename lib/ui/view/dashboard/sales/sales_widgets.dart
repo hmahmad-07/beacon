@@ -15,6 +15,10 @@ final NumberFormat salesQuantityFormat = NumberFormat('#,##0.##', 'en_US');
 String salesMoney(double value) => salesAmountFormat.format(value);
 String salesQty(double value) => salesQuantityFormat.format(value);
 
+/// Which of the two businesses a Sales page is about.
+String salesTitle(SalesBusiness business) =>
+    business == SalesBusiness.cc ? 'CC sales' : 'Paani sales';
+
 /// Brand accent for a Sales business (CC or Paani).
 Color salesAccentFor(SalesBusiness business) =>
     business == SalesBusiness.cc ? AppColor.cc : AppColor.paani;

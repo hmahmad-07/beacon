@@ -107,7 +107,6 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: 'Headcount',
-        eyebrow: 'HR',
         actions: [
           IconButton(
             icon: const Icon(CupertinoIcons.arrow_clockwise),
@@ -116,51 +115,50 @@ class _HeadcountReportViewState extends State<HeadcountReportView>
           ),
         ],
       ),
-      body: Consumer<HRController>(
-        builder: (context, controller, child) {
-          final model = controller.headcountReportModel;
-          final isLoading = controller.isHeadcountReportLoading;
-          final rows = _rows(model);
-          final employees =
-              controller.salaryTypeReportModel?.departmentEmployees ?? [];
+      body: FirstLoading<HRController>(
+        loading: (c) => c.isHeadcountReportLoading || c.isSalaryReportLoading,
+        label: 'Loading headcount…',
+        child: Consumer<HRController>(
+          builder: (context, controller, child) {
+            final model = controller.headcountReportModel;
+            final isLoading = controller.isHeadcountReportLoading;
+            final rows = _rows(model);
+            final employees =
+                controller.salaryTypeReportModel?.departmentEmployees ?? [];
 
-          if (!isLoading && rows.isNotEmpty) {
-            final key =
-                '${controller.headcountSelectedDate.millisecondsSinceEpoch}_'
-                '${rows.length}';
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _triggerChartAnimation(key);
-            });
-          }
+            if (!isLoading && rows.isNotEmpty) {
+              final key =
+                  '${controller.headcountSelectedDate.millisecondsSinceEpoch}_'
+                  '${rows.length}';
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _triggerChartAnimation(key);
+              });
+            }
 
-          // Only the loader under the app bar until the data is in.
-          if (isLoading) {
-            return const AppLoadingView(label: 'Loading headcount…');
-          }
-
-          return PullRefresh(
-            onRefresh: () async => _fetchReportData(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeaderBanner(controller),
-                  if (rows.isEmpty)
-                    _buildEmptyState(controller)
-                  else ...[
-                    _buildMetricsRow(rows, employees.length),
-                    if (employees.isNotEmpty) _buildNatureChart(employees),
-                    if (employees.isNotEmpty) _buildEmployeeList(employees),
-                    4.height,
+            return PullRefresh(
+              onRefresh: () async => _fetchReportData(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeaderBanner(controller),
+                    if (rows.isEmpty)
+                      _buildEmptyState(controller)
+                    else ...[
+                      _buildMetricsRow(rows, employees.length),
+                      if (employees.isNotEmpty) _buildNatureChart(employees),
+                      if (employees.isNotEmpty) _buildEmployeeList(employees),
+                      4.height,
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

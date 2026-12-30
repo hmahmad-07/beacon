@@ -128,7 +128,6 @@ class WMSController extends ChangeNotifier {
   Future<void> getDashboard(BuildContext context) async {
     try {
       isDashboardLoading = true;
-      dashboardModel = null;
       notifyListeners();
 
       final response = await _client.get(
@@ -150,6 +149,7 @@ class WMSController extends ChangeNotifier {
         }
       }
     } on DioException catch (e) {
+      dashboardModel = null;
       log('Dio error fetching inventory dashboard: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -159,6 +159,7 @@ class WMSController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      dashboardModel = null;
       log('Unexpected error fetching inventory dashboard: $e');
     } finally {
       isDashboardLoading = false;
@@ -173,8 +174,7 @@ class WMSController extends ChangeNotifier {
   int? dashboardCategory;
   bool _dashboardReady = false;
 
-  bool get dashboardReady =>
-      _dashboardReady || (dashboardModel?.data != null && !isDashboardLoading);
+  bool get dashboardReady => _dashboardReady || dashboardModel?.data != null;
 
   void markDashboardReady() {
     _dashboardReady = true;
@@ -272,7 +272,6 @@ class WMSController extends ChangeNotifier {
   Future<void> getItems(BuildContext context) async {
     try {
       isItemsLoading = true;
-      itemsModel = null;
       notifyListeners();
 
       final response = await _client.get(
@@ -299,6 +298,7 @@ class WMSController extends ChangeNotifier {
         }
       }
     } on DioException catch (e) {
+      itemsModel = null;
       log('Dio error fetching items: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -308,6 +308,7 @@ class WMSController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      itemsModel = null;
       log('Unexpected error fetching items: $e');
     } finally {
       isItemsLoading = false;
@@ -358,7 +359,6 @@ class WMSController extends ChangeNotifier {
   }) async {
     try {
       isItemDetailLoading = true;
-      itemDetailModel = null;
       notifyListeners();
 
       final effectiveStoreId = itemDetailScopedToStore ? storeId : null;
@@ -386,6 +386,7 @@ class WMSController extends ChangeNotifier {
         }
       }
     } on DioException catch (e) {
+      itemDetailModel = null;
       log('Dio error fetching item detail: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -395,6 +396,7 @@ class WMSController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      itemDetailModel = null;
       log('Unexpected error fetching item detail: $e');
     } finally {
       isItemDetailLoading = false;
@@ -483,7 +485,6 @@ class WMSController extends ChangeNotifier {
   Future<void> getStockReport(BuildContext context) async {
     try {
       isStockReportLoading = true;
-      stockReportModel = null;
       notifyListeners();
 
       final response = await _client.get(
@@ -510,6 +511,7 @@ class WMSController extends ChangeNotifier {
         }
       }
     } on DioException catch (e) {
+      stockReportModel = null;
       log('Dio error fetching stock report: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -519,6 +521,7 @@ class WMSController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      stockReportModel = null;
       log('Unexpected error fetching stock report: $e');
     } finally {
       isStockReportLoading = false;
@@ -594,7 +597,6 @@ class WMSController extends ChangeNotifier {
   Future<void> getExpiryReport(BuildContext context) async {
     try {
       isExpiryLoading = true;
-      expiryModel = null;
       notifyListeners();
 
       final response = await _client.get(
@@ -617,6 +619,7 @@ class WMSController extends ChangeNotifier {
         }
       }
     } on DioException catch (e) {
+      expiryModel = null;
       log('Dio error fetching expiry report: ${e.message}');
       if (context.mounted) {
         Utils.showSnackBar(
@@ -626,6 +629,7 @@ class WMSController extends ChangeNotifier {
         );
       }
     } catch (e) {
+      expiryModel = null;
       log('Unexpected error fetching expiry report: $e');
     } finally {
       isExpiryLoading = false;

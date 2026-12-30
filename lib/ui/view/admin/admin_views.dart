@@ -8,9 +8,8 @@ import '../../parc/page.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../people/people_view.dart';
+import '../notices/day_activity.dart';
 import '../people/person_widgets.dart';
-
-const _eyebrow = 'Admin';
 
 /// The Super Admin's lists: people, sites, departments, designations and the
 /// activity log.
@@ -21,7 +20,6 @@ class AdminView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/home',
     title: 'Admin',
-    eyebrow: 'Users, sites and lists',
     blocks: (context, q, d) {
       final counts = d.j('counts');
       return [
@@ -39,6 +37,19 @@ class AdminView extends StatelessWidget {
               onTap: () => AppRoutes.push(UsersView(access: key == 'active' ? '' : key)),
             ),
         ]),
+        DayActivity(
+          '/admin/activity',
+          make: (r) => !(r.s('at') ?? '').startsWith(isoDay(pkToday()))
+              ? null
+              : J({
+                  'kind': 'admin',
+                  'title': r.s('text'),
+                  'body': r.has('by') ? 'By ${r.s('by')}' : null,
+                  'at': r.s('at'),
+                }),
+          tick: d.raw,
+          onAll: () => AppRoutes.push(const ActivityView()),
+        ),
         const Heading('Menu'),
         MenuGrid(section: Section.admin, [
           MenuTile(CupertinoIcons.person_3_fill, 'Users', 'Accounts and what they can open', () => const UsersView()),
@@ -79,7 +90,6 @@ class UsersView extends StatelessWidget {
     path: '/admin/users',
     params: {'access': access},
     title: 'Users',
-    eyebrow: _eyebrow,
     filters: (context, q) => [
       SearchFilterBar(query: q, hint: 'Name, code, email or phone', sites: true),
       OptionChips(q, 'access', const [
@@ -158,7 +168,6 @@ class ListsView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/admin/lists/$kind',
     title: title,
-    eyebrow: _eyebrow,
     empty: 'Nothing here yet.',
     row: (context, r) => ParcCard(
       margin: EdgeInsets.only(bottom: 1.18.h),
@@ -190,7 +199,6 @@ class ActivityView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/admin/activity',
     title: 'Activity log',
-    eyebrow: _eyebrow,
     empty: 'Nothing yet.',
     row: (context, r) => ParcCard(
       margin: EdgeInsets.only(bottom: 1.18.h),

@@ -9,9 +9,8 @@ import '../../parc/filters.dart';
 import '../../parc/page.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
+import '../notices/day_activity.dart';
 import 'device_view.dart';
-
-const _eyebrow = 'CorpGuard';
 
 /// CorpGuard: how many phones are online, what needs attention, and the menu.
 class CorpGuardView extends StatelessWidget {
@@ -22,7 +21,6 @@ class CorpGuardView extends StatelessWidget {
     path: '/corpguard',
     fresh: true,
     title: 'CorpGuard',
-    eyebrow: 'Company phones',
     blocks: (context, q, d) {
       final t = d.j('totals');
       final phones = t.i('phones');
@@ -90,6 +88,13 @@ class CorpGuardView extends StatelessWidget {
             onTap: () => AppRoutes.push(const EnrollView()),
           ),
         ]),
+        DayActivity(
+          '/corpguard/events',
+          params: const {'view': 'events'},
+          make: _today,
+          tick: d.raw,
+          onAll: () => AppRoutes.push(const EventsView()),
+        ),
         const Heading('Menu'),
         MenuGrid(section: Section.corpguard, [
           MenuTile(
@@ -136,6 +141,18 @@ class CorpGuardView extends StatelessWidget {
   );
 }
 
+/// An event of today in the shape of a notification.
+J? _today(J e) => !(e.s('at') ?? '').startsWith(isoDay(pkToday()))
+    ? null
+    : J({
+        'kind': e.s('severity') == 'info' ? 'cg_change' : 'cg_alert',
+        'title': e.s('device'),
+        'body': e.s('text'),
+        'at': e.s('at'),
+        'link': 'device',
+        'link_id': e.i('device_id'),
+      });
+
 /// The company phones in numbers: by site, use, apps and Android versions.
 class PhoneStatsView extends StatelessWidget {
   const PhoneStatsView({super.key});
@@ -144,7 +161,6 @@ class PhoneStatsView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/corpguard',
     title: 'Statistics',
-    eyebrow: 'CorpGuard',
     blocks: (context, q, d) {
       final t = d.j('totals');
       final phones = t.i('phones');
@@ -330,7 +346,6 @@ class DevicesView extends StatelessWidget {
     path: '/corpguard/devices',
     params: {'status': status, 'compliance': compliance, 'site': site},
     title: 'Phones',
-    eyebrow: _eyebrow,
     export: 'corpguard-devices',
     filters: (context, q) => [
       SearchFilterBar(query: q, hint: 'Phone, model or employee'),
@@ -375,7 +390,6 @@ class UsageView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/corpguard/usage',
     title: 'App usage',
-    eyebrow: _eyebrow,
     export: 'corpguard-usage',
     filters: (context, q) => [
       SearchFilterBar(query: q, hint: 'App name or package'),
@@ -429,7 +443,6 @@ class EventsView extends StatelessWidget {
     path: '/corpguard/events',
     params: const {'view': 'events'},
     title: 'Events and sync',
-    eyebrow: _eyebrow,
     export: 'corpguard-events',
     filters: (context, q) {
       final sync = q.param('view') == 'sync';
@@ -485,7 +498,6 @@ class EnrollView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/corpguard/enroll',
     title: 'Enrollment codes',
-    eyebrow: _eyebrow,
     filters: (context, q) => [
       OptionChips(q, 'show', const [('', 'Open', null), ('all', 'All codes', null)]),
     ],
@@ -531,7 +543,6 @@ class PoliciesView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/corpguard/policies',
     title: 'Policies',
-    eyebrow: _eyebrow,
     blocks: (context, q, d) => [
       Text("Every phone uses its site's policy, or the company-wide policy when its site has none.", style: P.body),
       SizedBox(height: 1.78.h),
@@ -581,7 +592,6 @@ class PolicyView extends StatelessWidget {
     path: '/corpguard/policies/$id',
     title: 'Policy',
     loading: 'Loading the policy…',
-    eyebrow: _eyebrow,
     blocks: (context, q, d) {
       final s = d.j('settings');
       final rules = s.j('compliance'), keep = s.j('retention'), help = s.j('support');

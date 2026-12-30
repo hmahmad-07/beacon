@@ -74,6 +74,7 @@ class SalesController extends ChangeNotifier {
   String? clientPickId;
   String? clientPickName;
   int clientPage = 1;
+
   /// Lowercased, trimmed search over the rows of the current page.
   String clientQuery = '';
 
@@ -149,9 +150,12 @@ class SalesController extends ChangeNotifier {
 
   /// Starts a request for [report]. If [query] is different from the query
   /// behind the data on screen, [clear] drops that data.
+  final Map<String, void Function()?> _clear = {};
+
   int _begin(String report, Map<String, dynamic> query, void Function() clear) {
     final seq = _nextSequence(report);
-    if (_shownKeys[report] != _keyOf(query)) clear();
+    // What is on screen stays until the answer is in; only a failure clears it.
+    _clear[report] = _shownKeys[report] == _keyOf(query) ? null : clear;
     return seq;
   }
 
@@ -221,6 +225,7 @@ class SalesController extends ChangeNotifier {
       _commit(report, query);
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       internalError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {
@@ -259,6 +264,7 @@ class SalesController extends ChangeNotifier {
       _commit(report, query);
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       externalError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {
@@ -293,6 +299,7 @@ class SalesController extends ChangeNotifier {
       _commit(report, query);
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       skuError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {
@@ -318,6 +325,7 @@ class SalesController extends ChangeNotifier {
       _commit(report, query);
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       salespersonError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {
@@ -343,6 +351,7 @@ class SalesController extends ChangeNotifier {
       _commit(report, query);
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       dashboardError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {
@@ -383,15 +392,14 @@ class SalesController extends ChangeNotifier {
       }
 
       if (!_isCurrent(report, seq)) return;
-      clientDashboard = SalesDashboard.fromJson(
-        salesMap(responses[0]['data']),
-      );
+      clientDashboard = SalesDashboard.fromJson(salesMap(responses[0]['data']));
       clientProducts = _page(responses[1], ClientSkuSales.fromJson).items;
       clientLedger = ledger;
       clientLedgerError = ledgerError;
       _commit(report, query);
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       clientError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {
@@ -451,6 +459,7 @@ class SalesController extends ChangeNotifier {
       _commit(report, query);
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       bookerError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {
@@ -493,6 +502,7 @@ class SalesController extends ChangeNotifier {
       directory = SalesDirectory.fromJson(salesMap(body['data']));
     } catch (e) {
       if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
       pickerError = _message(e);
     } finally {
       if (_isCurrent(report, seq)) {

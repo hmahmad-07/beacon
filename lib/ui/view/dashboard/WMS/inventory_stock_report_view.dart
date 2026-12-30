@@ -75,118 +75,121 @@ class _InventoryStockReportViewState extends State<InventoryStockReportView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: 'Stock report', eyebrow: 'Inventory'),
+      appBar: const CustomAppBar(title: 'Stock report'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final model = controller.stockReportModel;
           final loading = controller.isStockReportLoading;
           final displayItems = model?.data ?? [];
-          final busy =
-              !controller.isScreenReady('stockReport') ||
-              (loading && model == null);
+          final busy = !controller.isScreenReady('stockReport');
           var i = 0;
 
-          return PullRefresh(
-            onRefresh: () => controller.getStockReport(context),
-            child: busy
-                ? InventoryLoadingView(
-                    key: const ValueKey('stock-loading'),
-                    label: "Loading stock…",
-                  )
-                : AnimationLimiter(
-                    key: const ValueKey('stock-content'),
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(
-                        parent: BouncingScrollPhysics(),
-                      ),
-                      padding: EdgeInsets.fromLTRB(
-                        5.77.w,
-                        1.93.h,
-                        5.77.w,
-                        4.15.h,
-                      ),
-                      children: [
-                        invEnter(
-                          i++,
-                          InventorySearchBar(
-                            controller: _searchController,
-                            hintText: "Search items…",
+          return LoadingLine(
+            on: loading && !busy,
+            child: PullRefresh(
+              onRefresh: () => controller.getStockReport(context),
+              child: busy
+                  ? InventoryLoadingView(
+                      key: const ValueKey('stock-loading'),
+                      label: "Loading stock…",
+                    )
+                  : AnimationLimiter(
+                      key: const ValueKey('stock-content'),
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
+                        ),
+                        padding: EdgeInsets.fromLTRB(
+                          5.77.w,
+                          1.93.h,
+                          5.77.w,
+                          4.15.h,
+                        ),
+                        children: [
+                          invEnter(
+                            i++,
+                            InventorySearchBar(
+                              controller: _searchController,
+                              hintText: "Search items…",
+                              accentColor: widget.accentColor,
+                              onSubmitted: (q) =>
+                                  controller.runStockReportSearch(context, q),
+                              onFilterTap: () => _openFilters(controller),
+                              activeFilterCount:
+                                  controller.stockReportActiveFilterCount,
+                            ),
+                          ),
+                          1.6.height,
+                          invEnter(
+                            i++,
+                            InventoryQuickFilter<bool>(
+                              options: const {
+                                false: (
+                                  "All items",
+                                  CupertinoIcons.square_grid_2x2_fill,
+                                ),
+                                true: (
+                                  "Zero or below",
+                                  CupertinoIcons.arrow_down_right,
+                                ),
+                              },
+                              selected: controller.stockReportLowStockOnly,
+                              onChanged: (v) => controller
+                                  .setStockReportLowStockOnly(context, v),
+                            ),
+                          ),
+                          InventoryActiveFilterChips(
                             accentColor: widget.accentColor,
-                            onSubmitted: (q) =>
-                                controller.runStockReportSearch(context, q),
-                            onFilterTap: () => _openFilters(controller),
-                            activeFilterCount:
-                                controller.stockReportActiveFilterCount,
+                            filters: _activeFilters(controller),
+                            onClearAll: () =>
+                                controller.applyStockReportFilters(
+                                  context,
+                                  storeId: null,
+                                  lowStockOnly:
+                                      controller.stockReportLowStockOnly,
+                                  range: null,
+                                ),
                           ),
-                        ),
-                        1.6.height,
-                        invEnter(
-                          i++,
-                          InventoryQuickFilter<bool>(
-                            options: const {
-                              false: (
-                                "All items",
-                                CupertinoIcons.square_grid_2x2_fill,
-                              ),
-                              true: (
-                                "Zero or below",
-                                CupertinoIcons.arrow_down_right,
-                              ),
-                            },
-                            selected: controller.stockReportLowStockOnly,
-                            onChanged: (v) => controller
-                                .setStockReportLowStockOnly(context, v),
-                          ),
-                        ),
-                        InventoryActiveFilterChips(
-                          accentColor: widget.accentColor,
-                          filters: _activeFilters(controller),
-                          onClearAll: () => controller.applyStockReportFilters(
-                            context,
-                            storeId: null,
-                            lowStockOnly: controller.stockReportLowStockOnly,
-                            range: null,
-                          ),
-                        ),
-                        2.height,
-                        if (model?.summary != null)
-                          _summaryCards(model!.summary!, i++),
-                        invEnter(
-                          i++ + 2,
-                          InventoryResultLine(
-                            text:
-                                "${invWhole(model?.meta?.total ?? displayItems.length)} items",
-                            trailing: Text(
-                              "Tap a card for each store",
-                              style: TextStyle(
-                                fontSize: 2.8.sp,
-                                color: AppColor.grey,
+                          2.height,
+                          if (model?.summary != null)
+                            _summaryCards(model!.summary!, i++),
+                          invEnter(
+                            i++ + 2,
+                            InventoryResultLine(
+                              text:
+                                  "${invWhole(model?.meta?.total ?? displayItems.length)} items",
+                              trailing: Text(
+                                "Tap a card for each store",
+                                style: TextStyle(
+                                  fontSize: 2.8.sp,
+                                  color: AppColor.grey,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        if (displayItems.isEmpty)
-                          SiteEmptyState(
-                            icon: BoxIcons.bxs_bar_chart_alt_2,
-                            title: "No items found",
-                            message: controller.stockReportLowStockOnly
-                                ? "No item is at zero or below. Nice."
-                                : "Try another search or clear the filters.",
-                          )
-                        else
-                          ..._itemList(controller, displayItems, i + 3),
-                        if (model?.meta != null)
-                          InventoryPager(
-                            current: model!.meta!.currentPage ?? 1,
-                            last: model.meta!.lastPage ?? 1,
-                            total: model.meta!.total,
-                            loading: loading,
-                            onPage: (p) =>
-                                controller.goToStockReportPage(context, p),
-                          ),
-                      ],
+                          if (displayItems.isEmpty)
+                            SiteEmptyState(
+                              icon: BoxIcons.bxs_bar_chart_alt_2,
+                              title: "No items found",
+                              message: controller.stockReportLowStockOnly
+                                  ? "No item is at zero or below. Nice."
+                                  : "Try another search or clear the filters.",
+                            )
+                          else
+                            ..._itemList(controller, displayItems, i + 3),
+                          if (model?.meta != null)
+                            InventoryPager(
+                              current: model!.meta!.currentPage ?? 1,
+                              last: model.meta!.lastPage ?? 1,
+                              total: model.meta!.total,
+                              loading: loading,
+                              onPage: (p) =>
+                                  controller.goToStockReportPage(context, p),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           );
         },
       ),

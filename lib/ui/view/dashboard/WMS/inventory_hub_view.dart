@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:beacon/ui/view/notices/day_activity.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/models/WMS/inventory_dashboard_model.dart';
@@ -75,23 +76,22 @@ class _InventoryHubViewState extends State<InventoryHubView> {
       child: Builder(
         builder: (context) => Consumer<WMSController>(
           builder: (context, c, _) {
-            final loading =
-                !c.isScreenReady('hub') ||
-                c.isDashboardLoading ||
-                c.isExpiryLoading ||
-                (c.isStoresLoading && c.activeStores.isEmpty);
+            final loading = !c.isScreenReady('hub');
 
-            return PullRefresh(
-              onRefresh: _load,
-              child: loading
-                  ? const InventoryLoadingView(
-                      key: ValueKey('hub-loading'),
-                      label: "Loading inventory…",
-                    )
-                  : AnimationLimiter(
-                      key: const ValueKey('hub-content'),
-                      child: _content(c),
-                    ),
+            return LoadingLine(
+              on: !loading && (c.isDashboardLoading || c.isExpiryLoading),
+              child: PullRefresh(
+                onRefresh: _load,
+                child: loading
+                    ? const InventoryLoadingView(
+                        key: ValueKey('hub-loading'),
+                        label: "Loading inventory…",
+                      )
+                    : AnimationLimiter(
+                        key: const ValueKey('hub-content'),
+                        child: _content(c),
+                      ),
+              ),
             );
           },
         ),
@@ -117,7 +117,8 @@ class _InventoryHubViewState extends State<InventoryHubView> {
       padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
       children: [
         invEnter(i++, _hero(data, stores)),
-        2.4.height,
+        invEnter(i++, DayActivity.office('inventory', tick: data)),
+        1.6.height,
         invEnter(i++, const SiteSectionTitle("Menu")),
         _moduleGrid(
           startIndex: i,

@@ -2,7 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/services/push_service.dart';
 import 'package:beacon/core/utils/json_x.dart';
+import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/ui/view/corpguard/device_view.dart';
+import 'package:beacon/ui/view/dashboard/HR/attendance_report_view.dart';
+import 'package:beacon/ui/view/dashboard/HR/employee_attendance_detail_view.dart';
+import 'package:beacon/ui/view/dashboard/WMS/inventory_dashboard_view.dart';
+import 'package:beacon/ui/view/dashboard/WMS/inventory_item_detail_view.dart';
+import 'package:beacon/ui/view/dashboard/sales/sales_client_detail_view.dart';
+import 'package:beacon/ui/view/dashboard/sales/sales_dashboard_view.dart';
 import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/fieldflo/visit_view.dart';
 import 'package:beacon/ui/view/notices/notice_links.dart';
@@ -93,6 +100,41 @@ void main() {
     await tester.tap(find.text('RTH office phone'));
     await settle(tester);
     expect(find.byType(DeviceView), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('office notifications open the last screen, without a sheet', (tester) async {
+    await open(tester);
+    Future<void> go(Map<String, Object?> notice, Finder page) async {
+      openNotice(J(Map.of(notice)));
+      await settle(tester);
+      expect(find.textContaining('choose a site'), findsNothing);
+      expect(page, findsOneWidget);
+      AppRoutes.pop();
+      await settle(tester);
+    }
+
+    final sales = find.byType(SalesDashboardScreen);
+    await go({'link': 'sales', 'title': 'Paani: 5 new sales bills'}, sales);
+    await go({
+      'link': 'sales',
+      'target': {'business': 'paani', 'client_id': null, 'date': '2026-12-30'},
+    }, sales);
+    await go({
+      'link': 'sales',
+      'target': {'business': 'cc', 'client_id': 'CUS-0588', 'client': 'Allied Hospital'},
+    }, find.byType(SalesClientDetailScreen));
+    await go({'link': 'inventory'}, find.byType(InventoryDashboardView));
+    await go({
+      'link': 'inventory',
+      'target': {'item_id': '12', 'item': 'Rice'},
+    }, find.byType(InventoryItemDetailView));
+    const shop = {'shop_id': 'POS-0003', 'shop': 'Paani', 'date': '2026-12-30'};
+    await go({'link': 'hr', 'target': shop}, find.byType(AttendanceReportView));
+    await go({
+      'link': 'hr',
+      'target': {...shop, 'dept_id': 4, 'dept': 'Plant', 'employee': '138', 'name': 'Ali Raza'},
+    }, find.byType(EmployeeAttendanceDetailView));
     await close(tester);
   });
 

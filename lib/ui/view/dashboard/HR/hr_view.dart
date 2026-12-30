@@ -119,10 +119,7 @@ class _HumanResourceViewState extends State<HumanResourceView> {
       accent: widget.clr,
       child: Scaffold(
         backgroundColor: AppColor.transparent,
-        appBar: CustomAppBar(
-          title: widget.deptName,
-          eyebrow: 'HR · ${widget.siteName}',
-        ),
+        appBar: CustomAppBar(title: widget.deptName),
         body: ListView(
           padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
           children: entering([

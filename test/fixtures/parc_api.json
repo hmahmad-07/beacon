@@ -8436,5 +8436,89 @@
     }
    ]
   }
+ },
+ "/fieldflo/activity": {
+  "data": {
+   "total": 5,
+   "rows": [
+    {
+     "id": 0,
+     "kind": "ff_order",
+     "app": "",
+     "title": "Hamza Tariq booked an order",
+     "body": "PKR 10,200 · City Grill Restaurant",
+     "at": "2026-12-30T13:58:00+05:00",
+     "read": true,
+     "person": {
+      "name": "Hamza Tariq",
+      "photo": null
+     },
+     "link": "visit",
+     "link_id": 1,
+     "link_date": "2026-12-30",
+     "target": null
+    },
+    {
+     "id": 0,
+     "kind": "ff_visit",
+     "app": "",
+     "title": "Hamza Tariq visited City Grill Restaurant",
+     "body": "Horeca · D Ground",
+     "at": "2026-12-30T13:40:00+05:00",
+     "read": true,
+     "person": {
+      "name": "Hamza Tariq",
+      "photo": null
+     },
+     "link": "visit",
+     "link_id": 1,
+     "link_date": "2026-12-30",
+     "target": null
+    },
+    {
+     "id": 0,
+     "kind": "ff_check_in",
+     "app": "",
+     "title": "Hamza Tariq checked in",
+     "body": "D Ground, Peoples Colony, Faisalabad",
+     "at": "2026-12-30T09:05:00+05:00",
+     "read": true,
+     "person": {
+      "name": "Hamza Tariq",
+      "photo": null
+     },
+     "link": "day",
+     "link_id": 2,
+     "link_date": "2026-12-30",
+     "target": null
+    }
+   ]
+  }
+ },
+ "/activity": {
+  "data": {
+   "total": 1,
+   "rows": [
+    {
+     "id": 0,
+     "kind": "erp_sales",
+     "app": "",
+     "title": "Paani: New sales bill",
+     "body": "PKR 18,500 · Allied Hospital",
+     "at": "2026-12-30T13:45:00+05:00",
+     "read": true,
+     "person": null,
+     "link": "sales",
+     "link_id": null,
+     "link_date": "2026-12-30",
+     "target": {
+      "business": "paani",
+      "client_id": "CUS-0588",
+      "client": "Allied Hospital",
+      "date": "2026-12-30"
+     }
+    }
+   ]
+  }
  }
 }

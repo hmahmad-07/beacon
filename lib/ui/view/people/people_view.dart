@@ -31,7 +31,6 @@ class PeopleView extends StatelessWidget {
       path: '/people',
       params: {'app': first, 'month': isoMonth(pkToday())},
       title: 'People and months',
-      eyebrow: 'Day by day record',
       filters: (context, q) => [
         SearchFilterBar(query: q, hint: 'Name or employee code'),
         if (apps.length > 1)

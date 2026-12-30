@@ -23,6 +23,7 @@ import '../fieldflo/visit_view.dart';
 import '../people/day_view.dart';
 import '../shell/business_modules.dart';
 import 'notifications_view.dart';
+import 'office_links.dart';
 
 /// Icon and colours of a notification, by what it is about.
 (IconData, Section) noticeLook(String? kind) => switch (kind) {
@@ -31,6 +32,8 @@ import 'notifications_view.dart';
   'ff_order' => (CupertinoIcons.doc_text_fill, Section.fieldflo),
   'ff_visit' => (Icons.storefront_rounded, Section.fieldflo),
   'aa_complete' => (CupertinoIcons.checkmark_circle, Section.alazeem),
+  'aa_tick' => (CupertinoIcons.checkmark_rectangle, Section.alazeem),
+  'admin' => (CupertinoIcons.pencil, Section.admin),
   'cg_alert' => (CupertinoIcons.exclamationmark_shield_fill, Section.corpguard),
   'cg_change' => (CupertinoIcons.device_phone_portrait, Section.corpguard),
   'erp_sales' => (CupertinoIcons.chart_bar_fill, Section.admin),
@@ -75,7 +78,9 @@ void openNotice(J notice) {
     _ => null,
   };
   if (module != null) {
-    if (session.canOpen(module.id)) openBusinessModule(context, module);
+    if (!session.canOpen(module.id)) return;
+    final page = officePage(context, notice);
+    page == null ? openBusinessModule(context, module) : AppRoutes.push(page);
     return;
   }
   final Widget? page = switch (notice.s('link')) {

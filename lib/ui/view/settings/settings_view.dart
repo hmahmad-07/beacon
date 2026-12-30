@@ -20,7 +20,7 @@ class SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Colors.transparent,
-    appBar: const CustomAppBar(title: 'Settings', eyebrow: 'PARC'),
+    appBar: const CustomAppBar(title: 'Settings'),
     body: ListView(
       padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
       children: entering([
@@ -29,8 +29,8 @@ class SettingsView extends StatelessWidget {
         if (PushService.hasPopupPage)
           MenuLine(
             CupertinoIcons.app_badge,
-            'Pop up on the screen',
-            note: "If they only show when you pull down, switch on the pop-up (floating) option here",
+            'Pop-up and number on the icon',
+            note: "The phone's own switches: floating or pop-up, sound, and the badge on the app icon",
             onTap: PushService.openPopups,
           ),
         const Heading('This phone'),

@@ -25,7 +25,6 @@ class QuoteView extends StatelessWidget {
     path: '/costing/quotations/$id',
     title: 'Quotation',
     loading: 'Loading the quotation…',
-    eyebrow: 'Costing',
     blocks: (context, q, d) {
       final bill = d.j('bill'), cost = d.j('cost'), customer = d.j('customer_info'), facts = d.j('facts');
       final byQuantity = d.b('by_quantity');
@@ -85,7 +84,6 @@ class QuoteView extends StatelessWidget {
             onTap: () => AppRoutes.push(
               PdfPage(
                 title: document == 'invoice' ? 'Invoice' : 'Quotation',
-                eyebrow: 'Costing',
                 name: '${(document == 'invoice' ? d.s('invoice') : null) ?? d.s('number')}.pdf',
                 load: () => ParcApi.file('/costing/quotations/$id/document.pdf'),
               ),

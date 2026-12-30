@@ -12,12 +12,11 @@ import '../../parc/page.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../people/day_view.dart';
+import '../notices/day_activity.dart';
 import '../people/people_view.dart';
 import '../people/person_widgets.dart';
 import 'order_lines.dart';
 import 'visit_view.dart';
-
-const _eyebrow = 'FieldFlo';
 
 /// FieldFlo: the day's totals and every report.
 class FieldFloView extends StatelessWidget {
@@ -28,7 +27,6 @@ class FieldFloView extends StatelessWidget {
     path: '/fieldflo/daily',
     fresh: true,
     title: 'FieldFlo',
-    eyebrow: 'Field activity',
     filters: (context, q) => [
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 5.77.w),
@@ -40,6 +38,13 @@ class FieldFloView extends StatelessWidget {
       final admin = context.read<ParcSession>().isAdmin;
       return [
         TeamHero(t),
+        DayActivity(
+          '/fieldflo/activity',
+          params: {'date': d.s('date') ?? ''},
+          day: d.s('date'),
+          tick: d.raw,
+          onAll: () => AppRoutes.push(DailyView(date: d.s('date'))),
+        ),
         const Heading('Menu'),
         MenuGrid(section: Section.fieldflo, [
           MenuTile(
@@ -183,7 +188,6 @@ class DailyView extends StatelessWidget {
     path: '/fieldflo/daily',
     params: {'date': date ?? isoDay(pkToday())},
     title: 'Daily activity',
-    eyebrow: _eyebrow,
     filters: (context, q) => [
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 5.77.w),
@@ -210,7 +214,6 @@ class AttendanceView extends StatelessWidget {
     path: '/fieldflo/attendance',
     params: const {'range': 'today'},
     title: 'Attendance',
-    eyebrow: _eyebrow,
     export: 'fieldflo-attendance',
     filters: (context, q) {
       final c = q.data?.j('counts') ?? const J({});
@@ -298,7 +301,6 @@ class VisitsView extends StatelessWidget {
     path: '/fieldflo/visits',
     params: const {'range': 'today'},
     title: 'Visits',
-    eyebrow: _eyebrow,
     export: 'fieldflo-visits',
     filters: (context, q) {
       final c = q.data?.j('counts') ?? const J({});
@@ -382,7 +384,6 @@ class OrdersView extends StatelessWidget {
     path: '/fieldflo/orders',
     params: const {'range': 'today'},
     title: 'Orders and sales',
-    eyebrow: _eyebrow,
     export: 'fieldflo-orders',
     filters: (context, q) => [
       SearchFilterBar(query: q, hint: 'Shop name', sites: true, people: true, dates: true, app: 'fieldflo'),
@@ -485,7 +486,6 @@ class SkusView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/fieldflo/skus',
     title: 'SKUs and rates',
-    eyebrow: _eyebrow,
     blocks: (context, q, d) => [
       Text('${d.l('rows').length} products, ${d.i('in_app')} shown in the FieldFlo app.', style: P.body),
       SizedBox(height: 1.78.h),
@@ -571,7 +571,6 @@ class ShopsView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/fieldflo/shops',
     title: 'Shops',
-    eyebrow: _eyebrow,
     filters: (context, q) => [SearchFilterBar(query: q, hint: 'Name, code, address or phone')],
     blocks: (context, q, d) => [
       Padding(

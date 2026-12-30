@@ -73,46 +73,49 @@ class _ClientDetailBody extends StatelessWidget {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: clientName, eyebrow: 'Sales'),
+          appBar: CustomAppBar(title: clientName),
           // Only the loader under the app bar until the client is in.
           body: controller.clientLoading && controller.clientDashboard == null
               ? const SalesLoadingState(label: 'Loading the client…')
-              : PullRefresh(
-                  onRefresh: () =>
-                      controller.loadClientDetail(clientId: clientId),
-                  child: ListView(
-                    padding: EdgeInsets.fromLTRB(
-                      5.77.w,
-                      1.93.h,
-                      5.77.w,
-                      4.15.h,
-                    ),
-                    children: entering([
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 3.1.sp,
-                                color: AppColor.grey,
+              : LoadingLine(
+                  on: controller.clientLoading,
+                  child: PullRefresh(
+                    onRefresh: () =>
+                        controller.loadClientDetail(clientId: clientId),
+                    child: ListView(
+                      padding: EdgeInsets.fromLTRB(
+                        5.77.w,
+                        1.93.h,
+                        5.77.w,
+                        4.15.h,
+                      ),
+                      children: entering([
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                subtitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 3.1.sp,
+                                  color: AppColor.grey,
+                                ),
                               ),
                             ),
-                          ),
-                          2.width,
-                          SalesPillButton(
-                            icon: CupertinoIcons.calendar,
-                            label: salesPeriodLabel(controller.filters),
-                            accent: accent,
-                            onTap: () => _changePeriod(context, controller),
-                          ),
-                        ],
-                      ),
-                      2.height,
-                      _content(controller, accent),
-                    ]),
+                            2.width,
+                            SalesPillButton(
+                              icon: CupertinoIcons.calendar,
+                              label: salesPeriodLabel(controller.filters),
+                              accent: accent,
+                              onTap: () => _changePeriod(context, controller),
+                            ),
+                          ],
+                        ),
+                        2.height,
+                        _content(controller, accent),
+                      ]),
+                    ),
                   ),
                 ),
         );

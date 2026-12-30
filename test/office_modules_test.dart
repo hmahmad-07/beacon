@@ -17,6 +17,10 @@ import 'package:beacon/ui/view/dashboard/HR/monthly_hr_report_view.dart';
 import 'package:beacon/ui/view/dashboard/HR/salary_cost_report_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_dashboard_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_expiry_view.dart';
+import 'package:beacon/ui/view/dashboard/WMS/inventory_hub_view.dart';
+import 'package:beacon/ui/view/dashboard/department_picker_view.dart';
+import 'package:beacon/core/models/Employees/employes_model.dart';
+import 'package:beacon/core/models/module_model.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_item_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_items_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_stock_report_view.dart';
@@ -96,7 +100,21 @@ void main() {
       ),
       'Hamza Tariq',
     ),
-    'sales': (wrap(SalesHubView(business: AppProject.paani)), 'Overview'),
+    'sales': (Scaffold(body: wrap(SalesHubView(business: AppProject.paani))), 'Paani: New sales bill'),
+    'inventory': (
+      Scaffold(body: InventoryHubView(siteName: 'All sites', accentColor: AppColor.inventory)),
+      "Today's activity",
+    ),
+    'hr departments': (
+      Scaffold(
+        body: DepartmentGrid(
+          module: AppModule.hr,
+          shop: Shop(shopId: id, shopName: site, departments: [Department(departmentId: 1, departmentName: dept)]),
+          accentColor: AppColor.paani,
+        ),
+      ),
+      dept,
+    ),
     'sales dashboard': (
       wrap(const SalesDashboardScreen(business: SalesBusiness.paani, filters: filters)),
       'Hamza Tariq',

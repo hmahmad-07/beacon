@@ -30,7 +30,6 @@ class DayView extends StatelessWidget {
     params: {'date': date},
     title: "Person's day",
     loading: 'Loading the day…',
-    eyebrow: 'FieldFlo',
     actions: (context, q) => [
       RoundIcon(
         CupertinoIcons.calendar,

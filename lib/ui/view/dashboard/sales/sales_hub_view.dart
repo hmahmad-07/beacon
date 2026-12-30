@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import '../../notices/day_activity.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/controllers/sales_controller.dart';
@@ -50,89 +51,96 @@ class SalesHubView extends StatelessWidget {
               return const SalesLoadingState(label: 'Loading sales…');
             }
 
-            return PullRefresh(
-              onRefresh: controller.loadDashboard,
-              child: ListView(
-                padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
-                children: entering([
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Overview",
-                              style: TextStyle(
-                                fontSize: 4.8.sp,
-                                fontWeight: FontWeight.bold,
-                                color: AppColor.appDarkColor,
-                              ),
-                            ),
-                            if (controller.lastUpdated != null) ...[
-                              0.3.height,
+            return LoadingLine(
+              on: controller.dashboardLoading,
+              child: PullRefresh(
+                onRefresh: controller.loadDashboard,
+                child: ListView(
+                  padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+                  children: entering([
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
                               Text(
-                                salesUpdatedLabel(controller.lastUpdated),
+                                "Overview",
                                 style: TextStyle(
-                                  fontSize: 2.6.sp,
-                                  color: AppColor.grey,
+                                  fontSize: 4.8.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColor.appDarkColor,
                                 ),
                               ),
+                              if (controller.lastUpdated != null) ...[
+                                0.3.height,
+                                Text(
+                                  salesUpdatedLabel(controller.lastUpdated),
+                                  style: TextStyle(
+                                    fontSize: 2.6.sp,
+                                    color: AppColor.grey,
+                                  ),
+                                ),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
-                      ),
-                      SalesPillButton(
-                        icon: CupertinoIcons.calendar,
-                        label: salesPeriodLabel(controller.filters),
-                        accent: accent,
-                        onTap: () => _changePeriod(context),
-                      ),
-                    ],
-                  ),
-                  2.height,
-                  _overview(controller, accent),
-                  SizedBox(height: 0.h),
-                  const Heading('Menu'),
-                  MenuGrid(accent: accent, [
-                    MenuTile(
-                      CupertinoIcons.chart_bar_fill,
-                      'Dashboard',
-                      'Totals, trends and top lists',
-                      () => SiteScope.wrap(
-                        accent: accent,
-                        child: SalesDashboardScreen(
-                          business: api,
-                          filters: controller.filters,
+                        SalesPillButton(
+                          icon: CupertinoIcons.calendar,
+                          label: salesPeriodLabel(controller.filters),
+                          accent: accent,
+                          onTap: () => _changePeriod(context),
                         ),
-                      ),
+                      ],
                     ),
-                    MenuTile(
-                      CupertinoIcons.person_3_fill,
-                      'Clients',
-                      'Internal, and external by order booker',
-                      () => SiteScope.wrap(
-                        accent: accent,
-                        child: SalesClientsScreen(
-                          business: api,
-                          filters: controller.filters,
+                    2.height,
+                    _overview(controller, accent),
+                    DayActivity.office(
+                      'sales',
+                      business: api.code,
+                      tick: controller.dashboard,
+                    ),
+                    const Heading('Menu'),
+                    MenuGrid(accent: accent, [
+                      MenuTile(
+                        CupertinoIcons.chart_bar_fill,
+                        'Dashboard',
+                        'Totals, trends and top lists',
+                        () => SiteScope.wrap(
+                          accent: accent,
+                          child: SalesDashboardScreen(
+                            business: api,
+                            filters: controller.filters,
+                          ),
                         ),
                       ),
-                    ),
-                    MenuTile(
-                      CupertinoIcons.person_crop_rectangle_fill,
-                      'Salespersons',
-                      'Each person, month by month',
-                      () => SiteScope.wrap(
-                        accent: accent,
-                        child: SalesSalespersonsScreen(
-                          business: api,
-                          filters: controller.filters,
+                      MenuTile(
+                        CupertinoIcons.person_3_fill,
+                        'Clients',
+                        'Internal, and external by order booker',
+                        () => SiteScope.wrap(
+                          accent: accent,
+                          child: SalesClientsScreen(
+                            business: api,
+                            filters: controller.filters,
+                          ),
                         ),
                       ),
-                    ),
+                      MenuTile(
+                        CupertinoIcons.person_crop_rectangle_fill,
+                        'Salespersons',
+                        'Each person, month by month',
+                        () => SiteScope.wrap(
+                          accent: accent,
+                          child: SalesSalespersonsScreen(
+                            business: api,
+                            filters: controller.filters,
+                          ),
+                        ),
+                      ),
+                    ]),
                   ]),
-                ]),
+                ),
               ),
             );
           },

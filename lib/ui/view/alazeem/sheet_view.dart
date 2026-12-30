@@ -19,7 +19,6 @@ class SheetView extends StatelessWidget {
     path: '/alazeem/sheet/$id',
     title: 'Checklist',
     loading: 'Loading the checklist…',
-    eyebrow: 'Al Azeem',
     blocks: (context, q, d) {
       final total = d.i('total');
       return [

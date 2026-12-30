@@ -28,7 +28,6 @@ class MonthView extends StatelessWidget {
     params: {'app': app, 'month': month ?? isoMonth(pkToday())},
     title: 'Month',
     loading: 'Loading the month…',
-    eyebrow: app == 'fieldflo' ? 'FieldFlo' : 'Al Azeem',
     blocks: (context, q, d) {
       final field = d.s('app') == 'fieldflo';
       final person = d.j('person');
@@ -53,7 +52,6 @@ class MonthView extends StatelessWidget {
                     AppRoutes.push(
                       PdfPage(
                         title: 'Monthly PDF',
-                        eyebrow: '${titleCase(person.s('name') ?? '')} · ${dayText('${d.s('month')}-01', 'MMM yyyy')}',
                         name: '${d.s('app')}-${person.s('code')}-${d.s('month')}.pdf',
                         load: () => ParcApi.file('/people/$userId/report.pdf', params),
                       ),

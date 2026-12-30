@@ -54,7 +54,7 @@ class _DashboardBody extends StatelessWidget {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: 'Dashboard', eyebrow: 'Sales'),
+          appBar: CustomAppBar(title: salesTitle(controller.business)),
           body: _body(context, controller, accent),
         );
       },
@@ -76,77 +76,80 @@ class _DashboardBody extends StatelessWidget {
       return const SalesEmptyState(message: "No sales data for this period.");
     }
 
-    return PullRefresh(
-      onRefresh: controller.loadDashboard,
-      child: ListView(
-        padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
-        children: entering([
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  salesUpdatedLabel(controller.lastUpdated),
-                  style: TextStyle(fontSize: 2.8.sp, color: AppColor.grey),
+    return LoadingLine(
+      on: controller.dashboardLoading,
+      child: PullRefresh(
+        onRefresh: controller.loadDashboard,
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+          children: entering([
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    salesUpdatedLabel(controller.lastUpdated),
+                    style: TextStyle(fontSize: 2.8.sp, color: AppColor.grey),
+                  ),
                 ),
-              ),
-              SalesPillButton(
-                icon: CupertinoIcons.calendar,
-                label: salesPeriodLabel(controller.filters),
-                accent: accent,
-                onTap: () => _changePeriod(context, controller),
-              ),
-            ],
-          ),
-          2.height,
-          if (controller.dashboardError != null) ...[
-            SalesErrorBanner(
-              message: controller.dashboardError!,
-              onRetry: controller.loadDashboard,
+                SalesPillButton(
+                  icon: CupertinoIcons.calendar,
+                  label: salesPeriodLabel(controller.filters),
+                  accent: accent,
+                  onTap: () => _changePeriod(context, controller),
+                ),
+              ],
             ),
             2.height,
-          ],
-          SalesHero(
-            accent: accent,
-            title: "Net sales",
-            value: salesMoney(d.kpis.salesAmount),
-            subtitle:
-                "${d.kpis.orderCount} orders · ${salesQty(d.kpis.salesQuantity)} qty",
-            comparison: d.comparison,
-          ),
-          2.height,
-          _kpiGrid(d, accent),
-          2.5.height,
-          const SalesSectionTitle("Internal vs external"),
-          _splitCard(d, accent),
-          2.5.height,
-          const SalesSectionTitle("Clients"),
-          _activityCard(d, accent),
-          2.5.height,
-          const SalesSectionTitle("Monthly trend · 12 months"),
-          SalesCard(
-            child: SalesBarChart(
+            if (controller.dashboardError != null) ...[
+              SalesErrorBanner(
+                message: controller.dashboardError!,
+                onRetry: controller.loadDashboard,
+              ),
+              2.height,
+            ],
+            SalesHero(
               accent: accent,
-              bars: salesBarsFrom(d.monthlyTrend, salesMonthKeyLabel),
+              title: "Net sales",
+              value: salesMoney(d.kpis.salesAmount),
+              subtitle:
+                  "${d.kpis.orderCount} orders · ${salesQty(d.kpis.salesQuantity)} qty",
+              comparison: d.comparison,
             ),
-          ),
-          2.5.height,
-          const SalesSectionTitle("Daily sales · selected period"),
-          SalesCard(
-            child: SalesBarChart(
-              accent: accent,
-              bars: salesBarsFrom(d.dailyTrend, salesDayKeyLabel),
+            2.height,
+            _kpiGrid(d, accent),
+            2.5.height,
+            const SalesSectionTitle("Internal vs external"),
+            _splitCard(d, accent),
+            2.5.height,
+            const SalesSectionTitle("Clients"),
+            _activityCard(d, accent),
+            2.5.height,
+            const SalesSectionTitle("Monthly trend · 12 months"),
+            SalesCard(
+              child: SalesBarChart(
+                accent: accent,
+                bars: salesBarsFrom(d.monthlyTrend, salesMonthKeyLabel),
+              ),
             ),
-          ),
-          2.5.height,
-          const SalesSectionTitle("Top salespersons"),
-          _ranking(d.topSalespersons, accent),
-          2.5.height,
-          const SalesSectionTitle("Top clients"),
-          _ranking(d.topClients, accent),
-          2.5.height,
-          const SalesSectionTitle("Top products"),
-          _ranking(d.topSkus, accent),
-        ]),
+            2.5.height,
+            const SalesSectionTitle("Daily sales · selected period"),
+            SalesCard(
+              child: SalesBarChart(
+                accent: accent,
+                bars: salesBarsFrom(d.dailyTrend, salesDayKeyLabel),
+              ),
+            ),
+            2.5.height,
+            const SalesSectionTitle("Top salespersons"),
+            _ranking(d.topSalespersons, accent),
+            2.5.height,
+            const SalesSectionTitle("Top clients"),
+            _ranking(d.topClients, accent),
+            2.5.height,
+            const SalesSectionTitle("Top products"),
+            _ranking(d.topSkus, accent),
+          ]),
+        ),
       ),
     );
   }

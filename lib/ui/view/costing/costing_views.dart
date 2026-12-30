@@ -11,6 +11,7 @@ import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../people/person_widgets.dart';
 import 'costing_widgets.dart';
+import '../notices/day_activity.dart';
 import 'dish_views.dart';
 import 'rate_views.dart';
 
@@ -23,7 +24,6 @@ class CostingView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/overview',
     title: 'Costing',
-    eyebrow: 'Corporate Canteen',
     blocks: (context, q, d) {
       final c = d.j('counts');
       void push(Widget page) => AppRoutes.push(page);
@@ -58,6 +58,7 @@ class CostingView extends StatelessWidget {
             onTap: () => push(const QuotesView(low: true)),
           ),
         ]),
+        DayActivity.office('costing', tick: d.raw),
         const Heading('Menu'),
         MenuGrid(section: Section.costing, [
           MenuTile(
@@ -124,7 +125,6 @@ class ComingEventsView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/overview',
     title: 'Coming events',
-    eyebrow: 'Costing',
     blocks: (context, q, d) => [
       if (d.l('coming').isEmpty)
         const Message('No confirmed orders are coming up.', icon: CupertinoIcons.calendar_badge_minus),
@@ -141,7 +141,6 @@ class CostingReportsView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/overview',
     title: 'Reports',
-    eyebrow: 'Costing',
     blocks: (context, q, d) => [
       const Heading('Last 6 months'),
       ParcCard(child: MonthBars(d.l('trend'))),
@@ -225,7 +224,6 @@ class QuotesView extends StatelessWidget {
     path: '/costing/quotations',
     params: {if (status.isNotEmpty) 'status': status, if (low) 'show': 'low'},
     title: low ? 'Margin watch' : 'Quotations',
-    eyebrow: 'Costing',
     filters: (context, q) {
       final c = q.data?.j('counts');
       return [
@@ -253,7 +251,6 @@ class PricingRulesView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/costing/policy',
     title: 'Pricing rules',
-    eyebrow: 'Costing',
     blocks: (context, q, d) => [
       const Heading('Margin and price'),
       ParcCard(

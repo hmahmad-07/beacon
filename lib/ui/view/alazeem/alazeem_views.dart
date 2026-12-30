@@ -8,11 +8,10 @@ import '../../parc/filters.dart';
 import '../../parc/page.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
+import '../notices/day_activity.dart';
 import '../people/people_view.dart';
 import '../people/person_widgets.dart';
 import 'sheet_view.dart';
-
-const _eyebrow = 'Al Azeem';
 
 /// Al Azeem: how far today's checklists are, and every report.
 class AlAzeemView extends StatelessWidget {
@@ -24,7 +23,6 @@ class AlAzeemView extends StatelessWidget {
     params: const {'range': 'today'},
     fresh: true,
     title: 'Al Azeem',
-    eyebrow: 'Daily checklists',
     filters: (context, q) => [
       OptionChips(q, 'range', const [('today', 'Today', null), ('yesterday', 'Yesterday', null)]),
     ],
@@ -70,6 +68,11 @@ class AlAzeemView extends StatelessWidget {
             ],
           ),
         ),
+        DayActivity.of(
+          _ticked(q.rows),
+          day: q.rows.firstOrNull?.s('date'),
+          onAll: () => AppRoutes.push(ProgressView(range: range)),
+        ),
         const Heading('Menu'),
         MenuGrid(section: Section.alazeem, [
           MenuTile(
@@ -101,6 +104,20 @@ class AlAzeemView extends StatelessWidget {
     },
   );
 }
+
+/// Who worked on a checklist that day, the last tick first.
+List<J> _ticked(List<J> rows) => [
+  for (final r in rows)
+    if (r.has('last_tick'))
+      J({
+        'kind': r.i('percent') >= 100 ? 'aa_complete' : 'aa_tick',
+        'title': r.j('person').s('name'),
+        'body': '${r.i('done')} of ${r.i('total')} tasks · ${r.i('percent')}%',
+        'at': r.s('last_tick'),
+        'link': r.has('sheet_id') ? 'sheet' : null,
+        'link_id': r.i('sheet_id'),
+      }),
+]..sort((a, b) => b.s('at')!.compareTo(a.s('at')!));
 
 class ProgressRow extends StatelessWidget {
   const ProgressRow(this.r, {super.key, this.showDate = false});
@@ -151,7 +168,6 @@ class ProgressView extends StatelessWidget {
     path: '/alazeem/daily',
     params: {'range': range},
     title: 'Daily progress',
-    eyebrow: _eyebrow,
     export: 'alazeem-daily',
     filters: (context, q) {
       final c = q.data?.j('counts') ?? const J({});
@@ -195,7 +211,6 @@ class TasksView extends StatelessWidget {
     path: '/alazeem/tasks',
     params: {'range': range},
     title: 'Task log',
-    eyebrow: _eyebrow,
     export: 'alazeem-tasks',
     filters: (context, q) => [
       SearchFilterBar(
@@ -259,7 +274,6 @@ class ChecklistsView extends StatelessWidget {
   Widget build(BuildContext context) => ApiPage(
     path: '/alazeem/checklists',
     title: 'Role checklists',
-    eyebrow: _eyebrow,
     filters: (context, q) => [
       if (q.data != null)
         ChipRow(

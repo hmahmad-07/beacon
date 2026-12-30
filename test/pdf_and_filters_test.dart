@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:beacon/ui/view/dashboard/HR/attendance_report_view.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/ui/parc/loading.dart';
@@ -115,6 +117,47 @@ void main() {
     answer.complete();
     await settle(tester);
     expect(find.byType(AppLoadingView), findsNothing);
+
+    // Another day on the same page: only the line under the app bar.
+    final next = Completer<void>();
+    servers.wait = next.future;
+    await tester.tap(find.byIcon(CupertinoIcons.chevron_left).first);
+    await settle(tester);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.byType(AppLoadingView), findsNothing);
+    expect(find.text('Menu'), findsOneWidget);
+    next.complete();
+    await settle(tester);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('HR: a page opens with the round indicator, another month shows the line', (tester) async {
+    setSize(tester, const Size(390, 844));
+    final servers = useFakeServers();
+    final session = ParcSession();
+    await tester.runAsync(() => session.signIn('100', 'x'));
+    final first = Completer<void>();
+    servers.wait = first.future;
+    await pumpApp(
+      tester,
+      const AttendanceReportView(siteName: 'Paani.', siteID: 'POS-0003', deptName: 'Management', deptID: 1),
+      session,
+    );
+    expect(find.byType(AppLoadingView), findsOneWidget);
+    first.complete();
+    await settle(tester);
+    expect(find.text('Hamza Tariq'), findsWidgets);
+    final next = Completer<void>();
+    servers.wait = next.future;
+    await tester.tap(find.byIcon(CupertinoIcons.arrow_clockwise));
+    await settle(tester);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.byType(AppLoadingView), findsNothing);
+    expect(find.text('Hamza Tariq'), findsWidgets);
+    next.complete();
+    await settle(tester);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
     await close(tester);
   });
 }

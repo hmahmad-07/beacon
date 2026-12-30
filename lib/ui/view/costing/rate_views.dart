@@ -22,7 +22,6 @@ class RatesView extends StatelessWidget {
     path: '/costing/rates',
     params: {if (show.isNotEmpty) 'show': show},
     title: 'Rate list',
-    eyebrow: 'Costing',
     filters: (context, q) {
       final c = q.data?.j('counts');
       return [
@@ -170,7 +169,6 @@ class RateView extends StatelessWidget {
     path: '/costing/rates/$id',
     title: 'Rate',
     loading: 'Loading the rate…',
-    eyebrow: 'Costing',
     blocks: (context, q, d) => [
       NightHero(
         child: Column(

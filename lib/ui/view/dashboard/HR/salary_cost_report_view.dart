@@ -156,7 +156,6 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: 'Salary cost',
-        eyebrow: 'HR',
         actions: [
           IconButton(
             icon: const Icon(CupertinoIcons.arrow_clockwise),
@@ -165,53 +164,52 @@ class _SalaryCostReportViewState extends State<SalaryCostReportView>
           ),
         ],
       ),
-      body: Consumer<HRController>(
-        builder: (context, controller, child) {
-          final model = controller.salaryCostReportModel;
-          final isLoading = controller.isSalaryCostReportLoading;
+      body: FirstLoading<HRController>(
+        loading: (c) => c.isSalaryCostReportLoading,
+        label: 'Loading salary cost…',
+        child: Consumer<HRController>(
+          builder: (context, controller, child) {
+            final model = controller.salaryCostReportModel;
+            final isLoading = controller.isSalaryCostReportLoading;
 
-          if (!isLoading &&
-              model != null &&
-              model.departmentEmployees != null &&
-              model.departmentEmployees!.isNotEmpty) {
-            final animKey =
-                '${controller.selectedDate.millisecondsSinceEpoch}_'
-                '${model.departmentEmployees!.length}';
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _triggerChartAnimation(animKey);
-            });
-          }
+            if (!isLoading &&
+                model != null &&
+                model.departmentEmployees != null &&
+                model.departmentEmployees!.isNotEmpty) {
+              final animKey =
+                  '${controller.selectedDate.millisecondsSinceEpoch}_'
+                  '${model.departmentEmployees!.length}';
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _triggerChartAnimation(animKey);
+              });
+            }
 
-          // Only the loader under the app bar until the data is in.
-          if (isLoading) {
-            return const AppLoadingView(label: 'Loading salary cost…');
-          }
-
-          return PullRefresh(
-            onRefresh: () async => _fetchReportData(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeaderBanner(controller),
-                  if (model == null ||
-                      model.departmentEmployees == null ||
-                      model.departmentEmployees!.isEmpty)
-                    _buildEmptyState(controller)
-                  else ...[
-                    _buildMetricsRow(model),
-                    _buildChartsSection(model),
-                    _buildEmployeeList(model, controller.selectedDate),
-                    4.height,
+            return PullRefresh(
+              onRefresh: () async => _fetchReportData(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildHeaderBanner(controller),
+                    if (model == null ||
+                        model.departmentEmployees == null ||
+                        model.departmentEmployees!.isEmpty)
+                      _buildEmptyState(controller)
+                    else ...[
+                      _buildMetricsRow(model),
+                      _buildChartsSection(model),
+                      _buildEmployeeList(model, controller.selectedDate),
+                      4.height,
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

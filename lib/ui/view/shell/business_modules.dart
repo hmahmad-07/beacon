@@ -151,7 +151,7 @@ void openBusinessModule(BuildContext context, AppModule module) {
     AppRoutes.push(
       Scaffold(
         backgroundColor: AppColor.transparent,
-        appBar: const CustomAppBar(title: 'Inventory', eyebrow: 'Store stock'),
+        appBar: const CustomAppBar(title: 'Inventory'),
         body: InventoryHubView(siteName: 'All sites', accentColor: AppColor.inventory),
       ),
     );

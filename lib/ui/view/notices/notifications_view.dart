@@ -30,7 +30,10 @@ const _apps = [
 /// What happened, newest first. A tap opens what it is about; a swipe to the
 /// left shows Delete, which takes it off this person's list only.
 class NotificationsView extends StatelessWidget {
-  const NotificationsView({super.key});
+  const NotificationsView({super.key, this.app = ''});
+
+  /// Opens with this module's notifications.
+  final String app;
 
   /// Whether this page is the one on screen.
   static bool get inFront => _LiveState.route?.isCurrent ?? false;
@@ -44,8 +47,8 @@ class NotificationsView extends StatelessWidget {
     ];
     return ApiPage(
       path: '/notifications',
+      params: {if (app.isNotEmpty) 'app': app},
       title: 'Notifications',
-      eyebrow: 'What happened',
       actions: (context, q) => const [_BarSwitch()],
       filters: (context, q) => [
         OptionChips(q, 'show', [('', 'All', null), ('unread', 'Unread', q.data?.i('unread'))]),
@@ -318,14 +321,15 @@ class _NoticeRow extends StatelessWidget {
     if (top != null && top.mounted) Utils.showSnackBar(top, problem.message);
   }
 
-  /// "Just now", "12 min ago", "3 h ago", then the date and time.
+  /// When it was done, not when the phone sent it: "09:21 AM · 12 min ago",
+  /// then the date and time.
   static String _ago(String? iso) {
     final at = iso == null ? null : DateTime.tryParse(iso);
     if (at == null) return '';
     final gone = DateTime.now().difference(at);
     if (gone.inMinutes < 1) return 'Just now';
-    if (gone.inMinutes < 60) return '${gone.inMinutes} min ago';
-    if (gone.inHours < 12) return '${gone.inHours} h ago';
+    if (gone.inMinutes < 60) return '${when(iso, 'hh:mm a')} · ${gone.inMinutes} min ago';
+    if (gone.inHours < 12) return '${when(iso, 'hh:mm a')} · ${gone.inHours} h ago';
     return when(iso);
   }
 }

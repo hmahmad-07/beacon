@@ -101,7 +101,6 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
       backgroundColor: AppColor.transparent,
       appBar: CustomAppBar(
         title: 'Headcount budget',
-        eyebrow: 'HR',
         actions: [
           IconButton(
             icon: const Icon(CupertinoIcons.arrow_clockwise),
@@ -110,48 +109,47 @@ class _BudgetHeadcountReportViewState extends State<BudgetHeadcountReportView>
           ),
         ],
       ),
-      body: Consumer<HRController>(
-        builder: (context, controller, child) {
-          final model = controller.budgetHeadcountModel;
-          final isLoading = controller.isBudgetHeadcountLoading;
-          final rows = model?.data?.tableData ?? [];
+      body: FirstLoading<HRController>(
+        loading: (c) => c.isBudgetHeadcountLoading,
+        label: 'Loading budget and headcount…',
+        child: Consumer<HRController>(
+          builder: (context, controller, child) {
+            final model = controller.budgetHeadcountModel;
+            final isLoading = controller.isBudgetHeadcountLoading;
+            final rows = model?.data?.tableData ?? [];
 
-          if (!isLoading && rows.isNotEmpty) {
-            final key =
-                'budget_${rows.length}_'
-                '${rows.fold<int>(0, (s, r) => s + (r.actualHeadcount ?? 0))}';
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _triggerChartAnimation(key);
-            });
-          }
+            if (!isLoading && rows.isNotEmpty) {
+              final key =
+                  'budget_${rows.length}_'
+                  '${rows.fold<int>(0, (s, r) => s + (r.actualHeadcount ?? 0))}';
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _triggerChartAnimation(key);
+              });
+            }
 
-          // Only the loader under the app bar until the data is in.
-          if (isLoading) {
-            return const AppLoadingView(label: 'Loading budget and headcount…');
-          }
-
-          return PullRefresh(
-            onRefresh: () async => _fetchReportData(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
+            return PullRefresh(
+              onRefresh: () async => _fetchReportData(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: entering([
+                    _buildHeaderBanner(controller, model),
+                    if (rows.isEmpty)
+                      _buildEmptyState()
+                    else ...[
+                      _buildMetricsRow(rows),
+                      _buildLineChartCard(rows),
+                      4.height,
+                    ],
+                  ]),
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: entering([
-                  _buildHeaderBanner(controller, model),
-                  if (rows.isEmpty)
-                    _buildEmptyState()
-                  else ...[
-                    _buildMetricsRow(rows),
-                    _buildLineChartCard(rows),
-                    4.height,
-                  ],
-                ]),
-              ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

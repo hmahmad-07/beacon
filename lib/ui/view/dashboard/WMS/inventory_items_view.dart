@@ -68,7 +68,7 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: "Items", eyebrow: 'Inventory'),
+      appBar: const CustomAppBar(title: "Items"),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
           final model = controller.itemsModel;
@@ -76,98 +76,101 @@ class _InventoryItemsViewState extends State<InventoryItemsView> {
           final loading = controller.isItemsLoading;
 
           final total = model?.meta?.total ?? items.length;
-          final busy =
-              !controller.isScreenReady('items') || (loading && model == null);
+          final busy = !controller.isScreenReady('items');
           var i = 0;
 
-          return PullRefresh(
-            onRefresh: () => controller.getItems(context),
-            child: busy
-                ? InventoryLoadingView(
-                    key: const ValueKey('items-loading'),
-                    label: "Loading items…",
-                  )
-                : AnimationLimiter(
-                    key: const ValueKey('items-content'),
-                    child: ListView(
-                      physics: const AlwaysScrollableScrollPhysics(
-                        parent: BouncingScrollPhysics(),
-                      ),
-                      padding: EdgeInsets.fromLTRB(
-                        5.77.w,
-                        1.93.h,
-                        5.77.w,
-                        4.15.h,
-                      ),
-                      children: [
-                        invEnter(
-                          i++,
-                          InventorySearchBar(
-                            controller: _searchController,
-                            hintText: "Search items…",
+          return LoadingLine(
+            on: loading && !busy,
+            child: PullRefresh(
+              onRefresh: () => controller.getItems(context),
+              child: busy
+                  ? InventoryLoadingView(
+                      key: const ValueKey('items-loading'),
+                      label: "Loading items…",
+                    )
+                  : AnimationLimiter(
+                      key: const ValueKey('items-content'),
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics(),
+                        ),
+                        padding: EdgeInsets.fromLTRB(
+                          5.77.w,
+                          1.93.h,
+                          5.77.w,
+                          4.15.h,
+                        ),
+                        children: [
+                          invEnter(
+                            i++,
+                            InventorySearchBar(
+                              controller: _searchController,
+                              hintText: "Search items…",
+                              accentColor: widget.accentColor,
+                              onSubmitted: (q) =>
+                                  controller.runItemsSearch(context, q),
+                              onFilterTap: () => _openFilters(controller),
+                              activeFilterCount:
+                                  controller.itemsActiveFilterCount,
+                            ),
+                          ),
+                          1.6.height,
+                          invEnter(
+                            i++,
+                            InventoryQuickFilter<String>(
+                              options: _statusOptions,
+                              selected: controller.itemsStatus,
+                              onChanged: (v) =>
+                                  controller.setItemsStatus(context, v),
+                            ),
+                          ),
+                          InventoryActiveFilterChips(
                             accentColor: widget.accentColor,
-                            onSubmitted: (q) =>
-                                controller.runItemsSearch(context, q),
-                            onFilterTap: () => _openFilters(controller),
-                            activeFilterCount:
-                                controller.itemsActiveFilterCount,
+                            filters: _activeFilters(controller),
+                            onClearAll: () => controller.applyItemsFilters(
+                              context,
+                              storeId: null,
+                              status: controller.itemsStatus,
+                              range: null,
+                            ),
                           ),
-                        ),
-                        1.6.height,
-                        invEnter(
-                          i++,
-                          InventoryQuickFilter<String>(
-                            options: _statusOptions,
-                            selected: controller.itemsStatus,
-                            onChanged: (v) =>
-                                controller.setItemsStatus(context, v),
-                          ),
-                        ),
-                        InventoryActiveFilterChips(
-                          accentColor: widget.accentColor,
-                          filters: _activeFilters(controller),
-                          onClearAll: () => controller.applyItemsFilters(
-                            context,
-                            storeId: null,
-                            status: controller.itemsStatus,
-                            range: null,
-                          ),
-                        ),
-                        invEnter(
-                          i++,
-                          InventoryResultLine(
-                            text:
-                                "${invWhole(total)} ${total == 1 ? 'item' : 'items'}",
-                            trailing: Text(
-                              "Latest first",
-                              style: TextStyle(
-                                fontSize: 2.8.sp,
-                                color: AppColor.grey,
+                          invEnter(
+                            i++,
+                            InventoryResultLine(
+                              text:
+                                  "${invWhole(total)} ${total == 1 ? 'item' : 'items'}",
+                              trailing: Text(
+                                "Latest first",
+                                style: TextStyle(
+                                  fontSize: 2.8.sp,
+                                  color: AppColor.grey,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        if (items.isEmpty)
-                          SiteEmptyState(
-                            icon: BoxIcons.bxs_box,
-                            title: "No items found",
-                            message: controller.itemsSearch.isNotEmpty
-                                ? "Nothing matches \"${controller.itemsSearch}\"."
-                                : "Try another stock status or clear the filters.",
-                          )
-                        else
-                          ..._datedItems(controller, items, i),
-                        if (model?.meta != null)
-                          InventoryPager(
-                            current: model!.meta!.currentPage ?? 1,
-                            last: model.meta!.lastPage ?? 1,
-                            total: model.meta!.total,
-                            loading: loading,
-                            onPage: (p) => controller.goToItemsPage(context, p),
-                          ),
-                      ],
+                          if (items.isEmpty)
+                            SiteEmptyState(
+                              icon: BoxIcons.bxs_box,
+                              title: "No items found",
+                              message: controller.itemsSearch.isNotEmpty
+                                  ? "Nothing matches \"${controller.itemsSearch}\"."
+                                  : "Try another stock status or clear the filters.",
+                            )
+                          else
+                            ..._datedItems(controller, items, i),
+                          if (model?.meta != null)
+                            InventoryPager(
+                              current: model!.meta!.currentPage ?? 1,
+                              last: model.meta!.lastPage ?? 1,
+                              total: model.meta!.total,
+                              loading: loading,
+                              onPage: (p) =>
+                                  controller.goToItemsPage(context, p),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           );
         },
       ),

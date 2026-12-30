@@ -89,7 +89,7 @@ class _EmployeeSalaryDetailViewState extends State<EmployeeSalaryDetailView>
 
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: CustomAppBar(title: emp.name ?? "Salary Detail", eyebrow: 'HR'),
+      appBar: CustomAppBar(title: emp.name ?? "Salary Detail"),
       body: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),

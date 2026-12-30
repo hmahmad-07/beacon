@@ -65,11 +65,10 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(title: 'Item', eyebrow: 'Inventory'),
+      appBar: const CustomAppBar(title: 'Item'),
       body: Consumer<WMSController>(
         builder: (context, controller, child) {
-          if (!controller.isScreenReady('itemDetail') ||
-              controller.isItemDetailLoading) {
+          if (!controller.isScreenReady('itemDetail')) {
             // The item's avatar flies here from the list while it loads.
             return InventoryLoadingView(
               key: const ValueKey('item-loading'),
@@ -92,49 +91,52 @@ class _InventoryItemDetailViewState extends State<InventoryItemDetailView> {
 
           final movements = item.movements ?? const <InventoryItemMovement>[];
           var i = 0;
-          return AnimationLimiter(
-            key: const ValueKey('item-content'),
-            child: ListView(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
-              children: [
-                invEnter(i++, _hero(item)),
-                2.4.height,
-                invEnter(
-                  i++,
-                  InventoryPanel(
-                    icon: BoxIcons.bxs_store,
-                    title: "Stock by store",
-                    subtitle: "Where this item is kept",
-                    child: _storeBreakdown(item.stock?.byStore ?? []),
-                  ),
-                ),
-                invEnter(
-                  i++,
-                  InventoryPanel(
-                    icon: CupertinoIcons.graph_square_fill,
-                    title: "Balance over time",
-                    subtitle: "Tap and slide along the line",
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _ledgerFilters(controller),
-                        1.8.height,
-                        _balanceTrend(movements),
-                      ],
+          return LoadingLine(
+            on: controller.isItemDetailLoading,
+            child: AnimationLimiter(
+              key: const ValueKey('item-content'),
+              child: ListView(
+                physics: const BouncingScrollPhysics(),
+                padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
+                children: [
+                  invEnter(i++, _hero(item)),
+                  2.4.height,
+                  invEnter(
+                    i++,
+                    InventoryPanel(
+                      icon: BoxIcons.bxs_store,
+                      title: "Stock by store",
+                      subtitle: "Where this item is kept",
+                      child: _storeBreakdown(item.stock?.byStore ?? []),
                     ),
                   ),
-                ),
-                invEnter(
-                  i++,
-                  InventoryPanel(
-                    icon: CupertinoIcons.doc_text_fill,
-                    title: "Stock ledger",
-                    subtitle: "Every posting, latest first",
-                    child: _ledger(movements),
+                  invEnter(
+                    i++,
+                    InventoryPanel(
+                      icon: CupertinoIcons.graph_square_fill,
+                      title: "Balance over time",
+                      subtitle: "Tap and slide along the line",
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _ledgerFilters(controller),
+                          1.8.height,
+                          _balanceTrend(movements),
+                        ],
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  invEnter(
+                    i++,
+                    InventoryPanel(
+                      icon: CupertinoIcons.doc_text_fill,
+                      title: "Stock ledger",
+                      subtitle: "Every posting, latest first",
+                      child: _ledger(movements),
+                    ),
+                  ),
+                ],
+              ),
             ),
           );
         },

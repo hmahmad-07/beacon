@@ -15,20 +15,12 @@ import 'widgets.dart';
 
 /// Every PDF of the app opens here first; Share and Print are under it.
 class PdfPage extends StatefulWidget {
-  const PdfPage({
-    super.key,
-    required this.title,
-    required this.name,
-    required this.load,
-    this.eyebrow,
-    this.viewer = _show,
-  });
+  const PdfPage({super.key, required this.title, required this.name, required this.load, this.viewer = _show});
 
   final String title;
 
   /// Name of the file that is shared.
   final String name;
-  final String? eyebrow;
   final Future<Uint8List> Function() load;
 
   /// How the file is drawn; tests use their own.
@@ -69,7 +61,6 @@ class _PdfPageState extends State<PdfPage> {
         backgroundColor: Colors.transparent,
         appBar: CustomAppBar(
           title: widget.title,
-          eyebrow: widget.eyebrow,
           actions: [if (data != null) RoundIcon(CupertinoIcons.share, tooltip: 'Share', onTap: () => _share(data))],
         ),
         body: !done

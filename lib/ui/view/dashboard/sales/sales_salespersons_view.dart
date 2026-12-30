@@ -54,32 +54,35 @@ class _SalespersonsBody extends StatelessWidget {
         final accent = salesAccentFor(controller.business);
         return Scaffold(
           backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: "Salespersons", eyebrow: 'Sales'),
+          appBar: CustomAppBar(title: "Salespersons"),
           // Only the loader under the app bar until the list is in.
           body: controller.salespersonLoading && controller.salespersons == null
               ? const SalesLoadingState(label: 'Loading salespersons…')
-              : PullRefresh(
-                  onRefresh: () => controller.loadSalespersons(perPage: 100),
-                  child: ListView(
-                    padding: EdgeInsets.fromLTRB(
-                      5.77.w,
-                      1.93.h,
-                      5.77.w,
-                      4.15.h,
-                    ),
-                    children: entering([
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: SalesPillButton(
-                          icon: CupertinoIcons.calendar,
-                          label: salesPeriodLabel(controller.filters),
-                          accent: accent,
-                          onTap: () => _changePeriod(context, controller),
-                        ),
+              : LoadingLine(
+                  on: controller.salespersonLoading,
+                  child: PullRefresh(
+                    onRefresh: () => controller.loadSalespersons(perPage: 100),
+                    child: ListView(
+                      padding: EdgeInsets.fromLTRB(
+                        5.77.w,
+                        1.93.h,
+                        5.77.w,
+                        4.15.h,
                       ),
-                      2.height,
-                      _body(controller, accent),
-                    ]),
+                      children: entering([
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: SalesPillButton(
+                            icon: CupertinoIcons.calendar,
+                            label: salesPeriodLabel(controller.filters),
+                            accent: accent,
+                            onTap: () => _changePeriod(context, controller),
+                          ),
+                        ),
+                        2.height,
+                        _body(controller, accent),
+                      ]),
+                    ),
                   ),
                 ),
         );
