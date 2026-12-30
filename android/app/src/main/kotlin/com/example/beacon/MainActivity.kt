@@ -2,21 +2,68 @@ package com.mtm.beacon.app
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+/** Same name as in AndroidManifest.xml and in the server's core/push.py. */
+private const val CHANNEL = "parc_alerts"
 
 class MainActivity : FlutterActivity() {
+    private val notifications get() = getSystemService(NotificationManager::class.java)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Notifications of the server use this channel: with sound, and shown
-        // on top of other apps like WhatsApp's.
+        // Notifications of the server use this channel: with sound, shown on top of
+        // other apps like WhatsApp's, and counted on the app icon.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                "parc_activity", "Activity", NotificationManager.IMPORTANCE_HIGH
-            )
+            val channel = NotificationChannel(CHANNEL, "Activity", NotificationManager.IMPORTANCE_HIGH)
             channel.description = "Attendance, orders, checklists, phones and ERP activity"
-            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            channel.enableVibration(true)
+            channel.setShowBadge(true)
+            notifications.createNotificationChannel(channel)
+            // The first version's channel. A phone keeps a channel as it was first made.
+            notifications.deleteNotificationChannel("parc_activity")
+        }
+    }
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        // Used by lib/core/services/push_service.dart
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "parc/notices").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "clear" -> {
+                    val id = call.arguments as Int?
+                    if (id == null) notifications.cancelAll() else notifications.cancel("notice-$id", 0)
+                    result.success(null)
+                }
+                "openPopups" -> {
+                    openPopups()
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    /** The phone's own page for these notifications, with its "pop on screen" switch. */
+    private fun openPopups() {
+        val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return startActivity(details)
+        try {
+            startActivity(
+                Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                    .putExtra(Settings.EXTRA_CHANNEL_ID, CHANNEL)
+            )
+        } catch (_: ActivityNotFoundException) {
+            startActivity(details)
         }
     }
 }

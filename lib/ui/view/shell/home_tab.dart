@@ -13,7 +13,6 @@ import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../profile/profile_view.dart';
-import '../people/people_view.dart';
 import '../notices/notice_links.dart';
 import '../notices/notifications_view.dart';
 import 'business_modules.dart';
@@ -42,7 +41,6 @@ class HomeTab extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 0),
               child: const Enter(child: _Welcome()),
             ),
-            if (session.canSeePeople) ...[SizedBox(height: 1.93.h), const Enter(index: 1, child: _SearchPill())],
             if (modules.isEmpty)
               const Message(
                 'Your modules appear here when the Super Admin gives you access to them on the dashboard.',
@@ -92,39 +90,6 @@ class _Me extends StatelessWidget {
       ),
     );
   }
-}
-
-class _SearchPill extends StatelessWidget {
-  const _SearchPill();
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 5.77.w),
-    child: PressScale(
-      child: DecoratedBox(
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), boxShadow: P.shadow),
-        child: Material(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(99),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(99),
-            onTap: () => AppRoutes.push(const PeopleView()),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 5.13.w, vertical: 1.93.h),
-              child: Row(
-                children: [
-                  Icon(CupertinoIcons.search, size: 6.73.r, color: P.muted),
-                  SizedBox(width: 3.21.w),
-                  Expanded(child: Text('Find a person and their record', style: P.small)),
-                  Icon(CupertinoIcons.arrow_right, size: 5.77.r, color: P.goldDeep),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 /// The dark card with the greeting, the day and the unit logos.

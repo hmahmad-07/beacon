@@ -9,6 +9,7 @@ import 'package:beacon/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'core/services/push_service.dart';
 import 'core/network/internet_connectivity.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/core/controllers/hr_controller.dart';
@@ -42,6 +43,7 @@ Future<void> main() async {
   );
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  PushService.prepare();
 
   runApp(Phoenix(child: const MyApp()));
 }

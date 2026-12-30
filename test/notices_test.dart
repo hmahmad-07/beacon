@@ -11,7 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'parc_harness.dart';
 
-/// The bell, the list (read, delete, clear), the banner and where a tap leads.
+/// The bell, the list (read, delete), the banner and where a tap leads.
 void main() {
   setUpAll(loadFonts);
 
@@ -49,7 +49,7 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('a swipe shows Delete, a tap on it deletes, and clear all', (tester) async {
+  testWidgets('a swipe shows Delete, a tap on it deletes', (tester) async {
     final servers = await open(tester, const NotificationsView());
     expect(find.text('Delete'), findsNothing);
     await tester.drag(find.text('RTH office phone'), const Offset(-360, 0));
@@ -69,12 +69,7 @@ void main() {
       expect(find.text(title), findsNothing);
     }
     expect(servers.changes, ['DELETE /notifications/8 null', 'DELETE /notifications/9 null']);
-    servers.changes.clear();
-    await tester.tap(find.text('Clear all'));
-    await settle(tester);
-    await tester.tap(find.text('Clear all').last);
-    await settle(tester);
-    expect(servers.changes, ['DELETE /notifications null']);
+    expect(find.text('Clear all'), findsNothing);
     await close(tester);
   });
 

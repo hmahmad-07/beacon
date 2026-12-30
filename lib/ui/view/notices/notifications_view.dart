@@ -51,7 +51,7 @@ class NotificationsView extends StatelessWidget {
         OptionChips(q, 'show', [('', 'All', null), ('unread', 'Unread', q.data?.i('unread'))]),
         if (mine.length > 1) OptionChips(q, 'app', [('', 'Everything', null), ...mine]),
       ],
-      blocks: (context, q, d) => [_Live(query: q), if (q.rows.isNotEmpty) _ListActions(query: q)],
+      blocks: (context, q, d) => [_Live(query: q), if (q.rows.isNotEmpty) _MarkAllRead(query: q)],
       empty: 'No notifications.',
       row: (context, n) => _NoticeRow(n),
     );
@@ -201,82 +201,34 @@ class PhoneSwitch extends StatelessWidget {
   }
 }
 
-class _ListActions extends StatelessWidget {
-  const _ListActions({required this.query});
+class _MarkAllRead extends StatelessWidget {
+  const _MarkAllRead({required this.query});
 
   final ApiQuery query;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: 1.18.h),
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      children: [
-        _TextAction(
-          CupertinoIcons.checkmark_alt_circle,
-          'Mark all as read',
-          context.watch<NoticesController>().unread == 0
-              ? null
-              : () async {
-                  await context.read<NoticesController>().read();
-                  await query.load();
-                },
+  Widget build(BuildContext context) {
+    final notices = context.watch<NoticesController>();
+    if (notices.unread == 0) return SizedBox(height: 1.18.h);
+    return Align(
+      alignment: Alignment.centerRight,
+      child: TextButton.icon(
+        onPressed: () async {
+          await notices.read();
+          await query.load();
+        },
+        style: TextButton.styleFrom(
+          foregroundColor: P.goldText,
+          padding: EdgeInsets.symmetric(horizontal: 2.56.w),
         ),
-        _TextAction(CupertinoIcons.trash, 'Clear all', () => _confirmClear(context)),
-      ],
-    ),
-  );
-
-  void _confirmClear(BuildContext context) => showParcSheet(
-    context,
-    title: 'Clear all notifications?',
-    child: Padding(
-      padding: EdgeInsets.fromLTRB(6.41.w, 0, 6.41.w, 3.55.h),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text('Your list is emptied. The visits, orders and other records stay.', style: P.body),
-          SizedBox(height: 2.37.h),
-          PillButton(
-            'Clear all',
-            wide: true,
-            look: ButtonLook.dark,
-            icon: CupertinoIcons.trash,
-            onTap: () async {
-              AppRoutes.pop();
-              final problem = await context.read<NoticesController>().remove();
-              if (problem != null && context.mounted) Utils.showSnackBar(context, problem.message);
-              await query.load();
-            },
-          ),
-        ],
+        icon: Icon(CupertinoIcons.checkmark_alt_circle, size: 5.45.r),
+        label: Text(
+          'Mark all as read',
+          style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w700),
+        ),
       ),
-    ),
-  );
-}
-
-class _TextAction extends StatelessWidget {
-  const _TextAction(this.icon, this.text, this.onTap);
-
-  final IconData icon;
-  final String text;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => TextButton.icon(
-    onPressed: onTap,
-    style: TextButton.styleFrom(
-      foregroundColor: P.goldText,
-      disabledForegroundColor: P.muted.withValues(alpha: .6),
-      padding: EdgeInsets.symmetric(horizontal: 2.56.w),
-    ),
-    icon: Icon(icon, size: 5.45.r),
-    label: Text(
-      text,
-      style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w700),
-    ),
-  );
+    );
+  }
 }
 
 class _NoticeRow extends StatelessWidget {

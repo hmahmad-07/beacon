@@ -4,6 +4,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
+import '../../../core/services/push_service.dart';
 import '../../components/site_widgets.dart';
 import '../../components/custom_appbar.dart';
 import '../../parc/motion.dart';
@@ -25,6 +26,13 @@ class SettingsView extends StatelessWidget {
       children: entering([
         const Heading('Notifications'),
         const PhoneSwitch(),
+        if (PushService.hasPopupPage)
+          MenuLine(
+            CupertinoIcons.app_badge,
+            'Pop up on the screen',
+            note: "If they only show when you pull down, switch on the pop-up (floating) option here",
+            onTap: PushService.openPopups,
+          ),
         const Heading('This phone'),
         MenuLine(
           CupertinoIcons.gear,

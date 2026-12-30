@@ -30,7 +30,6 @@ class ParcSession extends ChangeNotifier {
   bool canOpen(String app) => user.j('apps').b(app);
   /// HR, Sales or Inventory: the modules answered by the old admin server.
   bool get hasModules => const ['hr', 'sales', 'inventory'].any(canOpen);
-  bool get canSeePeople => canOpen('fieldflo') || canOpen('alazeem');
 
   /// Choices for the filters.
   List<J> get sites => _me.l('sites');

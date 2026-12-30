@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:app_badge_plus/app_badge_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,6 +13,14 @@ import '../network/parc_api.dart';
 /// Whether this phone rings: on, turned off by the user in the app, or not
 /// allowed by the phone.
 enum PushState { on, off, notAllowed }
+
+/// A notification came while the app was closed or in the background: the phone
+/// shows it, this puts the unread number on the app icon. An iPhone does that itself.
+@pragma('vm:entry-point')
+Future<void> _arrivedOutside(RemoteMessage message) async {
+  final unread = int.tryParse('${message.data['unread']}');
+  if (unread != null) await AppBadgePlus.updateBadge(unread);
+}
 
 /// Notifications on the phone, through Firebase. The phone shows them itself
 /// while the app is in the background or closed; while it is open, [start]'s
@@ -26,9 +36,49 @@ class PushService {
   static PushState? testState;
 
   static const _offKey = 'notices_off', _askedKey = 'notices_asked';
+  static const _phone = MethodChannel('parc/notices'); // MainActivity.kt
   static final List<StreamSubscription<Object?>> _listening = [];
 
   static bool get _isIPhone => defaultTargetPlatform == TargetPlatform.iOS;
+
+  /// Before the app is drawn.
+  static void prepare() {
+    if (enabled) FirebaseMessaging.onBackgroundMessage(_arrivedOutside);
+  }
+
+  /// The number on the app icon. Android phones differ: some show only a dot.
+  static Future<void> badge(int unread) async {
+    if (!enabled) return;
+    try {
+      await AppBadgePlus.updateBadge(unread);
+      if (unread == 0) await clear();
+    } catch (e) {
+      log('App icon number: $e');
+    }
+  }
+
+  /// Takes one notification, or all, out of the phone's own list once it was seen in the app.
+  static Future<void> clear([int? id]) async {
+    if (!enabled || _isIPhone) return;
+    try {
+      await _phone.invokeMethod<void>('clear', id);
+    } catch (e) {
+      log('Phone notifications: $e');
+    }
+  }
+
+  /// Whether the phone has a page for [openPopups].
+  static bool get hasPopupPage => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  /// The phone's page where notifications may pop up on the screen. Many phones
+  /// (Xiaomi, Oppo, Vivo, Infinix) have that off for a new app, and only the user can switch it on.
+  static Future<void> openPopups() async {
+    try {
+      await _phone.invokeMethod<void>('openPopups');
+    } catch (_) {
+      await openAppSettings();
+    }
+  }
 
   /// After signing in and when the app opens. The permission is asked once per
   /// sign-in; later the notifications page has "Allow".
@@ -148,6 +198,7 @@ class PushService {
   static Future<void> stop() async {
     if (!enabled) return;
     _stopListening();
+    unawaited(badge(0));
     try {
       final store = await SharedPreferences.getInstance();
       await store.remove(_offKey);
