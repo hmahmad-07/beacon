@@ -36,7 +36,7 @@ void main() {
 
   final screens = <String, (Widget, String)>{
     'login': (const LoginView(), 'Welcome back'),
-    'home': (const HomeView(), 'Modules'),
+    'home': (const HomeView(), 'Other modules'),
     'people': (const PeopleView(), 'Hamza Tariq'),
     'month': (const MonthView(userId: 2, app: 'fieldflo'), 'Month summary'),
     'month aa': (const MonthView(userId: 10, app: 'alazeem'), 'Month summary'),

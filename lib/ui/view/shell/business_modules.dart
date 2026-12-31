@@ -33,10 +33,13 @@ typedef HomeModule = ({
   Color light,
   Color dark,
   bool soon,
+
+  /// Answered by the ERP: these stand first on Home.
+  bool erp,
   VoidCallback open,
 });
 
-/// Everything this person may open. The Super Admin decides it per person on
+/// Everything this person may open, the ERP's modules first. The Super Admin decides it per person on
 /// the dashboard; Finance comes later and only says so.
 List<HomeModule> modulesFor(BuildContext context, ParcSession session) {
   HomeModule section(Section s, String note, Widget page) => (
@@ -46,6 +49,7 @@ List<HomeModule> modulesFor(BuildContext context, ParcSession session) {
     light: s.light,
     dark: s.dark,
     soon: false,
+    erp: false,
     open: () => AppRoutes.push(page),
   );
   HomeModule business(AppModule m, String note, Color light, Color dark) => (
@@ -55,25 +59,117 @@ List<HomeModule> modulesFor(BuildContext context, ParcSession session) {
     light: light,
     dark: dark,
     soon: m.comingSoon,
+    erp: true,
     open: () => openBusinessModule(context, m),
   );
   return [
+    if (session.canOpen('sales'))
+      business(AppModule.sales, 'Paani and CC', const Color(0xFF38BDF8), const Color(0xFF1D4ED8)),
+    if (session.canOpen('hr'))
+      business(AppModule.hr, 'Staff and salary', const Color(0xFF34D399), const Color(0xFF047857)),
+    if (session.canOpen('inventory'))
+      business(AppModule.inventory, 'Store stock', const Color(0xFFE5B952), const Color(0xFFA5741D)),
+    if (session.hasModules) business(AppModule.finance, '', const Color(0xFFFB7185), const Color(0xFFBE123C)),
     if (session.canOpen('fieldflo')) section(Section.fieldflo, 'Visits and orders', const FieldFloView()),
     if (session.canOpen('alazeem')) section(Section.alazeem, 'Checklists', const AlAzeemView()),
     if (session.canOpen('corpguard')) section(Section.corpguard, 'Phones', const CorpGuardView()),
     if (session.canOpen('costing')) section(Section.costing, 'Quotations', const CostingView()),
-    if (session.canOpen('sales'))
-      business(AppModule.sales, 'Paani and CC', const Color(0xFF38BDF8), const Color(0xFF1D4ED8)),
-    if (session.canOpen('inventory'))
-      business(AppModule.inventory, 'Store stock', const Color(0xFFE5B952), const Color(0xFFA5741D)),
-    if (session.canOpen('hr'))
-      business(AppModule.hr, 'Staff and salary', const Color(0xFF34D399), const Color(0xFF047857)),
-    if (session.hasModules) business(AppModule.finance, '', const Color(0xFFFB7185), const Color(0xFFBE123C)),
     if (session.isAdmin) section(Section.admin, 'Users and lists', const AdminView()),
   ];
 }
 
-/// The modules on Home, three in a row (two when there are only a few, five
+/// The ERP's modules on Home, two in a row (four on wide screens). With an odd
+/// number the last one has the whole width.
+class ErpGrid extends StatelessWidget {
+  const ErpGrid(this.modules, {super.key});
+
+  final List<HomeModule> modules;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.symmetric(horizontal: 5.77.w),
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final columns = box.maxWidth > 560 ? modules.length.clamp(1, 4) : 2;
+        final width = (box.maxWidth - 3.21.r * (columns - 1)) / columns - .1;
+        return Wrap(
+          spacing: 3.21.r,
+          runSpacing: 3.21.r,
+          children: [
+            for (final (i, m) in modules.indexed)
+              SizedBox(
+                width: i == modules.length - 1 && i % columns == 0 ? box.maxWidth : width,
+                child: Enter(index: i + 1, scale: .94, child: _tile(m)),
+              ),
+          ],
+        );
+      },
+    ),
+  );
+
+  Widget _tile(HomeModule m) => Semantics(
+    button: true,
+    child: ParcCard(
+      margin: EdgeInsets.zero,
+      padding: EdgeInsets.all(4.17.r),
+      onTap: m.open,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ModuleIcon(m, size: 13.46.r),
+              const Spacer(),
+              m.soon
+                  ? const ToneTag('Soon', tone: 'gold')
+                  : Icon(CupertinoIcons.arrow_up_right, size: 5.13.r, color: P.goldDeep),
+            ],
+          ),
+          SizedBox(height: 1.48.h),
+          Text(
+            m.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: P.title.copyWith(fontSize: 4.6.sp),
+          ),
+          SizedBox(height: .15.h),
+          Text(
+            m.soon ? 'Accounts and cash' : m.note,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: P.small.copyWith(fontSize: 3.2.sp),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A module's icon in its colours.
+class ModuleIcon extends StatelessWidget {
+  const ModuleIcon(this.module, {super.key, required this.size});
+
+  final HomeModule module;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(size * .32),
+      gradient: LinearGradient(
+        colors: [module.light, module.dark],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
+      boxShadow: [BoxShadow(color: module.dark.withValues(alpha: .28), blurRadius: 14, offset: const Offset(0, 7))],
+    ),
+    child: Icon(module.icon, color: Colors.white, size: size * .52),
+  );
+}
+
+/// The other modules on Home, three in a row (two when there are only a few, five
 /// on wide screens).
 class ModuleGrid extends StatelessWidget {
   const ModuleGrid(this.modules, {super.key});
@@ -88,13 +184,15 @@ class ModuleGrid extends StatelessWidget {
         final columns = box.maxWidth > 560 ? 5 : (modules.length <= 4 ? 2 : 3);
         final width = (box.maxWidth - 3.21.r * (columns - 1)) / columns - .1;
         return Wrap(
+          // A row that is not full stands in the middle.
+          alignment: WrapAlignment.center,
           spacing: 3.21.r,
           runSpacing: 3.21.r,
           children: [
             for (final (i, m) in modules.indexed)
               SizedBox(
                 width: width,
-                child: Enter(index: i + 2, scale: .9, child: _tile(m)),
+                child: Enter(index: i + 4, scale: .9, child: _tile(m)),
               ),
           ],
         );
@@ -110,16 +208,7 @@ class ModuleGrid extends StatelessWidget {
       onTap: m.open,
       child: Column(
         children: [
-          Container(
-            width: 16.03.r,
-            height: 16.03.r,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5.13.r),
-              gradient: LinearGradient(colors: [m.light, m.dark], begin: Alignment.topLeft, end: Alignment.bottomRight),
-              boxShadow: [BoxShadow(color: m.dark.withValues(alpha: .28), blurRadius: 14, offset: const Offset(0, 7))],
-            ),
-            child: Icon(m.icon, color: Colors.white, size: 8.33.r),
-          ),
+          ModuleIcon(m, size: 16.03.r),
           SizedBox(height: 1.33.h),
           FittedBox(
             fit: BoxFit.scaleDown,

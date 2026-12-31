@@ -44,7 +44,7 @@ void main() {
     expect(find.byType(HomeView), findsOneWidget);
     expect(ParcApi.token, 'test-token');
     expect(Constants.name, 'Demo Admin');
-    expect(find.text('Modules'), findsOneWidget);
+    expect(find.text('Other modules'), findsOneWidget);
     expect(servers.tokens, {'Bearer test-token'});
     expect(servers.asked.where((u) => u.path.contains('login')), hasLength(1));
     await tester.tap(find.text('HR'));
