@@ -8,8 +8,6 @@ import '../../../core/controllers/employes_controller.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/models/module_model.dart';
 import '../../../core/models/site_entry.dart';
-import '../../../core/resources/app_colors.dart';
-import '../../components/custom_appbar.dart';
 import '../../components/site_widgets.dart';
 import '../../parc/filters.dart';
 import '../../parc/motion.dart';
@@ -20,7 +18,7 @@ import '../alazeem/alazeem_views.dart';
 import '../corpguard/corpguard_views.dart';
 import '../costing/costing_views.dart';
 import '../dashboard/hr_module/hr_hub_view.dart';
-import '../dashboard/WMS/inventory_hub_view.dart';
+import '../dashboard/stock_module/stock_hub_view.dart';
 import '../dashboard/site_home_view.dart';
 import '../fieldflo/fieldflo_views.dart';
 import 'finance_view.dart';
@@ -238,13 +236,7 @@ void openBusinessModule(BuildContext context, AppModule module) {
     return;
   }
   if (module.id == AppModule.inventory.id) {
-    AppRoutes.push(
-      Scaffold(
-        backgroundColor: AppColor.transparent,
-        appBar: const CustomAppBar(title: 'Inventory'),
-        body: InventoryHubView(siteName: 'All sites', accentColor: AppColor.inventory),
-      ),
-    );
+    AppRoutes.push(const StockHubView());
     return;
   }
   // HR shows all sites together and has the sites on its page.

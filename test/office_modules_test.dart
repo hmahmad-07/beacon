@@ -5,6 +5,10 @@ import 'package:beacon/ui/view/dashboard/hr_module/hr_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/hr_module/hr_lists.dart';
 import 'package:beacon/ui/view/dashboard/hr_module/hr_person_view.dart';
 import 'package:beacon/ui/view/dashboard/hr_module/hr_salary_view.dart';
+import 'package:beacon/ui/view/dashboard/stock_module/stock_hub_view.dart';
+import 'package:beacon/ui/view/dashboard/stock_module/stock_item_view.dart';
+import 'package:beacon/ui/view/dashboard/stock_module/stock_lists.dart';
+import 'package:beacon/ui/view/dashboard/stock_module/stock_moves_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_reports.dart';
 import 'package:beacon/core/controllers/sales_controller.dart';
 import 'dart:io';
@@ -17,13 +21,6 @@ import 'package:beacon/core/models/Sales/sales_common.dart';
 import 'package:beacon/core/models/project_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/ui/components/site_design.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_dashboard_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_expiry_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_hub_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_item_detail_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_items_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_stock_report_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_stores_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_activity_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_client_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_clients_view.dart';
@@ -45,7 +42,7 @@ void main() {
   final hr = HrScope(month: DateTime(2026, 12));
   const filters = SalesFilters(month: 12, year: 2026);
   Widget wrap(Widget child, [Color? accent]) => SiteScope.wrap(accent: accent ?? AppColor.paani, child: child);
-  Widget store(Widget child) => wrap(child, AppColor.inventory);
+  final stock = StoreScope(month: DateTime(2026, 12));
 
   final screens = <String, (Widget, String)>{
     'hr': (const HrHubView(), 'Salary of November 2026'),
@@ -60,12 +57,7 @@ void main() {
     for (final kind in ['advances', 'increments', 'settlements', 'chargesheets', 'encashments'])
       'hr $kind': (hrRecordsPage(hr, kind), 'Newest first'),
     'sales': (Scaffold(body: wrap(SalesHubView(business: AppProject.paani))), 'Money and orders'),
-    'inventory': (
-      Scaffold(
-        body: InventoryHubView(siteName: 'All sites', accentColor: AppColor.inventory),
-      ),
-      "Today's activity",
-    ),
+    'inventory': (const StockHubView(), 'Latest movements'),
     'sales dashboard': (
       wrap(const SalesDashboardScreen(business: SalesBusiness.paani, filters: filters)),
       'Best clients',
@@ -105,15 +97,26 @@ void main() {
       ),
       '19L BOTTLE',
     ),
-    'stock dashboard': (store(InventoryDashboardView(accentColor: AppColor.inventory)), 'Rice Basmati'),
-    'stock expiry': (store(InventoryExpiryView(accentColor: AppColor.inventory)), 'Rice Basmati'),
-    'stock items': (store(InventoryItemsView(accentColor: AppColor.inventory)), 'Rice Basmati'),
-    'stock report': (store(InventoryStockReportView(accentColor: AppColor.inventory)), 'Rice Basmati'),
-    'stock stores': (store(InventoryStoresView(accentColor: AppColor.inventory)), 'Main Store'),
-    'stock item': (
-      store(InventoryItemDetailView(itemId: '1', itemName: 'Rice Basmati 25kg', accentColor: AppColor.inventory)),
-      'Main Store',
-    ),
+    'stock balance': (stockBalancePage(stock), 'What it is'),
+    'stock of a type': (stockBalancePage(stock, type: 'RAW MATERIAL'), 'Items, highest value first'),
+    'stock check': (stockCheckPage(stock), 'Below zero'),
+    'stock expiry': (stockExpiryPage(stock), 'Expired'),
+    'stock days': (stockDaysPage(stock), 'Every day'),
+    'stock day': (stockDayPage(stock, DateTime(2026, 12, 28)), 'Moved between stores'),
+    'stock document': (stockDocumentPage(stock, const J({'doc': 'P|181|2026-12-30|2', 'no': '181'})), '4 lines'),
+    'stock bought': (stockFlowPage(stock, 'bought'), 'Suppliers'),
+    'stock used': (stockFlowPage(stock, 'used'), 'How it went out'),
+    'stock item': (stockItemPage(stock, const J({'id': '3', 'name': 'PET BOTTLE 500ML'})), 'Where it is'),
+    for (final kind in [
+      'purchase_orders',
+      'demands',
+      'requests',
+      'production',
+      'transfers',
+      'supplier_returns',
+      'counts',
+    ])
+      'stock $kind': (stockRecordsPage(stock, kind), 'Newest first'),
     'finance': (const FinanceView(), 'Coming soon'),
   };
 
@@ -160,6 +163,67 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('Inventory: a store, an item, a day and an order', (tester) async {
+    setSize(tester, const Size(390, 844));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    Map<String, String> last(String file) =>
+        servers.asked.lastWhere((u) => u.path.endsWith('inventory_$file.php')).queryParameters;
+    Future<void> tap(Finder what) async {
+      await tester.scrollUntilVisible(what, 200, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(what);
+      await settle(tester);
+      await tester.tap(what);
+      await settle(tester);
+    }
+
+    Future<void> back() async {
+      AppRoutes.pop();
+      await settle(tester);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 6000));
+      await settle(tester);
+    }
+
+    await pumpApp(tester, const StockHubView(), ParcSession());
+    expect(last('overview').containsKey('store'), isFalse);
+    await tester.tap(find.text('CC Store').first);
+    await settle(tester);
+    expect(last('overview')['store'], '2');
+    await tap(find.text('Every item and its value'));
+    expect(last('balance')['store'], '2');
+    final show = find.text('Show more');
+    await tester.scrollUntilVisible(show, 400, scrollable: find.byType(Scrollable).first, maxScrolls: 100);
+    await back();
+    await tap(find.text('In and out, every day'));
+    expect(last('days')['month'], isNotNull);
+    await tap(find.text('Every day'));
+    await tap(find.textContaining('document').first);
+    expect(last('days').containsKey('date'), isTrue);
+    await back();
+    await back();
+    await tap(find.text('Purchase orders'));
+    expect(last('records')['kind'], 'purchase_orders');
+    await tap(find.textContaining('4 items').first);
+    expect(last('document')['no'], startsWith('PO/'));
+    expect(find.textContaining('received'), findsWidgets);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  test('names of the ERP as people write them', () {
+    for (final (erp, name) in [
+      ('CC TUCK SHOP STORE', 'CC Tuck Shop Store'),
+      ('RICE BASMATI 25KG', 'Rice Basmati 25KG'),
+      ('CORPORATE OFFICE 24-D', 'Corporate Office 24-D'),
+      ('PAANI STORE (PROD)', 'Paani Store (Prod)'),
+      ('RTH EXECUTIVE OPD', 'RTH Executive OPD'),
+      ('Al Fatah', 'Al Fatah'),
+    ]) {
+      expect(plainName(erp), name);
+    }
   });
 
   testWidgets('a month, its days and a day with its bills', (tester) async {

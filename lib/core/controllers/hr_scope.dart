@@ -19,10 +19,17 @@ class HrScope extends ChangeNotifier {
   /// `2026-12`
   String get monthKey => isoMonth(_month);
 
+  /// The module whose pages these are, how its files start, and what one of
+  /// its places is called in a request.
+  String get module => 'HR';
+  String get files => 'hr_';
+  String get filter => 'site';
+  String get everywhere => 'All sites';
+
   /// Null for all sites together.
   String? get site => _site;
 
-  String get siteName => _site == null ? 'All sites' : nameOf(_site!);
+  String get siteName => _site == null ? everywhere : nameOf(_site!);
 
   String nameOf(String id) =>
       AppProject.all.where((p) => p.id == id).firstOrNull?.shortName ??
@@ -43,3 +50,40 @@ class HrScope extends ChangeNotifier {
   /// The same with another month, for pages that start in it.
   HrScope at(DateTime month) => HrScope(month: month, site: _site)..sites = sites;
 }
+
+/// The month and the store the Inventory pages show.
+class StoreScope extends HrScope {
+  StoreScope({super.month, super.site});
+
+  @override
+  String get module => 'Inventory';
+  @override
+  String get files => 'inventory_';
+  @override
+  String get filter => 'store';
+  @override
+  String get everywhere => 'All stores';
+
+  @override
+  String nameOf(String id) => plainName(sites.where((s) => s.$1 == id).firstOrNull?.$2 ?? 'Store $id');
+
+  @override
+  StoreScope at(DateTime month) => StoreScope(month: month, site: site)..sites = sites;
+}
+
+/// "CC TUCK SHOP STORE" and "RICE BASMATI 25KG" as people write them. Short
+/// forms and sizes stay as they are.
+String plainName(String? text) {
+  final t = (text ?? '').trim();
+  if (t != t.toUpperCase()) return t;
+  return t
+      .split(RegExp(r'\s+'))
+      .map(
+        (w) => _shortForms.contains(w) || w.contains(RegExp(r'\d')) || !w.contains(RegExp('[AEIOUY]'))
+            ? w
+            : w.replaceAllMapped(RegExp('[A-Z]+'), (m) => m[0]![0] + m[0]!.substring(1).toLowerCase()),
+      )
+      .join(' ');
+}
+
+const _shortForms = {'OPD', 'AA', 'UHT', 'AC', 'UPS', 'LED', 'IT', 'UPVC', 'PVC', 'PET'};

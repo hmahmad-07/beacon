@@ -1,747 +1,4 @@
 {
- "inventory_dashboard.php": {
-  "error": 0,
-  "data": {
-   "store_id": "",
-   "kpis": {
-    "total_items": 1284,
-    "stock_value": 8450300,
-    "negative_stock_items": 6
-   },
-   "value_by_category": [
-    {
-     "category": "Food",
-     "value": 3400000
-    },
-    {
-     "category": "Packaging",
-     "value": 2100000
-    },
-    {
-     "category": "Medical",
-     "value": 1500000
-    },
-    {
-     "category": "Cleaning",
-     "value": 900000
-    },
-    {
-     "category": "Office",
-     "value": 550300
-    }
-   ],
-   "movement_last_6_months": [
-    {
-     "month": "2026-07",
-     "received": 6652,
-     "issued": 4235
-    },
-    {
-     "month": "2026-08",
-     "received": 7234,
-     "issued": 3395
-    },
-    {
-     "month": "2026-09",
-     "received": 4593,
-     "issued": 7389
-    },
-    {
-     "month": "2026-10",
-     "received": 4771,
-     "issued": 5995
-    },
-    {
-     "month": "2026-11",
-     "received": 8774,
-     "issued": 3475
-    },
-    {
-     "month": "2026-12",
-     "received": 8156,
-     "issued": 4758
-    }
-   ],
-   "balance_by_store": [
-    {
-     "store_id": "1",
-     "store_name": "Main Store",
-     "balance": 5200
-    },
-    {
-     "store_id": "2",
-     "store_name": "Kitchen Store CC",
-     "balance": 3100
-    },
-    {
-     "store_id": "3",
-     "store_name": "Paani Warehouse",
-     "balance": 2700
-    },
-    {
-     "store_id": "4",
-     "store_name": "RTH Pharmacy Store",
-     "balance": 900
-    }
-   ],
-   "negative_stock": [
-    {
-     "item_id": "0",
-     "name": "Rice Basmati 25kg",
-     "on_hand": -2
-    },
-    {
-     "item_id": "1",
-     "name": "Cooking Oil 5L",
-     "on_hand": -3
-    },
-    {
-     "item_id": "2",
-     "name": "PET Preform 19L",
-     "on_hand": -4
-    },
-    {
-     "item_id": "3",
-     "name": "Caps Blue 1000pc",
-     "on_hand": -5
-    }
-   ],
-   "recent_movements": [
-    {
-     "type": "OUT",
-     "item_id": "0",
-     "item_name": "Rice Basmati 25kg",
-     "qty": 20,
-     "document_type": "ISSUE",
-     "document_no": "D-100",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "date": "2026-12-30 10:20:00"
-    },
-    {
-     "type": "IN",
-     "item_id": "1",
-     "item_name": "Cooking Oil 5L",
-     "qty": 21,
-     "document_type": "GRN",
-     "document_no": "D-101",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "date": "2026-12-30 10:20:00"
-    },
-    {
-     "type": "OUT",
-     "item_id": "2",
-     "item_name": "PET Preform 19L",
-     "qty": 22,
-     "document_type": "ISSUE",
-     "document_no": "D-102",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "date": "2026-12-30 10:20:00"
-    },
-    {
-     "type": "IN",
-     "item_id": "3",
-     "item_name": "Caps Blue 1000pc",
-     "qty": 23,
-     "document_type": "GRN",
-     "document_no": "D-103",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "date": "2026-12-30 10:20:00"
-    },
-    {
-     "type": "OUT",
-     "item_id": "4",
-     "item_name": "Sugar 50kg",
-     "qty": 24,
-     "document_type": "ISSUE",
-     "document_no": "D-104",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "date": "2026-12-30 10:20:00"
-    },
-    {
-     "type": "IN",
-     "item_id": "5",
-     "item_name": "Milk Pack 1L",
-     "qty": 25,
-     "document_type": "GRN",
-     "document_no": "D-105",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "date": "2026-12-30 10:20:00"
-    }
-   ]
-  }
- },
- "inventory_expiry.php": {
-  "error": 0,
-  "data": [
-   {
-    "item_id": "1",
-    "item_name": "Rice Basmati 25kg",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-40",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2026-12-18",
-    "days_remaining": -12,
-    "status": "expired",
-    "modified_date": "2026-12-20"
-   },
-   {
-    "item_id": "2",
-    "item_name": "Cooking Oil 5L",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-41",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2026-12-28",
-    "days_remaining": -2,
-    "status": "expired",
-    "modified_date": "2026-12-20"
-   },
-   {
-    "item_id": "3",
-    "item_name": "PET Preform 19L",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-42",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2027-01-04",
-    "days_remaining": 5,
-    "status": "expiring_soon",
-    "modified_date": "2026-12-20"
-   },
-   {
-    "item_id": "4",
-    "item_name": "Caps Blue 1000pc",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-43",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2027-01-17",
-    "days_remaining": 18,
-    "status": "expiring_soon",
-    "modified_date": "2026-12-20"
-   },
-   {
-    "item_id": "5",
-    "item_name": "Sugar 50kg",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-44",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2027-01-28",
-    "days_remaining": 29,
-    "status": "expiring_soon",
-    "modified_date": "2026-12-20"
-   },
-   {
-    "item_id": "6",
-    "item_name": "Milk Pack 1L",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-45",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2027-03-30",
-    "days_remaining": 90,
-    "status": "ok",
-    "modified_date": "2026-12-20"
-   },
-   {
-    "item_id": "7",
-    "item_name": "Surgical Gloves",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-46",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2027-06-08",
-    "days_remaining": 160,
-    "status": "ok",
-    "modified_date": "2026-12-20"
-   },
-   {
-    "item_id": "8",
-    "item_name": "Detergent 10kg",
-    "store_id": "1",
-    "store_name": "Main Store",
-    "grn_no": "GRN-47",
-    "received_qty": 100,
-    "issued_qty": 60,
-    "remaining_qty": 40,
-    "expiry_date": "2027-10-26",
-    "days_remaining": 300,
-    "status": "ok",
-    "modified_date": "2026-12-20"
-   }
-  ],
-  "summary": {
-   "expired": 2,
-   "expiring_soon": 3,
-   "tracked": 8
-  }
- },
- "inventory_items.php": {
-  "error": 0,
-  "data": [
-   {
-    "id": "1",
-    "name": "Rice Basmati 25kg",
-    "barcode": "89600",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 1200,
-    "stock": 120,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "2",
-    "name": "Cooking Oil 5L",
-    "barcode": "89601",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 1500,
-    "stock": 45,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "3",
-    "name": "PET Preform 19L",
-    "barcode": "89602",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 1800,
-    "stock": -3,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "4",
-    "name": "Caps Blue 1000pc",
-    "barcode": "89603",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 2100,
-    "stock": 0,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "5",
-    "name": "Sugar 50kg",
-    "barcode": "89604",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 2400,
-    "stock": 88,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "6",
-    "name": "Milk Pack 1L",
-    "barcode": "89605",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 2700,
-    "stock": 210,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "7",
-    "name": "Surgical Gloves",
-    "barcode": "89606",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 3000,
-    "stock": 12,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "8",
-    "name": "Detergent 10kg",
-    "barcode": "89607",
-    "type": "Raw",
-    "class": "Food",
-    "uom": "bag",
-    "cost_price": 3300,
-    "stock": 60,
-    "status": "A",
-    "modified_date": "2026-12-29"
-   }
-  ],
-  "meta": {
-   "current_page": 1,
-   "per_page": 20,
-   "total": 8,
-   "last_page": 1
-  }
- },
- "inventory_stock.php": {
-  "error": 0,
-  "data": [
-   {
-    "id": "1",
-    "name": "Rice Basmati 25kg",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": 140,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 6,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 19,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 108,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "2",
-    "name": "Cooking Oil 5L",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": 45,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 104,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 14,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 58,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "3",
-    "name": "PET Preform 19L",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": -3,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 20,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 138,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 105,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "4",
-    "name": "Caps Blue 1000pc",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": 0,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 12,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 208,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 141,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "5",
-    "name": "Sugar 50kg",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": 88,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 28,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 54,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 158,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "6",
-    "name": "Milk Pack 1L",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": 210,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 157,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 146,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 12,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "7",
-    "name": "Surgical Gloves",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": 12,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 144,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 146,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 98,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   },
-   {
-    "id": "8",
-    "name": "Detergent 10kg",
-    "uom": "bag",
-    "type": "Raw",
-    "class": "Food",
-    "cost_price": 1200,
-    "total_in": 400,
-    "total_out": 260,
-    "balance": 60,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 9,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 53,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 8,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ],
-    "modified_date": "2026-12-29"
-   }
-  ],
-  "meta": {
-   "current_page": 1,
-   "per_page": 20,
-   "total": 8,
-   "last_page": 1
-  },
-  "summary": {
-   "total_items": 8,
-   "zero_or_below_stock": 2,
-   "total_value": 842000
-  }
- },
- "inventory_stores.php": {
-  "error": 0,
-  "data": [
-   {
-    "id": "1",
-    "name": "Main Store",
-    "code": "ST-1",
-    "status": "A",
-    "total_in": 12400,
-    "total_out": 9800,
-    "balance": 2600
-   },
-   {
-    "id": "2",
-    "name": "Kitchen Store CC",
-    "code": "ST-2",
-    "status": "A",
-    "total_in": 12400,
-    "total_out": 9800,
-    "balance": 2600
-   },
-   {
-    "id": "3",
-    "name": "Paani Warehouse",
-    "code": "ST-3",
-    "status": "A",
-    "total_in": 12400,
-    "total_out": 9800,
-    "balance": 2600
-   },
-   {
-    "id": "4",
-    "name": "RTH Pharmacy Store",
-    "code": "ST-4",
-    "status": "A",
-    "total_in": 12400,
-    "total_out": 9800,
-    "balance": 2600
-   }
-  ]
- },
  "shop_departments.php": {
   "error": 0,
   "total_shops": 4,
@@ -1943,127 +1200,6 @@
   "data": {
    "salespersons": [],
    "order_bookers": []
-  }
- },
- "inventory_items.php?id": {
-  "error": 0,
-  "data": {
-   "id": "1",
-   "name": "Rice Basmati 25kg",
-   "barcode": "896000111",
-   "type": "Raw",
-   "class": "Food",
-   "cost_price": 8600,
-   "status": "A",
-   "modified_date": "2026-12-29",
-   "stock": {
-    "total": 340,
-    "by_store": [
-     {
-      "store_id": "1",
-      "store_name": "Main Store",
-      "balance": 128,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "2",
-      "store_name": "Kitchen Store CC",
-      "balance": 100,
-      "total_in": 400,
-      "total_out": 250
-     },
-     {
-      "store_id": "3",
-      "store_name": "Paani Warehouse",
-      "balance": 83,
-      "total_in": 400,
-      "total_out": 250
-     }
-    ]
-   },
-   "movements": [
-    {
-     "date": "2026-12-28",
-     "document_type": "ISSUE",
-     "document_no": "D-200",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 0,
-     "out_qty": 22,
-     "running_balance": 300
-    },
-    {
-     "date": "2026-12-27",
-     "document_type": "GRN",
-     "document_no": "D-201",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 40,
-     "out_qty": 0,
-     "running_balance": 305
-    },
-    {
-     "date": "2026-12-26",
-     "document_type": "ISSUE",
-     "document_no": "D-202",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 0,
-     "out_qty": 22,
-     "running_balance": 310
-    },
-    {
-     "date": "2026-12-25",
-     "document_type": "GRN",
-     "document_no": "D-203",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 40,
-     "out_qty": 0,
-     "running_balance": 315
-    },
-    {
-     "date": "2026-12-24",
-     "document_type": "ISSUE",
-     "document_no": "D-204",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 0,
-     "out_qty": 22,
-     "running_balance": 320
-    },
-    {
-     "date": "2026-12-23",
-     "document_type": "GRN",
-     "document_no": "D-205",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 40,
-     "out_qty": 0,
-     "running_balance": 325
-    },
-    {
-     "date": "2026-12-22",
-     "document_type": "ISSUE",
-     "document_no": "D-206",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 0,
-     "out_qty": 22,
-     "running_balance": 330
-    },
-    {
-     "date": "2026-12-21",
-     "document_type": "GRN",
-     "document_no": "D-207",
-     "store_id": "1",
-     "store_name": "Main Store",
-     "in_qty": 40,
-     "out_qty": 0,
-     "running_balance": 335
-    }
-   ]
   }
  },
  "sales_paani_activity.php": {
@@ -6533,6 +5669,2541 @@
      "state": null
     }
    ]
+  }
+ },
+ "inventory_balance.php": {
+  "error": 0,
+  "error_msg": "Stock retrieved successfully",
+  "data": [
+   {
+    "id": "20",
+    "name": "RICE BASMATI 25KG",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 300,
+    "value": 9045,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "11",
+    "name": "GREEN CHILLI",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 285,
+    "value": 8377.5,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "5",
+    "name": "TEA LEAVES",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 274,
+    "value": 8105,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "30",
+    "name": "FLOUR 20KG A",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "51",
+    "name": "GREEN CHILLI B",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "1",
+    "name": "COOKING OIL 5LTR",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "45",
+    "name": "TEA LEAVES B",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "6",
+    "name": "WATER BOTTLE 19L",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "31",
+    "name": "GREEN CHILLI A",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "35",
+    "name": "LUNCH BOX A",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "60",
+    "name": "RICE BASMATI 25KG C",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "16",
+    "name": "BLACK PEPPER",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "46",
+    "name": "WATER BOTTLE 19L B",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "21",
+    "name": "COOKING OIL 5LTR A",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "41",
+    "name": "COOKING OIL 5LTR B",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "10",
+    "name": "FLOUR 20KG",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "15",
+    "name": "LUNCH BOX",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "36",
+    "name": "BLACK PEPPER A",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "55",
+    "name": "LUNCH BOX B",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "25",
+    "name": "TEA LEAVES A",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "40",
+    "name": "RICE BASMATI 25KG B",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "56",
+    "name": "BLACK PEPPER B",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "50",
+    "name": "FLOUR 20KG B",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "26",
+    "name": "WATER BOTTLE 19L A",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 270,
+    "value": 8025,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "17",
+    "name": "EGGS",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 145,
+    "value": 5487.5,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "22",
+    "name": "CHICKEN BONELESS A",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "37",
+    "name": "EGGS A",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "42",
+    "name": "CHICKEN BONELESS B",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "2",
+    "name": "CHICKEN BONELESS",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "52",
+    "name": "MILK PACK B",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "47",
+    "name": "PLASTIC CAPS B",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "32",
+    "name": "MILK PACK A",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "27",
+    "name": "PLASTIC CAPS A",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "57",
+    "name": "EGGS B",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 120,
+    "value": 4725,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "7",
+    "name": "PLASTIC CAPS",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 115,
+    "value": 4615,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "12",
+    "name": "MILK PACK",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 115,
+    "value": 4615,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "43",
+    "name": "PET BOTTLE 500ML B",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "58",
+    "name": "PAPER CUPS B",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "28",
+    "name": "TOMATO A",
+    "uom": "NOS",
+    "type": "RAW MATERIAL",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "48",
+    "name": "TOMATO B",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "3",
+    "name": "PET BOTTLE 500ML",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "18",
+    "name": "PAPER CUPS",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "38",
+    "name": "PAPER CUPS A",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 0
+   },
+   {
+    "id": "33",
+    "name": "SHRINK WRAP A",
+    "uom": "KGS",
+    "type": "FINISHED GOODS",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 1
+   },
+   {
+    "id": "23",
+    "name": "PET BOTTLE 500ML A",
+    "uom": "BTL",
+    "type": "PACKING MATERIAL",
+    "qty": 60,
+    "value": 3195,
+    "stores": 1,
+    "stores_below": 0
+   }
+  ],
+  "summary": {
+   "in_stock": 56,
+   "below_zero": 24,
+   "none_left": 4,
+   "opening": 282853,
+   "value": 307843.5,
+   "items": 60,
+   "types": [
+    {
+     "id": "PACKING MATERIAL",
+     "name": "PACKING MATERIAL",
+     "in_stock": 20,
+     "below_zero": 8,
+     "none_left": 0,
+     "opening": 96069,
+     "value": 104320.5
+    },
+    {
+     "id": "RAW MATERIAL",
+     "name": "RAW MATERIAL",
+     "in_stock": 16,
+     "below_zero": 8,
+     "none_left": 4,
+     "opening": 93445,
+     "value": 101789
+    },
+    {
+     "id": "FINISHED GOODS",
+     "name": "FINISHED GOODS",
+     "in_stock": 20,
+     "below_zero": 8,
+     "none_left": 0,
+     "opening": 93339,
+     "value": 101734
+    }
+   ]
+  },
+  "check": {
+   "below": [
+    {
+     "id": "14",
+     "name": "RED LENTILS",
+     "uom": "BTL",
+     "store_id": "4",
+     "qty": -279,
+     "value": -6696
+    },
+    {
+     "id": "9",
+     "name": "ONION",
+     "uom": "KGS",
+     "store_id": "2",
+     "qty": -279,
+     "value": -6696
+    },
+    {
+     "id": "39",
+     "name": "LABEL ROLL A",
+     "uom": "KGS",
+     "store_id": "2",
+     "qty": -270,
+     "value": -6480
+    },
+    {
+     "id": "24",
+     "name": "SUGAR A",
+     "uom": "KGS",
+     "store_id": "2",
+     "qty": -270,
+     "value": -6480
+    },
+    {
+     "id": "29",
+     "name": "ONION A",
+     "uom": "BTL",
+     "store_id": "4",
+     "qty": -270,
+     "value": -6480
+    },
+    {
+     "id": "54",
+     "name": "RED LENTILS B",
+     "uom": "KGS",
+     "store_id": "2",
+     "qty": -270,
+     "value": -6480
+    },
+    {
+     "id": "59",
+     "name": "LABEL ROLL B",
+     "uom": "BTL",
+     "store_id": "4",
+     "qty": -270,
+     "value": -6480
+    },
+    {
+     "id": "44",
+     "name": "SUGAR B",
+     "uom": "BTL",
+     "store_id": "4",
+     "qty": -270,
+     "value": -6480
+    },
+    {
+     "id": "13",
+     "name": "SHRINK WRAP",
+     "uom": "NOS",
+     "store_id": "4",
+     "qty": -217,
+     "value": -4991
+    },
+    {
+     "id": "43",
+     "name": "PET BOTTLE 500ML B",
+     "uom": "NOS",
+     "store_id": "4",
+     "qty": -210,
+     "value": -4830
+    },
+    {
+     "id": "48",
+     "name": "TOMATO B",
+     "uom": "KGS",
+     "store_id": "1",
+     "qty": -210,
+     "value": -4830
+    },
+    {
+     "id": "28",
+     "name": "TOMATO A",
+     "uom": "NOS",
+     "store_id": "4",
+     "qty": -210,
+     "value": -4830
+    },
+    {
+     "id": "18",
+     "name": "PAPER CUPS",
+     "uom": "KGS",
+     "store_id": "1",
+     "qty": -210,
+     "value": -4830
+    },
+    {
+     "id": "33",
+     "name": "SHRINK WRAP A",
+     "uom": "KGS",
+     "store_id": "1",
+     "qty": -210,
+     "value": -4830
+    },
+    {
+     "id": "58",
+     "name": "PAPER CUPS B",
+     "uom": "NOS",
+     "store_id": "4",
+     "qty": -210,
+     "value": -4830
+    },
+    {
+     "id": "3",
+     "name": "PET BOTTLE 500ML",
+     "uom": "KGS",
+     "store_id": "1",
+     "qty": -210,
+     "value": -4830
+    },
+    {
+     "id": "7",
+     "name": "PLASTIC CAPS",
+     "uom": "NOS",
+     "store_id": "2",
+     "qty": -155,
+     "value": -3410
+    },
+    {
+     "id": "22",
+     "name": "CHICKEN BONELESS A",
+     "uom": "NOS",
+     "store_id": "2",
+     "qty": -150,
+     "value": -3300
+    },
+    {
+     "id": "37",
+     "name": "EGGS A",
+     "uom": "NOS",
+     "store_id": "2",
+     "qty": -150,
+     "value": -3300
+    },
+    {
+     "id": "2",
+     "name": "CHICKEN BONELESS",
+     "uom": "BTL",
+     "store_id": "1",
+     "qty": -150,
+     "value": -3300
+    },
+    {
+     "id": "32",
+     "name": "MILK PACK A",
+     "uom": "BTL",
+     "store_id": "1",
+     "qty": -150,
+     "value": -3300
+    },
+    {
+     "id": "17",
+     "name": "EGGS",
+     "uom": "BTL",
+     "store_id": "1",
+     "qty": -150,
+     "value": -3300
+    },
+    {
+     "id": "52",
+     "name": "MILK PACK B",
+     "uom": "NOS",
+     "store_id": "2",
+     "qty": -150,
+     "value": -3300
+    },
+    {
+     "id": "47",
+     "name": "PLASTIC CAPS B",
+     "uom": "BTL",
+     "store_id": "1",
+     "qty": -150,
+     "value": -3300
+    }
+   ],
+   "leftover": [
+    {
+     "id": "4",
+     "name": "SUGAR",
+     "uom": "NOS",
+     "store_id": "1",
+     "qty": 0,
+     "value": 1545
+    },
+    {
+     "id": "49",
+     "name": "ONION B",
+     "uom": "NOS",
+     "store_id": "1",
+     "qty": 0,
+     "value": 1545
+    },
+    {
+     "id": "19",
+     "name": "LABEL ROLL",
+     "uom": "NOS",
+     "store_id": "1",
+     "qty": 0,
+     "value": 1545
+    },
+    {
+     "id": "34",
+     "name": "RED LENTILS A",
+     "uom": "NOS",
+     "store_id": "1",
+     "qty": 0,
+     "value": 1545
+    }
+   ]
+  },
+  "month": "2026-12"
+ },
+ "inventory_days.php": {
+  "error": 0,
+  "error_msg": "Movements retrieved successfully",
+  "data": [
+   {
+    "date": "2026-12-31",
+    "documents": 1,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 0,
+    "sold": 487,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-30",
+    "documents": 2,
+    "bought": 2675,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 487,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-29",
+    "documents": 1,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 487,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-28",
+    "documents": 2,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 2675,
+    "returned": 0,
+    "other_in": 0,
+    "used": 0,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 487
+   },
+   {
+    "date": "2026-12-27",
+    "documents": 1,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 487,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-26",
+    "documents": 2,
+    "bought": 2675,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 0,
+    "sold": 0,
+    "moved_out": 487,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-25",
+    "documents": 1,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 0,
+    "sold": 487,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-24",
+    "documents": 2,
+    "bought": 2675,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 487,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-23",
+    "documents": 1,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 487,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-22",
+    "documents": 2,
+    "bought": 2675,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 0,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 487
+   },
+   {
+    "date": "2026-12-21",
+    "documents": 1,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 487,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-20",
+    "documents": 3,
+    "bought": 0,
+    "made": 2675,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 0,
+    "sold": 0,
+    "moved_out": 487,
+    "sent_back": 117.5,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-19",
+    "documents": 1,
+    "bought": 0,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 0,
+    "sold": 487,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   },
+   {
+    "date": "2026-12-18",
+    "documents": 2,
+    "bought": 2675,
+    "made": 0,
+    "moved_in": 0,
+    "returned": 0,
+    "other_in": 0,
+    "used": 487,
+    "sold": 0,
+    "moved_out": 0,
+    "sent_back": 0,
+    "other_out": 0
+   }
+  ],
+  "kinds": [
+   {
+    "name": "Purchased",
+    "group": "bought",
+    "in": true,
+    "documents": 12,
+    "value": 32100
+   },
+   {
+    "name": "From another store",
+    "group": "moved_in",
+    "in": true,
+    "documents": 2,
+    "value": 5350
+   },
+   {
+    "name": "Issued for sale",
+    "group": "sold",
+    "in": false,
+    "documents": 6,
+    "value": 2922
+   },
+   {
+    "name": "Made in production",
+    "group": "made",
+    "in": true,
+    "documents": 1,
+    "value": 2675
+   },
+   {
+    "name": "To another store",
+    "group": "moved_out",
+    "in": false,
+    "documents": 5,
+    "value": 2435
+   },
+   {
+    "name": "Issue without a type",
+    "group": "used",
+    "in": false,
+    "documents": 5,
+    "value": 2435
+   },
+   {
+    "name": "Damaged",
+    "group": "other_out",
+    "in": false,
+    "documents": 5,
+    "value": 2435
+   },
+   {
+    "name": "Issued on request",
+    "group": "used",
+    "in": false,
+    "documents": 5,
+    "value": 2435
+   },
+   {
+    "name": "Other issue",
+    "group": "used",
+    "in": false,
+    "documents": 5,
+    "value": 2435
+   },
+   {
+    "name": "Returned to the supplier",
+    "group": "sent_back",
+    "in": false,
+    "documents": 1,
+    "value": 117.5
+   },
+   {
+    "name": "Returned to the store",
+    "group": "returned",
+    "in": true,
+    "documents": 1,
+    "value": 80
+   }
+  ],
+  "summary": {
+   "bought": 32100,
+   "made": 2675,
+   "moved_in": 5350,
+   "returned": 80,
+   "other_in": 0,
+   "used": 7305,
+   "sold": 2922,
+   "moved_out": 2435,
+   "sent_back": 117.5,
+   "other_out": 2435
+  },
+  "month": "2026-12"
+ },
+ "inventory_days.php?date": {
+  "error": 0,
+  "error_msg": "Day retrieved successfully",
+  "data": [
+   {
+    "doc": "I|359|2026-12-28|4",
+    "no": "359",
+    "date": "2026-12-28",
+    "kind": "Damaged",
+    "group": "other_out",
+    "in": false,
+    "store_id": "4",
+    "store": "PAANI STORE (PROD)",
+    "party": null,
+    "items": 3,
+    "item": null,
+    "value": 487
+   },
+   {
+    "doc": "P|180|2026-12-28|1",
+    "no": "180",
+    "date": "2026-12-28",
+    "kind": "From another store",
+    "group": "moved_in",
+    "in": true,
+    "store_id": "1",
+    "store": "BEACON PRIDE STORE",
+    "party": null,
+    "items": 4,
+    "item": null,
+    "value": 2675
+   }
+  ],
+  "summary": {
+   "bought": 0,
+   "made": 0,
+   "moved_in": 2675,
+   "returned": 0,
+   "other_in": 0,
+   "used": 0,
+   "sold": 0,
+   "moved_out": 0,
+   "sent_back": 0,
+   "other_out": 487
+  },
+  "date": "2026-12-28"
+ },
+ "inventory_document.php": {
+  "error": 0,
+  "error_msg": "Document retrieved successfully",
+  "document": {
+   "doc": "P|181|2026-12-30|2",
+   "no": "181",
+   "date": "2026-12-30",
+   "kind": "Purchased",
+   "group": "bought",
+   "in": true,
+   "store_id": "2",
+   "store": "CC STORE",
+   "party": "MADINA POULTRY",
+   "items": 4,
+   "item": null,
+   "value": 2675
+  },
+  "data": [
+   {
+    "id": "11",
+    "name": "GREEN CHILLI",
+    "uom": "BTL",
+    "qty": 15,
+    "rate": 23.5,
+    "value": 352.5
+   },
+   {
+    "id": "14",
+    "name": "RED LENTILS",
+    "uom": "BTL",
+    "qty": 20,
+    "rate": 27,
+    "value": 540
+   },
+   {
+    "id": "17",
+    "name": "EGGS",
+    "uom": "BTL",
+    "qty": 25,
+    "rate": 30.5,
+    "value": 762.5
+   },
+   {
+    "id": "20",
+    "name": "RICE BASMATI 25KG",
+    "uom": "BTL",
+    "qty": 30,
+    "rate": 34,
+    "value": 1020
+   }
+  ]
+ },
+ "inventory_document.php?no": {
+  "error": 0,
+  "error_msg": "Document retrieved successfully",
+  "data": [
+   {
+    "id": "10",
+    "name": "FLOUR 20KG",
+    "uom": "NOS",
+    "qty": 25,
+    "rate": 30.5,
+    "other": 25
+   },
+   {
+    "id": "7",
+    "name": "PLASTIC CAPS",
+    "uom": "NOS",
+    "qty": 20,
+    "rate": 27,
+    "other": 20
+   },
+   {
+    "id": "13",
+    "name": "SHRINK WRAP",
+    "uom": "NOS",
+    "qty": 30,
+    "rate": 34,
+    "other": 30
+   },
+   {
+    "id": "4",
+    "name": "SUGAR",
+    "uom": "NOS",
+    "qty": 15,
+    "rate": 23.5,
+    "other": 15
+   }
+  ],
+  "other": "received"
+ },
+ "inventory_expiring.php": {
+  "error": 0,
+  "error_msg": "Expiry dates retrieved successfully",
+  "data": [
+   {
+    "id": "48",
+    "name": "TOMATO B",
+    "uom": "KGS",
+    "store": "PAANI STORE (PROD)",
+    "expires": "2026-12-21",
+    "past": true,
+    "received": 30,
+    "stock": 270
+   },
+   {
+    "id": "45",
+    "name": "TEA LEAVES B",
+    "uom": "KGS",
+    "store": "PAANI STORE (PROD)",
+    "expires": "2026-12-21",
+    "past": true,
+    "received": 25,
+    "stock": 270
+   },
+   {
+    "id": "39",
+    "name": "LABEL ROLL A",
+    "uom": "KGS",
+    "store": "PAANI STORE (PROD)",
+    "expires": "2026-12-21",
+    "past": true,
+    "received": 15,
+    "stock": 270
+   },
+   {
+    "id": "42",
+    "name": "CHICKEN BONELESS B",
+    "uom": "KGS",
+    "store": "PAANI STORE (PROD)",
+    "expires": "2026-12-21",
+    "past": true,
+    "received": 20,
+    "stock": 120
+   },
+   {
+    "id": "20",
+    "name": "RICE BASMATI 25KG",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "expires": "2026-12-23",
+    "past": true,
+    "received": 25,
+    "stock": 300
+   },
+   {
+    "id": "23",
+    "name": "PET BOTTLE 500ML A",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "expires": "2026-12-23",
+    "past": true,
+    "received": 30,
+    "stock": 60
+   },
+   {
+    "id": "17",
+    "name": "EGGS",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "expires": "2026-12-23",
+    "past": true,
+    "received": 20,
+    "stock": 295
+   },
+   {
+    "id": "14",
+    "name": "RED LENTILS",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "expires": "2026-12-23",
+    "past": true,
+    "received": 15,
+    "stock": 290
+   },
+   {
+    "id": "58",
+    "name": "PAPER CUPS B",
+    "uom": "NOS",
+    "store": "BEACON PRIDE STORE",
+    "expires": "2026-12-25",
+    "past": true,
+    "received": 30,
+    "stock": 270
+   },
+   {
+    "id": "52",
+    "name": "MILK PACK B",
+    "uom": "NOS",
+    "store": "BEACON PRIDE STORE",
+    "expires": "2026-12-25",
+    "past": true,
+    "received": 20,
+    "stock": 270
+   },
+   {
+    "id": "55",
+    "name": "LUNCH BOX B",
+    "uom": "NOS",
+    "store": "BEACON PRIDE STORE",
+    "expires": "2026-12-25",
+    "past": true,
+    "received": 25,
+    "stock": 270
+   },
+   {
+    "id": "27",
+    "name": "PLASTIC CAPS A",
+    "uom": "KGS",
+    "store": "PAANI STORE (PROD)",
+    "expires": "2026-12-26",
+    "past": true,
+    "received": 20,
+    "stock": 120
+   },
+   {
+    "id": "24",
+    "name": "SUGAR A",
+    "uom": "KGS",
+    "store": "PAANI STORE (PROD)",
+    "expires": "2026-12-26",
+    "past": true,
+    "received": 15,
+    "stock": 270
+   },
+   {
+    "id": "33",
+    "name": "SHRINK WRAP A",
+    "uom": "KGS",
+    "store": "PAANI STORE (PROD)",
+    "expires": "2026-12-26",
+    "past": true,
+    "received": 30,
+    "stock": 270
+   }
+  ],
+  "summary": {
+   "past": 22,
+   "soon": 110,
+   "days": 90,
+   "lines": 724,
+   "dated": 144
+  }
+ },
+ "inventory_flow.php": {
+  "error": 0,
+  "error_msg": "Month retrieved successfully",
+  "data": [
+   {
+    "id": "49",
+    "name": "ONION B",
+    "uom": "NOS",
+    "qty": 55,
+    "value": 1782.5
+   },
+   {
+    "id": "3",
+    "name": "PET BOTTLE 500ML",
+    "uom": "KGS",
+    "qty": 55,
+    "value": 1782.5
+   },
+   {
+    "id": "17",
+    "name": "EGGS",
+    "uom": "BTL",
+    "qty": 55,
+    "value": 1782.5
+   },
+   {
+    "id": "56",
+    "name": "BLACK PEPPER B",
+    "uom": "BTL",
+    "qty": 55,
+    "value": 1782.5
+   },
+   {
+    "id": "60",
+    "name": "RICE BASMATI 25KG C",
+    "uom": "KGS",
+    "qty": 45,
+    "value": 1302.5
+   },
+   {
+    "id": "46",
+    "name": "WATER BOTTLE 19L B",
+    "uom": "NOS",
+    "qty": 45,
+    "value": 1302.5
+   },
+   {
+    "id": "53",
+    "name": "SHRINK WRAP B",
+    "uom": "BTL",
+    "qty": 45,
+    "value": 1302.5
+   },
+   {
+    "id": "14",
+    "name": "RED LENTILS",
+    "uom": "BTL",
+    "qty": 45,
+    "value": 1302.5
+   },
+   {
+    "id": "20",
+    "name": "RICE BASMATI 25KG",
+    "uom": "BTL",
+    "qty": 30,
+    "value": 1020
+   },
+   {
+    "id": "24",
+    "name": "SUGAR A",
+    "uom": "KGS",
+    "qty": 30,
+    "value": 1020
+   },
+   {
+    "id": "59",
+    "name": "LABEL ROLL B",
+    "uom": "BTL",
+    "qty": 30,
+    "value": 1020
+   },
+   {
+    "id": "52",
+    "name": "MILK PACK B",
+    "uom": "NOS",
+    "qty": 30,
+    "value": 1020
+   },
+   {
+    "id": "31",
+    "name": "GREEN CHILLI A",
+    "uom": "NOS",
+    "qty": 30,
+    "value": 1020
+   },
+   {
+    "id": "6",
+    "name": "WATER BOTTLE 19L",
+    "uom": "KGS",
+    "qty": 30,
+    "value": 1020
+   }
+  ],
+  "kinds": [
+   {
+    "name": "Purchased",
+    "qty": 1080,
+    "value": 32100
+   }
+  ],
+  "parties": [
+   {
+    "name": "MADINA POULTRY",
+    "qty": 270,
+    "value": 8025
+   },
+   {
+    "name": "PAK PLASTIC",
+    "qty": 270,
+    "value": 8025
+   },
+   {
+    "name": "AL FATAH TRADERS",
+    "qty": 180,
+    "value": 5350
+   },
+   {
+    "name": "FRESH MANDI SUPPLY",
+    "qty": 180,
+    "value": 5350
+   },
+   {
+    "name": "PUNJAB OIL MILLS",
+    "qty": 90,
+    "value": 2675
+   },
+   {
+    "name": "CITY PACKAGES",
+    "qty": 90,
+    "value": 2675
+   }
+  ],
+  "stores": [
+   {
+    "id": "2",
+    "name": "CC STORE",
+    "qty": 450,
+    "value": 13375
+   },
+   {
+    "id": "4",
+    "name": "PAANI STORE (PROD)",
+    "qty": 360,
+    "value": 10700
+   },
+   {
+    "id": "1",
+    "name": "BEACON PRIDE STORE",
+    "qty": 270,
+    "value": 8025
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-01",
+    "value": 32100,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-02",
+    "value": 29425,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-03",
+    "value": 34775,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-04",
+    "value": 32100,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-05",
+    "value": 32100,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-06",
+    "value": 32100,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-07",
+    "value": 37450,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-08",
+    "value": 32100,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-09",
+    "value": 29425,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-10",
+    "value": 37450,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-11",
+    "value": 29425,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-12",
+    "value": 32100,
+    "sent_back": 117.5
+   }
+  ],
+  "summary": {
+   "value": 32100,
+   "items": 36,
+   "parties": 6,
+   "sent_back": 117.5
+  },
+  "month": "2026-12"
+ },
+ "inventory_flow.php?used": {
+  "error": 0,
+  "error_msg": "Month retrieved successfully",
+  "data": [
+   {
+    "id": "44",
+    "name": "SUGAR B",
+    "uom": "BTL",
+    "qty": 27,
+    "value": 648
+   },
+   {
+    "id": "54",
+    "name": "RED LENTILS B",
+    "uom": "KGS",
+    "qty": 27,
+    "value": 648
+   },
+   {
+    "id": "14",
+    "name": "RED LENTILS",
+    "uom": "BTL",
+    "qty": 27,
+    "value": 648
+   },
+   {
+    "id": "9",
+    "name": "ONION",
+    "uom": "KGS",
+    "qty": 27,
+    "value": 648
+   },
+   {
+    "id": "4",
+    "name": "SUGAR",
+    "uom": "NOS",
+    "qty": 27,
+    "value": 648
+   },
+   {
+    "id": "53",
+    "name": "SHRINK WRAP B",
+    "uom": "BTL",
+    "qty": 21,
+    "value": 483
+   },
+   {
+    "id": "13",
+    "name": "SHRINK WRAP",
+    "uom": "NOS",
+    "qty": 21,
+    "value": 483
+   },
+   {
+    "id": "3",
+    "name": "PET BOTTLE 500ML",
+    "uom": "KGS",
+    "qty": 21,
+    "value": 483
+   },
+   {
+    "id": "43",
+    "name": "PET BOTTLE 500ML B",
+    "uom": "NOS",
+    "qty": 21,
+    "value": 483
+   },
+   {
+    "id": "8",
+    "name": "TOMATO",
+    "uom": "BTL",
+    "qty": 21,
+    "value": 483
+   },
+   {
+    "id": "24",
+    "name": "SUGAR A",
+    "uom": "KGS",
+    "qty": 18,
+    "value": 432
+   },
+   {
+    "id": "34",
+    "name": "RED LENTILS A",
+    "uom": "NOS",
+    "qty": 18,
+    "value": 432
+   },
+   {
+    "id": "39",
+    "name": "LABEL ROLL A",
+    "uom": "KGS",
+    "qty": 18,
+    "value": 432
+   },
+   {
+    "id": "42",
+    "name": "CHICKEN BONELESS B",
+    "uom": "KGS",
+    "qty": 15,
+    "value": 330
+   }
+  ],
+  "kinds": [
+   {
+    "name": "Issued for sale",
+    "qty": 126,
+    "value": 2922
+   },
+   {
+    "name": "Issue without a type",
+    "qty": 105,
+    "value": 2435
+   },
+   {
+    "name": "Other issue",
+    "qty": 105,
+    "value": 2435
+   },
+   {
+    "name": "Issued on request",
+    "qty": 105,
+    "value": 2435
+   }
+  ],
+  "parties": [
+   {
+    "name": "KITCHEN",
+    "qty": 336,
+    "value": 7792
+   },
+   {
+    "name": "PRODUCTION",
+    "qty": 105,
+    "value": 2435
+   }
+  ],
+  "stores": [
+   {
+    "id": "2",
+    "name": "CC STORE",
+    "qty": 210,
+    "value": 4870
+   },
+   {
+    "id": "4",
+    "name": "PAANI STORE (PROD)",
+    "qty": 126,
+    "value": 2922
+   },
+   {
+    "id": "1",
+    "name": "BEACON PRIDE STORE",
+    "qty": 105,
+    "value": 2435
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-01",
+    "value": 9253,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-02",
+    "value": 9253,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-03",
+    "value": 9740,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-04",
+    "value": 9740,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-05",
+    "value": 10227,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-06",
+    "value": 9740,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-07",
+    "value": 9740,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-08",
+    "value": 10227,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-09",
+    "value": 9740,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-10",
+    "value": 10227,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-11",
+    "value": 9740,
+    "sent_back": 0
+   },
+   {
+    "month": "2026-12",
+    "value": 10227,
+    "sent_back": 117.5
+   }
+  ],
+  "summary": {
+   "value": 10227,
+   "items": 24,
+   "parties": 2,
+   "sent_back": 117.5
+  },
+  "month": "2026-12"
+ },
+ "inventory_item_card.php": {
+  "error": 0,
+  "error_msg": "Item retrieved successfully",
+  "data": {
+   "id": "3",
+   "name": "PET BOTTLE 500ML",
+   "code": "C3",
+   "active": true,
+   "uom": "KGS",
+   "type": "FINISHED GOODS",
+   "class": "GROCERY",
+   "qty": 60,
+   "value": 3195,
+   "stores": [
+    {
+     "id": "4",
+     "name": "PAANI STORE (PROD)",
+     "qty": 270,
+     "value": 8025
+    },
+    {
+     "id": "1",
+     "name": "BEACON PRIDE STORE",
+     "qty": -210,
+     "value": -4830
+    }
+   ],
+   "months": [
+    {
+     "month": "2026-12",
+     "in": 55,
+     "out": 21
+    },
+    {
+     "month": "2026-11",
+     "in": 0,
+     "out": 14
+    },
+    {
+     "month": "2026-10",
+     "in": 15,
+     "out": 21
+    },
+    {
+     "month": "2026-09",
+     "in": 20,
+     "out": 14
+    },
+    {
+     "month": "2026-08",
+     "in": 55,
+     "out": 21
+    },
+    {
+     "month": "2026-07",
+     "in": 0,
+     "out": 21
+    },
+    {
+     "month": "2026-06",
+     "in": 15,
+     "out": 14
+    },
+    {
+     "month": "2026-05",
+     "in": 20,
+     "out": 21
+    },
+    {
+     "month": "2026-04",
+     "in": 55,
+     "out": 14
+    },
+    {
+     "month": "2026-03",
+     "in": 0,
+     "out": 21
+    },
+    {
+     "month": "2026-02",
+     "in": 15,
+     "out": 14
+    },
+    {
+     "month": "2026-01",
+     "in": 20,
+     "out": 14
+    }
+   ],
+   "purchases": [
+    {
+     "date": "2026-12-26",
+     "supplier": "PAK PLASTIC",
+     "qty": 25,
+     "rate": 30.5,
+     "value": 762.5,
+     "doc": "P|179|2026-12-26|4"
+    },
+    {
+     "date": "2026-12-08",
+     "supplier": "CITY PACKAGES",
+     "qty": 30,
+     "rate": 34,
+     "value": 1020,
+     "doc": "P|170|2026-12-08|4"
+    },
+    {
+     "date": "2026-10-03",
+     "supplier": "PAK PLASTIC",
+     "qty": 15,
+     "rate": 23.5,
+     "value": 352.5,
+     "doc": "P|137|2026-10-03|4"
+    },
+    {
+     "date": "2026-09-15",
+     "supplier": "CITY PACKAGES",
+     "qty": 20,
+     "rate": 27,
+     "value": 540,
+     "doc": "P|128|2026-09-15|4"
+    },
+    {
+     "date": "2026-08-28",
+     "supplier": "PAK PLASTIC",
+     "qty": 25,
+     "rate": 30.5,
+     "value": 762.5,
+     "doc": "P|119|2026-08-28|4"
+    },
+    {
+     "date": "2026-05-18",
+     "supplier": "CITY PACKAGES",
+     "qty": 20,
+     "rate": 27,
+     "value": 540,
+     "doc": "P|68|2026-05-18|4"
+    },
+    {
+     "date": "2026-04-30",
+     "supplier": "PAK PLASTIC",
+     "qty": 25,
+     "rate": 30.5,
+     "value": 762.5,
+     "doc": "P|59|2026-04-30|4"
+    },
+    {
+     "date": "2026-04-12",
+     "supplier": "CITY PACKAGES",
+     "qty": 30,
+     "rate": 34,
+     "value": 1020,
+     "doc": "P|50|2026-04-12|4"
+    },
+    {
+     "date": "2026-02-05",
+     "supplier": "PAK PLASTIC",
+     "qty": 15,
+     "rate": 23.5,
+     "value": 352.5,
+     "doc": "P|17|2026-02-05|4"
+    },
+    {
+     "date": "2026-01-18",
+     "supplier": "CITY PACKAGES",
+     "qty": 20,
+     "rate": 27,
+     "value": 540,
+     "doc": "P|8|2026-01-18|4"
+    }
+   ],
+   "moves": [
+    {
+     "date": "2026-12-29",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|360|2026-12-29|1"
+    },
+    {
+     "date": "2026-12-26",
+     "kind": "Purchased",
+     "group": "bought",
+     "in": true,
+     "qty": 25,
+     "value": 762.5,
+     "store": "PAANI STORE (PROD)",
+     "doc": "P|179|2026-12-26|4"
+    },
+    {
+     "date": "2026-12-17",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|348|2026-12-17|1"
+    },
+    {
+     "date": "2026-12-08",
+     "kind": "Purchased",
+     "group": "bought",
+     "in": true,
+     "qty": 30,
+     "value": 1020,
+     "store": "PAANI STORE (PROD)",
+     "doc": "P|170|2026-12-08|4"
+    },
+    {
+     "date": "2026-12-05",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|336|2026-12-05|1"
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|324|2026-11-23|1"
+    },
+    {
+     "date": "2026-11-11",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|312|2026-11-11|1"
+    },
+    {
+     "date": "2026-10-30",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|300|2026-10-30|1"
+    },
+    {
+     "date": "2026-10-18",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|288|2026-10-18|1"
+    },
+    {
+     "date": "2026-10-06",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|276|2026-10-06|1"
+    },
+    {
+     "date": "2026-10-03",
+     "kind": "Purchased",
+     "group": "bought",
+     "in": true,
+     "qty": 15,
+     "value": 352.5,
+     "store": "PAANI STORE (PROD)",
+     "doc": "P|137|2026-10-03|4"
+    },
+    {
+     "date": "2026-09-24",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|264|2026-09-24|1"
+    },
+    {
+     "date": "2026-09-15",
+     "kind": "Purchased",
+     "group": "bought",
+     "in": true,
+     "qty": 20,
+     "value": 540,
+     "store": "PAANI STORE (PROD)",
+     "doc": "P|128|2026-09-15|4"
+    },
+    {
+     "date": "2026-09-12",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "qty": 7,
+     "value": 161,
+     "store": "BEACON PRIDE STORE",
+     "doc": "I|252|2026-09-12|1"
+    }
+   ]
+  }
+ },
+ "inventory_overview.php": {
+  "error": 0,
+  "error_msg": "Inventory overview retrieved successfully",
+  "data": {
+   "month": "2026-12",
+   "stock": {
+    "in_stock": 56,
+    "below_zero": 24,
+    "none_left": 4,
+    "opening": 282853,
+    "value": 307843.5
+   },
+   "moves": {
+    "bought": 32100,
+    "made": 2675,
+    "moved_in": 5350,
+    "returned": 80,
+    "other_in": 0,
+    "used": 7305,
+    "sold": 2922,
+    "moved_out": 2435,
+    "sent_back": 117.5,
+    "other_out": 2435
+   },
+   "stores": [
+    {
+     "id": "2",
+     "name": "CC STORE",
+     "in_stock": 20,
+     "below_zero": 8,
+     "none_left": 0,
+     "opening": 95743,
+     "value": 104210.5
+    },
+    {
+     "id": "1",
+     "name": "BEACON PRIDE STORE",
+     "in_stock": 16,
+     "below_zero": 8,
+     "none_left": 4,
+     "opening": 93555,
+     "value": 102060
+    },
+    {
+     "id": "4",
+     "name": "PAANI STORE (PROD)",
+     "in_stock": 20,
+     "below_zero": 8,
+     "none_left": 0,
+     "opening": 93555,
+     "value": 101573
+    }
+   ],
+   "types": [
+    {
+     "id": "PACKING MATERIAL",
+     "name": "PACKING MATERIAL",
+     "in_stock": 20,
+     "below_zero": 8,
+     "none_left": 0,
+     "opening": 96069,
+     "value": 104320.5
+    },
+    {
+     "id": "RAW MATERIAL",
+     "name": "RAW MATERIAL",
+     "in_stock": 16,
+     "below_zero": 8,
+     "none_left": 4,
+     "opening": 93445,
+     "value": 101789
+    },
+    {
+     "id": "FINISHED GOODS",
+     "name": "FINISHED GOODS",
+     "in_stock": 20,
+     "below_zero": 8,
+     "none_left": 0,
+     "opening": 93339,
+     "value": 101734
+    }
+   ],
+   "latest": [
+    {
+     "doc": "I|362|2026-12-31|4",
+     "no": "362",
+     "date": "2026-12-31",
+     "kind": "Issued for sale",
+     "group": "sold",
+     "in": false,
+     "store_id": "4",
+     "store": "PAANI STORE (PROD)",
+     "party": null,
+     "items": 3,
+     "item": null,
+     "value": 487
+    },
+    {
+     "doc": "I|361|2026-12-30|2",
+     "no": "361",
+     "date": "2026-12-30",
+     "kind": "Other issue",
+     "group": "used",
+     "in": false,
+     "store_id": "2",
+     "store": "CC STORE",
+     "party": null,
+     "items": 3,
+     "item": null,
+     "value": 487
+    },
+    {
+     "doc": "P|181|2026-12-30|2",
+     "no": "181",
+     "date": "2026-12-30",
+     "kind": "Purchased",
+     "group": "bought",
+     "in": true,
+     "store_id": "2",
+     "store": "CC STORE",
+     "party": "MADINA POULTRY",
+     "items": 4,
+     "item": null,
+     "value": 2675
+    },
+    {
+     "doc": "I|360|2026-12-29|1",
+     "no": "360",
+     "date": "2026-12-29",
+     "kind": "Issued on request",
+     "group": "used",
+     "in": false,
+     "store_id": "1",
+     "store": "BEACON PRIDE STORE",
+     "party": null,
+     "items": 3,
+     "item": null,
+     "value": 487
+    },
+    {
+     "doc": "I|359|2026-12-28|4",
+     "no": "359",
+     "date": "2026-12-28",
+     "kind": "Damaged",
+     "group": "other_out",
+     "in": false,
+     "store_id": "4",
+     "store": "PAANI STORE (PROD)",
+     "party": null,
+     "items": 3,
+     "item": null,
+     "value": 487
+    },
+    {
+     "doc": "P|180|2026-12-28|1",
+     "no": "180",
+     "date": "2026-12-28",
+     "kind": "From another store",
+     "group": "moved_in",
+     "in": true,
+     "store_id": "1",
+     "store": "BEACON PRIDE STORE",
+     "party": null,
+     "items": 4,
+     "item": null,
+     "value": 2675
+    }
+   ],
+   "orders": {
+    "count": 8,
+    "waiting": 1
+   }
+  }
+ },
+ "inventory_records.php": {
+  "error": 0,
+  "error_msg": "Documents retrieved successfully",
+  "data": [
+   {
+    "no": "PO/182",
+    "date": "2026-12-31",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "CITY PACKAGES",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 4,
+    "final": true
+   },
+   {
+    "no": "PO/180",
+    "date": "2026-12-27",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "AL FATAH TRADERS",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 0,
+    "final": true
+   },
+   {
+    "no": "PO/178",
+    "date": "2026-12-23",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "FRESH MANDI SUPPLY",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 0,
+    "final": true
+   },
+   {
+    "no": "PO/176",
+    "date": "2026-12-19",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "CITY PACKAGES",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 0,
+    "final": true
+   },
+   {
+    "no": "PO/174",
+    "date": "2026-12-15",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "AL FATAH TRADERS",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 0,
+    "final": true
+   },
+   {
+    "no": "PO/172",
+    "date": "2026-12-11",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "FRESH MANDI SUPPLY",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 0,
+    "final": true
+   },
+   {
+    "no": "PO/170",
+    "date": "2026-12-07",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "CITY PACKAGES",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 0,
+    "final": true
+   },
+   {
+    "no": "PO/168",
+    "date": "2026-12-03",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "AL FATAH TRADERS",
+    "items": 4,
+    "amount": 2675,
+    "qty": null,
+    "open": 0,
+    "final": true
+   }
+  ],
+  "summary": {
+   "count": 8,
+   "amount": 21400,
+   "items": 32,
+   "open": 4,
+   "open_documents": 1,
+   "not_final": 0
+  }
+ },
+ "inventory_records.php?counts": {
+  "error": 0,
+  "error_msg": "Documents retrieved successfully",
+  "data": [
+   {
+    "no": "9",
+    "date": "2026-09-19",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "CC STORE",
+    "items": 2,
+    "amount": null,
+    "qty": null,
+    "open": 1,
+    "final": true
+   }
+  ],
+  "summary": {
+   "count": 1,
+   "amount": 0,
+   "items": 2,
+   "open": 1,
+   "open_documents": 1,
+   "not_final": 0
+  }
+ },
+ "inventory_records.php?demands": {
+  "error": 0,
+  "error_msg": "Documents retrieved successfully",
+  "data": [
+   {
+    "no": "DEM/1",
+    "date": "2026-12-30",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "CC STORE",
+    "items": 2,
+    "amount": null,
+    "qty": null,
+    "open": 0,
+    "final": true
+   }
+  ],
+  "summary": {
+   "count": 1,
+   "amount": 0,
+   "items": 2,
+   "open": 0,
+   "open_documents": 0,
+   "not_final": 0
+  }
+ },
+ "inventory_records.php?production": {
+  "error": 0,
+  "error_msg": "Documents retrieved successfully",
+  "data": [
+   {
+    "no": "PRD/1",
+    "date": "2026-12-30",
+    "store_id": "4",
+    "store": "PAANI STORE (PROD)",
+    "who": "PLASTIC CAPS",
+    "items": 1,
+    "amount": null,
+    "qty": 1200,
+    "open": 0,
+    "final": true
+   }
+  ],
+  "summary": {
+   "count": 1,
+   "amount": 0,
+   "items": 1,
+   "open": 0,
+   "open_documents": 0,
+   "not_final": 0
+  }
+ },
+ "inventory_records.php?requests": {
+  "error": 0,
+  "error_msg": "Documents retrieved successfully",
+  "data": [
+   {
+    "no": "SIR/1",
+    "date": "2026-12-30",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "MAIN KITCHEN",
+    "items": 1,
+    "amount": null,
+    "qty": null,
+    "open": 0,
+    "final": true
+   },
+   {
+    "no": "SIR/2",
+    "date": "2026-12-29",
+    "store_id": "1",
+    "store": "BEACON PRIDE STORE",
+    "who": "MAIN KITCHEN",
+    "items": 1,
+    "amount": null,
+    "qty": null,
+    "open": 0,
+    "final": false
+   }
+  ],
+  "summary": {
+   "count": 2,
+   "amount": 0,
+   "items": 2,
+   "open": 0,
+   "open_documents": 0,
+   "not_final": 1
+  }
+ },
+ "inventory_records.php?supplier_returns": {
+  "error": 0,
+  "error_msg": "Documents retrieved successfully",
+  "data": [
+   {
+    "no": "DSP/1",
+    "date": "2026-12-20",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "FRESH MANDI SUPPLY",
+    "items": 1,
+    "amount": 117.5,
+    "qty": null,
+    "open": 0,
+    "final": true
+   }
+  ],
+  "summary": {
+   "count": 1,
+   "amount": 117.5,
+   "items": 1,
+   "open": 0,
+   "open_documents": 0,
+   "not_final": 0
+  }
+ },
+ "inventory_records.php?transfers": {
+  "error": 0,
+  "error_msg": "Documents retrieved successfully",
+  "data": [
+   {
+    "no": "TRN/1",
+    "date": "2026-12-28",
+    "store_id": "2",
+    "store": "CC STORE",
+    "who": "BEACON PRIDE STORE",
+    "items": 1,
+    "amount": 100,
+    "qty": null,
+    "open": 0,
+    "final": true
+   }
+  ],
+  "summary": {
+   "count": 1,
+   "amount": 100,
+   "items": 1,
+   "open": 0,
+   "open_documents": 0,
+   "not_final": 0
   }
  }
 }

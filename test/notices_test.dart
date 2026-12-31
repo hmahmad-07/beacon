@@ -4,8 +4,6 @@ import 'package:beacon/core/services/push_service.dart';
 import 'package:beacon/core/utils/json_x.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/ui/view/corpguard/device_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_dashboard_view.dart';
-import 'package:beacon/ui/view/dashboard/WMS/inventory_item_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_activity_view.dart';
 import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/fieldflo/visit_view.dart';
@@ -129,11 +127,19 @@ void main() {
         'date': '2026-12-30',
       },
     }, find.text('Bill 10452'));
-    await go({'link': 'inventory'}, find.byType(InventoryDashboardView));
+    await go({'link': 'inventory'}, find.text('Daily movement'));
     await go({
       'link': 'inventory',
-      'target': {'item_id': '12', 'item': 'Rice'},
-    }, find.byType(InventoryItemDetailView));
+      'target': {'item_id': '3', 'item': 'RICE'},
+    }, find.text('Where it is'));
+    await go({
+      'link': 'inventory',
+      'target': {'doc': 'P|181|2026-12-30|2', 'store_id': '2', 'item_id': '3', 'date': '2026-12-30'},
+    }, find.text('Document 181'));
+    await go({
+      'link': 'inventory',
+      'target': {'store_id': '2', 'store': 'CC STORE', 'date': '2026-12-28'},
+    }, find.text('Movement of a day'));
     const shop = {'shop_id': 'POS-0003', 'shop': 'Paani', 'date': '2026-12-30'};
     await go({'link': 'hr', 'target': shop}, find.text('Attendance of a day'));
     await go({

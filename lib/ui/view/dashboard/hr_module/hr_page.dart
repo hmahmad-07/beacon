@@ -19,7 +19,11 @@ import '../sales/sales_ui.dart';
 /// The colour of HR for all sites together; one site has its own.
 const hrGreen = Color(0xFF047857);
 
-Color hrAccent(HrScope scope) => scope.site == null ? hrGreen : siteAccentForShop(scope.site);
+Color hrAccent(HrScope scope) => scope is StoreScope
+    ? AppColor.inventory
+    : scope.site == null
+    ? hrGreen
+    : siteAccentForShop(scope.site);
 
 /// What a page is made of, given to its builder at each change.
 class HrView {
@@ -51,7 +55,7 @@ class HrView {
 
 typedef HrPdf = ({List<(String, String)> facts, List<SalesTable> tables, String? note});
 
-/// A page of HR: one report of the ERP's API with the month and the site on
+/// A page of HR or Inventory: one report of the ERP's API with the month and the site on
 /// top. The order of its pieces is that of the Sales pages.
 class HrPage extends StatefulWidget {
   const HrPage({
@@ -71,7 +75,7 @@ class HrPage extends StatefulWidget {
 
   final HrScope scope;
 
-  /// `hr_<report>.php`
+  /// `hr_<report>.php`, or `inventory_<report>.php` for a [StoreScope].
   final String report;
   final String title;
   final Map<String, String> query;
@@ -133,9 +137,9 @@ class _HrPageState extends State<HrPage> {
     String? error;
     try {
       body = J.of(
-        await officeGet('hr_${widget.report}.php', {
+        await officeGet('${_scope.files}${widget.report}.php', {
           if (_day != null) 'date': isoDay(_day!) else if (widget.byMonth) 'month': _scope.monthKey,
-          if (widget.bySite && _scope.site != null) 'site': _scope.site,
+          if (widget.bySite && _scope.site != null) _scope.filter: _scope.site,
           ...widget.query,
         }),
       );
@@ -170,7 +174,7 @@ class _HrPageState extends State<HrPage> {
           title: widget.title,
           actions: [
             if (body != null && widget.pdf != null)
-              salesPdfButton(widget.title, 'HR ${_scope.siteName} ${widget.title} $period', () async {
+              salesPdfButton(widget.title, '${_scope.module} ${_scope.siteName} ${widget.title} $period', () async {
                 final p = widget.pdf!(view);
                 return SalesPdf(
                   business: _scope.siteName,
@@ -188,7 +192,7 @@ class _HrPageState extends State<HrPage> {
           loading: _loading,
           ready: body != null,
           error: _error,
-          label: 'Loading HR…',
+          label: _scope is StoreScope ? 'Loading stock…' : 'Loading HR…',
           onRefresh: _load,
           filters: filters,
           dayOnly: day != null,
@@ -235,9 +239,14 @@ class _SiteRow extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       clipBehavior: Clip.none,
       children: [
-        ParcChip('All sites', on: scope.site == null, onTap: () => scope.site = null),
+        ParcChip(scope.everywhere, on: scope.site == null, onTap: () => scope.site = null),
         for (final (id, _) in scope.sites)
-          ParcChip(scope.nameOf(id), logo: siteAssetForShop(id), on: scope.site == id, onTap: () => scope.site = id),
+          ParcChip(
+            scope.nameOf(id),
+            logo: scope is StoreScope ? null : siteAssetForShop(id),
+            on: scope.site == id,
+            onTap: () => scope.site = id,
+          ),
       ],
     ),
   );

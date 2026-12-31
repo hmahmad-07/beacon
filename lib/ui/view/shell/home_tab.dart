@@ -52,9 +52,15 @@ class HomeTab extends StatelessWidget {
                 icon: CupertinoIcons.lock,
               )
             else ...[
-              if (erp.isNotEmpty) ...[const _Title('ERP', 'Business reports'), ErpGrid(erp)],
+              if (erp.isNotEmpty) ...[
+                const _Title('ERP', 'Business reports'),
+                ErpGrid(erp),
+              ],
               if (others.isNotEmpty) ...[
-                _Title(erp.isEmpty ? 'Modules' : 'Other modules', 'Apps and tools'),
+                _Title(
+                  erp.isEmpty ? 'Modules' : 'Other modules',
+                  'Apps and tools',
+                ),
                 ModuleGrid(others),
               ],
             ],
@@ -65,7 +71,8 @@ class HomeTab extends StatelessWidget {
   }
 }
 
-String signedInName(ParcSession session) => titleCase(session.user.s('name') ?? Constants.name);
+String signedInName(ParcSession session) =>
+    titleCase(session.user.s('name') ?? Constants.name);
 
 const homeActions = <Widget>[NoticeBell()];
 
@@ -85,7 +92,9 @@ class _Me extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: () => AppRoutes.push(const ProfileView()),
           child: Avatar(
-            session.user.isEmpty ? J({'name': name.isEmpty ? 'P' : name}) : session.user,
+            session.user.isEmpty
+                ? J({'name': name.isEmpty ? 'P' : name})
+                : session.user,
             size: 17.95.r,
             ring: true,
           ),
@@ -143,7 +152,10 @@ class _Welcome extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: 1.78.h),
-            child: Container(height: 1, color: Colors.white.withValues(alpha: .12)),
+            child: Container(
+              height: 1,
+              color: Colors.white.withValues(alpha: .12),
+            ),
           ),
           Row(
             children: [
@@ -182,7 +194,10 @@ class _Logos extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(2.56.r),
             border: Border.all(color: Colors.white.withValues(alpha: .25)),
-            image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
+            image: DecorationImage(
+              image: AssetImage('assets/units/$key.png'),
+              fit: BoxFit.cover,
+            ),
           ),
         ),
     ],

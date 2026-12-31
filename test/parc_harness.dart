@@ -8,7 +8,6 @@ import 'package:beacon/core/controllers/notices_controller.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/controllers/sales_period_controller.dart';
 import 'package:beacon/core/controllers/ui_controller.dart';
-import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/network/api_client.dart';
@@ -71,8 +70,12 @@ class FakeServers implements HttpClientAdapter {
       final name = path.split('/').last;
       final one = options.uri.queryParameters.keys.any((k) => k == 'id' || k == 'item_id');
       final day = options.uri.queryParameters.containsKey('date');
+      final kind = options.uri.queryParameters['kind'] ?? options.uri.queryParameters['flow'];
+      final no = options.uri.queryParameters.containsKey('no');
       return _json(
-        (one ? officeFixtures['$name?id'] : null) ??
+        (no ? officeFixtures['$name?no'] : null) ??
+            (kind != null ? officeFixtures['$name?$kind'] : null) ??
+            (one ? officeFixtures['$name?id'] : null) ??
             (day ? officeFixtures['$name?date'] : null) ??
             officeFixtures[name] ??
             {'error': 1, 'error_msg': 'No sample for $name'},
@@ -177,7 +180,6 @@ Future<void> pumpApp(WidgetTester tester, Widget home, ParcSession session, {dou
         ChangeNotifierProvider(create: (_) => AuthController()),
         ChangeNotifierProvider(create: (_) => NoticesController()),
         ChangeNotifierProvider(create: (_) => EmployesController()),
-        ChangeNotifierProvider(create: (_) => WMSController()),
         ChangeNotifierProvider(create: (_) => SalesPeriodController()),
         ChangeNotifierProvider(create: (_) => UiController()),
       ],

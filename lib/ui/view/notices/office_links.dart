@@ -4,14 +4,12 @@ import 'package:provider/provider.dart';
 import '../../../core/controllers/hr_scope.dart';
 import '../../../core/controllers/sales_period_controller.dart';
 import '../../../core/models/Sales/sales_common.dart';
-import '../../../core/resources/app_colors.dart';
 import '../../../core/utils/json_x.dart';
-import '../../components/site_design.dart';
-import '../dashboard/WMS/inventory_dashboard_view.dart';
-import '../dashboard/WMS/inventory_item_detail_view.dart';
 import '../dashboard/hr_module/hr_attendance_view.dart';
 import '../dashboard/hr_module/hr_person_view.dart';
 import '../dashboard/sales/sales_activity_view.dart';
+import '../dashboard/stock_module/stock_item_view.dart';
+import '../dashboard/stock_module/stock_moves_view.dart';
 
 /// The last screen a Sales, Inventory or HR notification is about, without
 /// asking for a site first. Its "target" says which one (the server's
@@ -21,7 +19,7 @@ Widget? officePage(BuildContext context, J notice) {
   final day = DateTime.tryParse(target.s('date') ?? '');
   return switch (notice.s('link')) {
     'sales' => _sales(context, notice, target, day),
-    'inventory' => _stock(target),
+    'inventory' => _stock(target, day),
     'hr' => _attendance(target, day),
     _ => null,
   };
@@ -48,15 +46,23 @@ Widget _sales(BuildContext context, J notice, J target, DateTime? day) {
   );
 }
 
-/// One item opens the item; more open the latest movements.
-Widget _stock(J target) {
-  final item = target.s('item_id');
-  return SiteScope.wrap(
-    accent: AppColor.inventory,
-    child: item == null
-        ? InventoryDashboardView(accentColor: AppColor.inventory)
-        : InventoryItemDetailView(itemId: item, itemName: target.s('item') ?? 'Item', accentColor: AppColor.inventory),
-  );
+/// One document opens that document; more open the day, only of the store
+/// when they are all of one. An old notification may name only an item.
+Widget _stock(J target, DateTime? day) {
+  final scope = StoreScope(month: day);
+  if (target.has('doc')) {
+    return stockDocumentPage(scope, J({'doc': target.s('doc'), 'no': target.s('doc')!.split('|').elementAtOrNull(1)}));
+  }
+  if (target.has('item_id')) {
+    return stockItemPage(scope, J({'id': target.s('item_id'), 'name': target.s('item')}));
+  }
+  final store = target.s('store_id');
+  if (store != null) {
+    scope
+      ..sites = [(store, target.s('store') ?? '')]
+      ..site = store;
+  }
+  return day == null ? stockDaysPage(scope) : stockDayPage(scope, day);
 }
 
 /// One person opens the person; more open the day of their site, or of all
