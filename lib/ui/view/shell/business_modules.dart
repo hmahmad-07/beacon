@@ -17,11 +17,11 @@ import '../admin/admin_views.dart';
 import '../alazeem/alazeem_views.dart';
 import '../corpguard/corpguard_views.dart';
 import '../costing/costing_views.dart';
+import '../dashboard/finance_module/finance_hub_view.dart';
 import '../dashboard/hr_module/hr_hub_view.dart';
 import '../dashboard/stock_module/stock_hub_view.dart';
 import '../dashboard/site_home_view.dart';
 import '../fieldflo/fieldflo_views.dart';
-import 'finance_view.dart';
 
 /// One module of the app, as a tile on Home.
 typedef HomeModule = ({
@@ -30,7 +30,6 @@ typedef HomeModule = ({
   IconData icon,
   Color light,
   Color dark,
-  bool soon,
 
   /// Answered by the ERP: these stand first on Home.
   bool erp,
@@ -38,7 +37,7 @@ typedef HomeModule = ({
 });
 
 /// Everything this person may open, the ERP's modules first. The Super Admin decides it per person on
-/// the dashboard; Finance comes later and only says so.
+/// the dashboard.
 List<HomeModule> modulesFor(BuildContext context, ParcSession session) {
   HomeModule section(Section s, String note, Widget page) => (
     title: s.label,
@@ -46,17 +45,15 @@ List<HomeModule> modulesFor(BuildContext context, ParcSession session) {
     icon: s.icon,
     light: s.light,
     dark: s.dark,
-    soon: false,
     erp: false,
     open: () => AppRoutes.push(page),
   );
   HomeModule business(AppModule m, String note, Color light, Color dark) => (
     title: m.title,
-    note: m.comingSoon ? 'Coming soon' : note,
+    note: note,
     icon: m.icon,
     light: light,
     dark: dark,
-    soon: m.comingSoon,
     erp: true,
     open: () => openBusinessModule(context, m),
   );
@@ -67,7 +64,8 @@ List<HomeModule> modulesFor(BuildContext context, ParcSession session) {
       business(AppModule.hr, 'Staff and salary', const Color(0xFF34D399), const Color(0xFF047857)),
     if (session.canOpen('inventory'))
       business(AppModule.inventory, 'Store stock', const Color(0xFFE5B952), const Color(0xFFA5741D)),
-    if (session.hasModules) business(AppModule.finance, '', const Color(0xFFFB7185), const Color(0xFFBE123C)),
+    if (session.canOpen('finance'))
+      business(AppModule.finance, 'Cash and profit', const Color(0xFFA78BFA), const Color(0xFF5B21B6)),
     if (session.canOpen('fieldflo')) section(Section.fieldflo, 'Visits and orders', const FieldFloView()),
     if (session.canOpen('alazeem')) section(Section.alazeem, 'Checklists', const AlAzeemView()),
     if (session.canOpen('corpguard')) section(Section.corpguard, 'Phones', const CorpGuardView()),
@@ -118,9 +116,7 @@ class ErpGrid extends StatelessWidget {
             children: [
               ModuleIcon(m, size: 13.46.r),
               const Spacer(),
-              m.soon
-                  ? const ToneTag('Soon', tone: 'gold')
-                  : Icon(CupertinoIcons.arrow_up_right, size: 5.13.r, color: P.goldDeep),
+              Icon(CupertinoIcons.arrow_up_right, size: 5.13.r, color: P.goldDeep),
             ],
           ),
           SizedBox(height: 1.48.h),
@@ -132,7 +128,7 @@ class ErpGrid extends StatelessWidget {
           ),
           SizedBox(height: .15.h),
           Text(
-            m.soon ? 'Accounts and cash' : m.note,
+            m.note,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: P.small.copyWith(fontSize: 3.2.sp),
@@ -217,11 +213,7 @@ class ModuleGrid extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               m.note,
-              style: P.small.copyWith(
-                fontSize: 3.03.sp,
-                color: m.soon ? P.goldText : P.muted,
-                fontWeight: m.soon ? FontWeight.w700 : FontWeight.w400,
-              ),
+              style: P.small.copyWith(fontSize: 3.03.sp, color: P.muted, fontWeight: FontWeight.w400),
             ),
           ),
         ],
@@ -231,8 +223,8 @@ class ModuleGrid extends StatelessWidget {
 }
 
 void openBusinessModule(BuildContext context, AppModule module) {
-  if (module.comingSoon) {
-    AppRoutes.push(const FinanceView());
+  if (module.id == AppModule.finance.id) {
+    AppRoutes.push(const FinanceHubView());
     return;
   }
   if (module.id == AppModule.inventory.id) {

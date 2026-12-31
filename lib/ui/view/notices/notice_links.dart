@@ -39,6 +39,7 @@ import 'office_links.dart';
   'erp_sales' => (CupertinoIcons.chart_bar_fill, Section.admin),
   'erp_stock' => (CupertinoIcons.cube_box_fill, Section.admin),
   'erp_attendance' => (CupertinoIcons.person_3_fill, Section.admin),
+  'erp_finance' => (CupertinoIcons.money_dollar_circle_fill, Section.admin),
   'cc_quote' => (CupertinoIcons.doc_text_fill, Section.costing),
   'cc_order' => (CupertinoIcons.gift_fill, Section.costing),
   'cc_alert' => (CupertinoIcons.arrow_down_right, Section.costing),
@@ -75,6 +76,7 @@ void openNotice(J notice) {
     'sales' => AppModule.sales,
     'inventory' => AppModule.inventory,
     'hr' => AppModule.hr,
+    'finance' => AppModule.finance,
     _ => null,
   };
   if (module != null) {

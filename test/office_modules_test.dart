@@ -1,5 +1,9 @@
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/controllers/hr_scope.dart';
+import 'package:beacon/ui/view/dashboard/finance_module/finance_accounts_view.dart';
+import 'package:beacon/ui/view/dashboard/finance_module/finance_hub_view.dart';
+import 'package:beacon/ui/view/dashboard/finance_module/finance_profit_view.dart';
+import 'package:beacon/ui/view/dashboard/finance_module/finance_vouchers_view.dart';
 import 'package:beacon/ui/view/dashboard/hr_module/hr_attendance_view.dart';
 import 'package:beacon/ui/view/dashboard/hr_module/hr_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/hr_module/hr_lists.dart';
@@ -27,7 +31,6 @@ import 'package:beacon/ui/view/dashboard/sales/sales_clients_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_dashboard_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_salespersons_view.dart';
-import 'package:beacon/ui/view/shell/finance_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -42,6 +45,8 @@ void main() {
   final hr = HrScope(month: DateTime(2026, 12));
   const filters = SalesFilters(month: 12, year: 2026);
   Widget wrap(Widget child, [Color? accent]) => SiteScope.wrap(accent: accent ?? AppColor.paani, child: child);
+  final books = FinanceScope(month: DateTime(2026, 12));
+  final november = FinanceScope(month: DateTime(2026, 11));
   final stock = StoreScope(month: DateTime(2026, 12));
 
   final screens = <String, (Widget, String)>{
@@ -117,7 +122,21 @@ void main() {
       'counts',
     ])
       'stock $kind': (stockRecordsPage(stock, kind), 'Newest first'),
-    'finance': (const FinanceView(), 'Coming soon'),
+    'finance': (const FinanceHubView(), 'Latest vouchers'),
+    'finance money': (financeMoneyPage(books), 'Paid for'),
+    'finance profit': (financeProfitPage(november), 'Profit, month by month'),
+    'finance profit, too old': (financeProfitPage(FinanceScope(month: DateTime(2026, 3))), 'Income and costs'),
+    'finance head': (financeHeadPage(november, const J({'code': '08010000000', 'name': 'SALARIES'})), 'Accounts'),
+    'finance account': (
+      financeAccountPage(november, const J({'code': '08010020001', 'name': 'SALARIES'})),
+      'Newest first',
+    ),
+    for (final kind in ['clients', 'suppliers', 'advances'])
+      'finance $kind': (financePartiesPage(books, kind), 'Search a name'),
+    'finance position': (financePositionPage(books), 'Where it comes from'),
+    'finance vouchers': (financeVouchersPage(books), 'Kinds of voucher'),
+    'finance day': (financeDayPage(books, DateTime(2026, 12, 24)), 'Vouchers of a day'),
+    'finance voucher': (financeVoucherPage(books, '7'), 'To (debit)'),
   };
 
   testWidgets('HR: a month, a site and a person', (tester) async {
@@ -213,6 +232,45 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('Finance: a business, its last complete month, a client and a voucher', (tester) async {
+    setSize(tester, const Size(390, 844));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    Map<String, String> last(String file) =>
+        servers.asked.lastWhere((u) => u.path.endsWith('finance_$file.php')).queryParameters;
+    Future<void> tap(Finder what) async {
+      await tester.scrollUntilVisible(what, 200, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(what);
+      await settle(tester);
+      await tester.tap(what);
+      await settle(tester);
+    }
+
+    await pumpApp(tester, const FinanceHubView(), ParcSession());
+    expect(last('overview').containsKey('business'), isFalse);
+    await tester.tap(find.text('Corporate Canteen').first);
+    await settle(tester);
+    expect(last('overview')['business'], 'POS-0002');
+    // The month still open has no profit; the last complete one opens.
+    expect(find.textContaining('has no profit here'), findsNothing); // further down
+    await tap(find.text('Profit or loss of a month'));
+    expect(last('profit'), {'month': '2026-11', 'business': 'POS-0002'});
+    AppRoutes.pop();
+    await settle(tester);
+    await tap(find.textContaining('has no profit here'));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 6000));
+    await settle(tester);
+    await tap(find.text('Clients'));
+    expect(last('parties')['kind'], 'clients');
+    await tap(find.text('Sitara Chemicals'));
+    expect(last('lines'), containsPair('party', 'CUS-91'));
+    await tap(find.textContaining('Sale Of The Month').first);
+    expect(last('vouchers').containsKey('id'), isTrue);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
   test('names of the ERP as people write them', () {
     for (final (erp, name) in [
       ('CC TUCK SHOP STORE', 'CC Tuck Shop Store'),
@@ -220,6 +278,9 @@ void main() {
       ('CORPORATE OFFICE 24-D', 'Corporate Office 24-D'),
       ('PAANI STORE (PROD)', 'Paani Store (Prod)'),
       ('RTH EXECUTIVE OPD', 'RTH Executive OPD'),
+      ('SALARIES, WAGES AND BENEFITS (ADMIN)', 'Salaries, Wages And Benefits (Admin)'),
+      ('EOBI TO ADMIN STAFF', 'EOBI To Admin Staff'),
+      ('RAW MATERIAL S&S', 'Raw Material S&S'),
       ('Al Fatah', 'Al Fatah'),
     ]) {
       expect(plainName(erp), name);

@@ -8205,5 +8205,1428 @@
    "open_documents": 0,
    "not_final": 0
   }
+ },
+ "finance_lines.php": {
+  "error": 0,
+  "error_msg": "Lines retrieved successfully",
+  "data": [
+   {
+    "id": "1277",
+    "no": "377",
+    "kind": "Bank receipt",
+    "date": "2026-12-15",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "RECEIVED FROM CLIENT",
+    "debit": 0,
+    "credit": 250000,
+    "change": -250000,
+    "balance": 15152000
+   },
+   {
+    "id": "1274",
+    "no": "374",
+    "kind": "Sale",
+    "date": "2026-12-13",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE INVOICE",
+    "debit": 324000,
+    "credit": 0,
+    "change": 324000,
+    "balance": 15402000
+   },
+   {
+    "id": "1255",
+    "no": "355",
+    "kind": "Journal entry",
+    "date": "2026-11-30",
+    "business_name": "Corporate Canteen",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE OF THE MONTH",
+    "debit": 2100000,
+    "credit": 0,
+    "change": 2100000,
+    "balance": 15078000
+   },
+   {
+    "id": "1240",
+    "no": "340",
+    "kind": "Bank receipt",
+    "date": "2026-11-15",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "RECEIVED FROM CLIENT",
+    "debit": 0,
+    "credit": 250000,
+    "change": -250000,
+    "balance": 12978000
+   },
+   {
+    "id": "1237",
+    "no": "337",
+    "kind": "Sale",
+    "date": "2026-11-13",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE INVOICE",
+    "debit": 319000,
+    "credit": 0,
+    "change": 319000,
+    "balance": 13228000
+   },
+   {
+    "id": "1218",
+    "no": "318",
+    "kind": "Journal entry",
+    "date": "2026-10-31",
+    "business_name": "Corporate Canteen",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE OF THE MONTH",
+    "debit": 2100000,
+    "credit": 0,
+    "change": 2100000,
+    "balance": 12909000
+   },
+   {
+    "id": "1203",
+    "no": "303",
+    "kind": "Bank receipt",
+    "date": "2026-10-15",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "RECEIVED FROM CLIENT",
+    "debit": 0,
+    "credit": 250000,
+    "change": -250000,
+    "balance": 10809000
+   },
+   {
+    "id": "1200",
+    "no": "300",
+    "kind": "Sale",
+    "date": "2026-10-13",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE INVOICE",
+    "debit": 314000,
+    "credit": 0,
+    "change": 314000,
+    "balance": 11059000
+   },
+   {
+    "id": "1181",
+    "no": "281",
+    "kind": "Journal entry",
+    "date": "2026-09-30",
+    "business_name": "Corporate Canteen",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE OF THE MONTH",
+    "debit": 2100000,
+    "credit": 0,
+    "change": 2100000,
+    "balance": 10745000
+   },
+   {
+    "id": "1166",
+    "no": "266",
+    "kind": "Bank receipt",
+    "date": "2026-09-15",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "RECEIVED FROM CLIENT",
+    "debit": 0,
+    "credit": 250000,
+    "change": -250000,
+    "balance": 8645000
+   },
+   {
+    "id": "1163",
+    "no": "263",
+    "kind": "Sale",
+    "date": "2026-09-13",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE INVOICE",
+    "debit": 309000,
+    "credit": 0,
+    "change": 309000,
+    "balance": 8895000
+   },
+   {
+    "id": "1144",
+    "no": "244",
+    "kind": "Journal entry",
+    "date": "2026-08-31",
+    "business_name": "Corporate Canteen",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE OF THE MONTH",
+    "debit": 2100000,
+    "credit": 0,
+    "change": 2100000,
+    "balance": 8586000
+   },
+   {
+    "id": "1129",
+    "no": "229",
+    "kind": "Bank receipt",
+    "date": "2026-08-15",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "RECEIVED FROM CLIENT",
+    "debit": 0,
+    "credit": 250000,
+    "change": -250000,
+    "balance": 6486000
+   },
+   {
+    "id": "1126",
+    "no": "226",
+    "kind": "Sale",
+    "date": "2026-08-13",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE INVOICE",
+    "debit": 304000,
+    "credit": 0,
+    "change": 304000,
+    "balance": 6736000
+   },
+   {
+    "id": "1107",
+    "no": "207",
+    "kind": "Journal entry",
+    "date": "2026-07-31",
+    "business_name": "Corporate Canteen",
+    "party": "SITARA CHEMICALS",
+    "text": "SALE OF THE MONTH",
+    "debit": 2100000,
+    "credit": 0,
+    "change": 2100000,
+    "balance": 6432000
+   },
+   {
+    "id": "1092",
+    "no": "192",
+    "kind": "Bank receipt",
+    "date": "2026-07-15",
+    "business_name": "Paani",
+    "party": "SITARA CHEMICALS",
+    "text": "RECEIVED FROM CLIENT",
+    "debit": 0,
+    "credit": 250000,
+    "change": -250000,
+    "balance": 4332000
+   }
+  ],
+  "summary": {
+   "opening": 0,
+   "more": 17152000,
+   "less": 2000000,
+   "closing": 15152000,
+   "lines": 23
+  },
+  "account": "LOCAL DEBTORS",
+  "from": "2026-01-01",
+  "to": "2026-12-31"
+ },
+ "finance_money.php": {
+  "error": 0,
+  "error_msg": "Cash and banks retrieved successfully",
+  "data": [
+   {
+    "cash": false,
+    "code": "02100020001",
+    "bank": "BAN-0004",
+    "business": "POS-0003",
+    "business_name": "Paani",
+    "name": "BANK ALFALAH PAANI",
+    "opening": 18270000,
+    "in": 1440000,
+    "out": 0,
+    "closing": 19710000
+   },
+   {
+    "cash": true,
+    "code": "02100010001",
+    "bank": "",
+    "business": "POS-0002",
+    "business_name": "Corporate Canteen",
+    "name": "Cash in hand",
+    "opening": 11784550,
+    "in": 760000,
+    "out": 969350,
+    "closing": 11575200
+   },
+   {
+    "cash": true,
+    "code": "02100010001",
+    "bank": "",
+    "business": "POS-0011",
+    "business_name": "Al Azeem Foundation",
+    "name": "Cash in hand",
+    "opening": 1680000,
+    "in": 240000,
+    "out": 64000,
+    "closing": 1856000
+   },
+   {
+    "cash": false,
+    "code": "02100020001",
+    "bank": "BAN-0006",
+    "business": "POS-0002",
+    "business_name": "Corporate Canteen",
+    "name": "BANK ALFALAH CC",
+    "opening": 1554000,
+    "in": 600000,
+    "out": 648000,
+    "closing": 1506000
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-12-25",
+    "in": 0,
+    "out": 4100,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-23",
+    "in": 240000,
+    "out": 0,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-22",
+    "in": 0,
+    "out": 0,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-21",
+    "in": 1050000,
+    "out": 3750,
+    "vouchers": 3
+   },
+   {
+    "date": "2026-12-20",
+    "in": 0,
+    "out": 478000,
+    "vouchers": 2
+   },
+   {
+    "date": "2026-12-18",
+    "in": 270000,
+    "out": 0,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-17",
+    "in": 0,
+    "out": 123400,
+    "vouchers": 2
+   },
+   {
+    "date": "2026-12-15",
+    "in": 250000,
+    "out": 0,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-14",
+    "in": 0,
+    "out": 112000,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-13",
+    "in": 0,
+    "out": 3050,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-12",
+    "in": 230000,
+    "out": 0,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-11",
+    "in": 0,
+    "out": 104000,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-10",
+    "in": 0,
+    "out": 64000,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-09",
+    "in": 210000,
+    "out": 2700,
+    "vouchers": 2
+   },
+   {
+    "date": "2026-12-08",
+    "in": 0,
+    "out": 96000,
+    "vouchers": 1
+   },
+   {
+    "date": "2026-12-06",
+    "in": 190000,
+    "out": 0,
+    "vouchers": 1
+   }
+  ],
+  "use": {
+   "in": [
+    {
+     "code": "02030010001",
+     "name": "LOCAL DEBTORS",
+     "amount": 1440000
+    },
+    {
+     "code": "06010010013",
+     "name": "TUCK SHOP SALE-AMTEX",
+     "amount": 760000
+    },
+    {
+     "code": "06010020010",
+     "name": "DONATION RECEIVED AL-AZEEM",
+     "amount": 240000
+    }
+   ],
+   "out": [
+    {
+     "code": "05010010004",
+     "name": "CREDITORS ACCRUED AND OTHERS LIABILITY",
+     "amount": 648000
+    },
+    {
+     "code": "02040050001",
+     "name": "ADVANCES , DEPOSITS AND PREPAYENTS",
+     "amount": 350000
+    },
+    {
+     "code": "11010010001",
+     "name": "PET FOOD, VACCINATIONS AND OTHERS",
+     "amount": 64000
+    },
+    {
+     "code": "08060060001",
+     "name": "ENTERTAINMENT EXPENSE",
+     "amount": 19350
+    }
+   ]
+  },
+  "summary": {
+   "cash": 13431200,
+   "bank": 21216000,
+   "closing": 34647200,
+   "opening": 33288550,
+   "in": 2440000,
+   "out": 1081350
+  },
+  "month": "2026-12"
+ },
+ "finance_overview.php": {
+  "error": 0,
+  "error_msg": "Finance overview retrieved successfully",
+  "data": {
+   "month": "2026-12",
+   "businesses": [
+    {
+     "id": "POS-0002",
+     "name": "Corporate Canteen"
+    },
+    {
+     "id": "POS-0003",
+     "name": "Paani"
+    },
+    {
+     "id": "POS-0011",
+     "name": "Al Azeem Foundation"
+    },
+    {
+     "id": "POS-0001",
+     "name": "Snack Shack"
+    }
+   ],
+   "cash": 13431200,
+   "bank": 21216000,
+   "came_in": 2440000,
+   "went_out": 1081350,
+   "clients": {
+    "open": 17388000,
+    "people": 4,
+    "ahead": 0,
+    "people_ahead": 0,
+    "net": 17388000,
+    "more": 1881000,
+    "less": 1440000
+   },
+   "suppliers": {
+    "open": 1848000,
+    "people": 6,
+    "ahead": 0,
+    "people_ahead": 0,
+    "net": 1848000,
+    "more": 729000,
+    "less": 648000
+   },
+   "stock": -4388000,
+   "profit": {
+    "month": "2026-11",
+    "complete": true,
+    "income": 4951000,
+    "sales": 4951000,
+    "cost_of_sales": 1710000,
+    "other_costs": 1389350,
+    "costs": 3099350,
+    "profit": 1851650
+   },
+   "month_complete": false,
+   "latest": [
+    {
+     "id": "1288",
+     "no": "388",
+     "type": "CPV",
+     "kind": "Cash payment",
+     "date": "2026-12-25",
+     "business": "POS-0002",
+     "business_name": "Corporate Canteen",
+     "amount": 4100,
+     "money": -4100,
+     "party": null,
+     "text": "CASH PAID",
+     "lines": 2
+    },
+    {
+     "id": "1291",
+     "no": "391",
+     "type": "CRV",
+     "kind": "Cash receipt",
+     "date": "2026-12-23",
+     "business": "POS-0011",
+     "business_name": "Al Azeem Foundation",
+     "amount": 240000,
+     "money": 240000,
+     "party": null,
+     "text": "DONATION",
+     "lines": 2
+    },
+    {
+     "id": "1290",
+     "no": "390",
+     "type": "CPV",
+     "kind": "Cash payment",
+     "date": "2026-12-22",
+     "business": "POS-0002",
+     "business_name": "Corporate Canteen",
+     "amount": 600000,
+     "money": 0,
+     "party": null,
+     "text": "CASH DEPOSITED",
+     "lines": 2
+    },
+    {
+     "id": "1289",
+     "no": "389",
+     "type": "CRV",
+     "kind": "Cash receipt",
+     "date": "2026-12-21",
+     "business": "POS-0002",
+     "business_name": "Corporate Canteen",
+     "amount": 760000,
+     "money": 760000,
+     "party": null,
+     "text": "TUCK SHOP SALE",
+     "lines": 2
+    },
+    {
+     "id": "1287",
+     "no": "387",
+     "type": "BRV",
+     "kind": "Bank receipt",
+     "date": "2026-12-21",
+     "business": "POS-0003",
+     "business_name": "Paani",
+     "amount": 290000,
+     "money": 290000,
+     "party": "SERENA HOTEL",
+     "text": "RECEIVED FROM CLIENT",
+     "lines": 2
+    },
+    {
+     "id": "1283",
+     "no": "383",
+     "type": "CPV",
+     "kind": "Cash payment",
+     "date": "2026-12-21",
+     "business": "POS-0002",
+     "business_name": "Corporate Canteen",
+     "amount": 3750,
+     "money": -3750,
+     "party": null,
+     "text": "CASH PAID",
+     "lines": 2
+    }
+   ],
+   "waiting": {
+    "receipts": 3,
+    "receipts_amount": 8025,
+    "vouchers": 1
+   }
+  }
+ },
+ "finance_parties.php?advances": {
+  "error": 0,
+  "error_msg": "Balances retrieved successfully",
+  "data": [
+   {
+    "party": "SUP-3",
+    "name": "CITY PACKAGES",
+    "opening": 0,
+    "more": 350000,
+    "less": 0,
+    "closing": 350000,
+    "latest": "2026-12-20"
+   }
+  ],
+  "summary": {
+   "open": 350000,
+   "people": 1,
+   "ahead": 0,
+   "people_ahead": 0,
+   "net": 350000,
+   "more": 350000,
+   "less": 0
+  },
+  "month": "2026-12"
+ },
+ "finance_parties.php?clients": {
+  "error": 0,
+  "error_msg": "Balances retrieved successfully",
+  "data": [
+   {
+    "party": "CUS-91",
+    "name": "SITARA CHEMICALS",
+    "opening": 15078000,
+    "more": 324000,
+    "less": 250000,
+    "closing": 15152000,
+    "latest": "2026-12-15"
+   },
+   {
+    "party": "CUS-93",
+    "name": "SERENA HOTEL",
+    "opening": 756000,
+    "more": 648000,
+    "less": 500000,
+    "closing": 904000,
+    "latest": "2026-12-21"
+   },
+   {
+    "party": "CUS-92",
+    "name": "ALLIED HOSPITAL",
+    "opening": 742000,
+    "more": 606000,
+    "less": 460000,
+    "closing": 888000,
+    "latest": "2026-12-18"
+   },
+   {
+    "party": "CUS-94",
+    "name": "MASOOD TEXTILE",
+    "opening": 371000,
+    "more": 303000,
+    "less": 230000,
+    "closing": 444000,
+    "latest": "2026-12-12"
+   }
+  ],
+  "summary": {
+   "open": 17388000,
+   "people": 4,
+   "ahead": 0,
+   "people_ahead": 0,
+   "net": 17388000,
+   "more": 1881000,
+   "less": 1440000
+  },
+  "month": "2026-12"
+ },
+ "finance_parties.php?suppliers": {
+  "error": 0,
+  "error_msg": "Balances retrieved successfully",
+  "data": [
+   {
+    "party": "SUP-2",
+    "name": "MADINA POULTRY",
+    "opening": 1284000,
+    "more": 108000,
+    "less": 96000,
+    "closing": 1296000,
+    "latest": "2026-12-08"
+   },
+   {
+    "party": "SUP-6",
+    "name": "PAK PLASTIC",
+    "opening": 112000,
+    "more": 144000,
+    "less": 128000,
+    "closing": 128000,
+    "latest": "2026-12-20"
+   },
+   {
+    "party": "SUP-5",
+    "name": "FRESH MANDI SUPPLY",
+    "opening": 105000,
+    "more": 135000,
+    "less": 120000,
+    "closing": 120000,
+    "latest": "2026-12-17"
+   },
+   {
+    "party": "SUP-4",
+    "name": "PUNJAB OIL MILLS",
+    "opening": 98000,
+    "more": 126000,
+    "less": 112000,
+    "closing": 112000,
+    "latest": "2026-12-14"
+   },
+   {
+    "party": "SUP-3",
+    "name": "CITY PACKAGES",
+    "opening": 91000,
+    "more": 117000,
+    "less": 104000,
+    "closing": 104000,
+    "latest": "2026-12-11"
+   },
+   {
+    "party": "SUP-1",
+    "name": "AL FATAH TRADERS",
+    "opening": 77000,
+    "more": 99000,
+    "less": 88000,
+    "closing": 88000,
+    "latest": "2026-12-05"
+   }
+  ],
+  "summary": {
+   "open": 1848000,
+   "people": 6,
+   "ahead": 0,
+   "people_ahead": 0,
+   "net": 1848000,
+   "more": 729000,
+   "less": 648000
+  },
+  "month": "2026-12"
+ },
+ "finance_position.php": {
+  "error": 0,
+  "error_msg": "Balances retrieved successfully",
+  "data": {
+   "owned": [
+    {
+     "code": "02100000000",
+     "name": "CASH & BANK BALANCES",
+     "amount": 34647200,
+     "accounts": [
+      {
+       "code": "02100010001",
+       "name": "CASH IN HAND",
+       "amount": 13431200
+      },
+      {
+       "code": "02100020001",
+       "name": "CASH AT BANK",
+       "amount": 21216000
+      }
+     ]
+    },
+    {
+     "code": "02030000000",
+     "name": "TRADE & OTHER RECEIVABLES",
+     "amount": 17388000,
+     "accounts": [
+      {
+       "code": "02030010001",
+       "name": "LOCAL DEBTORS",
+       "amount": 17388000
+      }
+     ]
+    },
+    {
+     "code": "01010000000",
+     "name": "OPERATING FIXED ASSETS-OWNED",
+     "amount": 4977050,
+     "accounts": [
+      {
+       "code": "01010030001",
+       "name": "PLANT AND MACHINERY",
+       "amount": 4977050
+      }
+     ]
+    },
+    {
+     "code": "02040000000",
+     "name": "LOANS & ADVANCES",
+     "amount": 350000,
+     "accounts": [
+      {
+       "code": "02040050001",
+       "name": "ADVANCES , DEPOSITS AND PREPAYENTS",
+       "amount": 350000
+      }
+     ]
+    },
+    {
+     "code": "02010000000",
+     "name": "STOCK IN TRADE",
+     "amount": -4388000,
+     "accounts": [
+      {
+       "code": "02010010001",
+       "name": "RAW MATERIALS STORE",
+       "amount": -4388000
+      }
+     ]
+    }
+   ],
+   "owed": [
+    {
+     "code": "05010000000",
+     "name": "TRADE AND OTHER PAYABLES",
+     "amount": 1848000,
+     "accounts": [
+      {
+       "code": "05010010004",
+       "name": "CREDITORS ACCRUED AND OTHERS LIABILITY",
+       "amount": 1848000
+      }
+     ]
+    }
+   ],
+   "capital": [
+    {
+     "code": "03010000000",
+     "name": "SHARE CAPITAL",
+     "amount": 33577050,
+     "accounts": [
+      {
+       "code": "03010010001",
+       "name": "CAPITAL FOR BUSINESS START",
+       "amount": 33577050
+      }
+     ]
+    }
+   ]
+  },
+  "trial": [
+   {
+    "code": "01010030001",
+    "name": "PLANT AND MACHINERY",
+    "opening": 4977050,
+    "debit": 0,
+    "credit": 0,
+    "balance": 4977050
+   },
+   {
+    "code": "02010010001",
+    "name": "RAW MATERIALS STORE",
+    "opening": -5117000,
+    "debit": 729000,
+    "credit": 0,
+    "balance": -4388000
+   },
+   {
+    "code": "02030010001",
+    "name": "LOCAL DEBTORS",
+    "opening": 16947000,
+    "debit": 1881000,
+    "credit": 1440000,
+    "balance": 17388000
+   },
+   {
+    "code": "02040050001",
+    "name": "ADVANCES , DEPOSITS AND PREPAYENTS",
+    "opening": 0,
+    "debit": 350000,
+    "credit": 0,
+    "balance": 350000
+   },
+   {
+    "code": "02100010001",
+    "name": "CASH IN HAND",
+    "opening": 13464550,
+    "debit": 1000000,
+    "credit": 1033350,
+    "balance": 13431200
+   },
+   {
+    "code": "02100020001",
+    "name": "CASH AT BANK",
+    "opening": 19824000,
+    "debit": 2040000,
+    "credit": 648000,
+    "balance": 21216000
+   },
+   {
+    "code": "03010010001",
+    "name": "CAPITAL FOR BUSINESS START",
+    "opening": -33577050,
+    "debit": 0,
+    "credit": 0,
+    "balance": -33577050
+   },
+   {
+    "code": "05010010004",
+    "name": "CREDITORS ACCRUED AND OTHERS LIABILITY",
+    "opening": -1767000,
+    "debit": 648000,
+    "credit": 729000,
+    "balance": -1848000
+   },
+   {
+    "code": "06010010001",
+    "name": "SALES",
+    "opening": -29027000,
+    "debit": 0,
+    "credit": 1881000,
+    "balance": -30908000
+   },
+   {
+    "code": "06010010013",
+    "name": "TUCK SHOP SALE-AMTEX",
+    "opening": -5320000,
+    "debit": 0,
+    "credit": 760000,
+    "balance": -6080000
+   },
+   {
+    "code": "06010020010",
+    "name": "DONATION RECEIVED AL-AZEEM",
+    "opening": -1680000,
+    "debit": 0,
+    "credit": 240000,
+    "balance": -1920000
+   },
+   {
+    "code": "07010010001",
+    "name": "RAW MATERIAL CONSUMED",
+    "opening": 10220000,
+    "debit": 0,
+    "credit": 0,
+    "balance": 10220000
+   },
+   {
+    "code": "07020060001",
+    "name": "FUEL & POWER TRANSPORT VEHICLES (CGS)",
+    "opening": 1330000,
+    "debit": 0,
+    "credit": 0,
+    "balance": 1330000
+   },
+   {
+    "code": "08010020001",
+    "name": "SALARIES, WAGES AND BENEFITS (ADMIN)",
+    "opening": 7210000,
+    "debit": 0,
+    "credit": 0,
+    "balance": 7210000
+   },
+   {
+    "code": "08010020010",
+    "name": "DAILY WAGES",
+    "opening": 1610000,
+    "debit": 0,
+    "credit": 0,
+    "balance": 1610000
+   },
+   {
+    "code": "08060060001",
+    "name": "ENTERTAINMENT EXPENSE",
+    "opening": 135450,
+    "debit": 19350,
+    "credit": 0,
+    "balance": 154800
+   }
+  ],
+  "summary": {
+   "fixed": 4977050,
+   "current": 47997200,
+   "owed": 1848000,
+   "capital": 33577050,
+   "result": 17549200,
+   "owned": 52974250,
+   "difference": 0
+  },
+  "month": "2026-12"
+ },
+ "finance_profit.php": {
+  "error": 0,
+  "error_msg": "Income and costs retrieved successfully",
+  "data": {
+   "income": [
+    {
+     "code": "06010010001",
+     "name": "SALES",
+     "amount": 3951000
+    },
+    {
+     "code": "06010010013",
+     "name": "TUCK SHOP SALE-AMTEX",
+     "amount": 760000
+    },
+    {
+     "code": "06010020010",
+     "name": "DONATION RECEIVED AL-AZEEM",
+     "amount": 240000
+    }
+   ],
+   "costs": [
+    {
+     "code": "07010000000",
+     "name": "MATERIALS CONSUMPTION",
+     "group": "07",
+     "amount": 1520000,
+     "accounts": [
+      {
+       "code": "07010010001",
+       "name": "RAW MATERIAL CONSUMED",
+       "amount": 1520000
+      }
+     ]
+    },
+    {
+     "code": "08010000000",
+     "name": "SALARIES WAGES & OTHER BENEFITS(ADMIN)",
+     "group": "08",
+     "amount": 1260000,
+     "accounts": [
+      {
+       "code": "08010020001",
+       "name": "SALARIES, WAGES AND BENEFITS (ADMIN)",
+       "amount": 1030000
+      },
+      {
+       "code": "08010020010",
+       "name": "DAILY WAGES",
+       "amount": 230000
+      }
+     ]
+    },
+    {
+     "code": "07020000000",
+     "name": "ENERGY COST & OTHER UTILITIES",
+     "group": "07",
+     "amount": 190000,
+     "accounts": [
+      {
+       "code": "07020060001",
+       "name": "FUEL & POWER TRANSPORT VEHICLES (CGS)",
+       "amount": 190000
+      }
+     ]
+    },
+    {
+     "code": "08060000000",
+     "name": "GENERAL ADMINISTRATION EXPENSES",
+     "group": "08",
+     "amount": 129350,
+     "accounts": [
+      {
+       "code": "08060150001",
+       "name": "ELECTRICITY EXP (ADMIN)",
+       "amount": 110000
+      },
+      {
+       "code": "08060060001",
+       "name": "ENTERTAINMENT EXPENSE",
+       "amount": 19350
+      }
+     ]
+    }
+   ],
+   "businesses": [
+    {
+     "id": "POS-0002",
+     "name": "Corporate Canteen",
+     "income": 2860000,
+     "sales": 2860000,
+     "cost_of_sales": 1520000,
+     "other_costs": 749350,
+     "costs": 2269350,
+     "profit": 590650
+    },
+    {
+     "id": "POS-0003",
+     "name": "Paani",
+     "income": 1851000,
+     "sales": 1851000,
+     "cost_of_sales": 190000,
+     "other_costs": 640000,
+     "costs": 830000,
+     "profit": 1021000
+    },
+    {
+     "id": "POS-0011",
+     "name": "Al Azeem Foundation",
+     "income": 240000,
+     "sales": 240000,
+     "cost_of_sales": 0,
+     "other_costs": 0,
+     "costs": 0,
+     "profit": 240000
+    }
+   ]
+  },
+  "months": [
+   {
+    "month": "2026-05",
+    "complete": true,
+    "income": 4771000,
+    "sales": 4771000,
+    "cost_of_sales": 1590000,
+    "other_costs": 1389350,
+    "costs": 2979350,
+    "profit": 1791650
+   },
+   {
+    "month": "2026-06",
+    "complete": true,
+    "income": 4801000,
+    "sales": 4801000,
+    "cost_of_sales": 1610000,
+    "other_costs": 1389350,
+    "costs": 2999350,
+    "profit": 1801650
+   },
+   {
+    "month": "2026-07",
+    "complete": true,
+    "income": 4831000,
+    "sales": 4831000,
+    "cost_of_sales": 1630000,
+    "other_costs": 1389350,
+    "costs": 3019350,
+    "profit": 1811650
+   },
+   {
+    "month": "2026-08",
+    "complete": true,
+    "income": 4861000,
+    "sales": 4861000,
+    "cost_of_sales": 1650000,
+    "other_costs": 1389350,
+    "costs": 3039350,
+    "profit": 1821650
+   },
+   {
+    "month": "2026-09",
+    "complete": true,
+    "income": 4891000,
+    "sales": 4891000,
+    "cost_of_sales": 1670000,
+    "other_costs": 1389350,
+    "costs": 3059350,
+    "profit": 1831650
+   },
+   {
+    "month": "2026-10",
+    "complete": true,
+    "income": 4921000,
+    "sales": 4921000,
+    "cost_of_sales": 1690000,
+    "other_costs": 1389350,
+    "costs": 3079350,
+    "profit": 1841650
+   },
+   {
+    "month": "2026-11",
+    "complete": true,
+    "income": 4951000,
+    "sales": 4951000,
+    "cost_of_sales": 1710000,
+    "other_costs": 1389350,
+    "costs": 3099350,
+    "profit": 1851650
+   }
+  ],
+  "summary": {
+   "income": 4951000,
+   "sales": 4951000,
+   "cost_of_sales": 1710000,
+   "other_costs": 1389350,
+   "costs": 3099350,
+   "profit": 1851650
+  },
+  "complete": true,
+  "first_month": "2026-05",
+  "month": "2026-11"
+ },
+ "finance_vouchers.php": {
+  "error": 0,
+  "error_msg": "Vouchers retrieved successfully",
+  "data": [
+   {
+    "date": "2026-12-25",
+    "vouchers": 1,
+    "amount": 4100,
+    "in": 0,
+    "out": 4100
+   },
+   {
+    "date": "2026-12-23",
+    "vouchers": 1,
+    "amount": 240000,
+    "in": 240000,
+    "out": 0
+   },
+   {
+    "date": "2026-12-22",
+    "vouchers": 1,
+    "amount": 600000,
+    "in": 0,
+    "out": 0
+   },
+   {
+    "date": "2026-12-21",
+    "vouchers": 3,
+    "amount": 1053750,
+    "in": 1050000,
+    "out": 3750
+   },
+   {
+    "date": "2026-12-20",
+    "vouchers": 2,
+    "amount": 478000,
+    "in": 0,
+    "out": 478000
+   },
+   {
+    "date": "2026-12-19",
+    "vouchers": 2,
+    "amount": 510000,
+    "in": 0,
+    "out": 0
+   },
+   {
+    "date": "2026-12-18",
+    "vouchers": 1,
+    "amount": 270000,
+    "in": 270000,
+    "out": 0
+   },
+   {
+    "date": "2026-12-17",
+    "vouchers": 2,
+    "amount": 123400,
+    "in": 0,
+    "out": 123400
+   },
+   {
+    "date": "2026-12-16",
+    "vouchers": 2,
+    "amount": 480000,
+    "in": 0,
+    "out": 0
+   },
+   {
+    "date": "2026-12-15",
+    "vouchers": 1,
+    "amount": 250000,
+    "in": 250000,
+    "out": 0
+   },
+   {
+    "date": "2026-12-14",
+    "vouchers": 1,
+    "amount": 112000,
+    "in": 0,
+    "out": 112000
+   },
+   {
+    "date": "2026-12-13",
+    "vouchers": 3,
+    "amount": 453050,
+    "in": 0,
+    "out": 3050
+   },
+   {
+    "date": "2026-12-12",
+    "vouchers": 1,
+    "amount": 230000,
+    "in": 230000,
+    "out": 0
+   },
+   {
+    "date": "2026-12-11",
+    "vouchers": 1,
+    "amount": 104000,
+    "in": 0,
+    "out": 104000
+   },
+   {
+    "date": "2026-12-10",
+    "vouchers": 3,
+    "amount": 484000,
+    "in": 0,
+    "out": 64000
+   },
+   {
+    "date": "2026-12-09",
+    "vouchers": 2,
+    "amount": 212700,
+    "in": 210000,
+    "out": 2700
+   }
+  ],
+  "kinds": [
+   {
+    "name": "Sale",
+    "vouchers": 6,
+    "amount": 1881000,
+    "in": 0,
+    "out": 0
+   },
+   {
+    "name": "Bank receipt",
+    "vouchers": 6,
+    "amount": 1440000,
+    "in": 1440000,
+    "out": 0
+   },
+   {
+    "name": "Cash payment",
+    "vouchers": 9,
+    "amount": 1033350,
+    "in": 0,
+    "out": 433350
+   },
+   {
+    "name": "Cash receipt",
+    "vouchers": 2,
+    "amount": 1000000,
+    "in": 1000000,
+    "out": 0
+   },
+   {
+    "name": "Purchase",
+    "vouchers": 6,
+    "amount": 729000,
+    "in": 0,
+    "out": 0
+   },
+   {
+    "name": "Bank payment",
+    "vouchers": 6,
+    "amount": 648000,
+    "in": 0,
+    "out": 648000
+   }
+  ],
+  "summary": {
+   "vouchers": 35,
+   "in": 2440000,
+   "out": 1081350
+  },
+  "month": "2026-12"
+ },
+ "finance_vouchers.php?date": {
+  "error": 0,
+  "error_msg": "Vouchers retrieved successfully",
+  "data": [
+   {
+    "id": "1289",
+    "no": "389",
+    "type": "CRV",
+    "kind": "Cash receipt",
+    "date": "2026-12-21",
+    "business": "POS-0002",
+    "business_name": "Corporate Canteen",
+    "amount": 760000,
+    "money": 760000,
+    "party": null,
+    "text": "TUCK SHOP SALE",
+    "lines": 2
+   },
+   {
+    "id": "1287",
+    "no": "387",
+    "type": "BRV",
+    "kind": "Bank receipt",
+    "date": "2026-12-21",
+    "business": "POS-0003",
+    "business_name": "Paani",
+    "amount": 290000,
+    "money": 290000,
+    "party": "SERENA HOTEL",
+    "text": "RECEIVED FROM CLIENT",
+    "lines": 2
+   },
+   {
+    "id": "1283",
+    "no": "383",
+    "type": "CPV",
+    "kind": "Cash payment",
+    "date": "2026-12-21",
+    "business": "POS-0002",
+    "business_name": "Corporate Canteen",
+    "amount": 3750,
+    "money": -3750,
+    "party": null,
+    "text": "CASH PAID",
+    "lines": 2
+   }
+  ],
+  "date": "2026-12-21"
+ },
+ "finance_vouchers.php?id": {
+  "error": 0,
+  "error_msg": "Voucher retrieved successfully",
+  "data": [
+   {
+    "id": "1289",
+    "no": "389",
+    "kind": "Cash receipt",
+    "date": "2026-12-21",
+    "business_name": "Corporate Canteen",
+    "party": null,
+    "text": "TUCK SHOP SALE",
+    "debit": 760000,
+    "credit": 0,
+    "code": "02100010001",
+    "account": "CASH IN HAND"
+   },
+   {
+    "id": "1289",
+    "no": "389",
+    "kind": "Cash receipt",
+    "date": "2026-12-21",
+    "business_name": "Corporate Canteen",
+    "party": null,
+    "text": "TUCK SHOP SALE",
+    "debit": 0,
+    "credit": 760000,
+    "code": "06010010013",
+    "account": "TUCK SHOP SALE-AMTEX"
+   }
+  ],
+  "voucher": {
+   "id": "1289",
+   "no": "389",
+   "kind": "Cash receipt",
+   "date": "2026-12-21",
+   "business_name": "Corporate Canteen",
+   "amount": 760000
+  }
  }
 }

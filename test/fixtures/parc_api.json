@@ -29,6 +29,7 @@
      "hr": true,
      "sales": true,
      "inventory": true,
+     "finance": true,
      "costing": true
     },
     "is_admin": true
@@ -63,6 +64,7 @@
      "hr": true,
      "sales": true,
      "inventory": true,
+     "finance": true,
      "costing": true
     },
     "is_admin": true

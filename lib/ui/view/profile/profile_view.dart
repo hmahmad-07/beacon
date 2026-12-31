@@ -23,10 +23,7 @@ class ProfileView extends StatelessWidget {
     final user = session.user;
     final name = signedInName(session);
     final site = user.j('site');
-    final modules = [
-      for (final m in modulesFor(context, session))
-        if (!m.soon) m.title,
-    ];
+    final modules = [for (final m in modulesFor(context, session)) m.title];
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: const CustomAppBar(title: 'My profile'),

@@ -6,14 +6,12 @@ class AppModule {
   final String title;
   final String subtitle;
   final IconData icon;
-  final bool comingSoon;
 
   const AppModule({
     required this.id,
     required this.title,
     required this.subtitle,
     required this.icon,
-    this.comingSoon = false,
   });
 
   static const hr = AppModule(
@@ -40,9 +38,8 @@ class AppModule {
   static const finance = AppModule(
     id: "finance",
     title: "Finance",
-    subtitle: "Accounts, cash & budgets",
+    subtitle: "Cash, banks, dues & profit",
     icon: BoxIcons.bx_wallet,
-    comingSoon: true,
   );
 
   static const List<AppModule> all = [hr, inventory, sales];

@@ -71,19 +71,37 @@ class StoreScope extends HrScope {
   StoreScope at(DateTime month) => StoreScope(month: month, site: site)..sites = sites;
 }
 
+/// The month and the business the Finance pages show.
+class FinanceScope extends HrScope {
+  FinanceScope({super.month, super.site});
+
+  @override
+  String get module => 'Finance';
+  @override
+  String get files => 'finance_';
+  @override
+  String get filter => 'business';
+  @override
+  String get everywhere => 'All businesses';
+
+  @override
+  FinanceScope at(DateTime month) => FinanceScope(month: month, site: site)..sites = sites;
+}
+
 /// "CC TUCK SHOP STORE" and "RICE BASMATI 25KG" as people write them. Short
 /// forms and sizes stay as they are.
 String plainName(String? text) {
   final t = (text ?? '').trim();
   if (t != t.toUpperCase()) return t;
-  return t
-      .split(RegExp(r'\s+'))
-      .map(
-        (w) => _shortForms.contains(w) || w.contains(RegExp(r'\d')) || !w.contains(RegExp('[AEIOUY]'))
-            ? w
-            : w.replaceAllMapped(RegExp('[A-Z]+'), (m) => m[0]![0] + m[0]!.substring(1).toLowerCase()),
-      )
-      .join(' ');
+  return t.replaceAllMapped(
+    RegExp('[A-Z]+'),
+    (m) => _shortForms.contains(m[0]) || !m[0]!.contains(RegExp('[AEIOUY]'))
+        ? m[0]!
+        : m[0]![0] + m[0]!.substring(1).toLowerCase(),
+  );
 }
 
-const _shortForms = {'OPD', 'AA', 'UHT', 'AC', 'UPS', 'LED', 'IT', 'UPVC', 'PVC', 'PET'};
+const _shortForms = {
+  ...{'OPD', 'AA', 'UHT', 'AC', 'UPS', 'LED', 'IT', 'UPVC', 'PVC', 'PET', 'CEO', 'EOBI', 'WIP', 'COGS', 'FOC'},
+  ...{'WASA', 'WAPDA', 'PESSI', 'AMTEX'},
+};

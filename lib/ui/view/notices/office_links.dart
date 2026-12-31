@@ -5,13 +5,14 @@ import '../../../core/controllers/hr_scope.dart';
 import '../../../core/controllers/sales_period_controller.dart';
 import '../../../core/models/Sales/sales_common.dart';
 import '../../../core/utils/json_x.dart';
+import '../dashboard/finance_module/finance_vouchers_view.dart';
 import '../dashboard/hr_module/hr_attendance_view.dart';
 import '../dashboard/hr_module/hr_person_view.dart';
 import '../dashboard/sales/sales_activity_view.dart';
 import '../dashboard/stock_module/stock_item_view.dart';
 import '../dashboard/stock_module/stock_moves_view.dart';
 
-/// The last screen a Sales, Inventory or HR notification is about, without
+/// The last screen a Sales, Inventory, HR or Finance notification is about, without
 /// asking for a site first. Its "target" says which one (the server's
 /// scripts/erp_notices.py). Null when an old notification does not say it.
 Widget? officePage(BuildContext context, J notice) {
@@ -21,6 +22,7 @@ Widget? officePage(BuildContext context, J notice) {
     'sales' => _sales(context, notice, target, day),
     'inventory' => _stock(target, day),
     'hr' => _attendance(target, day),
+    'finance' => _books(target, day),
     _ => null,
   };
 }
@@ -63,6 +65,15 @@ Widget _stock(J target, DateTime? day) {
       ..site = store;
   }
   return day == null ? stockDaysPage(scope) : stockDayPage(scope, day);
+}
+
+/// One voucher opens that voucher; more open their day, of the business when
+/// they are all of one.
+Widget _books(J target, DateTime? day) {
+  final scope = FinanceScope(month: day, site: target.s('business'));
+  final voucher = target.s('voucher');
+  if (voucher != null) return financeVoucherPage(scope, voucher);
+  return day == null ? financeVouchersPage(scope) : financeDayPage(scope, day);
 }
 
 /// One person opens the person; more open the day of their site, or of all

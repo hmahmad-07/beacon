@@ -140,6 +140,15 @@ void main() {
       'link': 'inventory',
       'target': {'store_id': '2', 'store': 'CC STORE', 'date': '2026-12-28'},
     }, find.text('Movement of a day'));
+    await go({'link': 'finance'}, find.text('Vouchers'));
+    await go({
+      'link': 'finance',
+      'target': {'voucher': '1041', 'business': 'POS-0002', 'date': '2026-12-24'},
+    }, find.text('From (credit)'));
+    await go({
+      'link': 'finance',
+      'target': {'business': 'POS-0002', 'date': '2026-12-24'},
+    }, find.text('Vouchers of a day'));
     const shop = {'shop_id': 'POS-0003', 'shop': 'Paani', 'date': '2026-12-30'};
     await go({'link': 'hr', 'target': shop}, find.text('Attendance of a day'));
     await go({

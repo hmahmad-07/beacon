@@ -23,6 +23,7 @@ const _apps = [
   ('sales', 'Sales'),
   ('inventory', 'Inventory'),
   ('hr', 'HR'),
+  ('finance', 'Finance'),
   ('costing', 'Costing'),
 ];
 

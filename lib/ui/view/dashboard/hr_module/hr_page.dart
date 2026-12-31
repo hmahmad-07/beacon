@@ -19,10 +19,13 @@ import '../sales/sales_ui.dart';
 /// The colour of HR for all sites together; one site has its own.
 const hrGreen = Color(0xFF047857);
 
+/// The colour of Finance for all businesses together.
+const financeViolet = Color(0xFF5B21B6);
+
 Color hrAccent(HrScope scope) => scope is StoreScope
     ? AppColor.inventory
     : scope.site == null
-    ? hrGreen
+    ? (scope is FinanceScope ? financeViolet : hrGreen)
     : siteAccentForShop(scope.site);
 
 /// What a page is made of, given to its builder at each change.
@@ -55,7 +58,7 @@ class HrView {
 
 typedef HrPdf = ({List<(String, String)> facts, List<SalesTable> tables, String? note});
 
-/// A page of HR or Inventory: one report of the ERP's API with the month and the site on
+/// A page of HR, Inventory or Finance: one report of the ERP's API with the month and the site on
 /// top. The order of its pieces is that of the Sales pages.
 class HrPage extends StatefulWidget {
   const HrPage({
@@ -192,7 +195,11 @@ class _HrPageState extends State<HrPage> {
           loading: _loading,
           ready: body != null,
           error: _error,
-          label: _scope is StoreScope ? 'Loading stock…' : 'Loading HR…',
+          label: switch (_scope) {
+            StoreScope() => 'Loading stock…',
+            FinanceScope() => 'Loading the books…',
+            _ => 'Loading HR…',
+          },
           onRefresh: _load,
           filters: filters,
           dayOnly: day != null,
