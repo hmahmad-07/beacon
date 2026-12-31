@@ -45,10 +45,6 @@ Widget financeMoneyPage(HrScope scope) => HrPage(
             onTap: () => pushHr(_bankPage(scope, m)),
           ),
       ], empty: 'No cash and no bank account.'),
-      if (v.body.l('data').any((m) => (m.n('closing') ?? 0) < 0))
-        const SalesBlock(
-          RemarkBox('An account below zero: more was paid from it in the books than came in, or a receipt is missing.'),
-        ),
       if (days.length > 1) ...[
         const Heading('Paid out, day by day'),
         SalesChartCard.of(v.accent, [
@@ -134,28 +130,44 @@ Widget financeMoneyPage(HrScope scope) => HrPage(
   ),
 );
 
-/// One bank account or the cash of a business.
-Widget _bankPage(HrScope scope, J money) => _linesPage(
-  scope.at(scope.month)..site = money.s('business'),
+/// The ledger of the cash or of one bank account: 12 months, or one of them.
+Widget _bankPage(HrScope scope, J money, {bool month = false}) => _linesPage(
+  scope.at(scope.month)..site = money.s('business') ?? noBusiness,
   title: plainName(money.s('name')),
   query: {'bank': money.b('cash') ? 'cash' : money.s('bank') ?? ''},
   label: (scope) => 'There ${stockWhen(scope)}',
   more: 'Came in',
   less: 'Paid out',
+  span: month ? _Span.month : _Span.ledger,
+  ofOneMonth: (scope) => _bankPage(scope, money, month: true),
 );
 
-/// One account of the books in a month.
-Widget financeAccountPage(HrScope scope, J account, {bool year = false}) {
+/// What a list of entries is about.
+enum _Span { month, year, ledger }
+
+/// What went into one income or cost account in a month, or in the year so
+/// far, as the profit and loss counts it.
+Widget financeAccountPage(HrScope scope, J account, {bool year = false}) =>
+    _accountPage(scope, account, year ? _Span.year : _Span.month);
+
+/// The ledger of an account: its balance as in the trial balance, 12 months
+/// one by one, and the entries.
+Widget financeLedgerPage(HrScope scope, J account) => _accountPage(scope, account, _Span.ledger);
+
+Widget _accountPage(HrScope scope, J account, _Span span) {
   final code = account.s('code') ?? '', first = int.tryParse(code.length < 2 ? '' : code.substring(0, 2)) ?? 0;
   return _linesPage(
     scope,
     title: bookName(account.s('name')),
-    query: {'code': code, if (year) 'span': 'year'},
+    query: {'code': code},
     label: (scope) => 'Balance ${stockWhen(scope)}',
-    more: 'Added',
-    less: 'Taken off',
+    more: 'Debit',
+    less: 'Credit',
     // Income and costs are counted by month and have no balance to speak of.
-    ofMonth: first >= 6,
+    ofMonth: first >= 6 && span != _Span.ledger,
+    span: span,
+    ofOneMonth: (scope) => _accountPage(scope, account, _Span.month),
+    whole: (scope) => _accountPage(scope, account, _Span.ledger),
   );
 }
 
@@ -267,12 +279,26 @@ Widget _partyPage(HrScope scope, String kind, J party) {
     below: ahead,
     more: more,
     less: less,
-    year: true,
+    span: _Span.ledger,
+    asked: false,
   );
 }
 
+/// Debit and credit as they are written, or what made the balance more and
+/// less.
+(num?, num?) _moreLess(J sum, String more) =>
+    more == 'Debit' ? (sum.n('debit'), sum.n('credit')) : (sum.n('more'), sum.n('less'));
+
+/// "Debit 12,000 · credit 3,000"; a debit is "more" for clients and banks and
+/// "less" for suppliers.
+String _monthNote(J m, String more, String less) {
+  final debit = m.n('debit') ?? 0, credit = m.n('credit') ?? 0;
+  final (a, b) = more == 'Bought' ? (credit, debit) : (debit, credit);
+  return [if (a != 0) '$more ${hrMoney(a)}', if (b != 0) '$less ${hrMoney(b)}'].join(' · ');
+}
+
 /// What is written on an account, newest first, with the balance after each
-/// line.
+/// entry; over 12 months also each month added up.
 Widget _linesPage(
   HrScope scope, {
   required String title,
@@ -282,24 +308,29 @@ Widget _linesPage(
   required String less,
   String? below,
   bool ofMonth = false,
-  bool year = false,
+  _Span span = _Span.month,
+  bool asked = true,
+  Widget Function(HrScope scope)? ofOneMonth,
+  Widget Function(HrScope scope)? whole,
 }) => HrPage(
   scope: scope,
   report: 'lines',
-  query: query,
+  query: {...query, if (asked && span != _Span.month) 'span': span.name},
   title: title,
   search: 'Search in the text',
   children: (v) {
-    final s = v.summary, closing = s.n('closing') ?? 0;
+    final s = v.summary, closing = s.n('closing') ?? 0, ledger = span == _Span.ledger;
+    final (inside, outside) = _moreLess(s, more);
     final rows = [
       for (final l in v.body.l('data'))
         if (v.search.isEmpty || '${l.s('text')} ${l.s('party')} ${l.s('kind')}'.toLowerCase().contains(v.search)) l,
     ];
+    final months = ledger ? v.body.l('months') : const <J>[];
     return [
       SalesFigure.of(
         v.accent,
         label: ofMonth
-            ? (query.containsKey('span') ? 'In the year so far' : 'In this month')
+            ? (span == _Span.year ? 'In the year so far' : 'In this month')
             : below != null && closing < 0
             ? below
             : label(scope),
@@ -308,36 +339,69 @@ Widget _linesPage(
             : below != null
             ? hrPkr(closing.abs())
             : bookPkr(closing),
-        note: salesCount(s.i('lines'), 'line') + (year ? ' in 12 months' : ''),
+        note: s.i('lines') == 0
+            ? (ledger ? 'No entries in 12 months' : 'No entries in this month')
+            : '${hrMoney(s.i('lines'))} ${s.i('lines') == 1 ? 'entry' : 'entries'}${ledger ? ' in 12 months' : ''}',
       ),
-      if (!ofMonth)
+      if (!ofMonth && s.i('lines') > 0)
         SalesBoxes.of(v.accent, [
-          (CupertinoIcons.plus_circle_fill, year ? '$more, 12 months' : more, hrMoney(s.n('more'))),
-          (CupertinoIcons.minus_circle_fill, year ? '$less, 12 months' : less, hrMoney(s.n('less'))),
+          (CupertinoIcons.plus_circle_fill, ledger ? '$more, 12 months' : more, hrMoney(inside)),
+          (CupertinoIcons.minus_circle_fill, ledger ? '$less, 12 months' : less, hrMoney(outside)),
         ]),
-      const HrSearchPlace(),
-      const Heading('Newest first'),
-      StockRows(
-        rows,
-        (l) => AppTile(
-          leading: SalesDayBadge(l.s('date') ?? '', v.accent),
-          title: plainName(l.s('party') == null || year ? l.s('text') ?? l.s('kind') : l.s('party')),
-          note: [l.s('kind') ?? '', if (scope.site == null) l.s('business_name') ?? ''].join(' · '),
-          noteLines: 1,
-          value: '${(l.n('change') ?? 0) < 0 ? '–' : '+'} ${hrMoney((l.n('change') ?? 0).abs())}',
-          valueNote: ofMonth ? null : bookMoney(l.n('balance')),
-          onTap: () => pushHr(financeVoucherPage(scope, l.s('id') ?? '')),
+      if (whole != null && !ledger && s.i('lines') == 0)
+        SalesList([
+          AppTile(
+            leading: TileIcon(CupertinoIcons.calendar, color: v.accent),
+            title: 'All 12 months',
+            note: 'Balance and entries',
+            onTap: () => pushHr(whole(scope)),
+          ),
+        ], empty: ''),
+      if (months.isNotEmpty && v.search.isEmpty) ...[
+        const Heading('Month by month'),
+        SalesList(
+          [
+            for (final m in months)
+              AppTile(
+                title: bookMonth(m.s('month')),
+                note: _monthNote(m, more, less),
+                value: bookMoney(m.n('closing')),
+                valueNote: 'balance',
+                onTap: ofOneMonth == null
+                    ? null
+                    : () => pushHr(ofOneMonth(scope.at(DateTime.parse('${m.s('month')}-01')))),
+              ),
+          ],
+          empty: '',
+          inset: false,
         ),
-        empty: v.search.isEmpty ? 'Nothing is written on it.' : 'Nothing found.',
-        inset: true,
-      ),
+      ],
+      if (rows.isNotEmpty || s.i('lines') > 0) ...[
+        const HrSearchPlace(),
+        const Heading('Newest first'),
+        StockRows(
+          rows,
+          (l) => AppTile(
+            leading: SalesDayBadge(l.s('date') ?? '', v.accent),
+            title: plainName(l.s('party') == null || below != null ? l.s('text') ?? l.s('kind') : l.s('party')),
+            note: [l.s('kind') ?? '', if (scope.site == null) l.s('business_name') ?? ''].join(' · '),
+            noteLines: 1,
+            value: '${(l.n('change') ?? 0) < 0 ? '–' : '+'} ${hrMoney((l.n('change') ?? 0).abs())}',
+            valueNote: ofMonth ? null : bookMoney(l.n('balance')),
+            onTap: () => pushHr(financeVoucherPage(scope, l.s('id') ?? '')),
+          ),
+          empty: 'Nothing found.',
+          first: ledger ? 15 : 30,
+          inset: true,
+        ),
+      ],
     ];
   },
   pdf: (v) => (
     facts: [
       ('Start', bookPkr(v.summary.n('opening'))),
-      (more, hrPkr(v.summary.n('more'))),
-      (less, hrPkr(v.summary.n('less'))),
+      (more, hrPkr(_moreLess(v.summary, more).$1)),
+      (less, hrPkr(_moreLess(v.summary, more).$2)),
       ('End', bookPkr(v.summary.n('closing'))),
     ],
     tables: [
@@ -357,8 +421,13 @@ Widget _linesPage(
               dayText(l.s('date'), 'd MMM yyyy'),
               l.s('kind') ?? '',
               l.s('text') ?? plainName(l.s('party')),
-              (l.n('change') ?? 0) > 0 ? hrMoney(l.n('change')) : '',
-              (l.n('change') ?? 0) < 0 ? hrMoney(l.n('change')!.abs()) : '',
+              if (more == 'Debit') ...[
+                (l.n('debit') ?? 0) == 0 ? '' : hrMoney(l.n('debit')),
+                (l.n('credit') ?? 0) == 0 ? '' : hrMoney(l.n('credit')),
+              ] else ...[
+                (l.n('change') ?? 0) > 0 ? hrMoney(l.n('change')) : '',
+                (l.n('change') ?? 0) < 0 ? hrMoney(l.n('change')!.abs()) : '',
+              ],
               bookMoney(l.n('balance')),
             ],
         ],
@@ -384,7 +453,7 @@ Widget financePositionPage(HrScope scope) => HrPage(
         v.accent,
         label: 'Own, after all that is owed',
         value: bookPkr(own),
-        note: '${stockWhen(scope) == 'now' ? 'Now' : 'At the end of the month'}, as in the books',
+        note: stockWhen(scope) == 'now' ? 'Now' : 'At the end of the month',
       ),
       SalesBoxes.of(v.accent, [
         (CupertinoIcons.building_2_fill, 'We own', bookMoney(s.n('owned'))),
@@ -397,10 +466,10 @@ Widget financePositionPage(HrScope scope) => HrPage(
       const Heading('Where it comes from'),
       SalesList(
         [
-          AppTile(title: 'Capital put in and older profit', value: bookMoney(s.n('capital')), quiet: true),
-          AppTile(title: 'Income less costs since the books began', value: bookMoney(s.n('result')), quiet: true),
+          AppTile(title: 'Capital', value: bookMoney(s.n('capital')), quiet: true),
+          AppTile(title: 'Profit or loss to date', value: bookMoney(s.n('result')), quiet: true),
           if ((s.n('difference') ?? 0).abs() >= 1)
-            AppTile(title: 'Vouchers whose two sides are not equal', value: bookMoney(s.n('difference')), quiet: true),
+            AppTile(title: 'Difference', value: bookMoney(s.n('difference')), quiet: true),
           AppTile(title: 'Own, after all that is owed', value: bookPkr(own)),
         ],
         empty: '',
@@ -446,7 +515,7 @@ Widget _headBalancePage(HrScope scope, String key, J head) => HrPage(
       ),
       const Heading('Accounts'),
       SalesList(
-        bookShares(v.accent, now.l('accounts'), onTap: (a) => pushHr(financeAccountPage(scope, a))),
+        bookShares(v.accent, now.l('accounts'), onTap: (a) => pushHr(financeLedgerPage(scope, a))),
         empty: 'Nothing.',
       ),
     ];
@@ -485,11 +554,7 @@ Widget financeTrialPage(HrScope scope) => HrPage(
         note: 'Total credit ${hrPkr(credit)}',
       ),
       if ((debit - credit).abs() >= 1)
-        SalesBlock(
-          RemarkBox(
-            'The two sides differ by ${hrPkr((debit - credit).abs())}: the ERP has vouchers whose debit is not their credit.',
-          ),
-        ),
+        SalesBlock(RemarkBox('Debit and credit differ by ${hrPkr((debit - credit).abs())}.')),
       const HrSearchPlace(),
       const Heading('Accounts'),
       StockRows(
@@ -499,10 +564,14 @@ Widget financeTrialPage(HrScope scope) => HrPage(
         ],
         (a) => AppTile(
           title: bookName(a.s('name')),
-          note: '${a.s('code')} · in the month debit ${hrMoney(a.n('debit'))}, credit ${hrMoney(a.n('credit'))}',
+          note: [
+            a.s('code') ?? '',
+            if ((a.n('debit') ?? 0) != 0 || (a.n('credit') ?? 0) != 0)
+              '${dayText('${scope.monthKey}-01', 'MMM')}: ${_monthNote(a, 'Debit', 'Credit').toLowerCase()}',
+          ].join(' · '),
           value: hrMoney((a.n('balance') ?? 0).abs()),
           valueNote: _side(a.n('balance')),
-          onTap: () => pushHr(financeAccountPage(scope, a)),
+          onTap: () => pushHr(financeLedgerPage(scope, a)),
         ),
         empty: 'No account found.',
         first: 40,
@@ -535,7 +604,7 @@ Widget financeTrialPage(HrScope scope) => HrPage(
         ],
       ),
     ],
-    note: 'Balance: debit less credit, as in the ERP.',
+    note: null,
   ),
 );
 
@@ -566,7 +635,7 @@ Widget financeLedgersPage(HrScope scope) => HrPage(
       StockRows(
         _accountsFound(v),
         (a) =>
-            AppTile(title: bookName(a.s('name')), note: a.s('code'), onTap: () => pushHr(financeAccountPage(scope, a))),
+            AppTile(title: bookName(a.s('name')), note: a.s('code'), onTap: () => pushHr(financeLedgerPage(scope, a))),
         empty: 'No account found.',
         first: 40,
       ),

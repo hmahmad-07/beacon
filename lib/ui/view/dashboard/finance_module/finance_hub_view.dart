@@ -42,7 +42,7 @@ class _FinanceHubViewState extends State<FinanceHubView> {
 
   List<Widget> _children(HrView v) {
     final d = v.body.j('data'), clients = d.j('clients'), suppliers = d.j('suppliers');
-    final profit = d.j('profit'), waiting = d.j('waiting');
+    final profit = d.j('profit');
     final month = dayText('${_scope.monthKey}-01', 'MMM');
     final done = bookAt(_scope, profit.s('month'));
     void openProfit() => pushHr(financeProfitPage(done));
@@ -128,24 +128,14 @@ class _FinanceHubViewState extends State<FinanceHubView> {
           AppTile(
             leading: TileIcon(CupertinoIcons.equal_circle_fill, color: v.accent),
             title: loss ? 'Loss' : 'Profit',
-            note: 'The last month with complete books',
+            note: 'The last closed month',
             value: bookPkr(profit.n('profit')),
             onTap: openProfit,
           ),
         ], empty: ''),
       ],
       if (!d.b('month_complete'))
-        SalesBlock(
-          RemarkBox(
-            [
-              '${bookMonth(_scope.monthKey)} is not complete in the books yet, so it has no profit here.',
-              if (waiting.i('receipts') > 0)
-                '${salesCount(waiting.i('receipts'), 'purchase')} of the last months '
-                    '(${hrPkr(waiting.n('receipts_amount'))}) are not entered yet.',
-              if (waiting.i('vouchers') > 0) '${salesCount(waiting.i('vouchers'), 'voucher')} not final.',
-            ].join(' '),
-          ),
-        ),
+        SalesBlock(RemarkBox('${bookMonth(_scope.monthKey)} is not closed yet. Its profit will show after that.')),
     ];
   }
 }

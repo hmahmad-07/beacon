@@ -288,7 +288,7 @@ class ChecklistsView extends StatelessWidget {
         ),
     ],
     blocks: (context, q, d) => d.s('name') == null
-        ? [const Message('No checklists are loaded on the server yet.')]
+        ? [const Message('No checklists yet.')]
         : [
             ParcCard(
               child: Column(

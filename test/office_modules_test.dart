@@ -57,6 +57,7 @@ void main() {
     'hr attendance': (hrAttendancePage(hr), 'Most absent'),
     'hr day': (hrDayPage(hr, DateTime(2026, 12, 31)), 'Hamza Tariq'),
     'hr salary': (hrSalaryPage(HrScope(month: DateTime(2026, 11))), 'How it adds up'),
+    'hr person days': (hrPersonDaysPage(hr, '138'), 'Every day'),
     'hr person': (hrPersonPage(hr, '138'), 'Date of birth'),
     'hr people': (hrPeoplePage(hr), 'Departments'),
     'hr moves': (hrMovesPage(hr), '+5'),
@@ -82,6 +83,7 @@ void main() {
     ),
     'sales products': (salesProductsPage(SalesBusiness.paani), 'WATER BOTTLE'),
     'sales invoices': (salesInvoicesPage(SalesBusiness.paani), 'Invoice 1418'),
+    'sales ledger, before': (salesLedgerPage(SalesBusiness.cc, 'CUS-0240', 'Carrefour'), 'Earlier entries'),
     'sales balances': (salesBalancesPage(SalesBusiness.cc), 'Serena Hotel'),
     'sales ledger': (salesLedgerPage(SalesBusiness.cc, 'CUS-0240', 'Carrefour'), 'Bank receipt voucher 88'),
     'sales orders': (salesOrdersPage(SalesBusiness.paani), 'Order 60'),
@@ -107,7 +109,7 @@ void main() {
     ),
     'stock balance': (stockBalancePage(stock), 'What it is'),
     'stock of a type': (stockBalancePage(stock, type: 'RAW MATERIAL'), 'Items, highest value first'),
-    'stock check': (stockCheckPage(stock), 'Below zero'),
+    'stock check': (stockCheckPage(stock), 'Items below zero'.toUpperCase()),
     'stock expiry': (stockExpiryPage(stock), 'Expired'),
     'stock days': (stockDaysPage(stock), 'Every day'),
     'stock day': (stockDayPage(stock, DateTime(2026, 12, 28)), 'Moved between stores'),
@@ -128,7 +130,7 @@ void main() {
     'finance': (const FinanceHubView(), 'Latest vouchers'),
     'finance money': (financeMoneyPage(books), 'Paid for'),
     'finance profit': (financeProfitPage(november), 'Profit, month by month'),
-    'finance year': (financeProfitPage(november, year: true), 'No business on the voucher'),
+    'finance year': (financeProfitPage(november, year: true), 'Other'),
     'finance profit, too old': (financeProfitPage(FinanceScope(month: DateTime(2026, 3))), 'Profit and loss'),
     'finance head': (financeHeadPage(november, const J({'code': '08010000000', 'name': 'SALARIES'})), 'Accounts'),
     'finance account': (
@@ -137,6 +139,10 @@ void main() {
     ),
     for (final kind in ['clients', 'suppliers', 'advances'])
       'finance $kind': (financePartiesPage(books, kind), 'Search a name'),
+    'finance ledger': (
+      financeLedgerPage(books, const J({'code': '01010030001', 'name': 'PLANT AND MACHINERY'})),
+      'Month by month',
+    ),
     'finance position': (financePositionPage(books), 'Where it comes from'),
     'finance trial': (financeTrialPage(books), 'Search an account or code'),
     'finance ledgers': (financeLedgersPage(books), 'Of an account'),
@@ -144,6 +150,44 @@ void main() {
     'finance day': (financeDayPage(books, DateTime(2026, 12, 24)), 'Vouchers of a day'),
     'finance voucher': (financeVoucherPage(books, '7'), 'To (debit)'),
   };
+
+  testWidgets('every time in and out of a day, with its site', (tester) async {
+    setSize(tester, const Size(390, 2400));
+    useFakeServers();
+    ParcApi.token = 'test-token';
+    final day = pkToday();
+    await pumpApp(tester, hrDayPage(HrScope(), day), ParcSession());
+    // In at CC, over to the hospital, and back at CC.
+    expect(find.text('In 9:04 AM · 4 h 36 min'), findsOneWidget);
+    expect(find.text('9:04 AM – 11:30 AM'), findsOneWidget);
+    expect(find.text('11:50 AM – 2:00 PM'), findsOneWidget);
+    expect(find.text('In 2:20 PM'), findsOneWidget);
+    expect(find.text('Rabia Trust Hospital'), findsOneWidget);
+    await tester.tap(find.text('Hamza Tariq').first);
+    await settle(tester);
+    expect(find.text('Daily attendance'), findsOneWidget);
+    await tester.tap(find.text('See all').first);
+    await settle(tester);
+    expect(find.text('9:04 AM – 4:50 PM · 7 h 6 min'), findsOneWidget);
+    expect(find.text('2:20 PM – 4:50 PM'), findsOneWidget);
+    expect(find.text('Market Visit'), findsOneWidget);
+    expect(find.text('Came in'), findsOneWidget); // today is not worked out yet
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('cash without a business opens on its own, not all together', (tester) async {
+    setSize(tester, const Size(390, 2400));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    await pumpApp(tester, financeMoneyPage(FinanceScope()), ParcSession());
+    await tester.tap(find.textContaining('Other · in').first);
+    await settle(tester);
+    expect(servers.asked.lastWhere((u) => u.path.endsWith('finance_lines.php')).queryParameters['business'], '-');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
 
   testWidgets('HR: a month, a site and a person', (tester) async {
     setSize(tester, const Size(390, 844));
@@ -170,7 +214,7 @@ void main() {
     // The salary opens in the month that has one, for the site chosen.
     await tap(find.text('Total to pay'));
     expect(last('salary'), {'month': '2026-11', 'site': id});
-    expect(find.textContaining('two salary sheets of 15 November'), findsOneWidget);
+    expect(find.textContaining('on two salary sheets of 15 November'), findsOneWidget);
     final apart = find.textContaining('mobile allowance PKR 12,500, maintenance allowance PKR 5,000');
     await tester.scrollUntilVisible(apart, 200, scrollable: find.byType(Scrollable).first);
     AppRoutes.pop();
@@ -258,7 +302,7 @@ void main() {
     await settle(tester);
     expect(last('overview')['business'], 'POS-0002');
     // The month still open has no profit; the last complete one opens.
-    expect(find.textContaining('has no profit here'), findsNothing); // further down
+    expect(find.textContaining('is not closed yet'), findsNothing); // further down
     await tap(find.text('Income and costs of a month'));
     expect(last('profit'), {'month': '2026-11', 'business': 'POS-0002'});
     expect(find.text('Gross profit'), findsOneWidget);
@@ -269,7 +313,7 @@ void main() {
     await settle(tester);
     AppRoutes.pop();
     await settle(tester);
-    await tap(find.textContaining('has no profit here'));
+    await tap(find.textContaining('is not closed yet'));
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 6000));
     await settle(tester);
     await tap(find.text('Debit and credit'));
@@ -277,7 +321,13 @@ void main() {
     await settle(tester);
     expect(find.text('Cash In Hand'), findsNothing);
     await tap(find.text('Clients (debtors)'));
-    expect(last('lines')['code'], '02030010001');
+    // The whole ledger, not the month alone: a month may have no entry.
+    expect(last('lines'), {'month': isA<String>(), 'business': 'POS-0002', 'code': '02030010001', 'span': 'ledger'});
+    expect(find.text('Debit, 12 months'), findsOneWidget);
+    await tap(find.text('November 2026'));
+    expect(last('lines'), {'month': '2026-11', 'business': 'POS-0002', 'code': '02030010001'});
+    AppRoutes.pop();
+    await settle(tester);
     for (var i = 0; i < 2; i++) {
       AppRoutes.pop();
       await settle(tester);
@@ -288,6 +338,8 @@ void main() {
     expect(last('parties')['kind'], 'clients');
     await tap(find.text('Sitara Chemicals'));
     expect(last('lines'), containsPair('party', 'CUS-91'));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -1100));
+    await settle(tester);
     await tap(find.textContaining('Sale Of The Month').first);
     expect(last('vouchers').containsKey('id'), isTrue);
     expect(tester.takeException(), isNull);
@@ -355,7 +407,7 @@ void main() {
     await settle(tester);
     expect(find.byType(SalesDayScreen), findsOneWidget);
     expect(last('sales_cc_activity.php').queryParameters['date'], '2026-12-29');
-    expect(find.textContaining('PKR 1,200 is on bills that are not marked'), findsOneWidget);
+    expect(find.textContaining('PKR 1,200 of other bills'), findsOneWidget);
     await tester.tap(find.byIcon(CupertinoIcons.chevron_left).last);
     await settle(tester);
     expect(last('sales_cc_activity.php').queryParameters['date'], '2026-12-28');
@@ -497,9 +549,13 @@ void main() {
           await tester.pump(const Duration(milliseconds: 100));
         }
         expect(find.textContaining(screen.$2), findsWidgets);
+        // Written for the CEO: nothing about where the data comes from.
+        final erp = find.textContaining(RegExp(r'\bERP\b'));
+        expect(erp, findsNothing);
         for (var i = 0; i < 20; i++) {
           await tester.dragFrom(Offset(size.width / 2, size.height * .7), const Offset(0, -400));
           await tester.pump(const Duration(milliseconds: 60));
+          expect(erp, findsNothing);
         }
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());

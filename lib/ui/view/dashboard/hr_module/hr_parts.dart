@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 
+import '../../../../core/controllers/hr_scope.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../components/site_design.dart' hide AppTile;
+import '../../../parc/theme.dart';
 import '../../../parc/widgets.dart';
 import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
@@ -22,8 +24,10 @@ String hrName(String? text) {
   return t.length <= 3 || t != t.toUpperCase() ? t : titleCase(t);
 }
 
-/// What a day is called and its colour.
-(String, String) hrKind(String? kind) => switch (kind) {
+/// What a day is called and its colour. The running day is not worked out yet,
+/// so whoever came has only come in.
+(String, String) hrKind(String? kind, {bool today = false}) => switch (kind) {
+  'present' when today => ('Came in', 'ok'),
   'present' => ('On time', 'ok'),
   'late' => ('Late', 'warn'),
   'short' => ('Short day', 'warn'),
@@ -48,22 +52,96 @@ IconData hrKindIcon(String? kind) => switch (kind) {
 
 const hrCame = {'present', 'late', 'short', 'half', 'outdoor'};
 
-/// "9:01 AM – 5:05 PM", "In 9:01 AM", or null.
+/// "9:01 AM – 5:05 PM", "In 9:01 AM", or null: the first time in and the last
+/// time out.
 String? hrTimes(J day) {
   final came = salesClock(day.s('in')), left = salesClock(day.s('out'));
-  if (came == null) return null;
+  if (came == null) return left == null ? null : 'Out $left';
   return left == null ? 'In $came' : '$came – $left';
+}
+
+/// "7 h 40 min", or null when there is no time yet.
+String? hrHours(num? hours) {
+  final minutes = ((hours ?? 0) * 60).round();
+  if (minutes <= 0) return null;
+  final h = minutes ~/ 60, m = minutes % 60;
+  return [if (h > 0) '$h h', if (m > 0) '$m min'].join(' ');
+}
+
+/// "9:01 AM – 5:05 PM · 7 h 40 min"
+String? hrDayTimes(J day) {
+  final times = hrTimes(day), hours = hrHours(day.n('hours'));
+  return times == null || hours == null ? times : '$times · $hours';
+}
+
+/// Where a time was: what HR wrote on it ("Market visit"), or the site.
+String hrPlace(HrScope scope, J visit) => visit.has('note')
+    ? plainName(visit.s('note'))
+    : visit.has('site')
+    ? scope.nameOf(visit.s('site')!, visit.s('site_name'))
+    : '';
+
+/// Every time in and out of a day, one under the other with its place. Null
+/// for a day of one time: the day itself says all.
+Widget? hrVisits(HrScope scope, J day, {required String? date}) {
+  final visits = day.l('visits');
+  if (visits.length < 2 && !visits.any((x) => x.has('note'))) return null;
+  return Padding(
+    padding: EdgeInsets.only(top: .89.h),
+    child: Container(
+      padding: EdgeInsets.symmetric(horizontal: 3.21.w, vertical: .59.h),
+      decoration: BoxDecoration(color: P.cream, borderRadius: BorderRadius.circular(3.21.r)),
+      child: Column(
+        children: [
+          for (final (i, x) in visits.indexed)
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: .59.h),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      hrPlace(scope, x).isEmpty ? '${i + 1}' : hrPlace(scope, x),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: P.small.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  SizedBox(width: 2.56.w),
+                  Text(
+                    [
+                      hrTimes(x) ?? '',
+                      if (x.s('out') == null && (i < visits.length - 1 || date != isoDay(pkToday()))) 'no check-out',
+                    ].join(' · '),
+                    style: P.small.copyWith(color: P.ink, fontFeatures: const [FontFeature.tabularFigures()]),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// A person in a list.
 class HrPersonTile extends StatelessWidget {
-  const HrPersonTile(this.person, {super.key, this.note, this.value, this.valueNote, this.tone, required this.onTap});
+  const HrPersonTile(
+    this.person, {
+    super.key,
+    this.note,
+    this.value,
+    this.valueNote,
+    this.tone,
+    this.below,
+    required this.onTap,
+  });
 
   final J person;
   final String? note, value, valueNote;
 
   /// Colour of a small word under the name, with [valueNote] as the word.
   final String? tone;
+  final Widget? below;
   final VoidCallback? onTap;
 
   @override
@@ -76,6 +154,7 @@ class HrPersonTile extends StatelessWidget {
     value: value,
     valueNote: tone == null ? valueNote : null,
     trailing: tone == null ? null : ToneTag(valueNote ?? '', tone: tone),
+    below: below,
     onTap: onTap,
   );
 }
@@ -128,14 +207,15 @@ class HrSlip extends StatelessWidget {
   );
 }
 
-/// Two sheets that pay the same people for the same days, said plainly.
-List<Widget> hrDoubleNotes(List<J> doubles) => [
+/// Two sheets that pay the same people for the same days.
+List<Widget> hrDoubleNotes(List<J> doubles, {bool one = false}) => [
   for (final d in doubles)
     SalesBlock(
       RemarkBox(
-        'The ERP has two salary sheets of ${dayText(d.s('date'), 'd MMMM')} with ${hrPeople(d.i('people'))} on both: '
-        '${[for (final s in d.l('sheets')) 'no. ${s.s('sheet')} (${hrPkr(s.n('payable'))})'].join(' and ')}. '
-        'Both are counted here, as in the ERP. HR has to say which one is right.',
+        one
+            ? 'Paid on two salary sheets of ${dayText(d.s('date'), 'd MMMM')}. Both are counted.'
+            : '${hrPeople(d.i('people'))} are on two salary sheets of ${dayText(d.s('date'), 'd MMMM')} '
+                  '(${[for (final s in d.l('sheets')) hrPkr(s.n('payable'))].join(' and ')}). Both are counted.',
       ),
     ),
 ];
@@ -145,7 +225,7 @@ List<Widget> hrOutsideNote(J sum) => [
   if (sum.l('outside').isNotEmpty)
     SalesBlock(
       RemarkBox(
-        'On the salary sheet, but not in this total: '
+        'Not in this total: '
         '${[for (final p in sum.l('outside')) '${p.s('name')?.toLowerCase()} ${hrPkr(p.n('amount'))}'].join(', ')}.',
       ),
     ),
@@ -159,3 +239,17 @@ int? hrAge(String? date) {
   final age = today.year - born.year - (had ? 0 : 1);
   return age >= 14 && age <= 90 ? age : null;
 }
+
+/// "Loan", "Annual", "Charge sheet": what one record is about.
+String hrRecordTitle(String kind, J r) {
+  final title = r.s('title') ?? '';
+  return switch (kind) {
+    'chargesheets' => 'Charge sheet',
+    'advances' when title.isEmpty || title == 'No type' => 'Advance',
+    'increments' when title.isEmpty || title == 'No type' => 'Increment',
+    _ => title,
+  };
+}
+
+/// Paid or not; how far the accounts are with it says nothing to the reader.
+String? hrRecordState(String kind, J r) => kind == 'encashments' ? null : r.s('state');

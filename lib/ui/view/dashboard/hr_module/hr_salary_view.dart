@@ -135,7 +135,7 @@ Widget hrSalaryPage(HrScope scope) => HrPage(
     ],
     note: v.body.l('double_sheets').isEmpty
         ? null
-        : 'Two salary sheets of the same date have the same people. Both are counted, as in the ERP.',
+        : 'Some people are on two salary sheets of the same date. Both are counted.',
   ),
 );
 
@@ -145,8 +145,7 @@ List<Widget> _noSheet(HrView v) {
     SalesList([
       AppTile(
         leading: TileIcon(CupertinoIcons.doc_text, color: v.accent),
-        title: 'No salary sheet for ${dayText('${v.scope.monthKey}-01', 'MMMM yyyy')}',
-        note: 'The ERP has not made it yet.',
+        title: 'No salaries for ${dayText('${v.scope.monthKey}-01', 'MMMM yyyy')} yet',
       ),
       if (last != null && isoMonth(last) != v.scope.monthKey)
         AppTile(

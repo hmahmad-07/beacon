@@ -244,7 +244,7 @@ Widget stockRecordPage(HrScope scope, String kind, J record, {required String ti
           r,
           note: [
             if (r.has('rate')) 'Rate ${hrRate(r.n('rate'))}',
-            if (other != null) counts ? '${stockQty(r, 'other')} in the ERP' : '${stockQty(r, 'other')} received',
+            if (other != null) counts ? '${stockQty(r, 'other')} expected' : '${stockQty(r, 'other')} received',
           ].join(' · '),
         ),
         empty: 'No items.',
@@ -323,7 +323,7 @@ Widget stockFlowPage(HrScope scope, String flow) {
           ],
         ),
       ],
-      note: 'Value: every document at the rate written on it in the ERP.',
+      note: null,
     ),
   );
 }

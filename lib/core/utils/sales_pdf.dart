@@ -87,7 +87,7 @@ class SalesPdf {
           child: pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
-              pw.Text('From the ERP · made on $made', style: style(7.5, color: _muted)),
+              pw.Text('Made on $made', style: style(7.5, color: _muted)),
               pw.Text('Page ${context.pageNumber} of ${context.pagesCount}', style: style(7.5, color: _muted)),
             ],
           ),

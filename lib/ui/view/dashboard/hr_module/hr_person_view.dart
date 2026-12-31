@@ -58,7 +58,7 @@ Widget hrPersonPage(HrScope scope, String code) => HrPage(
           value: hrPkr(slip.n('payable')),
           note: 'For ${hrDays(slip.n('days'))} days',
         ),
-        ...hrDoubleNotes(slip.l('double')),
+        ...hrDoubleNotes(slip.l('double'), one: true),
         const Heading('How the salary adds up'),
         HrSlip(slip),
         ...hrOutsideNote(slip),
@@ -70,21 +70,10 @@ Widget hrPersonPage(HrScope scope, String code) => HrPage(
         (CupertinoIcons.xmark_circle_fill, 'Days absent', '${t.i('absent')}'),
         (CupertinoIcons.airplane, 'Days on leave', '${t.i('leave')}'),
       ]),
-      ParcCard(
-        child: FoldTile(
-          icon: CupertinoIcons.calendar,
-          title: 'Every day of $month',
-          child: TileGroup([
-            for (final x in att.l('days'))
-              AppTile(
-                leading: SalesDayBadge(x.s('date') ?? '', v.accent),
-                title: salesWeekday(x.s('date') ?? ''),
-                note: hrTimes(x) ?? x.s('leave'),
-                trailing: ToneTag(hrKind(x.s('kind')).$1, tone: hrKind(x.s('kind')).$2),
-              ),
-          ]),
-        ),
-      ),
+      if (att.l('days').isNotEmpty) ...[
+        Heading('Daily attendance', onMore: () => pushHr(hrPersonDaysPage(scope, code))),
+        SalesList([for (final x in att.l('days').take(5)) _dayTile(v, x)], empty: ''),
+      ],
       if (slips.length > 1) ...[
         const Heading('Salary month by month'),
         SalesList(
@@ -123,13 +112,13 @@ Widget hrPersonPage(HrScope scope, String code) => HrPage(
           for (final (label, value) in [
             ('Employee code', p.s('code')),
             ('Mobile', p.s('mobile')),
-            ('Date of birth', p.has('born') ? dayText(p.s('born'), 'd MMM yyyy') : 'Not in the ERP'),
+            ('Date of birth', p.has('born') ? dayText(p.s('born'), 'd MMM yyyy') : null),
             if (hrAge(p.s('born')) case final age?) ('Age', '$age years'),
-            ('Joined', p.has('joined') ? dayText(p.s('joined'), 'd MMM yyyy') : 'Not in the ERP'),
+            ('Joined', p.has('joined') ? dayText(p.s('joined'), 'd MMM yyyy') : null),
             ('Shift', _shift(p.s('shift'))),
             (
               p.s('job_type') == 'Daily wages' ? 'Rate a day' : 'Basic salary a month',
-              (p.n('basic') ?? 0) == 0 ? 'Not in the ERP' : hrMoney(p.n('basic')),
+              (p.n('basic') ?? 0) == 0 ? null : hrMoney(p.n('basic')),
             ),
             for (final a in fixed) (a.s('name') ?? '', hrMoney(a.n('amount'))),
           ])
@@ -138,22 +127,33 @@ Widget hrPersonPage(HrScope scope, String code) => HrPage(
         empty: '',
         inset: false,
       ),
-      if (d.l('records').isNotEmpty) ...[
-        const Heading('Also in the ERP'),
-        SalesList([
-          for (final r in d.l('records'))
-            AppTile(
-              leading: r.has('date') ? SalesDayBadge(r.s('date')!, v.accent) : null,
-              title: _recordTitle(r),
-              note: [
-                if (r.has('date')) dayText(r.s('date'), 'd MMM yyyy'),
-                if (r.has('note')) r.s('note')!,
-              ].join(' · '),
-              value: r.has('amount') ? hrMoney(r.n('amount')) : null,
-              valueNote: r.s('state'),
-            ),
-        ], empty: ''),
-      ],
+      for (final (kind, heading) in const [
+        ('advances', 'Advances and loans'),
+        ('increments', 'Increments'),
+        ('encashments', 'Leave encashment'),
+        ('chargesheets', 'Charge sheets'),
+        ('settlements', 'Final settlement'),
+      ])
+        if ([
+              for (final r in d.l('records'))
+                if (r.s('kind') == kind) r,
+            ]
+            case final rows when rows.isNotEmpty) ...[
+          Heading(heading),
+          SalesList([
+            for (final r in rows)
+              AppTile(
+                leading: r.has('date') ? SalesDayBadge(r.s('date')!, v.accent) : null,
+                title: hrRecordTitle(kind, r),
+                note: [
+                  if (r.has('date')) dayText(r.s('date'), 'd MMM yyyy'),
+                  if (r.has('note')) r.s('note')!,
+                ].join(' · '),
+                value: r.has('amount') ? hrMoney(r.n('amount')) : null,
+                valueNote: hrRecordState(kind, r),
+              ),
+          ], empty: ''),
+        ],
     ];
   },
   pdf: (v) {
@@ -175,28 +175,93 @@ Widget hrPersonPage(HrScope scope, String code) => HrPage(
             ],
             total: ['To pay', hrMoney(slip.n('payable'))],
           ),
-        SalesTable(
-          'Attendance',
-          const [
-            SalesColumn('Day', flex: 4),
-            SalesColumn('What', flex: 3),
-            SalesColumn('In', right: true),
-            SalesColumn('Out', right: true),
-          ],
-          [
-            for (final x in d.j('attendance').l('days').reversed)
-              [
-                '${salesDayKeyFull(x.s('date') ?? '')}, ${salesWeekday(x.s('date') ?? '')}',
-                x.s('kind') == 'leave' ? x.s('leave') ?? 'On leave' : hrKind(x.s('kind')).$1,
-                salesClock(x.s('in')) ?? '',
-                salesClock(x.s('out')) ?? '',
-              ],
-          ],
-        ),
+        _daysTable(scope, d.j('attendance').l('days')),
       ],
       note: null,
     );
   },
+);
+
+Widget _dayTile(HrView v, J x) => AppTile(
+  leading: SalesDayBadge(x.s('date') ?? '', v.accent),
+  title: x.s('date') == isoDay(pkToday()) ? 'Today' : salesWeekday(x.s('date') ?? ''),
+  titleLines: 1,
+  note: hrDayTimes(x) ?? x.s('leave'),
+  trailing: ToneTag(hrKind(x.s('kind'), today: x.s('date') == isoDay(pkToday())).$1, tone: hrKind(x.s('kind')).$2),
+  below: hrVisits(v.scope, x, date: x.s('date')),
+);
+
+/// Every day of one person in a month: first time in, last time out, the
+/// hours, and every time in and out in between.
+Widget hrPersonDaysPage(HrScope scope, String code) => HrPage(
+  scope: scope,
+  report: 'person',
+  title: 'Daily attendance',
+  bySite: false,
+  query: {'code': code},
+  children: (v) {
+    final d = v.body.j('data'), p = d.j('person'), att = d.j('attendance');
+    final t = att.j('totals'), days = att.l('days');
+    return [
+      SalesFigure.of(
+        v.accent,
+        label: hrName(p.s('name')),
+        value: '${t.i('came')} ${t.i('came') == 1 ? 'day' : 'days'}',
+        note: [
+          'at work',
+          ?hrHours(_hoursOf(days)),
+          if (t.i('late') > 0) '${t.i('late')} late',
+          if (t.i('absent') > 0) '${t.i('absent')} absent',
+        ].join(' · '),
+      ),
+      const Heading('Every day'),
+      SalesList([for (final x in days) _dayTile(v, x)], empty: 'No attendance in this month.'),
+    ];
+  },
+  pdf: (v) {
+    final d = v.body.j('data'), t = d.j('attendance').j('totals'), days = d.j('attendance').l('days');
+    return (
+      facts: [
+        ('Name', hrName(d.j('person').s('name'))),
+        ('Days at work', '${t.i('came')}'),
+        ('Hours', hrHours(_hoursOf(days)) ?? '–'),
+        ('Days absent', '${t.i('absent')}'),
+      ],
+      tables: [_daysTable(scope, days)],
+      note: null,
+    );
+  },
+);
+
+double _hoursOf(List<J> days) => days.fold(0, (s, x) => s + (x.s('in') == null ? 0 : x.n('hours') ?? 0));
+
+/// Every day with every time in and out; a day has a line for each.
+SalesTable _daysTable(HrScope scope, List<J> days) => SalesTable(
+  'Attendance',
+  const [
+    SalesColumn('Day', flex: 4),
+    SalesColumn('What', flex: 2.6),
+    SalesColumn('Place', flex: 3.4),
+    SalesColumn('In', flex: 1.8, right: true),
+    SalesColumn('Out', flex: 1.8, right: true),
+    SalesColumn('Hours', flex: 2.2, right: true),
+  ],
+  [
+    for (final x in days.reversed)
+      for (final (i, visit) in (x.l('visits').isEmpty ? [x] : x.l('visits')).indexed)
+        [
+          i > 0 ? '' : '${salesDayKeyFull(x.s('date') ?? '')}, ${salesWeekday(x.s('date') ?? '')}',
+          i > 0
+              ? ''
+              : x.s('kind') == 'leave'
+              ? x.s('leave') ?? 'On leave'
+              : hrKind(x.s('kind')).$1,
+          hrPlace(scope, visit),
+          salesClock(visit.s('in')) ?? '',
+          salesClock(visit.s('out')) ?? '',
+          visit.s('in') == null ? '' : hrHours(visit.n('hours')) ?? '',
+        ],
+  ],
 );
 
 /// The month's salary, or the last one before it.
@@ -208,9 +273,3 @@ String? _shift(String? shift) {
   final times = shift?.split(' - ');
   return times == null || times.length != 2 ? shift : '${salesClock(times[0])} – ${salesClock(times[1])}';
 }
-
-String _recordTitle(J r) => switch (r.s('kind')) {
-  'advances' => 'Advance: ${r.s('title')?.toLowerCase()}',
-  'increments' => 'Increment: ${r.s('title')?.toLowerCase()}',
-  _ => r.s('title') ?? '',
-};

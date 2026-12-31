@@ -273,7 +273,6 @@ class PricingRulesView extends StatelessWidget {
       ),
       const Heading('Target gross profit', note: 'By category'),
       ParcCard(child: Facts([for (final c in d.l('categories')) (c.s('name') ?? '', percent(c.n('target_gp_pct')))])),
-      Text('Rules are changed on the costing site.', style: P.small),
     ],
   );
 }

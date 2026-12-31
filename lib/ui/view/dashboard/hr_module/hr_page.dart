@@ -197,7 +197,7 @@ class _HrPageState extends State<HrPage> {
           error: _error,
           label: switch (_scope) {
             StoreScope() => 'Loading stock…',
-            FinanceScope() => 'Loading the books…',
+            FinanceScope() => 'Loading finance…',
             _ => 'Loading HR…',
           },
           onRefresh: _load,

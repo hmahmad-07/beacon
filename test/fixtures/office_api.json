@@ -2289,7 +2289,18 @@
    "per_page": 50,
    "total": 6,
    "last_page": 1
-  }
+  },
+  "earlier": [
+   {
+    "date": "2026-11-20",
+    "doc_no": "214",
+    "doc_name": "SALE VOUCHER",
+    "narration": "EARLIER INVOICE",
+    "debit": 45000,
+    "credit": 0,
+    "balance": 125000
+   }
+  ]
  },
  "sales_cc_orders.php": {
   "error": 0,
@@ -2667,7 +2678,18 @@
    "per_page": 50,
    "total": 6,
    "last_page": 1
-  }
+  },
+  "earlier": [
+   {
+    "date": "2026-11-20",
+    "doc_no": "214",
+    "doc_name": "SALE VOUCHER",
+    "narration": "EARLIER INVOICE",
+    "debit": 45000,
+    "credit": 0,
+    "balance": 125000
+   }
+  ]
  },
  "sales_paani_orders.php": {
   "error": 0,
@@ -3024,8 +3046,7 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "ADMINISTRATION",
     "designation": "MANAGER",
-    "joined": "2026-01-05",
-    "born": "1985-01-10"
+    "joined": "2026-01-05"
    },
    {
     "code": "139",
@@ -3036,8 +3057,7 @@
     "site_name": "PAANI 76",
     "department": "KITCHEN",
     "designation": "COOK",
-    "joined": "2026-02-05",
-    "born": null
+    "joined": "2026-02-05"
    },
    {
     "code": "140",
@@ -3048,8 +3068,7 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "SUPPLY CHAIN",
     "designation": "DRIVER",
-    "joined": "2026-03-05",
-    "born": "1987-03-12"
+    "joined": "2026-03-05"
    },
    {
     "code": "141",
@@ -3060,8 +3079,7 @@
     "site_name": "PAANI 76",
     "department": "IT",
     "designation": "DEVELOPER",
-    "joined": "2026-04-05",
-    "born": "1988-04-13"
+    "joined": "2026-04-05"
    },
    {
     "code": "142",
@@ -3072,8 +3090,7 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "FINANCE",
     "designation": "ACCOUNTANT",
-    "joined": "2026-05-05",
-    "born": "1989-05-14"
+    "joined": "2026-05-05"
    },
    {
     "code": "143",
@@ -3084,8 +3101,7 @@
     "site_name": "PAANI 76",
     "department": "ADMINISTRATION",
     "designation": "MANAGER",
-    "joined": null,
-    "born": "1990-06-15"
+    "joined": null
    },
    {
     "code": "144",
@@ -3096,8 +3112,7 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "KITCHEN",
     "designation": "COOK",
-    "joined": "2026-07-05",
-    "born": "1991-07-16"
+    "joined": "2026-07-05"
    },
    {
     "code": "145",
@@ -3108,8 +3123,7 @@
     "site_name": "PAANI 76",
     "department": "SUPPLY CHAIN",
     "designation": "DRIVER",
-    "joined": "2026-08-05",
-    "born": "1992-08-17"
+    "joined": "2026-08-05"
    },
    {
     "code": "146",
@@ -3120,8 +3134,7 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "IT",
     "designation": "DEVELOPER",
-    "joined": "2026-09-05",
-    "born": "1993-01-18"
+    "joined": "2026-09-05"
    },
    {
     "code": "147",
@@ -3132,8 +3145,7 @@
     "site_name": "PAANI 76",
     "department": "FINANCE",
     "designation": "ACCOUNTANT",
-    "joined": "2026-01-05",
-    "born": "1994-02-10"
+    "joined": "2026-01-05"
    }
   ],
   "summary": {
@@ -3986,11 +3998,37 @@
     "designation": "MANAGER",
     "joined": "2026-01-05",
     "kind": "present",
-    "in": "08:10",
+    "in": "09:04",
     "out": null,
-    "hours": 0,
+    "hours": 4.6,
     "leave": null,
-    "still_in": false
+    "still_in": true,
+    "visits": [
+     {
+      "in": "09:04",
+      "out": "11:30",
+      "hours": 2.43,
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "note": null
+     },
+     {
+      "in": "11:50",
+      "out": "14:00",
+      "hours": 2.17,
+      "site": "POS-0010",
+      "site_name": "RABIA TRUST HOSPITAL",
+      "note": null
+     },
+     {
+      "in": "14:20",
+      "out": null,
+      "hours": 0,
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "note": null
+     }
+    ]
    },
    {
     "code": "139",
@@ -4007,7 +4045,17 @@
     "out": "17:01",
     "hours": 8.1,
     "leave": null,
-    "still_in": false
+    "still_in": false,
+    "visits": [
+     {
+      "in": "09:11",
+      "out": "17:01",
+      "hours": 8.1,
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "note": null
+     }
+    ]
    },
    {
     "code": "140",
@@ -4024,7 +4072,8 @@
     "out": null,
     "hours": 0,
     "leave": "Casual leave",
-    "still_in": false
+    "still_in": false,
+    "visits": []
    },
    {
     "code": "141",
@@ -4041,7 +4090,17 @@
     "out": null,
     "hours": 0,
     "leave": null,
-    "still_in": false
+    "still_in": true,
+    "visits": [
+     {
+      "in": "09:13",
+      "out": null,
+      "hours": 0,
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "note": null
+     }
+    ]
    },
    {
     "code": "142",
@@ -4058,7 +4117,8 @@
     "out": null,
     "hours": 0,
     "leave": null,
-    "still_in": false
+    "still_in": false,
+    "visits": []
    },
    {
     "code": "143",
@@ -4075,7 +4135,8 @@
     "out": null,
     "hours": 0,
     "leave": null,
-    "still_in": false
+    "still_in": false,
+    "visits": []
    },
    {
     "code": "144",
@@ -4092,7 +4153,8 @@
     "out": null,
     "hours": 0,
     "leave": null,
-    "still_in": false
+    "still_in": false,
+    "visits": []
    },
    {
     "code": "145",
@@ -4109,7 +4171,17 @@
     "out": null,
     "hours": 0,
     "leave": null,
-    "still_in": false
+    "still_in": true,
+    "visits": [
+     {
+      "in": "09:17",
+      "out": null,
+      "hours": 0,
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "note": null
+     }
+    ]
    },
    {
     "code": "146",
@@ -4126,7 +4198,17 @@
     "out": "17:08",
     "hours": 0,
     "leave": null,
-    "still_in": false
+    "still_in": false,
+    "visits": [
+     {
+      "in": "08:18",
+      "out": "17:08",
+      "hours": 0,
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "note": null
+     }
+    ]
    },
    {
     "code": "147",
@@ -4143,7 +4225,17 @@
     "out": null,
     "hours": 0,
     "leave": null,
-    "still_in": false
+    "still_in": true,
+    "visits": [
+     {
+      "in": "09:19",
+      "out": null,
+      "hours": 0,
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "note": null
+     }
+    ]
    }
   ],
   "summary": {
@@ -5161,18 +5253,70 @@
       "kind": "present",
       "in": "09:04",
       "out": null,
-      "hours": 8,
+      "hours": 4.6,
       "leave": null,
-      "still_in": true
+      "still_in": true,
+      "visits": [
+       {
+        "in": "09:04",
+        "out": "11:30",
+        "hours": 2.43,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       },
+       {
+        "in": "11:50",
+        "out": "14:00",
+        "hours": 2.17,
+        "site": "POS-0010",
+        "site_name": "RABIA TRUST HOSPITAL",
+        "note": null
+       },
+       {
+        "in": "14:20",
+        "out": null,
+        "hours": 0,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-30",
       "kind": "present",
-      "in": "09:03",
-      "out": "17:13",
-      "hours": 8,
+      "in": "09:04",
+      "out": "16:50",
+      "hours": 7.1,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:04",
+        "out": "11:30",
+        "hours": 2.43,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       },
+       {
+        "in": "11:50",
+        "out": "14:00",
+        "hours": 2.17,
+        "site": "POS-0010",
+        "site_name": "RABIA TRUST HOSPITAL",
+        "note": null
+       },
+       {
+        "in": "14:20",
+        "out": "16:50",
+        "hours": 2.5,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-29",
@@ -5181,7 +5325,17 @@
       "out": "17:12",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:02",
+        "out": "17:12",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": "MARKET VISIT"
+       }
+      ]
      },
      {
       "date": "2026-12-28",
@@ -5190,16 +5344,27 @@
       "out": "17:11",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:01",
+        "out": "17:11",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-27",
       "kind": "rest",
       "in": null,
       "out": null,
-      "hours": 8,
+      "hours": 0,
       "leave": "Weekly rest",
-      "still_in": false
+      "still_in": false,
+      "visits": []
      },
      {
       "date": "2026-12-26",
@@ -5208,7 +5373,17 @@
       "out": "17:18",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:08",
+        "out": "17:18",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-25",
@@ -5217,7 +5392,17 @@
       "out": "17:17",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:07",
+        "out": "17:17",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-24",
@@ -5226,7 +5411,17 @@
       "out": "17:16",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:06",
+        "out": "17:16",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-23",
@@ -5235,7 +5430,17 @@
       "out": "17:15",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:05",
+        "out": "17:15",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-22",
@@ -5244,7 +5449,17 @@
       "out": "17:14",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:04",
+        "out": "17:14",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-21",
@@ -5253,16 +5468,27 @@
       "out": "17:13",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:03",
+        "out": "17:13",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-20",
       "kind": "rest",
       "in": null,
       "out": null,
-      "hours": 8,
+      "hours": 0,
       "leave": "Weekly rest",
-      "still_in": false
+      "still_in": false,
+      "visits": []
      },
      {
       "date": "2026-12-19",
@@ -5271,7 +5497,17 @@
       "out": "17:11",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:01",
+        "out": "17:11",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-18",
@@ -5280,7 +5516,17 @@
       "out": "17:10",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:00",
+        "out": "17:10",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-17",
@@ -5289,7 +5535,17 @@
       "out": "17:18",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:08",
+        "out": "17:18",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-16",
@@ -5298,16 +5554,27 @@
       "out": "17:17",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:07",
+        "out": "17:17",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-15",
       "kind": "leave",
       "in": null,
       "out": null,
-      "hours": 8,
+      "hours": 0,
       "leave": "Sick leave",
-      "still_in": false
+      "still_in": false,
+      "visits": []
      },
      {
       "date": "2026-12-14",
@@ -5316,16 +5583,27 @@
       "out": "17:15",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:05",
+        "out": "17:15",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-13",
       "kind": "rest",
       "in": null,
       "out": null,
-      "hours": 8,
+      "hours": 0,
       "leave": "Weekly rest",
-      "still_in": false
+      "still_in": false,
+      "visits": []
      },
      {
       "date": "2026-12-12",
@@ -5334,7 +5612,17 @@
       "out": "17:13",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:03",
+        "out": "17:13",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-11",
@@ -5343,7 +5631,17 @@
       "out": "17:12",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:02",
+        "out": "17:12",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-10",
@@ -5352,7 +5650,17 @@
       "out": "17:11",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:01",
+        "out": "17:11",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-09",
@@ -5361,7 +5669,17 @@
       "out": "17:10",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:00",
+        "out": "17:10",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-08",
@@ -5370,7 +5688,17 @@
       "out": "17:18",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:08",
+        "out": "17:18",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-07",
@@ -5379,16 +5707,27 @@
       "out": "17:17",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:07",
+        "out": "17:17",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-06",
       "kind": "rest",
       "in": null,
       "out": null,
-      "hours": 8,
+      "hours": 0,
       "leave": "Weekly rest",
-      "still_in": false
+      "still_in": false,
+      "visits": []
      },
      {
       "date": "2026-12-05",
@@ -5397,7 +5736,17 @@
       "out": "17:15",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:05",
+        "out": "17:15",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-04",
@@ -5406,7 +5755,17 @@
       "out": "17:14",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:04",
+        "out": "17:14",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-03",
@@ -5415,7 +5774,17 @@
       "out": "17:13",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:03",
+        "out": "17:13",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-02",
@@ -5424,7 +5793,17 @@
       "out": "17:12",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:02",
+        "out": "17:12",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      },
      {
       "date": "2026-12-01",
@@ -5433,7 +5812,17 @@
       "out": "17:11",
       "hours": 8,
       "leave": null,
-      "still_in": false
+      "still_in": false,
+      "visits": [
+       {
+        "in": "09:01",
+        "out": "17:11",
+        "hours": 8,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
      }
     ]
    },
@@ -8435,11 +8824,99 @@
    "more": 17152000,
    "less": 2000000,
    "closing": 15152000,
-   "lines": 23
+   "lines": 23,
+   "debit": 17152000,
+   "credit": 2000000
   },
   "account": "LOCAL DEBTORS",
   "from": "2026-01-01",
-  "to": "2026-12-31"
+  "to": "2026-12-31",
+  "months": [
+   {
+    "month": "2026-12",
+    "debit": 1520000,
+    "credit": 150000,
+    "closing": 15000000,
+    "lines": 2
+   },
+   {
+    "month": "2026-11",
+    "debit": 1510000,
+    "credit": 150000,
+    "closing": 13750000,
+    "lines": 2
+   },
+   {
+    "month": "2026-10",
+    "debit": 1500000,
+    "credit": 150000,
+    "closing": 12500000,
+    "lines": 2
+   },
+   {
+    "month": "2026-09",
+    "debit": 1490000,
+    "credit": 150000,
+    "closing": 11250000,
+    "lines": 2
+   },
+   {
+    "month": "2026-08",
+    "debit": 1480000,
+    "credit": 150000,
+    "closing": 10000000,
+    "lines": 2
+   },
+   {
+    "month": "2026-07",
+    "debit": 1470000,
+    "credit": 150000,
+    "closing": 8750000,
+    "lines": 2
+   },
+   {
+    "month": "2026-06",
+    "debit": 1460000,
+    "credit": 150000,
+    "closing": 7500000,
+    "lines": 2
+   },
+   {
+    "month": "2026-05",
+    "debit": 1450000,
+    "credit": 150000,
+    "closing": 6250000,
+    "lines": 2
+   },
+   {
+    "month": "2026-04",
+    "debit": 1440000,
+    "credit": 150000,
+    "closing": 5000000,
+    "lines": 2
+   },
+   {
+    "month": "2026-03",
+    "debit": 1430000,
+    "credit": 150000,
+    "closing": 3750000,
+    "lines": 2
+   },
+   {
+    "month": "2026-02",
+    "debit": 1420000,
+    "credit": 150000,
+    "closing": 2500000,
+    "lines": 2
+   },
+   {
+    "month": "2026-01",
+    "debit": 1410000,
+    "credit": 150000,
+    "closing": 1250000,
+    "lines": 2
+   }
+  ]
  },
  "finance_money.php": {
   "error": 0,
@@ -8492,6 +8969,18 @@
     "in": 600000,
     "out": 648000,
     "closing": 1506000
+   },
+   {
+    "cash": true,
+    "code": "02100010001",
+    "bank": "",
+    "business": "",
+    "business_name": "Other",
+    "name": "Cash in hand",
+    "opening": -8000,
+    "in": 0,
+    "out": 0,
+    "closing": -8000
    }
   ],
   "days": [
@@ -9760,7 +10249,7 @@
     },
     {
      "id": "",
-     "name": "No business on the voucher",
+     "name": "Other",
      "income": 0,
      "sales": 0,
      "cost_of_sales": 0,

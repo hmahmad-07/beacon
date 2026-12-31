@@ -642,8 +642,19 @@ Widget _invoicePage(SalesBusiness b, J invoice) {
   );
 }
 
+Widget _entryTile(J e, Color accent) => AppTile(
+  leading: SalesDayBadge(e.s('date') ?? '', accent),
+  title: _entry(e),
+  titleLines: 1,
+  note: e.s('narration'),
+  value: _n(e, 'credit') != 0
+      ? '-${salesMoney(_n(e, 'credit'))}'
+      : salesMoney(_n(e, 'debit')),
+  valueNote: 'balance ${salesMoney(_n(e, 'balance'))}',
+);
+
 const _oneAccount =
-    'From the accounts in the ERP. A client has one account there, for all units together.';
+    'The balance of a client is for all our businesses together.';
 
 /// "12,000", or "3,000 advance" when the client has paid more than was billed.
 String _balance(double v) =>
@@ -787,18 +798,15 @@ Widget salesLedgerPage(SalesBusiness b, String clientId, String name) {
         const SalesBlock(RemarkBox(_oneAccount)),
         const Heading('Ledger'),
         SalesList([
-          for (final e in body.l('entries').reversed)
-            AppTile(
-              leading: SalesDayBadge(e.s('date') ?? '', accent),
-              title: _entry(e),
-              titleLines: 1,
-              note: e.s('narration'),
-              value: _n(e, 'credit') != 0
-                  ? '-${salesMoney(_n(e, 'credit'))}'
-                  : salesMoney(_n(e, 'debit')),
-              valueNote: 'balance ${salesMoney(_n(e, 'balance'))}',
-            ),
+          for (final e in body.l('entries').reversed) _entryTile(e, accent),
         ], empty: 'No entries in this period.'),
+        // Where the balance comes from, also when this period has nothing.
+        if (body.l('earlier').isNotEmpty) ...[
+          const Heading('Earlier entries'),
+          SalesList([
+            for (final e in body.l('earlier').reversed) _entryTile(e, accent),
+          ], empty: ''),
+        ],
       ];
     },
     pdf: (all, period) {

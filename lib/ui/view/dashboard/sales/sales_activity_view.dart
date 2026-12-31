@@ -260,9 +260,7 @@ class SalesDayScreen extends StatelessWidget {
             if (a!.bills.isEmpty)
               SalesList(
                 const [],
-                empty: one
-                    ? 'This bill is no longer in the ERP.'
-                    : 'No bills on this day.',
+                empty: one ? 'This bill was removed.' : 'No bills on this day.',
               ),
             for (final b in a.bills) _BillCard(b, business, open: one),
             if (one)
@@ -306,8 +304,7 @@ class SalesUntypedNote extends StatelessWidget {
       : Padding(
           padding: EdgeInsets.only(bottom: 1.78.h),
           child: RemarkBox(
-            '${salesPkr(totals.unclassifiedAmount)} is on bills that are not marked as sales in the ERP. '
-            'It is not counted in the net sales.',
+            '${salesPkr(totals.unclassifiedAmount)} of other bills is not counted in the net sales.',
           ),
         );
 }
@@ -352,7 +349,7 @@ class SalesDaysCard extends StatelessWidget {
                   note: d.totals.orderCount == 0
                       ? (d.totals.unclassifiedAmount == 0
                             ? (d.date == today ? 'No sales yet' : 'No sales')
-                            : 'Bills not marked as sales')
+                            : 'Other bills')
                       : '${salesCount(d.totals.orderCount, 'bill')} · ${salesCount(d.clientCount, 'client')}',
                   value: salesMoney(d.totals.salesAmount),
                   onTap: () => pushInSite(
@@ -428,11 +425,7 @@ class _BillCard extends StatelessWidget {
       'SALE' => (CupertinoIcons.doc_text_fill, 'Sale', 'ok'),
       'RETURN' => (CupertinoIcons.arrow_uturn_left, 'Return', 'bad'),
       'SECURITY' => (CupertinoIcons.lock_fill, 'Security deposit', 'info'),
-      _ => (
-        CupertinoIcons.doc_on_clipboard_fill,
-        bill.erpType == null ? 'No type in the ERP' : 'Not a sale',
-        'warn',
-      ),
+      _ => (CupertinoIcons.doc_on_clipboard_fill, 'Not a sale', 'warn'),
     };
     final time = salesClock(bill.time);
     final id = bill.clientId;

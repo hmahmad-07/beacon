@@ -91,40 +91,29 @@ Widget stockBalancePage(HrScope scope, {String? type}) {
             ],
           ),
         ],
-        note: 'Value: every document at the rate written on it in the ERP.',
+        note: null,
       );
     },
   );
 }
 
-/// What the ERP itself has not right: stock below zero, and value without
-/// stock.
+/// Stock below zero.
 Widget stockCheckPage(HrScope scope) => HrPage(
   scope: scope,
   report: 'balance',
   title: 'To check',
   children: (v) {
-    final check = v.body.j('check'), below = check.l('below'), left = check.l('leftover');
+    final check = v.body.j('check'), below = check.l('below');
     Widget tile(J r) => stockItemTile(scope, r, note: scope.site == null ? scope.nameOf(r.s('store_id') ?? '') : null);
     return [
       SalesFigure.of(
         v.accent,
-        label: 'To check in the ERP',
-        value: hrMoney(below.length + left.length),
-        note: '${below.length} below zero · ${left.length} with a value but no stock',
+        label: 'Items below zero',
+        value: hrMoney(below.length),
+        note: 'More went out than came in',
       ),
-      const Heading('Below zero'),
-      const SalesBlock(
-        RemarkBox(
-          'More was issued from the store than the ERP says it received, for example because a receipt was not entered.',
-        ),
-      ),
+      const Heading('Items'),
       StockRows(below, tile, empty: 'Nothing is below zero.', first: 15),
-      const Heading('Value but no stock'),
-      const SalesBlock(
-        RemarkBox('Nothing is left of these items, but they were issued at another rate than they were bought.'),
-      ),
-      StockRows(left, tile, empty: 'Every item without stock has no value.', first: 15),
     ];
   },
   pdf: (v) {
@@ -142,11 +131,7 @@ Widget stockCheckPage(HrScope scope) => HrPage(
       ],
     );
     final c = v.body.j('check');
-    return (
-      facts: [('Below zero', '${c.l('below').length}'), ('Value but no stock', '${c.l('leftover').length}')],
-      tables: [table('Below zero', c.l('below')), table('Value but no stock', c.l('leftover'))],
-      note: null,
-    );
+    return (facts: [('Below zero', '${c.l('below').length}')], tables: [table('Below zero', c.l('below'))], note: null);
   },
 );
 
@@ -171,13 +156,7 @@ Widget stockExpiryPage(HrScope scope) => HrPage(
         v.accent,
         label: 'Expire in the next ${s.i('days')} days',
         value: '${s.i('soon')}',
-        note: '${s.i('past')} expired in the last 60 days, of items still in stock',
-      ),
-      SalesBlock(
-        RemarkBox(
-          'Only ${hrMoney(s.i('dated'))} of ${hrMoney(s.i('lines'))} receipts in the ERP have an expiry date, '
-          'so this list is not complete. It cannot say whether what is left is of this batch.',
-        ),
+        note: '${s.i('past')} expired in the last 60 days',
       ),
       const Heading('Expired'),
       StockRows(
@@ -238,7 +217,7 @@ const _records = {
   'production': ('Production', 'Production documents', 'document', 'No production in this month.'),
   'transfers': ('Transfers', 'Moved between stores', 'transfer', 'No transfers in this month.'),
   'supplier_returns': ('Returned to suppliers', 'Sent back', 'return', 'Nothing was sent back in this month.'),
-  'counts': ('Stock counts', 'Stock counts', 'count', 'No stock counts in the ERP.'),
+  'counts': ('Stock counts', 'Stock counts', 'count', 'No stock counts.'),
 };
 
 /// One kind of the ERP's store documents.
@@ -251,7 +230,7 @@ Widget stockRecordsPage(HrScope scope, String kind) {
     if (kind == 'transfers') 'to ${plainName(r.s('who'))}',
     if (scope.site == null && r.s('store') != r.s('who') && kind != 'transfers') plainName(r.s('store')),
     kind == 'production' ? 'from ${salesCount(r.i('items'), 'material')}' : salesCount(r.i('items'), 'item'),
-    if (!r.b('final')) 'not final',
+    if (!r.b('final')) 'pending',
   ].join(' · ');
   return HrPage(
     scope: scope,
@@ -273,9 +252,9 @@ Widget stockRecordsPage(HrScope scope, String kind) {
           value: money ? hrPkr(s.n('amount')) : hrMoney(s.i('count')),
           note: [
             if (money) salesCount(s.i('count'), one),
-            if (counts) '${hrMoney(s.i('open'))} of ${hrMoney(s.i('items'))} lines did not match the ERP',
+            if (counts) '${hrMoney(s.i('open'))} of ${hrMoney(s.i('items'))} items were different',
             if (!money && !counts) '${hrMoney(s.i('items'))} lines',
-            if (s.i('not_final') > 0) '${s.i('not_final')} not final',
+            if (s.i('not_final') > 0) '${s.i('not_final')} pending',
           ].join(' · '),
         ),
         if (orders)

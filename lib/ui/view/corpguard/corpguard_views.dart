@@ -501,12 +501,6 @@ class EnrollView extends StatelessWidget {
     filters: (context, q) => [
       OptionChips(q, 'show', const [('', 'Open', null), ('all', 'All codes', null)]),
     ],
-    blocks: (context, q, d) => [
-      Padding(
-        padding: EdgeInsets.only(bottom: 1.78.h),
-        child: Text('New codes and their QR are made on the web dashboard.', style: P.small),
-      ),
-    ],
     empty: 'No codes.',
     row: (context, c) => ParcCard(
       child: Row(

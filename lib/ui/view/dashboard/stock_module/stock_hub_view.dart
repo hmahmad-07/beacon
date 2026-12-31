@@ -92,12 +92,7 @@ class _StockHubViewState extends State<StockHubView> {
             orders.i('waiting') == 0 ? 'Ordered and received' : '${orders.i('waiting')} not all received',
             () => stockRecordsPage(_scope, 'purchase_orders'),
           ),
-          MenuTile(
-            CupertinoIcons.checkmark_shield_fill,
-            'To check',
-            'What does not fit in the ERP',
-            () => stockCheckPage(_scope),
-          ),
+          MenuTile(CupertinoIcons.checkmark_shield_fill, 'To check', 'Stock below zero', () => stockCheckPage(_scope)),
         ]),
       ),
       Heading('How $monthName adds up'),
@@ -109,7 +104,7 @@ class _StockHubViewState extends State<StockHubView> {
               AppTile(title: name, value: '${adds ? '+' : '–'} ${hrMoney(moves.n(key))}', quiet: true),
           if (moved.abs() >= 1)
             AppTile(
-              title: _scope.site == null ? 'Between stores, different rates' : 'Moved between stores',
+              title: _scope.site == null ? 'Between stores' : 'Moved between stores',
               value: '${moved < 0 ? '–' : '+'} ${hrMoney(moved.abs())}',
               quiet: true,
             ),
@@ -157,7 +152,7 @@ class _StockHubViewState extends State<StockHubView> {
         row(
           CupertinoIcons.checkmark_rectangle_fill,
           'Stock counts',
-          'Counted by hand, against the ERP',
+          'Counted by hand',
           () => stockRecordsPage(_scope, 'counts'),
         ),
         row(CupertinoIcons.hourglass, 'Expiry dates', 'Expired or soon to expire', () => stockExpiryPage(_scope)),

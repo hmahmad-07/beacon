@@ -42,17 +42,9 @@ Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
         if (scope.site == null) ...[const Heading('Sites'), SalesList(hrShares(v.accent, s.l('sites')), empty: '')],
       ],
       const HrSearchPlace(),
-      if (all.any((p) => p.has('born')) && all.any((p) => !p.has('born')))
-        SalesBlock(RemarkBox('No date of birth in the ERP: ${hrPeople(all.where((p) => !p.has('born')).length)}.')),
       const Heading('Everybody'),
       SalesList([
-        for (final p in v.found(all))
-          HrPersonTile(
-            p,
-            value: p.has('born') ? dayText(p.s('born'), 'd MMM yyyy') : null,
-            valueNote: p.has('born') ? 'date of birth' : null,
-            onTap: () => pushHr(hrPersonPage(scope, p.s('code') ?? '')),
-          ),
+        for (final p in v.found(all)) HrPersonTile(p, onTap: () => pushHr(hrPersonPage(scope, p.s('code') ?? ''))),
       ], empty: 'Nobody found.'),
     ];
   },
@@ -70,7 +62,6 @@ Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
           SalesColumn('Designation', flex: 3),
           SalesColumn('Department', flex: 3),
           SalesColumn('Job type', flex: 2.2),
-          SalesColumn('Date of birth', flex: 2.4),
           SalesColumn('Joined', flex: 2.2),
         ],
         [
@@ -82,7 +73,6 @@ Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
                 hrName(p.s('designation')),
                 hrName(p.s('department')),
                 p.s('job_type') ?? '',
-                p.has('born') ? dayText(p.s('born'), 'd MMM yyyy') : '',
                 p.has('joined') ? dayText(p.s('joined'), 'd MMM yyyy') : '',
               ],
         ],
@@ -100,7 +90,6 @@ Widget hrMovesPage(HrScope scope) => HrPage(
   children: (v) {
     final joined = v.body.j('data').l('joined'), left = v.body.j('data').l('left');
     final change = joined.length - left.length;
-    final undated = v.body.i('without_joining_date');
     return [
       SalesFigure.of(
         v.accent,
@@ -108,12 +97,6 @@ Widget hrMovesPage(HrScope scope) => HrPage(
         value: change > 0 ? '+$change' : (change < 0 ? '–${-change}' : '0'),
         note: '${joined.length} joined · ${left.length} left',
       ),
-      if (undated > 0)
-        SalesBlock(
-          RemarkBox(
-            '${hrPeople(undated)} who work here have no joining date in the ERP and cannot be counted as joined.',
-          ),
-        ),
       const Heading('Joined'),
       SalesList([
         for (final p in joined)
@@ -277,11 +260,11 @@ Widget hrLeavesPage(HrScope scope) => HrPage(
 );
 
 const _records = {
-  'advances': ('Advances', 'Still to take back', 'No advances in the ERP.'),
-  'increments': ('Increments', 'Added to salaries', 'No increments in the ERP.'),
-  'settlements': ('Final settlements', 'Paid to people who left', 'No settlements in the ERP.'),
-  'chargesheets': ('Charge sheets', 'Charge sheets', 'No charge sheets in the ERP.'),
-  'encashments': ('Leave encashment', 'Paid for leave', 'No leave encashment in the ERP.'),
+  'advances': ('Advances', 'Still to take back', 'No advances.'),
+  'increments': ('Increments', 'Added to salaries', 'No increments.'),
+  'settlements': ('Final settlements', 'Paid to people who left', 'No settlements.'),
+  'chargesheets': ('Charge sheets', 'Charge sheets', 'No charge sheets.'),
+  'encashments': ('Leave encashment', 'Paid for leave', 'No leave encashment.'),
 };
 
 /// One of the ERP's lists about people, all months, newest first.
@@ -298,7 +281,9 @@ Widget hrRecordsPage(HrScope scope, String kind) {
       final s = v.summary;
       final rows = [
         for (final r in v.body.l('data'))
-          if (v.search.isEmpty || '${r.j('person').s('name')} ${r.s('title')}'.toLowerCase().contains(v.search)) r,
+          if (v.search.isEmpty ||
+              '${r.j('person').s('name')} ${hrRecordTitle(kind, r)}'.toLowerCase().contains(v.search))
+            r,
       ];
       return [
         SalesFigure.of(
@@ -322,9 +307,11 @@ Widget hrRecordsPage(HrScope scope, String kind) {
                   : TileIcon(CupertinoIcons.doc, color: v.accent),
               title: hrName(r.j('person').s('name')),
               titleLines: 1,
-              note: [r.s('title') ?? '', if (r.has('note')) r.s('note')!].join(' · '),
+              note: [hrRecordTitle(kind, r), if (r.has('note')) r.s('note')!].join(' · '),
               value: r.has('amount') ? hrMoney(r.n('amount')) : null,
-              valueNote: (r.n('open') ?? 0) > 0 ? '${hrMoney(r.n('open'))} open' : r.s('state')?.toLowerCase(),
+              valueNote: (r.n('open') ?? 0) > 0
+                  ? '${hrMoney(r.n('open'))} open'
+                  : hrRecordState(kind, r)?.toLowerCase(),
               onTap: () => pushHr(hrPersonPage(scope, r.j('person').s('code') ?? '')),
             ),
         ], empty: v.search.isEmpty ? empty : 'Nothing found.'),
@@ -352,7 +339,7 @@ Widget hrRecordsPage(HrScope scope, String kind) {
               [
                 r.has('date') ? dayText(r.s('date'), 'd MMM yyyy') : '',
                 hrName(r.j('person').s('name')),
-                [r.s('title') ?? '', if (r.has('note')) r.s('note')!].join(' · '),
+                [hrRecordTitle(kind, r), if (r.has('note')) r.s('note')!].join(' · '),
                 if (money) hrMoney(r.n('amount')),
                 if (advances) hrMoney(r.n('open')),
               ],

@@ -102,7 +102,7 @@ class UsersView extends StatelessWidget {
     blocks: (context, q, d) => [
       Padding(
         padding: EdgeInsets.only(bottom: 1.48.h),
-        child: Text('${d.i('total')} users. Adding and editing is on the web dashboard.', style: P.small),
+        child: Text('${d.i('total')} users', style: P.small),
       ),
     ],
     empty: 'No users match.',

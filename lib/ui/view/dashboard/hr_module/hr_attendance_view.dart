@@ -207,9 +207,10 @@ Widget hrDayPage(HrScope scope, DateTime day) => HrPage(
             for (final p in rows)
               HrPersonTile(
                 p,
-                note: hrTimes(p) ?? p.s('leave') ?? hrJob(p),
+                note: hrDayTimes(p) ?? p.s('leave') ?? hrJob(p),
+                below: hrVisits(scope, p, date: isoDay(v.day!)),
                 tone: hrKind(p.s('kind')).$2,
-                valueNote: today && p.s('kind') == 'unmarked' ? 'Not in yet' : hrKind(p.s('kind')).$1,
+                valueNote: today && p.s('kind') == 'unmarked' ? 'Not in yet' : hrKind(p.s('kind'), today: today).$1,
                 onTap: () => pushHr(hrPersonPage(scope.at(v.day!), p.s('code') ?? '')),
               ),
           ], empty: ''),
@@ -231,20 +232,27 @@ Widget hrDayPage(HrScope scope, DateTime day) => HrPage(
           SalesColumn('Name', flex: 4),
           SalesColumn('Department', flex: 3),
           SalesColumn('Day', flex: 2.4),
-          SalesColumn('In', right: true),
-          SalesColumn('Out', right: true),
-          SalesColumn('Hours', flex: 1.4, right: true),
+          SalesColumn('Place', flex: 3),
+          SalesColumn('In', flex: 1.8, right: true),
+          SalesColumn('Out', flex: 1.8, right: true),
+          SalesColumn('Hours', flex: 2.2, right: true),
         ],
         [
           for (final p in v.body.l('data'))
-            [
-              hrName(p.s('name')),
-              hrName(p.s('department')),
-              p.s('kind') == 'leave' ? p.s('leave') ?? 'On leave' : hrKind(p.s('kind')).$1,
-              salesClock(p.s('in')) ?? '',
-              salesClock(p.s('out')) ?? '',
-              (p.n('hours') ?? 0) == 0 ? '' : p.n('hours')!.toStringAsFixed(1),
-            ],
+            for (final (i, x) in (p.l('visits').isEmpty ? [p] : p.l('visits')).indexed)
+              [
+                i > 0 ? '' : hrName(p.s('name')),
+                i > 0 ? '' : hrName(p.s('department')),
+                i > 0
+                    ? ''
+                    : p.s('kind') == 'leave'
+                    ? p.s('leave') ?? 'On leave'
+                    : hrKind(p.s('kind')).$1,
+                p.l('visits').isEmpty ? '' : hrPlace(scope, x),
+                salesClock(x.s('in')) ?? '',
+                salesClock(x.s('out')) ?? '',
+                hrHours(x.n('hours')) ?? '',
+              ],
         ],
       ),
     ],

@@ -31,9 +31,10 @@ class HrScope extends ChangeNotifier {
 
   String get siteName => _site == null ? everywhere : nameOf(_site!);
 
-  String nameOf(String id) =>
+  /// [name] is what the site is called when it is none of the known ones.
+  String nameOf(String id, [String? name]) =>
       AppProject.all.where((p) => p.id == id).firstOrNull?.shortName ??
-      titleCase(sites.where((s) => s.$1 == id).firstOrNull?.$2 ?? id);
+      titleCase(sites.where((s) => s.$1 == id).firstOrNull?.$2 ?? name ?? id);
 
   set month(DateTime value) {
     if (isoMonth(value) == monthKey) return;
@@ -65,11 +66,14 @@ class StoreScope extends HrScope {
   String get everywhere => 'All stores';
 
   @override
-  String nameOf(String id) => plainName(sites.where((s) => s.$1 == id).firstOrNull?.$2 ?? 'Store $id');
+  String nameOf(String id, [String? name]) => plainName(sites.where((s) => s.$1 == id).firstOrNull?.$2 ?? 'Store $id');
 
   @override
   StoreScope at(DateTime month) => StoreScope(month: month, site: site)..sites = sites;
 }
+
+/// Vouchers on which the ERP has no business.
+const noBusiness = '-';
 
 /// The month and the business the Finance pages show.
 class FinanceScope extends HrScope {
@@ -83,6 +87,9 @@ class FinanceScope extends HrScope {
   String get filter => 'business';
   @override
   String get everywhere => 'All businesses';
+
+  @override
+  String nameOf(String id, [String? name]) => id == noBusiness || id.isEmpty ? 'Other' : super.nameOf(id, name);
 
   @override
   FinanceScope at(DateTime month) => FinanceScope(month: month, site: site)..sites = sites;

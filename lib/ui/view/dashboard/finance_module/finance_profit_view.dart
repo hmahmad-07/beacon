@@ -57,21 +57,14 @@ Widget financeProfitPage(HrScope scope, {bool year = false}) => HrPage(
     final d = v.body.j('data'), s = v.summary, months = v.body.l('months');
     final first = v.body.s('first_month') ?? '';
     if (scope.monthKey.compareTo(first) < 0) {
-      return [
-        SalesBlock(
-          RemarkBox(
-            'The books of ${scope.site == null ? 'all businesses together' : scope.siteName} go month by month '
-            'from ${bookMonth(first)}. Older months are in them only as one sum.',
-          ),
-        ),
-      ];
+      return [SalesBlock(RemarkBox('Profit and loss is available from ${bookMonth(first)}.'))];
     }
     final done = v.body.b('complete'), profit = s.n('profit') ?? 0, income = s.n('income') ?? 0;
     return [
       SalesFigure.of(
         v.accent,
         label: !done
-            ? 'So far, not complete'
+            ? 'So far'
             : profit < 0
             ? 'Loss'
             : 'Profit',
@@ -81,13 +74,7 @@ Widget financeProfitPage(HrScope scope, {bool year = false}) => HrPage(
           if (done && income > 0) '${(100 * profit / income).toStringAsFixed(1)}% of income',
         ].join(' · '),
       ),
-      if (!done)
-        SalesBlock(
-          RemarkBox(
-            'The books of ${bookMonth(scope.monthKey)} are not complete: salaries, material used and part of the '
-            'sales are entered at the end of a month. This is not the final profit.',
-          ),
-        ),
+      if (!done) SalesBlock(RemarkBox('${bookMonth(scope.monthKey)} is not closed yet. This is not the final profit.')),
       const Heading('Statement'),
       SalesList(
         [
@@ -154,7 +141,7 @@ Widget financeProfitPage(HrScope scope, {bool year = false}) => HrPage(
               AppTile(
                 title: bookMonth(m.s('month')),
                 note: 'Income ${bookMoney(m.n('income'))} · costs ${bookMoney(m.n('costs'))}',
-                value: m.b('complete') ? bookMoney(m.n('profit')) : 'Not complete',
+                value: m.b('complete') ? bookMoney(m.n('profit')) : 'Not closed',
                 valueNote: !m.b('complete')
                     ? null
                     : (m.n('profit') ?? 0) < 0
@@ -203,12 +190,12 @@ Widget financeProfitPage(HrScope scope, {bool year = false}) => HrPage(
                 bookMonth(m.s('month')),
                 bookMoney(m.n('income')),
                 bookMoney(m.n('costs')),
-                m.b('complete') ? bookMoney(m.n('profit')) : 'not complete',
+                m.b('complete') ? bookMoney(m.n('profit')) : 'not closed',
               ],
           ],
         ),
       ],
-      note: v.body.b('complete') ? null : 'The books are not complete yet. This is not the final profit.',
+      note: v.body.b('complete') ? null : 'The month is not closed yet. This is not the final profit.',
     );
   },
 );
