@@ -29,8 +29,10 @@ import 'package:beacon/ui/view/dashboard/sales/sales_activity_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_client_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_clients_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_dashboard_view.dart';
+import 'package:beacon/ui/view/dashboard/sales/sales_home_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_salespersons_view.dart';
+import 'package:beacon/ui/view/dashboard/sales/sales_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -55,12 +57,13 @@ void main() {
     'hr attendance': (hrAttendancePage(hr), 'Most absent'),
     'hr day': (hrDayPage(hr, DateTime(2026, 12, 31)), 'Hamza Tariq'),
     'hr salary': (hrSalaryPage(HrScope(month: DateTime(2026, 11))), 'How it adds up'),
-    'hr person': (hrPersonPage(hr, '138'), 'Hamza Tariq'),
+    'hr person': (hrPersonPage(hr, '138'), 'Date of birth'),
     'hr people': (hrPeoplePage(hr), 'Departments'),
     'hr moves': (hrMovesPage(hr), '+5'),
     'hr leaves': (hrLeavesPage(hr), 'Who was on leave'),
     for (final kind in ['advances', 'increments', 'settlements', 'chargesheets', 'encashments'])
       'hr $kind': (hrRecordsPage(hr, kind), 'Newest first'),
+    'sales of all': (const SalesHomeView(), 'Every day'),
     'sales': (Scaffold(body: wrap(SalesHubView(business: AppProject.paani))), 'Money and orders'),
     'inventory': (const StockHubView(), 'Latest movements'),
     'sales dashboard': (
@@ -125,7 +128,8 @@ void main() {
     'finance': (const FinanceHubView(), 'Latest vouchers'),
     'finance money': (financeMoneyPage(books), 'Paid for'),
     'finance profit': (financeProfitPage(november), 'Profit, month by month'),
-    'finance profit, too old': (financeProfitPage(FinanceScope(month: DateTime(2026, 3))), 'Income and costs'),
+    'finance year': (financeProfitPage(november, year: true), 'No business on the voucher'),
+    'finance profit, too old': (financeProfitPage(FinanceScope(month: DateTime(2026, 3))), 'Profit and loss'),
     'finance head': (financeHeadPage(november, const J({'code': '08010000000', 'name': 'SALARIES'})), 'Accounts'),
     'finance account': (
       financeAccountPage(november, const J({'code': '08010020001', 'name': 'SALARIES'})),
@@ -134,6 +138,8 @@ void main() {
     for (final kind in ['clients', 'suppliers', 'advances'])
       'finance $kind': (financePartiesPage(books, kind), 'Search a name'),
     'finance position': (financePositionPage(books), 'Where it comes from'),
+    'finance trial': (financeTrialPage(books), 'Search an account or code'),
+    'finance ledgers': (financeLedgersPage(books), 'Of an account'),
     'finance vouchers': (financeVouchersPage(books), 'Kinds of voucher'),
     'finance day': (financeDayPage(books, DateTime(2026, 12, 24)), 'Vouchers of a day'),
     'finance voucher': (financeVoucherPage(books, '7'), 'To (debit)'),
@@ -253,11 +259,29 @@ void main() {
     expect(last('overview')['business'], 'POS-0002');
     // The month still open has no profit; the last complete one opens.
     expect(find.textContaining('has no profit here'), findsNothing); // further down
-    await tap(find.text('Profit or loss of a month'));
+    await tap(find.text('Income and costs of a month'));
     expect(last('profit'), {'month': '2026-11', 'business': 'POS-0002'});
+    expect(find.text('Gross profit'), findsOneWidget);
+    expect(find.text('Other income and donations'), findsOneWidget);
+    await tap(find.text('The year so far'));
+    expect(last('profit')['span'], 'year');
+    AppRoutes.pop();
+    await settle(tester);
     AppRoutes.pop();
     await settle(tester);
     await tap(find.textContaining('has no profit here'));
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 6000));
+    await settle(tester);
+    await tap(find.text('Debit and credit'));
+    await tester.enterText(find.byType(EditableText).last, 'debtors');
+    await settle(tester);
+    expect(find.text('Cash In Hand'), findsNothing);
+    await tap(find.text('Clients (debtors)'));
+    expect(last('lines')['code'], '02030010001');
+    for (var i = 0; i < 2; i++) {
+      AppRoutes.pop();
+      await settle(tester);
+    }
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 6000));
     await settle(tester);
     await tap(find.text('Clients'));
@@ -285,6 +309,31 @@ void main() {
     ]) {
       expect(plainName(erp), name);
     }
+  });
+
+  testWidgets('Sales opens with all businesses, and one is chosen on the page', (tester) async {
+    setSize(tester, const Size(390, 844));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    double net(String business) =>
+        ((officeFixtures['sales_${business}_dashboard.php'] as Map)['data']['kpis']['sales_amount'] as num).toDouble();
+    await pumpApp(tester, const SalesHomeView(), ParcSession());
+    expect(find.text(salesPkr(net('cc') + net('paani'))), findsOneWidget);
+    await tester.tap(find.text('Paani.').first);
+    await settle(tester);
+    expect(find.text(salesPkr(net('paani'))), findsOneWidget);
+    final asked = servers.asked.length;
+    await tester.tap(find.byIcon(CupertinoIcons.chevron_left));
+    await settle(tester);
+    // The month is one for all of them.
+    final files = servers.asked.skip(asked).map((u) => u.path.split('/').last).toSet();
+    expect(files, containsAll(['sales_cc_dashboard.php', 'sales_paani_dashboard.php']));
+    await tester.tap(find.text('Corporate Canteen').first);
+    await settle(tester);
+    expect(find.text(salesPkr(net('cc'))), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
   });
 
   testWidgets('a month, its days and a day with its bills', (tester) async {

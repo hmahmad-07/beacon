@@ -150,3 +150,12 @@ List<Widget> hrOutsideNote(J sum) => [
       ),
     ),
 ];
+
+/// The age in years; null when the date cannot be the one of somebody who works.
+int? hrAge(String? date) {
+  final born = DateTime.tryParse(date ?? ''), today = pkToday();
+  if (born == null) return null;
+  final had = today.month > born.month || (today.month == born.month && today.day >= born.day);
+  final age = today.year - born.year - (had ? 0 : 1);
+  return age >= 14 && age <= 90 ? age : null;
+}

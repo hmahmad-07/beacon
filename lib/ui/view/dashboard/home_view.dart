@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/extensions/routes.dart';
-import '../../../core/controllers/employes_controller.dart';
 import '../../../core/controllers/notices_controller.dart';
 import '../../../core/controllers/parc_session.dart';
 import '../../../core/services/push_service.dart';
@@ -27,13 +26,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Sites and departments for HR, Sales and Inventory.
     WidgetsBinding.instance.addPostFrameCallback((_) => _startNotices());
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !context.read<ParcSession>().hasModules) return;
-      final emp = context.read<EmployesController>();
-      if (emp.shops.isEmpty && !emp.isLoading) emp.getSites(context);
-    });
   }
 
   /// The bell, and notifications on the phone. Asks for permission right after

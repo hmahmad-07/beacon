@@ -42,9 +42,17 @@ Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
         if (scope.site == null) ...[const Heading('Sites'), SalesList(hrShares(v.accent, s.l('sites')), empty: '')],
       ],
       const HrSearchPlace(),
+      if (all.any((p) => p.has('born')) && all.any((p) => !p.has('born')))
+        SalesBlock(RemarkBox('No date of birth in the ERP: ${hrPeople(all.where((p) => !p.has('born')).length)}.')),
       const Heading('Everybody'),
       SalesList([
-        for (final p in v.found(all)) HrPersonTile(p, onTap: () => pushHr(hrPersonPage(scope, p.s('code') ?? ''))),
+        for (final p in v.found(all))
+          HrPersonTile(
+            p,
+            value: p.has('born') ? dayText(p.s('born'), 'd MMM yyyy') : null,
+            valueNote: p.has('born') ? 'date of birth' : null,
+            onTap: () => pushHr(hrPersonPage(scope, p.s('code') ?? '')),
+          ),
       ], empty: 'Nobody found.'),
     ];
   },
@@ -62,6 +70,7 @@ Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
           SalesColumn('Designation', flex: 3),
           SalesColumn('Department', flex: 3),
           SalesColumn('Job type', flex: 2.2),
+          SalesColumn('Date of birth', flex: 2.4),
           SalesColumn('Joined', flex: 2.2),
         ],
         [
@@ -73,6 +82,7 @@ Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
                 hrName(p.s('designation')),
                 hrName(p.s('department')),
                 p.s('job_type') ?? '',
+                p.has('born') ? dayText(p.s('born'), 'd MMM yyyy') : '',
                 p.has('joined') ? dayText(p.s('joined'), 'd MMM yyyy') : '',
               ],
         ],

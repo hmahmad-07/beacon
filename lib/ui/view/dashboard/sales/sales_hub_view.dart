@@ -19,16 +19,27 @@ import 'sales_widgets.dart';
 /// First page of Sales for one business: how much was sold, the last days,
 /// and where to look further.
 class SalesHubView extends StatelessWidget {
-  const SalesHubView({super.key, required this.business});
+  const SalesHubView({
+    super.key,
+    required this.business,
+    this.controller,
+    this.top = const [],
+  });
 
   final AppProject business;
+
+  /// One that is loaded already, by the page this one is part of.
+  final SalesController? controller;
+
+  /// Under the period, e.g. the choice of the business.
+  final List<Widget> top;
 
   static SalesBusiness salesBusinessFor(AppProject project) =>
       project.id == AppProject.corporateCanteen.id
       ? SalesBusiness.cc
       : SalesBusiness.paani;
 
-  static Future<void> _load(SalesController c) =>
+  static Future<void> load(SalesController c) =>
       Future.wait([c.loadDashboard(), c.loadActivity()]);
 
   @override
@@ -38,10 +49,11 @@ class SalesHubView extends StatelessWidget {
     final period = context.read<SalesPeriodController>();
     return SiteScope.wrap(
       accent: accent,
-      child: ChangeNotifierProvider(
-        create: (_) =>
+      child: _Provided(
+        controller: controller,
+        create: () =>
             SalesController(business: b, initialFilters: period.filters)
-              ..bindPeriod(period, _load)
+              ..bindPeriod(period, load)
               ..loadDashboard()
               ..loadActivity(),
         child: Consumer<SalesController>(
@@ -51,9 +63,10 @@ class SalesHubView extends StatelessWidget {
               loading: c.dashboardLoading || c.activityLoading,
               ready: d != null && a != null,
               error: c.dashboardError ?? c.activityError,
-              onRefresh: () => _load(c),
+              onRefresh: () => load(c),
               filters: c.filters,
               onPeriod: period.setPeriod,
+              top: top,
               children: () => [
                 SalesFigure(
                   business: b,
@@ -186,4 +199,23 @@ class SalesHubView extends StatelessWidget {
         ),
     ];
   }
+}
+
+/// A controller of another page, or one of its own.
+class _Provided extends StatelessWidget {
+  const _Provided({
+    required this.controller,
+    required this.create,
+    required this.child,
+  });
+
+  final SalesController? controller;
+  final SalesController Function() create;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => switch (controller) {
+    final c? => ChangeNotifierProvider.value(value: c, child: child),
+    null => ChangeNotifierProvider(create: (_) => create(), child: child),
+  };
 }

@@ -176,7 +176,8 @@ class SalesFigure extends StatelessWidget {
     required this.label,
     required this.value,
     required this.note,
-  }) : comparison = null;
+    this.comparison,
+  });
 
   final Color accent;
   final String label, value, note;

@@ -1,15 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../../core/extensions/sizer.dart';
 import '../../../core/controllers/parc_session.dart';
-import '../../../core/controllers/employes_controller.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/models/module_model.dart';
-import '../../../core/models/site_entry.dart';
-import '../../components/site_widgets.dart';
-import '../../parc/filters.dart';
 import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
@@ -20,7 +15,7 @@ import '../costing/costing_views.dart';
 import '../dashboard/finance_module/finance_hub_view.dart';
 import '../dashboard/hr_module/hr_hub_view.dart';
 import '../dashboard/stock_module/stock_hub_view.dart';
-import '../dashboard/site_home_view.dart';
+import '../dashboard/sales/sales_home_view.dart';
 import '../fieldflo/fieldflo_views.dart';
 
 /// One module of the app, as a tile on Home.
@@ -236,67 +231,6 @@ void openBusinessModule(BuildContext context, AppModule module) {
     AppRoutes.push(const HrHubView());
     return;
   }
-  showParcSheet(
-    context,
-    title: '${module.title}: choose a site',
-    child: _SitePicker(module: module, page: context),
-  );
-}
-
-class _SitePicker extends StatelessWidget {
-  const _SitePicker({required this.module, required this.page});
-
-  final AppModule module;
-
-  /// The screen under the sheet, which opens the module.
-  final BuildContext page;
-
-  @override
-  Widget build(BuildContext context) => Consumer<EmployesController>(
-    builder: (context, emp, _) {
-      final all = SiteEntry.fromShops(emp.shops);
-      final sites = [
-        for (final s in all)
-          if (s.hasSales) s,
-      ];
-      final waiting = all.isEmpty && !emp.sitesLoadFailed && (emp.isLoading || emp.sitesDetailModel == null);
-      return ListView(
-        shrinkWrap: true,
-        padding: EdgeInsets.fromLTRB(6.41.w, 0.59.h, 6.41.w, 2.67.h),
-        children: [
-          if (waiting)
-            const AppLoadingView(label: 'Loading your sites…')
-          else if (all.isEmpty)
-            Message(
-              emp.sitesLoadFailed
-                  ? 'Your sites could not be loaded. Check your internet and try again.'
-                  : 'No sites are assigned to this account.',
-              icon: CupertinoIcons.wifi_slash,
-              action: 'Try again',
-              onAction: () => emp.getSites(context),
-            )
-          else if (sites.isEmpty)
-            Message('No sites are set up for ${module.title} yet.'),
-          for (final site in sites)
-            ParcCard(
-              edge: site.accent,
-              onTap: () {
-                AppRoutes.pop();
-                openSiteModule(page, site, module);
-              },
-              child: Row(
-                children: [
-                  SiteLogo(asset: site.asset, accent: site.accent, size: 14.74.r),
-                  SizedBox(width: 4.49.w),
-                  Expanded(
-                    child: Text(site.name, style: P.title.copyWith(fontSize: 4.81.sp)),
-                  ),
-                  const Icon(CupertinoIcons.chevron_right, color: P.muted),
-                ],
-              ),
-            ),
-        ],
-      );
-    },
-  );
+  // Sales too: all businesses together, or one chosen on the page.
+  AppRoutes.push(const SalesHomeView());
 }

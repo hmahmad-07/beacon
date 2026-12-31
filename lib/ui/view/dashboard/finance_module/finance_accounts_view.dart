@@ -145,12 +145,12 @@ Widget _bankPage(HrScope scope, J money) => _linesPage(
 );
 
 /// One account of the books in a month.
-Widget financeAccountPage(HrScope scope, J account) {
+Widget financeAccountPage(HrScope scope, J account, {bool year = false}) {
   final code = account.s('code') ?? '', first = int.tryParse(code.length < 2 ? '' : code.substring(0, 2)) ?? 0;
   return _linesPage(
     scope,
     title: bookName(account.s('name')),
-    query: {'code': code},
+    query: {'code': code, if (year) 'span': 'year'},
     label: (scope) => 'Balance ${stockWhen(scope)}',
     more: 'Added',
     less: 'Taken off',
@@ -299,7 +299,7 @@ Widget _linesPage(
       SalesFigure.of(
         v.accent,
         label: ofMonth
-            ? 'In this month'
+            ? (query.containsKey('span') ? 'In the year so far' : 'In this month')
             : below != null && closing < 0
             ? below
             : label(scope),
@@ -372,7 +372,7 @@ Widget _linesPage(
 Widget financePositionPage(HrScope scope) => HrPage(
   scope: scope,
   report: 'position',
-  title: 'Own and owe',
+  title: 'Balance sheet',
   children: (v) {
     final d = v.body.j('data'), s = v.summary;
     final own = (s.n('owned') ?? 0) - (s.n('owed') ?? 0);
@@ -416,6 +416,102 @@ Widget financePositionPage(HrScope scope) => HrPage(
       ('Income less costs', bookPkr(v.summary.n('result'))),
     ],
     tables: [
+      for (final (title, key) in const [('We own', 'owned'), ('We owe', 'owed'), ('Capital', 'capital')])
+        SalesTable(
+          title,
+          const [SalesColumn('Account', flex: 5), SalesColumn('Amount', right: true)],
+          [
+            for (final h in v.body.j('data').l(key))
+              for (final a in h.l('accounts')) [bookName(a.s('name')), bookMoney(a.n('amount'))],
+          ],
+        ),
+    ],
+    note: null,
+  ),
+);
+
+/// The accounts of one head of [financePositionPage].
+Widget _headBalancePage(HrScope scope, String key, J head) => HrPage(
+  scope: scope,
+  report: 'position',
+  title: bookName(head.s('name')),
+  children: (v) {
+    final now = v.body.j('data').l(key).where((h) => h.s('code') == head.s('code')).firstOrNull ?? const J({});
+    return [
+      SalesFigure.of(
+        v.accent,
+        label: key == 'owed' ? 'We owe ${stockWhen(scope)}' : 'We own ${stockWhen(scope)}',
+        value: bookPkr(now.n('amount')),
+        note: salesCount(now.l('accounts').length, 'account'),
+      ),
+      const Heading('Accounts'),
+      SalesList(
+        bookShares(v.accent, now.l('accounts'), onTap: (a) => pushHr(financeAccountPage(scope, a))),
+        empty: 'Nothing.',
+      ),
+    ];
+  },
+);
+
+/// Whether the balance of an account stands on the debit side, in words.
+String _side(num? balance) => (balance ?? 0) < 0 ? 'credit' : 'debit';
+
+/// The accounts of a trial balance that match the search.
+List<J> _accountsFound(HrView v) => [
+  for (final a in v.body.l('trial'))
+    if (v.search.isEmpty || '${a.s('code')} ${a.s('name')} ${bookName(a.s('name'))}'.toLowerCase().contains(v.search))
+      a,
+];
+
+/// The ERP's trial balance: every account with what was added in the month
+/// and its balance. A tap opens the account's ledger.
+Widget financeTrialPage(HrScope scope) => HrPage(
+  scope: scope,
+  report: 'position',
+  title: 'Trial balance',
+  search: 'Search an account or code',
+  children: (v) {
+    final all = v.body.l('trial');
+    double side(int sign) => all.fold(0, (s, a) {
+      final b = (a.n('balance') ?? 0) * sign;
+      return b > 0 ? s + b : s;
+    });
+    final debit = side(1), credit = side(-1);
+    return [
+      SalesFigure.of(
+        v.accent,
+        label: 'Total debit ${stockWhen(scope)}',
+        value: hrPkr(debit),
+        note: 'Total credit ${hrPkr(credit)}',
+      ),
+      if ((debit - credit).abs() >= 1)
+        SalesBlock(
+          RemarkBox(
+            'The two sides differ by ${hrPkr((debit - credit).abs())}: the ERP has vouchers whose debit is not their credit.',
+          ),
+        ),
+      const HrSearchPlace(),
+      const Heading('Accounts'),
+      StockRows(
+        [
+          for (final a in _accountsFound(v))
+            if ((a.n('balance') ?? 0).abs() >= .5 || (a.n('debit') ?? 0) != 0 || (a.n('credit') ?? 0) != 0) a,
+        ],
+        (a) => AppTile(
+          title: bookName(a.s('name')),
+          note: '${a.s('code')} · in the month debit ${hrMoney(a.n('debit'))}, credit ${hrMoney(a.n('credit'))}',
+          value: hrMoney((a.n('balance') ?? 0).abs()),
+          valueNote: _side(a.n('balance')),
+          onTap: () => pushHr(financeAccountPage(scope, a)),
+        ),
+        empty: 'No account found.',
+        first: 40,
+      ),
+    ];
+  },
+  pdf: (v) => (
+    facts: [('Accounts', '${v.body.l('trial').length}')],
+    tables: [
       SalesTable(
         'Trial balance',
         const [
@@ -443,24 +539,36 @@ Widget financePositionPage(HrScope scope) => HrPage(
   ),
 );
 
-/// The accounts of one head of [financePositionPage].
-Widget _headBalancePage(HrScope scope, String key, J head) => HrPage(
+/// Every ledger of the books: clients, suppliers, advances, cash and banks,
+/// and each account.
+Widget financeLedgersPage(HrScope scope) => HrPage(
   scope: scope,
   report: 'position',
-  title: bookName(head.s('name')),
+  title: 'Ledgers',
+  search: 'Search an account or code',
   children: (v) {
-    final now = v.body.j('data').l(key).where((h) => h.s('code') == head.s('code')).firstOrNull ?? const J({});
+    Widget row(IconData icon, String title, String note, Widget Function() page) => AppTile(
+      leading: TileIcon(icon, color: v.accent),
+      title: title,
+      note: note,
+      onTap: () => pushHr(page()),
+    );
     return [
-      SalesFigure.of(
-        v.accent,
-        label: key == 'owed' ? 'We owe ${stockWhen(scope)}' : 'We own ${stockWhen(scope)}',
-        value: bookPkr(now.n('amount')),
-        note: salesCount(now.l('accounts').length, 'account'),
-      ),
-      const Heading('Accounts'),
-      SalesList(
-        bookShares(v.accent, now.l('accounts'), onTap: (a) => pushHr(financeAccountPage(scope, a))),
-        empty: 'Nothing.',
+      const Heading('Of a name'),
+      SalesList([
+        row(CupertinoIcons.person_2_fill, 'Clients', 'Ledger of each', () => financePartiesPage(scope, 'clients')),
+        row(CupertinoIcons.cart_fill, 'Suppliers', 'Ledger of each', () => financePartiesPage(scope, 'suppliers')),
+        row(CupertinoIcons.creditcard_fill, 'Advances', 'Ledger of each', () => financePartiesPage(scope, 'advances')),
+        row(CupertinoIcons.building_2_fill, 'Cash and banks', 'Cash book, bank books', () => financeMoneyPage(scope)),
+      ], empty: ''),
+      const HrSearchPlace(),
+      const Heading('Of an account'),
+      StockRows(
+        _accountsFound(v),
+        (a) =>
+            AppTile(title: bookName(a.s('name')), note: a.s('code'), onTap: () => pushHr(financeAccountPage(scope, a))),
+        empty: 'No account found.',
+        first: 40,
       ),
     ];
   },

@@ -104,7 +104,6 @@ void main() {
     Future<void> go(Map<String, Object?> notice, Finder page) async {
       openNotice(J(Map.of(notice)));
       await settle(tester);
-      expect(find.textContaining('choose a site'), findsNothing);
       expect(page, findsOneWidget);
       AppRoutes.pop();
       await settle(tester);

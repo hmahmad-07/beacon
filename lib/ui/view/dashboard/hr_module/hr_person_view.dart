@@ -123,6 +123,8 @@ Widget hrPersonPage(HrScope scope, String code) => HrPage(
           for (final (label, value) in [
             ('Employee code', p.s('code')),
             ('Mobile', p.s('mobile')),
+            ('Date of birth', p.has('born') ? dayText(p.s('born'), 'd MMM yyyy') : 'Not in the ERP'),
+            if (hrAge(p.s('born')) case final age?) ('Age', '$age years'),
             ('Joined', p.has('joined') ? dayText(p.s('joined'), 'd MMM yyyy') : 'Not in the ERP'),
             ('Shift', _shift(p.s('shift'))),
             (

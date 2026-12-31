@@ -75,8 +75,8 @@ class _FinanceHubViewState extends State<FinanceHubView> {
           ),
           MenuTile(
             CupertinoIcons.chart_bar_fill,
-            'Income and costs',
-            'Profit or loss of a month',
+            'Profit and loss',
+            'Income and costs of a month',
             () => financeProfitPage(done),
           ),
           MenuTile(
@@ -99,10 +99,17 @@ class _FinanceHubViewState extends State<FinanceHubView> {
           ),
           MenuTile(
             CupertinoIcons.building_2_fill,
-            'Own and owe',
-            'All that is there and due',
+            'Balance sheet',
+            'What we own and owe',
             () => financePositionPage(_scope),
           ),
+          MenuTile(
+            CupertinoIcons.equal_square_fill,
+            'Trial balance',
+            'Debit and credit',
+            () => financeTrialPage(_scope),
+          ),
+          MenuTile(CupertinoIcons.book_fill, 'Ledgers', 'Every name and account', () => financeLedgersPage(_scope)),
         ]),
       ),
       if (!profit.isEmpty) ...[

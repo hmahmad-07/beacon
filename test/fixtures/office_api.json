@@ -3024,7 +3024,8 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "ADMINISTRATION",
     "designation": "MANAGER",
-    "joined": "2026-01-05"
+    "joined": "2026-01-05",
+    "born": "1985-01-10"
    },
    {
     "code": "139",
@@ -3035,7 +3036,8 @@
     "site_name": "PAANI 76",
     "department": "KITCHEN",
     "designation": "COOK",
-    "joined": "2026-02-05"
+    "joined": "2026-02-05",
+    "born": null
    },
    {
     "code": "140",
@@ -3046,7 +3048,8 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "SUPPLY CHAIN",
     "designation": "DRIVER",
-    "joined": "2026-03-05"
+    "joined": "2026-03-05",
+    "born": "1987-03-12"
    },
    {
     "code": "141",
@@ -3057,7 +3060,8 @@
     "site_name": "PAANI 76",
     "department": "IT",
     "designation": "DEVELOPER",
-    "joined": "2026-04-05"
+    "joined": "2026-04-05",
+    "born": "1988-04-13"
    },
    {
     "code": "142",
@@ -3068,7 +3072,8 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "FINANCE",
     "designation": "ACCOUNTANT",
-    "joined": "2026-05-05"
+    "joined": "2026-05-05",
+    "born": "1989-05-14"
    },
    {
     "code": "143",
@@ -3079,7 +3084,8 @@
     "site_name": "PAANI 76",
     "department": "ADMINISTRATION",
     "designation": "MANAGER",
-    "joined": null
+    "joined": null,
+    "born": "1990-06-15"
    },
    {
     "code": "144",
@@ -3090,7 +3096,8 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "KITCHEN",
     "designation": "COOK",
-    "joined": "2026-07-05"
+    "joined": "2026-07-05",
+    "born": "1991-07-16"
    },
    {
     "code": "145",
@@ -3101,7 +3108,8 @@
     "site_name": "PAANI 76",
     "department": "SUPPLY CHAIN",
     "designation": "DRIVER",
-    "joined": "2026-08-05"
+    "joined": "2026-08-05",
+    "born": "1992-08-17"
    },
    {
     "code": "146",
@@ -3112,7 +3120,8 @@
     "site_name": "CORPORATE CANTEEN",
     "department": "IT",
     "designation": "DEVELOPER",
-    "joined": "2026-09-05"
+    "joined": "2026-09-05",
+    "born": "1993-01-18"
    },
    {
     "code": "147",
@@ -3123,7 +3132,8 @@
     "site_name": "PAANI 76",
     "department": "FINANCE",
     "designation": "ACCOUNTANT",
-    "joined": "2026-01-05"
+    "joined": "2026-01-05",
+    "born": "1994-02-10"
    }
   ],
   "summary": {
@@ -5116,7 +5126,8 @@
     "left_on": null,
     "left_reason": null,
     "basic": 80000,
-    "shift": "09:00 - 17:00"
+    "shift": "09:00 - 17:00",
+    "born": "1994-03-12"
    },
    "month": "2026-12",
    "allowances": [
@@ -9280,7 +9291,7 @@
      "id": "POS-0011",
      "name": "Al Azeem Foundation",
      "income": 240000,
-     "sales": 240000,
+     "sales": 0,
      "cost_of_sales": 0,
      "other_costs": 0,
      "costs": 0,
@@ -9293,7 +9304,7 @@
     "month": "2026-05",
     "complete": true,
     "income": 4771000,
-    "sales": 4771000,
+    "sales": 4531000,
     "cost_of_sales": 1590000,
     "other_costs": 1389350,
     "costs": 2979350,
@@ -9303,7 +9314,7 @@
     "month": "2026-06",
     "complete": true,
     "income": 4801000,
-    "sales": 4801000,
+    "sales": 4561000,
     "cost_of_sales": 1610000,
     "other_costs": 1389350,
     "costs": 2999350,
@@ -9313,7 +9324,7 @@
     "month": "2026-07",
     "complete": true,
     "income": 4831000,
-    "sales": 4831000,
+    "sales": 4591000,
     "cost_of_sales": 1630000,
     "other_costs": 1389350,
     "costs": 3019350,
@@ -9323,7 +9334,7 @@
     "month": "2026-08",
     "complete": true,
     "income": 4861000,
-    "sales": 4861000,
+    "sales": 4621000,
     "cost_of_sales": 1650000,
     "other_costs": 1389350,
     "costs": 3039350,
@@ -9333,7 +9344,7 @@
     "month": "2026-09",
     "complete": true,
     "income": 4891000,
-    "sales": 4891000,
+    "sales": 4651000,
     "cost_of_sales": 1670000,
     "other_costs": 1389350,
     "costs": 3059350,
@@ -9343,7 +9354,7 @@
     "month": "2026-10",
     "complete": true,
     "income": 4921000,
-    "sales": 4921000,
+    "sales": 4681000,
     "cost_of_sales": 1690000,
     "other_costs": 1389350,
     "costs": 3079350,
@@ -9353,7 +9364,7 @@
     "month": "2026-11",
     "complete": true,
     "income": 4951000,
-    "sales": 4951000,
+    "sales": 4711000,
     "cost_of_sales": 1710000,
     "other_costs": 1389350,
     "costs": 3099350,
@@ -9362,13 +9373,15 @@
   ],
   "summary": {
    "income": 4951000,
-   "sales": 4951000,
+   "sales": 4711000,
    "cost_of_sales": 1710000,
    "other_costs": 1389350,
    "costs": 3099350,
    "profit": 1851650
   },
   "complete": true,
+  "from": "2026-11-01",
+  "to": "2026-11-30",
   "first_month": "2026-05",
   "month": "2026-11"
  },
@@ -9628,5 +9641,219 @@
    "business_name": "Corporate Canteen",
    "amount": 760000
   }
+ },
+ "finance_profit.php?year": {
+  "error": 0,
+  "error_msg": "Income and costs retrieved successfully",
+  "data": {
+   "income": [
+    {
+     "code": "06010010001",
+     "name": "SALES",
+     "amount": 19455000
+    },
+    {
+     "code": "06010010013",
+     "name": "TUCK SHOP SALE-AMTEX",
+     "amount": 3800000
+    },
+    {
+     "code": "06010020010",
+     "name": "DONATION RECEIVED AL-AZEEM",
+     "amount": 1200000
+    }
+   ],
+   "costs": [
+    {
+     "code": "07010000000",
+     "name": "MATERIALS CONSUMPTION",
+     "group": "07",
+     "amount": 7400000,
+     "accounts": [
+      {
+       "code": "07010010001",
+       "name": "RAW MATERIAL CONSUMED",
+       "amount": 7400000
+      }
+     ]
+    },
+    {
+     "code": "08010000000",
+     "name": "SALARIES WAGES & OTHER BENEFITS(ADMIN)",
+     "group": "08",
+     "amount": 6300000,
+     "accounts": [
+      {
+       "code": "08010020001",
+       "name": "SALARIES, WAGES AND BENEFITS (ADMIN)",
+       "amount": 5150000
+      },
+      {
+       "code": "08010020010",
+       "name": "DAILY WAGES",
+       "amount": 1150000
+      }
+     ]
+    },
+    {
+     "code": "07020000000",
+     "name": "ENERGY COST & OTHER UTILITIES",
+     "group": "07",
+     "amount": 950000,
+     "accounts": [
+      {
+       "code": "07020060001",
+       "name": "FUEL & POWER TRANSPORT VEHICLES (CGS)",
+       "amount": 950000
+      }
+     ]
+    },
+    {
+     "code": "08060000000",
+     "name": "GENERAL ADMINISTRATION EXPENSES",
+     "group": "08",
+     "amount": 661750,
+     "accounts": [
+      {
+       "code": "08060150001",
+       "name": "ELECTRICITY EXP (ADMIN)",
+       "amount": 550000
+      },
+      {
+       "code": "08060060001",
+       "name": "ENTERTAINMENT EXPENSE",
+       "amount": 111750
+      }
+     ]
+    }
+   ],
+   "businesses": [
+    {
+     "id": "POS-0002",
+     "name": "Corporate Canteen",
+     "income": 14300000,
+     "sales": 14300000,
+     "cost_of_sales": 7400000,
+     "other_costs": 3746750,
+     "costs": 11146750,
+     "profit": 3153250
+    },
+    {
+     "id": "POS-0003",
+     "name": "Paani",
+     "income": 8955000,
+     "sales": 8955000,
+     "cost_of_sales": 950000,
+     "other_costs": 3200000,
+     "costs": 4150000,
+     "profit": 4805000
+    },
+    {
+     "id": "POS-0011",
+     "name": "Al Azeem Foundation",
+     "income": 1200000,
+     "sales": 0,
+     "cost_of_sales": 0,
+     "other_costs": 0,
+     "costs": 0,
+     "profit": 1200000
+    },
+    {
+     "id": "",
+     "name": "No business on the voucher",
+     "income": 0,
+     "sales": 0,
+     "cost_of_sales": 0,
+     "other_costs": 15000,
+     "costs": 15000,
+     "profit": -15000
+    }
+   ]
+  },
+  "months": [
+   {
+    "month": "2026-05",
+    "complete": true,
+    "income": 4771000,
+    "sales": 4531000,
+    "cost_of_sales": 1590000,
+    "other_costs": 1389350,
+    "costs": 2979350,
+    "profit": 1791650
+   },
+   {
+    "month": "2026-06",
+    "complete": true,
+    "income": 4801000,
+    "sales": 4561000,
+    "cost_of_sales": 1610000,
+    "other_costs": 1389350,
+    "costs": 2999350,
+    "profit": 1801650
+   },
+   {
+    "month": "2026-07",
+    "complete": true,
+    "income": 4831000,
+    "sales": 4591000,
+    "cost_of_sales": 1630000,
+    "other_costs": 1389350,
+    "costs": 3019350,
+    "profit": 1811650
+   },
+   {
+    "month": "2026-08",
+    "complete": true,
+    "income": 4861000,
+    "sales": 4621000,
+    "cost_of_sales": 1650000,
+    "other_costs": 1389350,
+    "costs": 3039350,
+    "profit": 1821650
+   },
+   {
+    "month": "2026-09",
+    "complete": true,
+    "income": 4891000,
+    "sales": 4651000,
+    "cost_of_sales": 1670000,
+    "other_costs": 1404350,
+    "costs": 3074350,
+    "profit": 1816650
+   },
+   {
+    "month": "2026-10",
+    "complete": true,
+    "income": 4921000,
+    "sales": 4681000,
+    "cost_of_sales": 1690000,
+    "other_costs": 1389350,
+    "costs": 3079350,
+    "profit": 1841650
+   },
+   {
+    "month": "2026-11",
+    "complete": true,
+    "income": 4951000,
+    "sales": 4711000,
+    "cost_of_sales": 1710000,
+    "other_costs": 1389350,
+    "costs": 3099350,
+    "profit": 1851650
+   }
+  ],
+  "summary": {
+   "income": 24455000,
+   "sales": 23255000,
+   "cost_of_sales": 8350000,
+   "other_costs": 6961750,
+   "costs": 15311750,
+   "profit": 9143250
+  },
+  "complete": true,
+  "from": "2026-07-01",
+  "to": "2026-11-30",
+  "first_month": "2026-05",
+  "month": "2026-11"
  }
 }

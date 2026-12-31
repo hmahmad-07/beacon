@@ -70,7 +70,10 @@ class FakeServers implements HttpClientAdapter {
       final name = path.split('/').last;
       final one = options.uri.queryParameters.keys.any((k) => k == 'id' || k == 'item_id');
       final day = options.uri.queryParameters.containsKey('date');
-      final kind = options.uri.queryParameters['kind'] ?? options.uri.queryParameters['flow'];
+      final kind =
+          options.uri.queryParameters['kind'] ??
+          options.uri.queryParameters['flow'] ??
+          options.uri.queryParameters['span'];
       final no = options.uri.queryParameters.containsKey('no');
       return _json(
         (no ? officeFixtures['$name?no'] : null) ??

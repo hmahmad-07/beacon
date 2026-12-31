@@ -4,6 +4,7 @@ import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/network/parc_api.dart';
 import 'package:beacon/ui/view/dashboard/hr_module/hr_hub_view.dart';
+import 'package:beacon/ui/view/dashboard/sales/sales_home_view.dart';
 import 'package:beacon/ui/view/auth/login_view.dart';
 import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/fieldflo/fieldflo_views.dart';
@@ -45,11 +46,17 @@ void main() {
     expect(ParcApi.token, 'test-token');
     expect(Constants.name, 'Demo Admin');
     expect(find.text('Other modules'), findsOneWidget);
-    expect(servers.tokens, {'Bearer test-token'});
     expect(servers.asked.where((u) => u.path.contains('login')), hasLength(1));
     await tester.tap(find.text('HR'));
     await settle(tester);
     expect(find.byType(HrHubView), findsOneWidget);
+    expect(servers.tokens, {'Bearer test-token'});
+    AppRoutes.pop();
+    await settle(tester);
+    // Sales opens at once, without asking for a business.
+    await tester.tap(find.text('Sales'));
+    await settle(tester);
+    expect(find.byType(SalesHomeView), findsOneWidget);
     await close(tester);
   });
 
@@ -80,9 +87,12 @@ void main() {
     final servers = await open(tester);
     servers.officeRefuses = true;
     await signIn(tester, '100');
+    expect(find.byType(HomeView), findsOneWidget);
+    await tester.tap(find.text('HR'));
+    await settle(tester);
     expect(servers.asked.map((u) => u.path), contains('/api/v1/auth/check'));
     expect(find.text('Session expired'), findsNothing);
-    expect(find.byType(HomeView), findsOneWidget);
+    expect(find.byType(HrHubView), findsOneWidget);
     await close(tester);
   });
 
