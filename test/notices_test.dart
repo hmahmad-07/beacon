@@ -8,12 +8,12 @@ import 'package:beacon/ui/view/dashboard/HR/attendance_report_view.dart';
 import 'package:beacon/ui/view/dashboard/HR/employee_attendance_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_dashboard_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_item_detail_view.dart';
-import 'package:beacon/ui/view/dashboard/sales/sales_client_detail_view.dart';
-import 'package:beacon/ui/view/dashboard/sales/sales_dashboard_view.dart';
+import 'package:beacon/ui/view/dashboard/sales/sales_activity_view.dart';
 import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/fieldflo/visit_view.dart';
 import 'package:beacon/ui/view/notices/notice_links.dart';
 import 'package:beacon/ui/view/notices/notifications_view.dart';
+import 'package:beacon/ui/view/settings/settings_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'parc_harness.dart';
@@ -114,16 +114,23 @@ void main() {
       await settle(tester);
     }
 
-    final sales = find.byType(SalesDashboardScreen);
+    final sales = find.byType(SalesActivityScreen);
     await go({'link': 'sales', 'title': 'Paani: 5 new sales bills'}, sales);
     await go({
       'link': 'sales',
       'target': {'business': 'paani', 'client_id': null, 'date': '2026-12-30'},
-    }, sales);
+    }, find.byType(SalesDayScreen));
     await go({
       'link': 'sales',
-      'target': {'business': 'cc', 'client_id': 'CUS-0588', 'client': 'Allied Hospital'},
-    }, find.byType(SalesClientDetailScreen));
+      'target': {
+        'business': 'cc',
+        'client_id': 'CUS-0588',
+        'client': 'Allied Hospital',
+        'bill_no': '10452',
+        'shop_id': 'POS-0002',
+        'date': '2026-12-30',
+      },
+    }, find.text('Bill 10452'));
     await go({'link': 'inventory'}, find.byType(InventoryDashboardView));
     await go({
       'link': 'inventory',
@@ -148,31 +155,39 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('one switch turns this phone off and on', (tester) async {
+  testWidgets('the page has no switch in its bar; the one in Settings turns this phone off and on', (tester) async {
     await open(tester, const NotificationsView());
-    expect(find.byType(CupertinoSwitch), findsOneWidget);
-    expect(find.text('Allow'), findsNothing);
-    await tester.tap(find.byType(CupertinoSwitch));
+    expect(find.byType(CupertinoSwitch), findsNothing);
+    AppRoutes.push(const SettingsView());
     await settle(tester);
-    expect(PushService.testState, PushState.off);
-    expect(find.textContaining('are off for this phone'), findsOneWidget);
-    expect(find.text('Hamza Tariq booked an order'), findsOneWidget);
-    await tester.tap(find.byType(CupertinoSwitch));
-    await settle(tester);
-    expect(PushService.testState, PushState.on);
+    for (final state in [PushState.off, PushState.on]) {
+      await tester.tap(find.byType(CupertinoSwitch));
+      await settle(tester);
+      expect(PushService.testState, state);
+    }
     await close(tester);
   });
 
-  testWidgets('not allowed by the phone: "Allow" asks, then the switch is there', (tester) async {
+  testWidgets('without the permission the page asks again as it opens', (tester) async {
     await open(tester);
     PushService.testState = PushState.notAllowed;
+    PushService.testAnswer = PushState.on;
     await tester.tap(find.byType(NoticeBell));
     await settle(tester);
-    expect(find.byType(CupertinoSwitch), findsNothing);
+    expect(PushService.testState, PushState.on);
+    expect(find.text('Allow'), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('refused again: the page keeps "Allow"', (tester) async {
+    await open(tester);
+    PushService.testState = PushService.testAnswer = PushState.notAllowed;
+    await tester.tap(find.byType(NoticeBell));
+    await settle(tester);
     await tester.tap(find.text('Allow'));
     await settle(tester);
     expect(PushService.testState, PushState.on);
-    expect(find.byType(CupertinoSwitch), findsOneWidget);
+    expect(find.text('Allow'), findsNothing);
     await close(tester);
   });
 }

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 import '../constants/constants.dart';
+import '../models/Sales/sales_activity.dart';
 import '../models/Sales/sales_common.dart';
 import '../models/Sales/sales_ledger_directory.dart';
 import '../models/Sales/sales_models.dart';
@@ -68,6 +69,10 @@ class SalesController extends ChangeNotifier {
   bool dashboardLoading = false;
   String? dashboardError;
   SalesDashboard? dashboard;
+
+  bool activityLoading = false;
+  String? activityError;
+  SalesActivity? activity;
 
   // Clients-list screen state (formerly setState fields on the screen).
   SalesClientKind clientKind = SalesClientKind.internal;
@@ -361,6 +366,34 @@ class SalesController extends ChangeNotifier {
     }
   }
 
+  /// The sales of every day of the period, and a page of its bills. Pages that
+  /// show only the days ask for a single bill.
+  Future<void> loadActivity({int page = 1, int perPage = 1}) async {
+    const report = 'activity';
+    final query = filters.toQuery(page: page, perPage: perPage);
+    final seq = _begin(report, query, () {
+      activity = null;
+    });
+    activityLoading = true;
+    activityError = null;
+    notifyListeners();
+    try {
+      final body = await _get(report, query);
+      if (!_isCurrent(report, seq)) return;
+      activity = SalesActivity.fromJson(body);
+      _commit(report, query);
+    } catch (e) {
+      if (!_isCurrent(report, seq)) return;
+      _clear[report]?.call();
+      activityError = _message(e);
+    } finally {
+      if (_isCurrent(report, seq)) {
+        activityLoading = false;
+        notifyListeners();
+      }
+    }
+  }
+
   /// One client's detail for the selected period: KPIs, the daily and 12-month
   /// sales (dashboard scoped by `client_id`), the monthly ledger (Paani and CC)
   /// and the products sold to that client.
@@ -513,6 +546,40 @@ class SalesController extends ChangeNotifier {
   }
 
   // ----------------------------------------------------------- transport
+
+  /// One answer of `sales_<business>_<report>.php`, for pages that keep their
+  /// own state.
+  Future<Map<String, dynamic>> fetch(
+    String report,
+    Map<String, dynamic> query,
+  ) => _get(report, query);
+
+  /// The answer with the rows of every page together, for PDFs.
+  Future<Map<String, dynamic>> fetchAll(
+    String report,
+    Map<String, dynamic> query,
+  ) async {
+    Map<String, dynamic>? all;
+    for (var page = 1, last = 1; page <= last; page++) {
+      final body = await _get(report, {
+        ...query,
+        'page': page,
+        'per_page': 100,
+      });
+      last = SalesPageMeta.fromJson(body['meta']).lastPage;
+      if (last > 100) {
+        throw const SalesApiException(
+          'This report is too long for one PDF. Choose a shorter period.',
+        );
+      }
+      if (all == null) {
+        all = body;
+      } else if (body['data'] case final List more) {
+        (all['data'] as List).addAll(more);
+      }
+    }
+    return all!;
+  }
 
   /// Endpoint: `sales_<cc|paani>_<report>.php`.
   String _endpoint(String report) =>

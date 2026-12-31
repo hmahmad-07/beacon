@@ -1,147 +1,146 @@
 import 'package:flutter/cupertino.dart';
-import '../../notices/day_activity.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/controllers/sales_controller.dart';
 import '../../../../core/controllers/sales_period_controller.dart';
-import '../../../../core/extensions/sizer.dart';
+import '../../../../core/extensions/routes.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/project_model.dart';
-import '../../../../core/resources/app_colors.dart';
+import '../../../components/site_design.dart' hide AppTile;
+import '../../../parc/widgets.dart';
+import 'sales_activity_view.dart';
 import 'sales_clients_view.dart';
 import 'sales_dashboard_view.dart';
+import 'sales_frame.dart';
+import 'sales_reports.dart';
 import 'sales_salespersons_view.dart';
-import '../../../components/site_design.dart';
-import 'sales_ui.dart';
 import 'sales_widgets.dart';
-import '../../../parc/motion.dart';
-import '../../../parc/widgets.dart';
 
-/// Sales overview for one business (Corporate Canteen or Paani). It shows the
-/// headline numbers for the period and opens each report on its own screen.
+/// First page of Sales for one business: how much was sold, the last days,
+/// and where to look further.
 class SalesHubView extends StatelessWidget {
   const SalesHubView({super.key, required this.business});
 
   final AppProject business;
 
-  static SalesBusiness salesBusinessFor(AppProject project) {
-    return project.id == AppProject.corporateCanteen.id
-        ? SalesBusiness.cc
-        : SalesBusiness.paani;
-  }
+  static SalesBusiness salesBusinessFor(AppProject project) =>
+      project.id == AppProject.corporateCanteen.id
+      ? SalesBusiness.cc
+      : SalesBusiness.paani;
+
+  static Future<void> _load(SalesController c) =>
+      Future.wait([c.loadDashboard(), c.loadActivity()]);
 
   @override
   Widget build(BuildContext context) {
-    final api = salesBusinessFor(business);
+    final b = salesBusinessFor(business);
+    final accent = salesAccentFor(b);
     final period = context.read<SalesPeriodController>();
-
     return SiteScope.wrap(
-      accent: business.accent,
+      accent: accent,
       child: ChangeNotifierProvider(
         create: (_) =>
-            SalesController(business: api, initialFilters: period.filters)
-              ..bindPeriod(period, (c) => c.loadDashboard())
-              ..loadDashboard(),
+            SalesController(business: b, initialFilters: period.filters)
+              ..bindPeriod(period, _load)
+              ..loadDashboard()
+              ..loadActivity(),
         child: Consumer<SalesController>(
-          builder: (context, controller, _) {
-            final accent = business.accent;
-
-            // Only the loader until the overview is ready.
-            if (controller.dashboardLoading && controller.dashboard == null) {
-              return const SalesLoadingState(label: 'Loading sales…');
-            }
-
-            return LoadingLine(
-              on: controller.dashboardLoading,
-              child: PullRefresh(
-                onRefresh: controller.loadDashboard,
-                child: ListView(
-                  padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
-                  children: entering([
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Overview",
-                                style: TextStyle(
-                                  fontSize: 4.8.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColor.appDarkColor,
-                                ),
-                              ),
-                              if (controller.lastUpdated != null) ...[
-                                0.3.height,
-                                Text(
-                                  salesUpdatedLabel(controller.lastUpdated),
-                                  style: TextStyle(
-                                    fontSize: 2.6.sp,
-                                    color: AppColor.grey,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                        SalesPillButton(
-                          icon: CupertinoIcons.calendar,
-                          label: salesPeriodLabel(controller.filters),
-                          accent: accent,
-                          onTap: () => _changePeriod(context),
-                        ),
-                      ],
+          builder: (context, c, _) {
+            final d = c.dashboard, a = c.activity;
+            return SalesPageBody(
+              loading: c.dashboardLoading || c.activityLoading,
+              ready: d != null && a != null,
+              error: c.dashboardError ?? c.activityError,
+              onRefresh: () => _load(c),
+              filters: c.filters,
+              onPeriod: period.setPeriod,
+              children: () => [
+                SalesFigure(
+                  business: b,
+                  label: 'Net sales',
+                  value: salesPkr(d!.kpis.salesAmount),
+                  note:
+                      '${salesCount(d.kpis.orderCount, 'bill')} · ${salesCount(a!.clientCount, 'client')}',
+                  comparison: d.comparison,
+                ),
+                SalesUntypedNote(d.kpis),
+                SalesBoxes(b, [
+                  (
+                    CupertinoIcons.calendar,
+                    'Average a day',
+                    salesMoney(a.averagePerDay),
+                  ),
+                  (
+                    CupertinoIcons.arrow_uturn_left,
+                    'Returns',
+                    salesMoney(d.kpis.returnAmount.abs()),
+                  ),
+                ]),
+                Heading(
+                  'Daily sales',
+                  onMore: () => pushInSite(
+                    accent,
+                    SalesActivityScreen(business: b, filters: c.filters),
+                  ),
+                ),
+                SalesDaysCard(
+                  business: b,
+                  filters: c.filters,
+                  days: a.days,
+                  most: 3,
+                ),
+                const Heading('Sales'),
+                SalesBlock(
+                  MenuGrid(accent: accent, [
+                    MenuTile(
+                      CupertinoIcons.calendar,
+                      'Daily sales',
+                      'Every day and its bills',
+                      () =>
+                          SalesActivityScreen(business: b, filters: c.filters),
                     ),
-                    2.height,
-                    _overview(controller, accent),
-                    DayActivity.office(
-                      'sales',
-                      business: api.code,
-                      tick: controller.dashboard,
+                    MenuTile(
+                      CupertinoIcons.chart_bar_fill,
+                      'Trends',
+                      'Month against month',
+                      () =>
+                          SalesDashboardScreen(business: b, filters: c.filters),
                     ),
-                    const Heading('Menu'),
-                    MenuGrid(accent: accent, [
-                      MenuTile(
-                        CupertinoIcons.chart_bar_fill,
-                        'Dashboard',
-                        'Totals, trends and top lists',
-                        () => SiteScope.wrap(
-                          accent: accent,
-                          child: SalesDashboardScreen(
-                            business: api,
-                            filters: controller.filters,
-                          ),
-                        ),
+                    MenuTile(
+                      CupertinoIcons.cube_box_fill,
+                      'Products',
+                      'What was sold',
+                      () => salesProductsPage(b),
+                    ),
+                    MenuTile(
+                      CupertinoIcons.person_3_fill,
+                      'Clients',
+                      'Who bought',
+                      () => SalesClientsScreen(business: b, filters: c.filters),
+                    ),
+                    MenuTile(
+                      CupertinoIcons.building_2_fill,
+                      'Outlets',
+                      'Where it was sold',
+                      () => SalesOutletsScreen(business: b, filters: c.filters),
+                    ),
+                    MenuTile(
+                      CupertinoIcons.person_crop_rectangle_fill,
+                      'Billing staff',
+                      'Who made the bills',
+                      () => SalesSalespersonsScreen(
+                        business: b,
+                        filters: c.filters,
                       ),
-                      MenuTile(
-                        CupertinoIcons.person_3_fill,
-                        'Clients',
-                        'Internal, and external by order booker',
-                        () => SiteScope.wrap(
-                          accent: accent,
-                          child: SalesClientsScreen(
-                            business: api,
-                            filters: controller.filters,
-                          ),
-                        ),
-                      ),
-                      MenuTile(
-                        CupertinoIcons.person_crop_rectangle_fill,
-                        'Salespersons',
-                        'Each person, month by month',
-                        () => SiteScope.wrap(
-                          accent: accent,
-                          child: SalesSalespersonsScreen(
-                            business: api,
-                            filters: controller.filters,
-                          ),
-                        ),
-                      ),
-                    ]),
+                    ),
                   ]),
                 ),
-              ),
+                if (_money(b, a.sections) case final tiles
+                    when tiles.isNotEmpty) ...[
+                  const Heading('Money and orders'),
+                  SalesList(tiles, empty: ''),
+                ],
+              ],
             );
           },
         ),
@@ -149,72 +148,42 @@ class SalesHubView extends StatelessWidget {
     );
   }
 
-  /// Picks a period. The choice goes to the shared period, which refreshes
-  /// this overview and every Sales screen that is open.
-  Future<void> _changePeriod(BuildContext context) async {
-    final controller = context.read<SalesController>();
-    final next = await showSalesPeriodSheet(context, controller.filters);
-    if (next == null || !context.mounted) return;
-    context.read<SalesPeriodController>().setPeriod(next);
-  }
-
-  Widget _overview(SalesController controller, Color accent) {
-    if (controller.dashboardError != null && controller.dashboard == null) {
-      return SalesErrorState(
-        message: controller.dashboardError!,
-        onRetry: controller.loadDashboard,
-      );
-    }
-    final d = controller.dashboard;
-    if (d == null) {
-      return const SalesEmptyState(message: "No sales data for this period.");
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (controller.dashboardError != null) ...[
-          SalesErrorBanner(
-            message: controller.dashboardError!,
-            onRetry: controller.loadDashboard,
-          ),
-          2.height,
-        ],
-        SalesHero(
-          accent: accent,
-          title: "Net sales",
-          value: salesMoney(d.kpis.salesAmount),
-          subtitle:
-              "${d.kpis.orderCount} orders · ${salesQty(d.kpis.salesQuantity)} qty",
-          comparison: d.comparison,
-        ),
-        2.height,
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: SalesKpi(
-                  label: "Active clients",
-                  value: "${d.activeTotal}",
-                  caption: "${d.noSalesTotal} with no sales",
-                  accent: accent,
-                  icon: CupertinoIcons.person_3_fill,
-                ),
-              ),
-              2.width,
-              Expanded(
-                child: SalesKpi(
-                  label: "Returns",
-                  value: salesMoney(d.kpis.returnAmount),
-                  accent: accent,
-                  icon: CupertinoIcons.arrow_uturn_left,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+  /// Only what the ERP is used for in this business: no page that is empty.
+  static List<Widget> _money(SalesBusiness b, Set<String> sections) {
+    final accent = salesAccentFor(b);
+    Widget row(
+      IconData icon,
+      String title,
+      String note,
+      Widget Function(SalesBusiness) page,
+    ) => AppTile(
+      leading: TileIcon(icon, color: accent),
+      title: title,
+      note: note,
+      onTap: () => AppRoutes.push(page(b)),
     );
+    return [
+      if (sections.contains('balances'))
+        row(
+          CupertinoIcons.money_dollar_circle_fill,
+          'Client balances',
+          'Who still has to pay, and how much',
+          salesBalancesPage,
+        ),
+      if (sections.contains('invoices'))
+        row(
+          CupertinoIcons.doc_text_fill,
+          'Invoices',
+          'Invoices sent to clients',
+          salesInvoicesPage,
+        ),
+      if (sections.contains('orders'))
+        row(
+          CupertinoIcons.cart_fill,
+          'Sale orders',
+          'Ordered, delivered and still open',
+          salesOrdersPage,
+        ),
+    ];
   }
 }

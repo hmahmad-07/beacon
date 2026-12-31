@@ -85,7 +85,10 @@ void openNotice(J notice) {
   }
   final Widget? page = switch (notice.s('link')) {
     'visit' when link > 0 => VisitView(id: link),
-    'day' when link > 0 && notice.s('link_date') != null => DayView(userId: link, date: notice.s('link_date')!),
+    'day' when link > 0 && notice.s('link_date') != null => DayView(
+      userId: link,
+      date: notice.s('link_date')!,
+    ),
     'sheet' when link > 0 => SheetView(id: link),
     'device' when link > 0 => DeviceView(id: link),
     'quote' when link > 0 => QuoteView(id: link),
@@ -141,7 +144,8 @@ class _Banner extends StatelessWidget {
           tween: Tween(begin: -1, end: 0),
           duration: const Duration(milliseconds: 320),
           curve: Curves.easeOutCubic,
-          builder: (context, y, child) => FractionalTranslation(translation: Offset(0, y), child: child),
+          builder: (context, y, child) =>
+              FractionalTranslation(translation: Offset(0, y), child: child),
           child: Dismissible(
             key: const ValueKey('notice-banner'),
             direction: DismissDirection.up,
@@ -150,7 +154,10 @@ class _Banner extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 560),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 3.85.w, vertical: 1.18.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 3.85.w,
+                    vertical: 1.18.h,
+                  ),
                   child: ParcCard(
                     margin: EdgeInsets.zero,
                     edge: P.gold,
@@ -166,9 +173,19 @@ class _Banner extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: P.title),
+                              Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: P.title,
+                              ),
                               if (body.isNotEmpty)
-                                Text(body, maxLines: 2, overflow: TextOverflow.ellipsis, style: P.small),
+                                Text(
+                                  body,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: P.small,
+                                ),
                             ],
                           ),
                         ),
@@ -226,7 +243,12 @@ class NoticeBell extends StatelessWidget {
                     child: Text(
                       unread > 99 ? '99+' : '$unread',
                       textScaler: TextScaler.noScaling,
-                      style: TextStyle(fontSize: 2.4.sp, height: 1, fontWeight: FontWeight.w800, color: Colors.white),
+                      style: TextStyle(
+                        fontSize: 2.4.sp,
+                        height: 1,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),

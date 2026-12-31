@@ -6,6 +6,7 @@ import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/Sales/sales_models.dart';
 import '../../../../core/resources/app_colors.dart';
+import '../../../../core/utils/json_x.dart';
 import '../../../components/site_design.dart';
 import 'package:beacon/ui/parc/theme.dart';
 import 'package:beacon/ui/parc/widgets.dart' show NightHero;
@@ -61,6 +62,25 @@ String salesDayKeyLabel(String key) {
   }
 }
 
+/// "2026-10-05" becomes "05 Oct".
+String salesDayKeyShort(String key) {
+  try {
+    return _dayShortFormat.format(_dayKeyFormat.parseStrict(key));
+  } catch (_) {
+    return key;
+  }
+}
+
+/// "Today", "Yesterday" or "Monday, 05 Oct".
+String salesDayTitle(DateTime day) {
+  final ago = pkToday().difference(DateTime(day.year, day.month, day.day));
+  return switch (ago.inHours) {
+    >= 0 && < 24 => 'Today',
+    >= 24 && < 48 => 'Yesterday',
+    _ => DateFormat('EEEE, dd MMM').format(day),
+  };
+}
+
 /// "2026-10-05" becomes "05 Oct 2026".
 String salesDayKeyFull(String key) {
   try {
@@ -70,42 +90,189 @@ String salesDayKeyFull(String key) {
   }
 }
 
+/// "2026-10" becomes "October 2026".
+String salesMonthKeyFull(String key) {
+  try {
+    return salesMonthYearFormat.format(_monthKeyFormat.parseStrict(key));
+  } catch (_) {
+    return key;
+  }
+}
+
+/// "2026-10-05" becomes "Monday".
+String salesWeekday(String key) {
+  try {
+    return DateFormat('EEEE').format(_dayKeyFormat.parseStrict(key));
+  } catch (_) {
+    return key;
+  }
+}
+
+/// "14:05" becomes "2:05 PM".
+String? salesClock(String? time) {
+  if (time == null) return null;
+  try {
+    return _clockFormat.format(DateFormat('HH:mm').parseStrict(time));
+  } catch (_) {
+    return time;
+  }
+}
+
+/// What a period is compared with: "November", "1–15 Nov", "30 Dec 2026".
+String salesBeforeLabel(SalesComparison c) {
+  final from = c.previousFrom, to = c.previousTo;
+  if (from == null || to == null) return 'the period before';
+  if (from == to) return _dayLongFormat.format(from);
+  if (from.month == to.month && from.year == to.year && from.day == 1) {
+    final whole = to.day == DateTime(to.year, to.month + 1, 0).day;
+    return whole
+        ? DateFormat('MMMM').format(from)
+        : '1–${to.day} ${_monthShortFormat.format(from)}';
+  }
+  return '${_dayShortFormat.format(from)} – ${_dayShortFormat.format(to)}';
+}
+
+/// Whether "2026-12" is the month we are in.
+bool salesIsRunningMonth(String key) {
+  final now = pkToday();
+  return key == '${now.year}-${'${now.month}'.padLeft(2, '0')}';
+}
+
+/// First and last day of the period.
+(DateTime, DateTime) salesPeriodDays(SalesFilters f) {
+  if (f.date != null) return (f.date!, f.date!);
+  if (f.dateFrom != null && f.dateTo != null) return (f.dateFrom!, f.dateTo!);
+  final now = pkToday();
+  final year = f.year ?? now.year, month = f.month ?? now.month;
+  return (DateTime(year, month), DateTime(year, month + 1, 0));
+}
+
+/// The period of the same length before (-1) or after (1) this one, or null
+/// when it has not begun yet.
+SalesFilters? salesPeriodStep(SalesFilters f, int by) {
+  final (from, to) = salesPeriodDays(f);
+  final SalesFilters next;
+  if (f.date != null) {
+    next = SalesFilters(date: DateTime(from.year, from.month, from.day + by));
+  } else if (f.dateFrom != null && f.dateTo != null) {
+    final days =
+        (DateTime.utc(
+              to.year,
+              to.month,
+              to.day,
+            ).difference(DateTime.utc(from.year, from.month, from.day)).inDays +
+            1) *
+        by;
+    next = SalesFilters(
+      dateFrom: DateTime(from.year, from.month, from.day + days),
+      dateTo: DateTime(to.year, to.month, to.day + days),
+    );
+  } else {
+    final month = DateTime(from.year, from.month + by);
+    next = SalesFilters(month: month.month, year: month.year);
+  }
+  return salesPeriodDays(next).$1.isAfter(pkToday()) ? null : next;
+}
+
+/// The period in the middle and an arrow on each side for the one before and
+/// the one after. A tap on the period opens the choices.
+class SalesPeriodBar extends StatelessWidget {
+  const SalesPeriodBar({
+    super.key,
+    required this.filters,
+    required this.onChanged,
+    this.dayOnly = false,
+  });
+
+  final SalesFilters filters;
+  final ValueChanged<SalesFilters> onChanged;
+
+  /// Only single days can be chosen.
+  final bool dayOnly;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget arrow(IconData icon, String label, SalesFilters? to) => Semantics(
+      button: true,
+      label: label,
+      child: CupertinoButton(
+        padding: EdgeInsets.zero,
+        minimumSize: const Size.square(44),
+        onPressed: to == null ? null : () => onChanged(to),
+        child: Icon(
+          icon,
+          size: 4.65.r,
+          color: to == null ? P.muted.withValues(alpha: .4) : P.goldDeep,
+        ),
+      ),
+    );
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColor.white,
+        borderRadius: BorderRadius.circular(5.13.r),
+        border: Border.all(color: P.line),
+      ),
+      child: Row(
+        children: [
+          arrow(
+            CupertinoIcons.chevron_left,
+            'Previous period',
+            salesPeriodStep(filters, -1),
+          ),
+          Expanded(
+            child: CupertinoButton(
+              padding: EdgeInsets.zero,
+              minimumSize: const Size.square(44),
+              onPressed: () => _choose(context),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    CupertinoIcons.calendar,
+                    size: 4.65.r,
+                    color: P.goldDeep,
+                  ),
+                  SizedBox(width: 1.92.w),
+                  Flexible(
+                    child: Text(
+                      salesPeriodLabel(filters),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: P.title.copyWith(fontSize: 3.77.sp),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          arrow(
+            CupertinoIcons.chevron_right,
+            'Next period',
+            salesPeriodStep(filters, 1),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _choose(BuildContext context) async {
+    if (dayOnly) {
+      final today = pkToday();
+      await CustomDatePicker(
+        hint: 'Select date',
+        selectedDate: filters.date ?? today,
+        firstDate: DateTime(today.year - 3),
+        lastDate: today,
+        onDateSelected: (day) => onChanged(SalesFilters(date: day)),
+      ).pickDate(context);
+      return;
+    }
+    final next = await showSalesPeriodSheet(context, filters);
+    if (next != null) onChanged(next);
+  }
+}
+
 // ============================================================ Surfaces
-
-/// White rounded surface used for every card in the Sales module.
-class SalesCard extends StatelessWidget {
-  const SalesCard({super.key, required this.child, this.padding, this.onTap});
-
-  final Widget child;
-  final EdgeInsetsGeometry? padding;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SiteCard(
-      onTap: onTap,
-      padding: padding ?? EdgeInsets.all(4.w),
-      child: child,
-    );
-  }
-}
-
-/// Bold section heading with an optional trailing widget.
-class SalesSectionTitle extends StatelessWidget {
-  const SalesSectionTitle(this.title, {super.key, this.trailing});
-
-  final String title;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    return SiteSectionTitle(
-      title,
-      trailing: trailing,
-      padding: EdgeInsets.only(bottom: 1.4.h, top: 0.6.h),
-    );
-  }
-}
 
 /// Headline figure with the growth pill, drawn on the business accent.
 class SalesHero extends StatelessWidget {
@@ -197,9 +364,10 @@ class _GrowthPill extends StatelessWidget {
         : comparison.isDown
         ? CupertinoIcons.arrow_down_right
         : CupertinoIcons.arrow_right;
+    final before = salesBeforeLabel(comparison);
     final text = percent == null
-        ? 'No previous period'
-        : '${percent >= 0 ? '+' : ''}${percent.toStringAsFixed(1)}% vs previous';
+        ? 'No sales in $before to compare with'
+        : '${percent.abs().toStringAsFixed(1)}% ${percent < 0 ? 'less' : 'more'} than $before';
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.7.h),
@@ -397,7 +565,7 @@ class SalesBarChart extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          for (final bar in bars)
+          for (final (i, bar) in bars.indexed)
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 0.4.w),
@@ -422,16 +590,26 @@ class SalesBarChart extends StatelessWidget {
                       ),
                     ),
                     1.height,
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        bar.label,
-                        maxLines: 1,
-                        style: TextStyle(
-                          fontSize: 2.4.sp,
-                          color: AppColor.grey,
-                        ),
-                      ),
+                    // A month of days has room for every fifth label only;
+                    // that one may be wider than its bar.
+                    SizedBox(
+                      height: 2.2.h,
+                      child: bars.length > 14 && i % 5 != 0
+                          ? null
+                          : OverflowBox(
+                              maxWidth: bars.length > 14 ? 12.w : null,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  bar.label,
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                    fontSize: 2.6.sp,
+                                    color: AppColor.grey,
+                                  ),
+                                ),
+                              ),
+                            ),
                     ),
                   ],
                 ),
@@ -445,75 +623,6 @@ class SalesBarChart extends StatelessWidget {
   double _ratio(double value, double max) {
     if (max <= 0 || value <= 0) return 0.02;
     return (value / max).clamp(0.02, 1.0).toDouble();
-  }
-}
-
-/// One row of a top-N ranking with a proportional bar.
-class SalesRankRow extends StatelessWidget {
-  const SalesRankRow({
-    super.key,
-    required this.rank,
-    required this.name,
-    required this.amount,
-    required this.ratio,
-    required this.accent,
-  });
-
-  final int rank;
-  final String name;
-  final double amount;
-  final double ratio;
-  final Color accent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            SizedBox(
-              width: 6.w,
-              child: Text(
-                "$rank",
-                style: TextStyle(
-                  fontSize: 3.1.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColor.grey,
-                ),
-              ),
-            ),
-            Expanded(
-              child: Text(
-                name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 3.2.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.appDarkColor,
-                ),
-              ),
-            ),
-            SalesAmount(
-              value: salesMoney(amount),
-              color: accent,
-              fontSize: 3.1,
-            ),
-          ],
-        ),
-        0.6.height,
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4.r),
-          child: LinearProgressIndicator(
-            value: ratio.clamp(0.0, 1.0).toDouble(),
-            minHeight: 0.6.h,
-            color: accent,
-            backgroundColor: accent.withValues(alpha: 0.12),
-          ),
-        ),
-      ],
-    );
   }
 }
 

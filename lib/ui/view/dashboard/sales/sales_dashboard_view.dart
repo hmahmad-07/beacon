@@ -1,21 +1,21 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/controllers/sales_controller.dart';
 import '../../../../core/controllers/sales_period_controller.dart';
-import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/Sales/sales_models.dart';
-import '../../../../core/resources/app_colors.dart';
-import '../../../components/custom_appbar.dart';
-import '../../../components/site_design.dart';
+import '../../../components/site_design.dart' hide AppTile;
+import '../../../parc/widgets.dart';
+import 'sales_activity_view.dart';
+import 'sales_client_detail_view.dart';
+import 'sales_clients_view.dart';
+import 'sales_frame.dart';
+import 'sales_reports.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
-import '../../../parc/motion.dart';
 
-/// Sales dashboard for one business and one period: headline figures,
-/// internal versus external split, client activity, trends and top lists.
+/// "Trends": this period against the months before, and what made it.
 class SalesDashboardScreen extends StatelessWidget {
   const SalesDashboardScreen({
     super.key,
@@ -27,343 +27,143 @@ class SalesDashboardScreen extends StatelessWidget {
   final SalesFilters filters;
 
   @override
-  Widget build(BuildContext context) => SiteScope.wrap(
-    accent: salesAccentFor(business),
-    child: Builder(builder: _build),
-  );
-
-  Widget _build(BuildContext context) {
+  Widget build(BuildContext context) {
     final period = context.read<SalesPeriodController>();
+    final accent = salesAccentFor(business);
     return ChangeNotifierProvider(
       create: (_) =>
           SalesController(business: business, initialFilters: filters)
             ..bindPeriod(period, (c) => c.loadDashboard())
             ..loadDashboard(),
-      child: const _DashboardBody(),
-    );
-  }
-}
-
-class _DashboardBody extends StatelessWidget {
-  const _DashboardBody();
-
-  @override
-  Widget build(BuildContext context) {
-    return Consumer<SalesController>(
-      builder: (context, controller, _) {
-        final accent = salesAccentFor(controller.business);
-        return Scaffold(
-          backgroundColor: AppColor.transparent,
-          appBar: CustomAppBar(title: salesTitle(controller.business)),
-          body: _body(context, controller, accent),
-        );
-      },
-    );
-  }
-
-  Widget _body(BuildContext context, SalesController controller, Color accent) {
-    if (controller.dashboardLoading && controller.dashboard == null) {
-      return const SalesLoadingState(label: 'Loading sales…');
-    }
-    if (controller.dashboardError != null && controller.dashboard == null) {
-      return SalesErrorState(
-        message: controller.dashboardError!,
-        onRetry: controller.loadDashboard,
-      );
-    }
-    final d = controller.dashboard;
-    if (d == null) {
-      return const SalesEmptyState(message: "No sales data for this period.");
-    }
-
-    return LoadingLine(
-      on: controller.dashboardLoading,
-      child: PullRefresh(
-        onRefresh: controller.loadDashboard,
-        child: ListView(
-          padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
-          children: entering([
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    salesUpdatedLabel(controller.lastUpdated),
-                    style: TextStyle(fontSize: 2.8.sp, color: AppColor.grey),
+      child: Consumer<SalesController>(
+        builder: (context, c, _) {
+          final d = c.dashboard;
+          return SalesFrame(
+            title: 'Trends',
+            business: business,
+            loading: c.dashboardLoading,
+            ready: d != null,
+            error: c.dashboardError,
+            onRefresh: c.loadDashboard,
+            filters: c.filters,
+            onPeriod: period.setPeriod,
+            actions: [
+              salesPdfButton(
+                'Sales report',
+                '${salesTitle(business)} ${salesPeriodLabel(c.filters)}',
+                () => salesReportPdf(business, c.filters),
+              ),
+            ],
+            children: () => [
+              SalesFigure(
+                business: business,
+                label: 'Net sales',
+                value: salesPkr(d!.kpis.salesAmount),
+                note:
+                    '${salesCount(d.kpis.orderCount, 'bill')} · ${salesQty(d.kpis.salesQuantity)} pieces',
+                comparison: d.comparison,
+              ),
+              SalesUntypedNote(d.kpis),
+              SalesBoxes(business, [
+                (
+                  CupertinoIcons.person_2_fill,
+                  'Internal clients',
+                  salesMoney(d.internalAmount),
+                ),
+                (
+                  CupertinoIcons.person_3_fill,
+                  'External clients',
+                  salesMoney(d.externalAmount),
+                ),
+              ]),
+              const Heading('Last 12 months'),
+              SalesChartCard(
+                business,
+                salesBarsFrom(d.monthlyTrend, salesMonthKeyLabel),
+              ),
+              SalesList([
+                for (final (i, m) in d.monthlyTrend.indexed.toList().reversed)
+                  AppTile(
+                    leading: TileIcon(CupertinoIcons.calendar, color: accent),
+                    title: salesMonthKeyFull(m.label),
+                    titleLines: 1,
+                    note: _against(
+                      m,
+                      i == 0 ? null : d.monthlyTrend[i - 1],
+                      i == d.monthlyTrend.length - 1 && _running(m.label),
+                    ),
+                    value: salesMoney(m.salesAmount),
+                    onTap: () {
+                      final first = DateTime.tryParse('${m.label}-01');
+                      if (first == null) return;
+                      period.setPeriod(
+                        SalesFilters(month: first.month, year: first.year),
+                      );
+                    },
+                  ),
+              ], empty: 'No sales yet.'),
+              Heading(
+                'Best products',
+                onMore: () => pushInSite(accent, salesProductsPage(business)),
+              ),
+              _top(d.topSkus, d.kpis.salesAmount, null),
+              Heading(
+                'Best clients',
+                onMore: () => pushInSite(
+                  accent,
+                  SalesClientsScreen(business: business, filters: c.filters),
+                ),
+              ),
+              _top(
+                d.topClients,
+                d.kpis.salesAmount,
+                (r) => pushInSite(
+                  accent,
+                  SalesClientDetailScreen(
+                    business: business,
+                    filters: c.filters,
+                    clientId: r.id,
+                    clientName: r.name,
+                    subtitle: business.label,
                   ),
                 ),
-                SalesPillButton(
-                  icon: CupertinoIcons.calendar,
-                  label: salesPeriodLabel(controller.filters),
-                  accent: accent,
-                  onTap: () => _changePeriod(context, controller),
-                ),
-              ],
-            ),
-            2.height,
-            if (controller.dashboardError != null) ...[
-              SalesErrorBanner(
-                message: controller.dashboardError!,
-                onRetry: controller.loadDashboard,
               ),
-              2.height,
             ],
-            SalesHero(
-              accent: accent,
-              title: "Net sales",
-              value: salesMoney(d.kpis.salesAmount),
-              subtitle:
-                  "${d.kpis.orderCount} orders · ${salesQty(d.kpis.salesQuantity)} qty",
-              comparison: d.comparison,
-            ),
-            2.height,
-            _kpiGrid(d, accent),
-            2.5.height,
-            const SalesSectionTitle("Internal vs external"),
-            _splitCard(d, accent),
-            2.5.height,
-            const SalesSectionTitle("Clients"),
-            _activityCard(d, accent),
-            2.5.height,
-            const SalesSectionTitle("Monthly trend · 12 months"),
-            SalesCard(
-              child: SalesBarChart(
-                accent: accent,
-                bars: salesBarsFrom(d.monthlyTrend, salesMonthKeyLabel),
-              ),
-            ),
-            2.5.height,
-            const SalesSectionTitle("Daily sales · selected period"),
-            SalesCard(
-              child: SalesBarChart(
-                accent: accent,
-                bars: salesBarsFrom(d.dailyTrend, salesDayKeyLabel),
-              ),
-            ),
-            2.5.height,
-            const SalesSectionTitle("Top salespersons"),
-            _ranking(d.topSalespersons, accent),
-            2.5.height,
-            const SalesSectionTitle("Top clients"),
-            _ranking(d.topClients, accent),
-            2.5.height,
-            const SalesSectionTitle("Top products"),
-            _ranking(d.topSkus, accent),
-          ]),
-        ),
+          );
+        },
       ),
     );
   }
 
-  Future<void> _changePeriod(
-    BuildContext context,
-    SalesController controller,
-  ) async {
-    final next = await showSalesPeriodSheet(context, controller.filters);
-    if (next == null || !context.mounted) return;
-    context.read<SalesPeriodController>().setPeriod(next);
-  }
-
-  Widget _kpiGrid(SalesDashboard d, Color accent) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      mainAxisSpacing: 2.w,
-      crossAxisSpacing: 2.w,
-      childAspectRatio: 1.7,
-      children: [
-        SalesKpi(
-          label: "Quantity sold",
-          value: salesQty(d.kpis.salesQuantity),
-          accent: accent,
-          icon: CupertinoIcons.cube_box_fill,
-        ),
-        SalesKpi(
-          label: "Gross sales",
-          value: salesMoney(d.kpis.grossSalesAmount),
-          caption: "Discount ${salesMoney(d.kpis.discountAmount)}",
-          accent: accent,
-          icon: CupertinoIcons.doc_text_fill,
-        ),
-        SalesKpi(
-          label: "Sales before returns",
-          value: salesMoney(d.kpis.saleAmount),
-          accent: accent,
-          icon: Icons.point_of_sale_rounded,
-        ),
-        SalesKpi(
-          label: "Returns",
-          value: salesMoney(d.kpis.returnAmount),
-          accent: accent,
-          icon: CupertinoIcons.arrow_uturn_left,
-        ),
-      ],
-    );
-  }
-
-  Widget _splitCard(SalesDashboard d, Color accent) {
-    final total = d.internalAmount + d.externalAmount;
-    final share = total <= 0
-        ? 0.0
-        : (d.internalAmount / total).clamp(0.0, 1.0).toDouble();
-
-    return SalesCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _splitRow("Internal", d.internalAmount, d.internalQuantity, accent),
-          1.5.height,
-          _splitRow(
-            "External",
-            d.externalAmount,
-            d.externalQuantity,
-            accent.withValues(alpha: 0.5),
-          ),
-          2.height,
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4.r),
-            child: LinearProgressIndicator(
-              value: share,
-              minHeight: 0.8.h,
-              color: accent,
-              backgroundColor: accent.withValues(alpha: 0.15),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _splitRow(String label, double amount, double qty, Color color) {
-    return Row(
-      children: [
-        Container(
-          width: 2.5.w,
-          height: 2.5.w,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        2.width,
-        Expanded(
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 3.3.sp,
-              fontWeight: FontWeight.w600,
-              color: AppColor.appDarkColor,
-            ),
-          ),
-        ),
-        Flexible(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerRight,
-            child: Text(
-              "${salesMoney(amount)} · ${salesQty(qty)} qty",
-              maxLines: 1,
-              style: TextStyle(
-                fontSize: 3.1.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColor.appDarkColor,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _activityCard(SalesDashboard d, Color accent) {
-    return SalesCard(
-      child: IntrinsicHeight(
-        child: Row(
-          children: [
-            Expanded(
-              child: _countColumn(
-                "Internal",
-                d.activeInternal,
-                d.noSalesInternal,
-                accent,
-              ),
-            ),
-            VerticalDivider(
-              width: 4.w,
-              thickness: 1,
-              color: AppColor.appLightColor,
-            ),
-            Expanded(
-              child: _countColumn(
-                "External",
-                d.activeExternal,
-                d.noSalesExternal,
-                accent,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _countColumn(String label, int active, int idle, Color accent) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 3.1.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColor.grey,
-          ),
-        ),
-        0.6.height,
-        Text(
-          "$active",
-          style: TextStyle(
-            fontSize: 5.4.sp,
-            fontWeight: FontWeight.bold,
-            color: accent,
-          ),
-        ),
-        0.4.height,
-        Text(
-          "active · $idle with no sales",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 2.5.sp, color: AppColor.grey),
-        ),
-      ],
-    );
-  }
-
-  Widget _ranking(List<RankedSalesRow> rows, Color accent) {
-    if (rows.isEmpty) {
-      return SalesCard(
-        child: Text(
-          "No data for this period.",
-          style: TextStyle(fontSize: 3.1.sp, color: AppColor.grey),
-        ),
-      );
+  /// "7.5% more than October"; a month that is not over is not compared.
+  static String _against(SalesDayPoint m, SalesDayPoint? before, bool running) {
+    if (running) return 'This month so far';
+    if (before == null || before.salesAmount <= 0) {
+      return '${salesQty(m.salesQuantity)} pieces';
     }
-    final top = rows.take(10).toList();
-    final maxValue = top
-        .map((r) => r.salesAmount)
-        .fold<double>(0, (m, v) => v > m ? v : m);
-
-    return SalesCard(
-      child: Column(
-        children: [
-          for (var i = 0; i < top.length; i++) ...[
-            if (i > 0) 1.6.height,
-            SalesRankRow(
-              rank: i + 1,
-              name: top[i].name,
-              amount: top[i].salesAmount,
-              ratio: maxValue <= 0 ? 0.0 : top[i].salesAmount / maxValue,
-              accent: accent,
-            ),
-          ],
-        ],
-      ),
-    );
+    final p = 100 * (m.salesAmount - before.salesAmount) / before.salesAmount;
+    return '${p.abs().toStringAsFixed(1)}% ${p < 0 ? 'less' : 'more'} than ${salesMonthKeyLabel(before.label)}';
   }
+
+  static bool _running(String month) => salesIsRunningMonth(month);
+
+  Widget _top(
+    List<RankedSalesRow> rows,
+    double total,
+    void Function(RankedSalesRow)? open,
+  ) => SalesList([
+    for (final (i, r) in rows.take(5).indexed)
+      SalesShareTile(
+        business: business,
+        place: i + 1,
+        name: r.name,
+        note: '${salesQty(r.salesQuantity)} pieces',
+        amount: r.salesAmount,
+        share: total <= 0 ? 0 : r.salesAmount / total,
+        shareText: total <= 0
+            ? null
+            : '${(100 * r.salesAmount / total).toStringAsFixed(1)}%',
+        onTap: open == null ? null : () => open(r),
+      ),
+  ], empty: 'No sales in this period.');
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../../../core/extensions/sizer.dart';
 import '../../../core/constants/constants.dart';
 import '../../../core/controllers/notices_controller.dart';
@@ -14,11 +13,9 @@ import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../profile/profile_view.dart';
 import '../notices/notice_links.dart';
-import '../notices/notifications_view.dart';
 import 'business_modules.dart';
 import '../../parc/loading.dart';
 
-/// Home: a welcome and the modules. What a module shows is inside it.
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
 
@@ -60,11 +57,10 @@ class HomeTab extends StatelessWidget {
   }
 }
 
-/// The signed-in name: from the dashboard account, else from the HR account.
-String signedInName(ParcSession session) => titleCase(session.user.s('name') ?? Constants.name);
+String signedInName(ParcSession session) =>
+    titleCase(session.user.s('name') ?? Constants.name);
 
-/// Home's part of the app bar: the bell and the signed-in person.
-const homeActions = <Widget>[NoticeBell(), _Me()];
+const homeActions = <Widget>[NoticeBell()];
 
 class _Me extends StatelessWidget {
   const _Me();
@@ -82,7 +78,9 @@ class _Me extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: () => AppRoutes.push(const ProfileView()),
           child: Avatar(
-            session.user.isEmpty ? J({'name': name.isEmpty ? 'P' : name}) : session.user,
+            session.user.isEmpty
+                ? J({'name': name.isEmpty ? 'P' : name})
+                : session.user,
             size: 13.5.r,
             ring: true,
           ),
@@ -92,14 +90,12 @@ class _Me extends StatelessWidget {
   }
 }
 
-/// The dark card with the greeting, the day and the unit logos.
 class _Welcome extends StatelessWidget {
   const _Welcome();
 
   @override
   Widget build(BuildContext context) {
     final name = signedInName(context.watch<ParcSession>());
-    final unread = context.select<NoticesController, int>((n) => n.unread);
     final phase = DayPhase.of(DateTime.now());
     return NightHero(
       padding: EdgeInsets.fromLTRB(5.77.w, 2.67.h, 4.49.w, 2.67.h),
@@ -111,10 +107,16 @@ class _Welcome extends StatelessWidget {
               children: [
                 Row(
                   children: [
+                    _Me(),
                     Icon(phase.icon, size: 4.81.r, color: P.goldLight),
                     SizedBox(width: 1.92.w),
                     Flexible(
-                      child: Text(phase.greeting, style: P.body.copyWith(color: Colors.white.withValues(alpha: .8))),
+                      child: Text(
+                        phase.greeting,
+                        style: P.body.copyWith(
+                          color: Colors.white.withValues(alpha: .8),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -128,16 +130,10 @@ class _Welcome extends StatelessWidget {
                 SizedBox(height: 0.44.h),
                 Text(
                   dayText(isoDay(pkToday()), 'EEEE, d MMMM'),
-                  style: P.small.copyWith(color: Colors.white.withValues(alpha: .7)),
-                ),
-                if (unread > 0) ...[
-                  SizedBox(height: 1.93.h),
-                  PillButton(
-                    unread > 99 ? '99+ new' : '$unread new',
-                    icon: CupertinoIcons.bell_fill,
-                    onTap: () => AppRoutes.push(const NotificationsView()),
+                  style: P.small.copyWith(
+                    color: Colors.white.withValues(alpha: .7),
                   ),
-                ],
+                ),
               ],
             ),
           ),
@@ -170,7 +166,10 @@ class _Logos extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4.81.r),
                 border: Border.all(color: Colors.white.withValues(alpha: .25)),
-                image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
+                image: DecorationImage(
+                  image: AssetImage('assets/units/$key.png'),
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),

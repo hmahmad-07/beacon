@@ -5060,7 +5060,9 @@
     "current_sales_amount": 2962250,
     "previous_sales_amount": 2610000,
     "growth_amount": 352250,
-    "growth_percent": 13.5
+    "growth_percent": 13.5,
+    "previous_from": "2026-11-01",
+    "previous_to": "2026-11-30"
    },
    "client_type_comparison": {
     "internal": {
@@ -5689,6 +5691,1677 @@
      "running_balance": 335
     }
    ]
+  }
+ },
+ "sales_paani_activity.php": {
+  "error": 0,
+  "data": [
+   {
+    "bill_no": "10452",
+    "date": "2026-12-31",
+    "time": "14:05",
+    "type": "SALE",
+    "counted": true,
+    "client_id": "CUS-0245",
+    "client_name": "Rabia Trust Hospital, Faisalabad main building",
+    "client_type": "INTERNAL",
+    "created_by": "CC.USER",
+    "amount": 48500,
+    "quantity": 130,
+    "items": [
+     {
+      "sku": "LUNCH BOX STANDARD",
+      "name": "LUNCH BOX STANDARD",
+      "quantity": 100,
+      "rate": 400,
+      "amount": 40000
+     },
+     {
+      "sku": "19L BOTTLE",
+      "name": "19L BOTTLE",
+      "quantity": 30,
+      "rate": 283.33,
+      "amount": 8499.9
+     }
+    ],
+    "shop_name": "CORPORATE CANTEEN",
+    "erp_type": "SALE"
+   },
+   {
+    "bill_no": "10451",
+    "date": "2026-12-31",
+    "time": null,
+    "type": "RETURN",
+    "counted": true,
+    "client_id": "CUS-1",
+    "client_name": "Serena Hotel",
+    "client_type": "EXTERNAL",
+    "created_by": null,
+    "amount": -600,
+    "quantity": -4,
+    "items": [
+     {
+      "sku": "19L BOTTLE",
+      "name": "19L BOTTLE",
+      "quantity": -4,
+      "rate": 150,
+      "amount": -600
+     }
+    ],
+    "shop_name": "CORPORATE CANTEEN",
+    "erp_type": "RETURN"
+   },
+   {
+    "bill_no": "10450",
+    "date": "2026-12-31",
+    "time": "09:10",
+    "type": "UNCLASSIFIED",
+    "counted": false,
+    "client_id": null,
+    "client_name": null,
+    "client_type": null,
+    "created_by": "CC.USER",
+    "amount": 1200,
+    "quantity": 3,
+    "items": [
+     {
+      "sku": "TEA",
+      "name": "TEA",
+      "quantity": 3,
+      "rate": 400,
+      "amount": 1200
+     }
+    ],
+    "shop_name": "CORPORATE CANTEEN",
+    "erp_type": "SALEORDER"
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-12-31",
+    "client_count": 9,
+    "sales_amount": 145822.5,
+    "sales_quantity": 300,
+    "order_count": 14,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-30",
+    "client_count": 10,
+    "sales_amount": 138522.5,
+    "sales_quantity": 291,
+    "order_count": 15,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-29",
+    "client_count": 11,
+    "sales_amount": 131222.5,
+    "sales_quantity": 282,
+    "order_count": 16,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-28",
+    "client_count": 12,
+    "sales_amount": 123922.5,
+    "sales_quantity": 273,
+    "order_count": 17,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-27",
+    "client_count": 9,
+    "sales_amount": 116622.5,
+    "sales_quantity": 264,
+    "order_count": 18,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-26",
+    "client_count": 10,
+    "sales_amount": 109322.5,
+    "sales_quantity": 255,
+    "order_count": 14,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-25",
+    "client_count": 11,
+    "sales_amount": 102022.5,
+    "sales_quantity": 246,
+    "order_count": 15,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-24",
+    "client_count": 12,
+    "sales_amount": 94722.5,
+    "sales_quantity": 237,
+    "order_count": 16,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-23",
+    "client_count": 9,
+    "sales_amount": 87422.5,
+    "sales_quantity": 228,
+    "order_count": 17,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-22",
+    "client_count": 10,
+    "sales_amount": 80122.5,
+    "sales_quantity": 219,
+    "order_count": 18,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-21",
+    "client_count": 11,
+    "sales_amount": 72822.5,
+    "sales_quantity": 210,
+    "order_count": 14,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-20",
+    "client_count": 12,
+    "sales_amount": 65522.5,
+    "sales_quantity": 201,
+    "order_count": 15,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   }
+  ],
+  "summary": {
+   "client_count": 41,
+   "total_bills": 3,
+   "sales_amount": 2962250,
+   "sales_quantity": 18240,
+   "order_count": 964,
+   "unclassified_amount": 1200,
+   "return_amount": 0
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 3,
+   "last_page": 1
+  },
+  "outlets": [
+   {
+    "shop_id": "POS-0002",
+    "shop_name": "CORPORATE CANTEEN",
+    "order_count": 610,
+    "client_count": 67,
+    "sales_amount": 2100300,
+    "sales_quantity": 4270
+   },
+   {
+    "shop_id": "POS-0004",
+    "shop_name": "BEACON PRIDE OFFRS MESS",
+    "order_count": 240,
+    "client_count": 26,
+    "sales_amount": 640200.4,
+    "sales_quantity": 1680
+   },
+   {
+    "shop_id": "POS-0008",
+    "shop_name": "CC TUCK SHOP",
+    "order_count": 114,
+    "client_count": 12,
+    "sales_amount": 221749.6,
+    "sales_quantity": 798
+   }
+  ]
+ },
+ "sales_cc_activity.php": {
+  "error": 0,
+  "data": [
+   {
+    "bill_no": "10452",
+    "date": "2026-12-31",
+    "time": "14:05",
+    "type": "SALE",
+    "counted": true,
+    "client_id": "CUS-0245",
+    "client_name": "Rabia Trust Hospital, Faisalabad main building",
+    "client_type": "INTERNAL",
+    "created_by": "CC.USER",
+    "amount": 48500,
+    "quantity": 130,
+    "items": [
+     {
+      "sku": "LUNCH BOX STANDARD",
+      "name": "LUNCH BOX STANDARD",
+      "quantity": 100,
+      "rate": 400,
+      "amount": 40000
+     },
+     {
+      "sku": "19L BOTTLE",
+      "name": "19L BOTTLE",
+      "quantity": 30,
+      "rate": 283.33,
+      "amount": 8499.9
+     }
+    ],
+    "shop_name": "CORPORATE CANTEEN",
+    "erp_type": "SALE"
+   },
+   {
+    "bill_no": "10451",
+    "date": "2026-12-31",
+    "time": null,
+    "type": "RETURN",
+    "counted": true,
+    "client_id": "CUS-1",
+    "client_name": "Serena Hotel",
+    "client_type": "EXTERNAL",
+    "created_by": null,
+    "amount": -600,
+    "quantity": -4,
+    "items": [
+     {
+      "sku": "19L BOTTLE",
+      "name": "19L BOTTLE",
+      "quantity": -4,
+      "rate": 150,
+      "amount": -600
+     }
+    ],
+    "shop_name": "CORPORATE CANTEEN",
+    "erp_type": "RETURN"
+   },
+   {
+    "bill_no": "10450",
+    "date": "2026-12-31",
+    "time": "09:10",
+    "type": "UNCLASSIFIED",
+    "counted": false,
+    "client_id": null,
+    "client_name": null,
+    "client_type": null,
+    "created_by": "CC.USER",
+    "amount": 1200,
+    "quantity": 3,
+    "items": [
+     {
+      "sku": "TEA",
+      "name": "TEA",
+      "quantity": 3,
+      "rate": 400,
+      "amount": 1200
+     }
+    ],
+    "shop_name": "CORPORATE CANTEEN",
+    "erp_type": "SALEORDER"
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-12-31",
+    "client_count": 9,
+    "sales_amount": 145822.5,
+    "sales_quantity": 300,
+    "order_count": 14,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-30",
+    "client_count": 10,
+    "sales_amount": 138522.5,
+    "sales_quantity": 291,
+    "order_count": 15,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-29",
+    "client_count": 11,
+    "sales_amount": 131222.5,
+    "sales_quantity": 282,
+    "order_count": 16,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-28",
+    "client_count": 12,
+    "sales_amount": 123922.5,
+    "sales_quantity": 273,
+    "order_count": 17,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-27",
+    "client_count": 9,
+    "sales_amount": 116622.5,
+    "sales_quantity": 264,
+    "order_count": 18,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-26",
+    "client_count": 10,
+    "sales_amount": 109322.5,
+    "sales_quantity": 255,
+    "order_count": 14,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-25",
+    "client_count": 11,
+    "sales_amount": 102022.5,
+    "sales_quantity": 246,
+    "order_count": 15,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-24",
+    "client_count": 12,
+    "sales_amount": 94722.5,
+    "sales_quantity": 237,
+    "order_count": 16,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-23",
+    "client_count": 9,
+    "sales_amount": 87422.5,
+    "sales_quantity": 228,
+    "order_count": 17,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-22",
+    "client_count": 10,
+    "sales_amount": 80122.5,
+    "sales_quantity": 219,
+    "order_count": 18,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-21",
+    "client_count": 11,
+    "sales_amount": 72822.5,
+    "sales_quantity": 210,
+    "order_count": 14,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   },
+   {
+    "date": "2026-12-20",
+    "client_count": 12,
+    "sales_amount": 65522.5,
+    "sales_quantity": 201,
+    "order_count": 15,
+    "unclassified_amount": 0,
+    "return_amount": 0
+   }
+  ],
+  "summary": {
+   "client_count": 41,
+   "total_bills": 3,
+   "sales_amount": 2962250,
+   "sales_quantity": 18240,
+   "order_count": 964,
+   "unclassified_amount": 1200,
+   "return_amount": 0
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 3,
+   "last_page": 1
+  },
+  "outlets": [
+   {
+    "shop_id": "POS-0002",
+    "shop_name": "CORPORATE CANTEEN",
+    "order_count": 610,
+    "client_count": 67,
+    "sales_amount": 2100300,
+    "sales_quantity": 4270
+   },
+   {
+    "shop_id": "POS-0004",
+    "shop_name": "BEACON PRIDE OFFRS MESS",
+    "order_count": 240,
+    "client_count": 26,
+    "sales_amount": 640200.4,
+    "sales_quantity": 1680
+   },
+   {
+    "shop_id": "POS-0008",
+    "shop_name": "CC TUCK SHOP",
+    "order_count": 114,
+    "client_count": 12,
+    "sales_amount": 221749.6,
+    "sales_quantity": 798
+   }
+  ]
+ },
+ "sales_cc_dashboard.php": {
+  "error": 0,
+  "data": {
+   "kpis": {
+    "sales_amount": 2962250,
+    "sales_quantity": 18240,
+    "order_count": 964,
+    "discount_amount": 42000,
+    "return_amount": 18500,
+    "tax_amount": 0,
+    "gross_sales_amount": 3004250
+   },
+   "comparison": {
+    "current_sales_amount": 2962250,
+    "previous_sales_amount": 2610000,
+    "growth_amount": 352250,
+    "growth_percent": 13.5,
+    "previous_from": "2026-11-01",
+    "previous_to": "2026-11-30"
+   },
+   "client_type_comparison": {
+    "internal": {
+     "sales_amount": 1240000,
+     "sales_quantity": 7300
+    },
+    "external": {
+     "sales_amount": 1722250,
+     "sales_quantity": 10940
+    }
+   },
+   "clients": {
+    "active_internal": 4,
+    "active_external": 118,
+    "no_sales_internal": 1,
+    "no_sales_external": 23
+   },
+   "top_salespersons": [
+    {
+     "id": 0,
+     "name": "Hamza Tariq",
+     "sales_amount": 812000,
+     "sales_quantity": 900
+    },
+    {
+     "id": 1,
+     "name": "Usman Ghani",
+     "sales_amount": 640500,
+     "sales_quantity": 900
+    },
+    {
+     "id": 2,
+     "name": "Bilal Ahmed",
+     "sales_amount": 455000,
+     "sales_quantity": 900
+    },
+    {
+     "id": 3,
+     "name": "Farhan Saeed",
+     "sales_amount": 390250,
+     "sales_quantity": 900
+    },
+    {
+     "id": 4,
+     "name": "Imran Shahid",
+     "sales_amount": 281000,
+     "sales_quantity": 900
+    }
+   ],
+   "top_clients": [
+    {
+     "id": 0,
+     "name": "Allied Hospital",
+     "sales_amount": 812000,
+     "sales_quantity": 700
+    },
+    {
+     "id": 1,
+     "name": "Serena Hotel",
+     "sales_amount": 640500,
+     "sales_quantity": 700
+    },
+    {
+     "id": 2,
+     "name": "Punjab Medical College",
+     "sales_amount": 455000,
+     "sales_quantity": 700
+    },
+    {
+     "id": 3,
+     "name": "Interloop Ltd",
+     "sales_amount": 390250,
+     "sales_quantity": 700
+    },
+    {
+     "id": 4,
+     "name": "Masood Textile",
+     "sales_amount": 281000,
+     "sales_quantity": 700
+    },
+    {
+     "id": 5,
+     "name": "Kohinoor City",
+     "sales_amount": 198400,
+     "sales_quantity": 700
+    }
+   ],
+   "top_skus": [
+    {
+     "sku": "WTR-19L",
+     "name": "19L BOTTLE",
+     "sales_amount": 812000,
+     "sales_quantity": 4000
+    },
+    {
+     "sku": "WTR-500",
+     "name": "500 ML x12",
+     "sales_amount": 640500,
+     "sales_quantity": 4000
+    },
+    {
+     "sku": "WTR-1500",
+     "name": "1.5 LTR x6",
+     "sales_amount": 455000,
+     "sales_quantity": 4000
+    },
+    {
+     "sku": "CUP-200",
+     "name": "200 ML CUP",
+     "sales_amount": 390250,
+     "sales_quantity": 4000
+    }
+   ],
+   "daily_trend": [
+    {
+     "date": "2026-12-01",
+     "sales_amount": 145822,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-02",
+     "sales_amount": 102657,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-03",
+     "sales_amount": 106552,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-04",
+     "sales_amount": 72460,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-05",
+     "sales_amount": 131647,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-06",
+     "sales_amount": 108578,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-07",
+     "sales_amount": 154889,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-08",
+     "sales_amount": 154816,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-09",
+     "sales_amount": 74025,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-10",
+     "sales_amount": 113336,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-11",
+     "sales_amount": 157015,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-12",
+     "sales_amount": 66553,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-13",
+     "sales_amount": 150100,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-14",
+     "sales_amount": 98658,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-15",
+     "sales_amount": 57974,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-16",
+     "sales_amount": 94609,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-17",
+     "sales_amount": 55941,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-18",
+     "sales_amount": 91427,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-19",
+     "sales_amount": 97949,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-20",
+     "sales_amount": 81416,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-21",
+     "sales_amount": 49508,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-22",
+     "sales_amount": 127969,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-23",
+     "sales_amount": 71541,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-24",
+     "sales_amount": 96143,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-25",
+     "sales_amount": 49584,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-26",
+     "sales_amount": 67877,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-27",
+     "sales_amount": 127749,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-28",
+     "sales_amount": 79685,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-29",
+     "sales_amount": 142752,
+     "sales_quantity": 300
+    },
+    {
+     "date": "2026-12-30",
+     "sales_amount": 56036,
+     "sales_quantity": 300
+    }
+   ],
+   "monthly_trend": [
+    {
+     "month": "2026-07",
+     "sales_amount": 2123898,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-08",
+     "sales_amount": 2567942,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-09",
+     "sales_amount": 2099848,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-10",
+     "sales_amount": 2330805,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-11",
+     "sales_amount": 2087843,
+     "sales_quantity": 9000
+    },
+    {
+     "month": "2026-12",
+     "sales_amount": 2780913,
+     "sales_quantity": 9000
+    }
+   ]
+  }
+ },
+ "sales_cc_products.php": {
+  "error": 0,
+  "data": [
+   {
+    "sku": "1828",
+    "name": "WATER BOTTLE 19L(PAANI76)",
+    "item_type": "WATER",
+    "sales_amount": 1084250,
+    "sales_quantity": 7950,
+    "return_amount": 0,
+    "order_count": 140,
+    "client_count": 40
+   },
+   {
+    "sku": "1829",
+    "name": "500 ML X12",
+    "item_type": "WATER",
+    "sales_amount": 640500,
+    "sales_quantity": 3100,
+    "return_amount": 0,
+    "order_count": 131,
+    "client_count": 39
+   },
+   {
+    "sku": "1830",
+    "name": "1.5 LTR X6",
+    "item_type": "WATER",
+    "sales_amount": 455000,
+    "sales_quantity": 1400,
+    "return_amount": 0,
+    "order_count": 122,
+    "client_count": 38
+   },
+   {
+    "sku": "1831",
+    "name": "200 ML CUP",
+    "item_type": "WATER",
+    "sales_amount": 190250.5,
+    "sales_quantity": 4000,
+    "return_amount": 0,
+    "order_count": 113,
+    "client_count": 37
+   }
+  ],
+  "summary": {
+   "total_products": 4,
+   "sales_amount": 2370000.5,
+   "sales_quantity": 16450
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 4,
+   "last_page": 1
+  }
+ },
+ "sales_cc_invoices.php": {
+  "error": 0,
+  "data": [
+   {
+    "invoice_no": "1418",
+    "date": "2026-12-28",
+    "client_id": "CUS-0",
+    "client_name": "Carrefour (Canal Road)",
+    "bill_count": 12,
+    "quantity": 300,
+    "gross_amount": 45000,
+    "tax_amount": 0,
+    "discount_amount": 500,
+    "extra_amount": 0,
+    "net_amount": 44500,
+    "posted": true
+   },
+   {
+    "invoice_no": "1417",
+    "date": "2026-12-25",
+    "client_id": "CUS-1",
+    "client_name": "Serena Hotel",
+    "bill_count": 11,
+    "quantity": 300,
+    "gross_amount": 42000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 42000,
+    "posted": true
+   },
+   {
+    "invoice_no": "1416",
+    "date": "2026-12-22",
+    "client_id": "CUS-2",
+    "client_name": "Allied Hospital",
+    "bill_count": 10,
+    "quantity": 300,
+    "gross_amount": 39000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 39000,
+    "posted": false
+   },
+   {
+    "invoice_no": "1415",
+    "date": "2026-12-19",
+    "client_id": "CUS-3",
+    "client_name": "Interloop Ltd",
+    "bill_count": 9,
+    "quantity": 300,
+    "gross_amount": 36000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 36000,
+    "posted": true
+   },
+   {
+    "invoice_no": "1414",
+    "date": "2026-12-16",
+    "client_id": "CUS-4",
+    "client_name": "Masood Textile Mills, Unit 4",
+    "bill_count": 8,
+    "quantity": 300,
+    "gross_amount": 33000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 33000,
+    "posted": true
+   },
+   {
+    "invoice_no": "1413",
+    "date": "2026-12-13",
+    "client_id": "CUS-5",
+    "client_name": "Punjab Medical College",
+    "bill_count": 7,
+    "quantity": 300,
+    "gross_amount": 30000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 30000,
+    "posted": true
+   }
+  ],
+  "items": [
+   {
+    "date": "2026-12-10",
+    "bill_no": "5400",
+    "name": "WATER BOTTLE 19L(PAANI76)",
+    "quantity": 20,
+    "rate": 150,
+    "amount": 3000
+   },
+   {
+    "date": "2026-12-11",
+    "bill_no": "5401",
+    "name": "500 ML X12",
+    "quantity": 21,
+    "rate": 150,
+    "amount": 3150
+   },
+   {
+    "date": "2026-12-12",
+    "bill_no": "5402",
+    "name": "1.5 LTR X6",
+    "quantity": 22,
+    "rate": 150,
+    "amount": 3300
+   },
+   {
+    "date": "2026-12-13",
+    "bill_no": "5403",
+    "name": "200 ML CUP",
+    "quantity": 23,
+    "rate": 150,
+    "amount": 3450
+   },
+   {
+    "date": "2026-12-14",
+    "bill_no": "5404",
+    "name": "WATER BOTTLE 19L(PAANI76)",
+    "quantity": 24,
+    "rate": 150,
+    "amount": 3600
+   },
+   {
+    "date": "2026-12-15",
+    "bill_no": "5405",
+    "name": "500 ML X12",
+    "quantity": 25,
+    "rate": 150,
+    "amount": 3750
+   }
+  ],
+  "summary": {
+   "total_invoices": 6,
+   "client_count": 6,
+   "posted_count": 5,
+   "net_amount": 224500
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 6,
+   "last_page": 1
+  }
+ },
+ "sales_cc_balances.php": {
+  "error": 0,
+  "data": [
+   {
+    "client_id": "CUS-0240",
+    "client_name": "Carrefour (Canal Road)",
+    "client_type": "EXTERNAL",
+    "opening": 80000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 95000
+   },
+   {
+    "client_id": "CUS-0241",
+    "client_name": "Serena Hotel",
+    "client_type": "EXTERNAL",
+    "opening": 60000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 75000
+   },
+   {
+    "client_id": "CUS-0242",
+    "client_name": "Allied Hospital",
+    "client_type": "EXTERNAL",
+    "opening": 40000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 55000
+   },
+   {
+    "client_id": "CUS-0243",
+    "client_name": "Interloop Ltd",
+    "client_type": "EXTERNAL",
+    "opening": 20000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 35000
+   },
+   {
+    "client_id": "CUS-0244",
+    "client_name": "Masood Textile Mills, Unit 4",
+    "client_type": "EXTERNAL",
+    "opening": 0,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 15000
+   },
+   {
+    "client_id": "CUS-0245",
+    "client_name": "Punjab Medical College",
+    "client_type": "EXTERNAL",
+    "opening": -20000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": -5000
+   }
+  ],
+  "entries": [
+   {
+    "date": "2026-12-05",
+    "doc_no": "214",
+    "doc_name": "SALE VOUCHER",
+    "narration": "SALE INV# 1412 Dated:05-DEC-26",
+    "debit": 45000,
+    "credit": 0,
+    "balance": 125000
+   },
+   {
+    "date": "2026-12-20",
+    "doc_no": "88",
+    "doc_name": "BANK RECEIPT VOUCHER",
+    "narration": "Received by cheque",
+    "debit": 0,
+    "credit": 30000,
+    "balance": 95000
+   }
+  ],
+  "summary": {
+   "total_clients": 6,
+   "opening": 180000,
+   "debit": 270000,
+   "credit": 180000,
+   "closing": 270000,
+   "receivable": 275000,
+   "advance": 5000
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 6,
+   "last_page": 1
+  }
+ },
+ "sales_cc_orders.php": {
+  "error": 0,
+  "data": [
+   {
+    "order_no": "60",
+    "date": "2026-12-20",
+    "delivery_date": "2026-12-31",
+    "shop_id": "POS-0003",
+    "client_id": "CUS-1",
+    "client_name": "Carrefour (Canal Road)",
+    "amount": 15000,
+    "open_amount": 9000,
+    "open": true,
+    "items": [
+     {
+      "name": "WATER BOTTLE 19L(PAANI76)",
+      "rate": 150,
+      "ordered": 100,
+      "delivered": 40,
+      "balance": 60
+     }
+    ]
+   },
+   {
+    "order_no": "59",
+    "date": "2026-12-19",
+    "delivery_date": null,
+    "shop_id": "POS-0003",
+    "client_id": "CUS-1",
+    "client_name": "Serena Hotel",
+    "amount": 15000,
+    "open_amount": 0,
+    "open": false,
+    "items": [
+     {
+      "name": "WATER BOTTLE 19L(PAANI76)",
+      "rate": 150,
+      "ordered": 100,
+      "delivered": 100,
+      "balance": 0
+     }
+    ]
+   },
+   {
+    "order_no": "58",
+    "date": "2026-12-18",
+    "delivery_date": null,
+    "shop_id": "POS-0003",
+    "client_id": "CUS-1",
+    "client_name": "Allied Hospital",
+    "amount": 15000,
+    "open_amount": 0,
+    "open": false,
+    "items": [
+     {
+      "name": "WATER BOTTLE 19L(PAANI76)",
+      "rate": 150,
+      "ordered": 100,
+      "delivered": 100,
+      "balance": 0
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "total_orders": 3,
+   "open_orders": 1,
+   "amount": 45000,
+   "open_amount": 9000
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 3,
+   "last_page": 1
+  }
+ },
+ "sales_paani_products.php": {
+  "error": 0,
+  "data": [
+   {
+    "sku": "1828",
+    "name": "WATER BOTTLE 19L(PAANI76)",
+    "item_type": "WATER",
+    "sales_amount": 1084250,
+    "sales_quantity": 7950,
+    "return_amount": 0,
+    "order_count": 140,
+    "client_count": 40
+   },
+   {
+    "sku": "1829",
+    "name": "500 ML X12",
+    "item_type": "WATER",
+    "sales_amount": 640500,
+    "sales_quantity": 3100,
+    "return_amount": 0,
+    "order_count": 131,
+    "client_count": 39
+   },
+   {
+    "sku": "1830",
+    "name": "1.5 LTR X6",
+    "item_type": "WATER",
+    "sales_amount": 455000,
+    "sales_quantity": 1400,
+    "return_amount": 0,
+    "order_count": 122,
+    "client_count": 38
+   },
+   {
+    "sku": "1831",
+    "name": "200 ML CUP",
+    "item_type": "WATER",
+    "sales_amount": 190250.5,
+    "sales_quantity": 4000,
+    "return_amount": 0,
+    "order_count": 113,
+    "client_count": 37
+   }
+  ],
+  "summary": {
+   "total_products": 4,
+   "sales_amount": 2370000.5,
+   "sales_quantity": 16450
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 4,
+   "last_page": 1
+  }
+ },
+ "sales_paani_invoices.php": {
+  "error": 0,
+  "data": [
+   {
+    "invoice_no": "1418",
+    "date": "2026-12-28",
+    "client_id": "CUS-0",
+    "client_name": "Carrefour (Canal Road)",
+    "bill_count": 12,
+    "quantity": 300,
+    "gross_amount": 45000,
+    "tax_amount": 0,
+    "discount_amount": 500,
+    "extra_amount": 0,
+    "net_amount": 44500,
+    "posted": true
+   },
+   {
+    "invoice_no": "1417",
+    "date": "2026-12-25",
+    "client_id": "CUS-1",
+    "client_name": "Serena Hotel",
+    "bill_count": 11,
+    "quantity": 300,
+    "gross_amount": 42000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 42000,
+    "posted": true
+   },
+   {
+    "invoice_no": "1416",
+    "date": "2026-12-22",
+    "client_id": "CUS-2",
+    "client_name": "Allied Hospital",
+    "bill_count": 10,
+    "quantity": 300,
+    "gross_amount": 39000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 39000,
+    "posted": false
+   },
+   {
+    "invoice_no": "1415",
+    "date": "2026-12-19",
+    "client_id": "CUS-3",
+    "client_name": "Interloop Ltd",
+    "bill_count": 9,
+    "quantity": 300,
+    "gross_amount": 36000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 36000,
+    "posted": true
+   },
+   {
+    "invoice_no": "1414",
+    "date": "2026-12-16",
+    "client_id": "CUS-4",
+    "client_name": "Masood Textile Mills, Unit 4",
+    "bill_count": 8,
+    "quantity": 300,
+    "gross_amount": 33000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 33000,
+    "posted": true
+   },
+   {
+    "invoice_no": "1413",
+    "date": "2026-12-13",
+    "client_id": "CUS-5",
+    "client_name": "Punjab Medical College",
+    "bill_count": 7,
+    "quantity": 300,
+    "gross_amount": 30000,
+    "tax_amount": 0,
+    "discount_amount": 0,
+    "extra_amount": 0,
+    "net_amount": 30000,
+    "posted": true
+   }
+  ],
+  "items": [
+   {
+    "date": "2026-12-10",
+    "bill_no": "5400",
+    "name": "WATER BOTTLE 19L(PAANI76)",
+    "quantity": 20,
+    "rate": 150,
+    "amount": 3000
+   },
+   {
+    "date": "2026-12-11",
+    "bill_no": "5401",
+    "name": "500 ML X12",
+    "quantity": 21,
+    "rate": 150,
+    "amount": 3150
+   },
+   {
+    "date": "2026-12-12",
+    "bill_no": "5402",
+    "name": "1.5 LTR X6",
+    "quantity": 22,
+    "rate": 150,
+    "amount": 3300
+   },
+   {
+    "date": "2026-12-13",
+    "bill_no": "5403",
+    "name": "200 ML CUP",
+    "quantity": 23,
+    "rate": 150,
+    "amount": 3450
+   },
+   {
+    "date": "2026-12-14",
+    "bill_no": "5404",
+    "name": "WATER BOTTLE 19L(PAANI76)",
+    "quantity": 24,
+    "rate": 150,
+    "amount": 3600
+   },
+   {
+    "date": "2026-12-15",
+    "bill_no": "5405",
+    "name": "500 ML X12",
+    "quantity": 25,
+    "rate": 150,
+    "amount": 3750
+   }
+  ],
+  "summary": {
+   "total_invoices": 6,
+   "client_count": 6,
+   "posted_count": 5,
+   "net_amount": 224500
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 6,
+   "last_page": 1
+  }
+ },
+ "sales_paani_balances.php": {
+  "error": 0,
+  "data": [
+   {
+    "client_id": "CUS-0240",
+    "client_name": "Carrefour (Canal Road)",
+    "client_type": "EXTERNAL",
+    "opening": 80000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 95000
+   },
+   {
+    "client_id": "CUS-0241",
+    "client_name": "Serena Hotel",
+    "client_type": "EXTERNAL",
+    "opening": 60000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 75000
+   },
+   {
+    "client_id": "CUS-0242",
+    "client_name": "Allied Hospital",
+    "client_type": "EXTERNAL",
+    "opening": 40000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 55000
+   },
+   {
+    "client_id": "CUS-0243",
+    "client_name": "Interloop Ltd",
+    "client_type": "EXTERNAL",
+    "opening": 20000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 35000
+   },
+   {
+    "client_id": "CUS-0244",
+    "client_name": "Masood Textile Mills, Unit 4",
+    "client_type": "EXTERNAL",
+    "opening": 0,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": 15000
+   },
+   {
+    "client_id": "CUS-0245",
+    "client_name": "Punjab Medical College",
+    "client_type": "EXTERNAL",
+    "opening": -20000,
+    "debit": 45000,
+    "credit": 30000,
+    "closing": -5000
+   }
+  ],
+  "entries": [
+   {
+    "date": "2026-12-05",
+    "doc_no": "214",
+    "doc_name": "SALE VOUCHER",
+    "narration": "SALE INV# 1412 Dated:05-DEC-26",
+    "debit": 45000,
+    "credit": 0,
+    "balance": 125000
+   },
+   {
+    "date": "2026-12-20",
+    "doc_no": "88",
+    "doc_name": "BANK RECEIPT VOUCHER",
+    "narration": "Received by cheque",
+    "debit": 0,
+    "credit": 30000,
+    "balance": 95000
+   }
+  ],
+  "summary": {
+   "total_clients": 6,
+   "opening": 180000,
+   "debit": 270000,
+   "credit": 180000,
+   "closing": 270000,
+   "receivable": 275000,
+   "advance": 5000
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 6,
+   "last_page": 1
+  }
+ },
+ "sales_paani_orders.php": {
+  "error": 0,
+  "data": [
+   {
+    "order_no": "60",
+    "date": "2026-12-20",
+    "delivery_date": "2026-12-31",
+    "shop_id": "POS-0003",
+    "client_id": "CUS-1",
+    "client_name": "Carrefour (Canal Road)",
+    "amount": 15000,
+    "open_amount": 9000,
+    "open": true,
+    "items": [
+     {
+      "name": "WATER BOTTLE 19L(PAANI76)",
+      "rate": 150,
+      "ordered": 100,
+      "delivered": 40,
+      "balance": 60
+     }
+    ]
+   },
+   {
+    "order_no": "59",
+    "date": "2026-12-19",
+    "delivery_date": null,
+    "shop_id": "POS-0003",
+    "client_id": "CUS-1",
+    "client_name": "Serena Hotel",
+    "amount": 15000,
+    "open_amount": 0,
+    "open": false,
+    "items": [
+     {
+      "name": "WATER BOTTLE 19L(PAANI76)",
+      "rate": 150,
+      "ordered": 100,
+      "delivered": 100,
+      "balance": 0
+     }
+    ]
+   },
+   {
+    "order_no": "58",
+    "date": "2026-12-18",
+    "delivery_date": null,
+    "shop_id": "POS-0003",
+    "client_id": "CUS-1",
+    "client_name": "Allied Hospital",
+    "amount": 15000,
+    "open_amount": 0,
+    "open": false,
+    "items": [
+     {
+      "name": "WATER BOTTLE 19L(PAANI76)",
+      "rate": 150,
+      "ordered": 100,
+      "delivered": 100,
+      "balance": 0
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "total_orders": 3,
+   "open_orders": 1,
+   "amount": 45000,
+   "open_amount": 9000
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 3,
+   "last_page": 1
+  }
+ },
+ "sales_cc_salespersons.php": {
+  "error": 0,
+  "data": [
+   {
+    "salesperson_id": 1,
+    "employee_code": "130",
+    "salesperson_name": "Hamza Tariq",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 812000,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 812000,
+     "previous_sales_amount": 755359,
+     "growth_amount": 56641,
+     "growth_percent": 7.5
+    }
+   },
+   {
+    "salesperson_id": 2,
+    "employee_code": "131",
+    "salesperson_name": "Usman Ghani",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 640500,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 640500,
+     "previous_sales_amount": 761775,
+     "growth_amount": -121275,
+     "growth_percent": -15.9
+    }
+   },
+   {
+    "salesperson_id": 3,
+    "employee_code": "132",
+    "salesperson_name": "Bilal Ahmed",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 455000,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 455000,
+     "previous_sales_amount": 474317,
+     "growth_amount": -19317,
+     "growth_percent": -4.1
+    }
+   },
+   {
+    "salesperson_id": 4,
+    "employee_code": "133",
+    "salesperson_name": "Farhan Saeed",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 390250,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 390250,
+     "previous_sales_amount": 343327,
+     "growth_amount": 46923,
+     "growth_percent": 13.7
+    }
+   },
+   {
+    "salesperson_id": 5,
+    "employee_code": "134",
+    "salesperson_name": "Imran Shahid",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 281000,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 281000,
+     "previous_sales_amount": 255956,
+     "growth_amount": 25044,
+     "growth_percent": 9.8
+    }
+   },
+   {
+    "salesperson_id": 6,
+    "employee_code": "135",
+    "salesperson_name": "Kashif Mehmood",
+    "sales_group": "Field",
+    "user_status": "A",
+    "sales_amount": 198400,
+    "sales_quantity": 900,
+    "client_coverage": 22,
+    "order_count": 140,
+    "target_available": false,
+    "comparison": {
+     "current_sales_amount": 198400,
+     "previous_sales_amount": 199047,
+     "growth_amount": -647,
+     "growth_percent": -0.3
+    }
+   }
+  ],
+  "summary": {
+   "sales_amount": 2777150,
+   "sales_quantity": 812,
+   "gross_sales_amount": 2,
+   "order_count": 96,
+   "active_clients": 6,
+   "no_sales_clients": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 50,
+   "total": 6,
+   "last_page": 1
   }
  }
 }

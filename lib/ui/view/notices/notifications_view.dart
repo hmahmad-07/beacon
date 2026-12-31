@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/controllers/api_query.dart';
@@ -49,12 +48,11 @@ class NotificationsView extends StatelessWidget {
       path: '/notifications',
       params: {if (app.isNotEmpty) 'app': app},
       title: 'Notifications',
-      actions: (context, q) => const [_BarSwitch()],
       filters: (context, q) => [
         OptionChips(q, 'show', [('', 'All', null), ('unread', 'Unread', q.data?.i('unread'))]),
         if (mine.length > 1) OptionChips(q, 'app', [('', 'Everything', null), ...mine]),
       ],
-      blocks: (context, q, d) => [_Live(query: q), if (q.rows.isNotEmpty) _MarkAllRead(query: q)],
+      blocks: (context, q, d) => [_Live(query: q), const _AllowCard()],
       empty: 'No notifications.',
       row: (context, n) => _NoticeRow(n),
     );
@@ -81,7 +79,7 @@ class _LiveState extends State<_Live> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _notices.arrivals.addListener(widget.query.load);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _notices.refresh());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _notices.refresh(ask: true));
   }
 
   @override
@@ -110,51 +108,14 @@ class _LiveState extends State<_Live> with WidgetsBindingObserver {
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
-/// The switch for this phone, small, in the app bar. Before the phone allows
-/// notifications it is "Allow", which asks for the permission.
-class _BarSwitch extends StatelessWidget {
-  const _BarSwitch();
+/// Still not allowed after the phone's question: a card with "Allow", which
+/// asks again or opens the phone's settings when the phone no longer asks.
+class _AllowCard extends StatelessWidget {
+  const _AllowCard();
 
   @override
-  Widget build(BuildContext context) {
-    final notices = context.watch<NoticesController>();
-    if (notices.phone == PushState.notAllowed) {
-      return CupertinoButton(
-        padding: EdgeInsets.symmetric(horizontal: 3.85.w),
-        minimumSize: Size(0, 10.26.r),
-        borderRadius: BorderRadius.circular(99),
-        color: P.goldDeep,
-        onPressed: () => notices.ring(true),
-        child: Text(
-          'Allow',
-          style: P.small.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
-        ),
-      );
-    }
-    return Semantics(
-      label: 'Notifications on this phone',
-      child: SizedBox(
-        width: 14.4.r,
-        height: 9.r,
-        child: FittedBox(
-          child: CupertinoSwitch(
-            value: notices.phone == PushState.on,
-            activeTrackColor: P.goldDeep,
-            onChanged: (on) async {
-              await notices.ring(on);
-              if (!context.mounted) return;
-              Utils.showSnackBar(
-                context,
-                notices.phone == PushState.on
-                    ? 'Notifications are on for this phone.'
-                    : 'Notifications are off for this phone. You still see them here.',
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      context.watch<NoticesController>().phone == PushState.notAllowed ? const PhoneSwitch() : const SizedBox.shrink();
 }
 
 /// The one switch for this phone. When the phone does not allow the app to
@@ -198,36 +159,6 @@ class PhoneSwitch extends StatelessWidget {
             else
               CupertinoSwitch(value: state == PushState.on, activeTrackColor: P.goldDeep, onChanged: notices.ring),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _MarkAllRead extends StatelessWidget {
-  const _MarkAllRead({required this.query});
-
-  final ApiQuery query;
-
-  @override
-  Widget build(BuildContext context) {
-    final notices = context.watch<NoticesController>();
-    if (notices.unread == 0) return SizedBox(height: 1.18.h);
-    return Align(
-      alignment: Alignment.centerRight,
-      child: TextButton.icon(
-        onPressed: () async {
-          await notices.read();
-          await query.load();
-        },
-        style: TextButton.styleFrom(
-          foregroundColor: P.goldText,
-          padding: EdgeInsets.symmetric(horizontal: 2.56.w),
-        ),
-        icon: Icon(CupertinoIcons.checkmark_alt_circle, size: 5.45.r),
-        label: Text(
-          'Mark all as read',
-          style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w700),
         ),
       ),
     );

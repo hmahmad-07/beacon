@@ -43,6 +43,8 @@ class SalesComparison {
     this.previousSalesAmount = 0,
     this.growthAmount = 0,
     this.growthPercent,
+    this.previousFrom,
+    this.previousTo,
   });
 
   final double currentSalesAmount;
@@ -51,6 +53,10 @@ class SalesComparison {
 
   /// Null when the previous period is zero, so percent growth is undefined.
   final double? growthPercent;
+
+  /// The days compared with, when the server says them.
+  final DateTime? previousFrom;
+  final DateTime? previousTo;
 
   bool get isUp => growthAmount > 0;
   bool get isDown => growthAmount < 0;
@@ -62,6 +68,8 @@ class SalesComparison {
       previousSalesAmount: salesDouble(map['previous_sales_amount']),
       growthAmount: salesDouble(map['growth_amount']),
       growthPercent: salesDoubleOrNull(map['growth_percent']),
+      previousFrom: DateTime.tryParse('${map['previous_from']}'),
+      previousTo: DateTime.tryParse('${map['previous_to']}'),
     );
   }
 }
@@ -133,6 +141,8 @@ class SalesFilters {
     this.clientType,
     this.clientId,
     this.sku,
+    this.shopId,
+    this.billNo,
   });
 
   final int? month;
@@ -147,6 +157,12 @@ class SalesFilters {
   final String? clientType;
   final String? clientId;
   final String? sku;
+
+  /// One outlet. Only the daily activity knows this filter.
+  final String? shopId;
+
+  /// One bill. Only the daily activity knows this filter.
+  final String? billNo;
 
   String _ymd(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -174,6 +190,8 @@ class SalesFilters {
     put('client_type', clientType);
     put('client_id', clientId);
     put('sku', sku);
+    put('shop_id', shopId);
+    put('bill_no', billNo);
 
     if (page != null) query['page'] = page;
     if (perPage != null) query['per_page'] = perPage;
@@ -193,6 +211,7 @@ class SalesFilters {
     String? clientType,
     String? clientId,
     String? sku,
+    String? shopId,
   }) {
     return SalesFilters(
       month: month ?? this.month,
@@ -205,6 +224,8 @@ class SalesFilters {
       clientType: clientType ?? this.clientType,
       clientId: clientId ?? this.clientId,
       sku: sku ?? this.sku,
+      shopId: shopId ?? this.shopId,
+      billNo: billNo,
     );
   }
 
@@ -228,6 +249,8 @@ class SalesFilters {
         clientType: clientType,
         clientId: clientId,
         sku: sku,
+        shopId: shopId,
+        billNo: billNo,
       );
 
   static bool _sameDay(DateTime? a, DateTime? b) {

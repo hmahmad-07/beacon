@@ -14,8 +14,10 @@ class NoticesController extends ChangeNotifier {
   /// Goes up when a notification arrives while the app is open.
   final ValueNotifier<int> arrivals = ValueNotifier(0);
 
-  Future<void> refresh() async {
+  /// [ask]: when the phone does not allow notifications, its question comes again.
+  Future<void> refresh({bool ask = false}) async {
     phone = await PushService.state();
+    if (ask && phone == PushState.notAllowed) phone = await PushService.ask();
     try {
       unread = (await ParcApi.get('/notifications/count')).i('unread');
       _onIcon();
@@ -41,10 +43,10 @@ class NoticesController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> read([int? id]) async {
+  Future<void> read(int id) async {
     unawaited(PushService.clear(id));
     try {
-      setUnread((await ParcApi.post('/notifications/read', id == null ? {} : {'id': id})).i('unread'));
+      setUnread((await ParcApi.post('/notifications/read', {'id': id})).i('unread'));
     } on ParcError {
       // It stays unread until the next time.
     }

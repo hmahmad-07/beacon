@@ -11,6 +11,7 @@ class SalesTotals {
     this.saleAmount = 0,
     this.returnAmount = 0,
     this.orderCount = 0,
+    this.unclassifiedAmount = 0,
   });
 
   final double salesAmount;
@@ -26,6 +27,9 @@ class SalesTotals {
   final double returnAmount;
   final int orderCount;
 
+  /// On bills without SALE or RETURN in the ERP; not part of [salesAmount].
+  final double unclassifiedAmount;
+
   factory SalesTotals.fromJson(Map<String, dynamic> map) => SalesTotals(
         salesAmount: salesDouble(map['sales_amount']),
         salesQuantity: salesDouble(map['sales_quantity']),
@@ -35,6 +39,7 @@ class SalesTotals {
         saleAmount: salesDouble(map['sale_amount']),
         returnAmount: salesDouble(map['return_amount']),
         orderCount: salesInt(map['order_count']),
+        unclassifiedAmount: salesDouble(map['unclassified_amount']),
       );
 }
 

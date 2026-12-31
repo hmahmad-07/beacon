@@ -7,12 +7,16 @@ import 'package:intl/intl.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/resources/app_colors.dart';
-import '../../../parc/theme.dart';
 
-final NumberFormat salesAmountFormat = NumberFormat('#,##0.00', 'en_US');
+final NumberFormat salesAmountFormat = NumberFormat('#,##0', 'en_US');
+
+/// A price per piece, with paisa only where there are any.
+final NumberFormat salesRateFormat = NumberFormat('#,##0.##', 'en_US');
 final NumberFormat salesQuantityFormat = NumberFormat('#,##0.##', 'en_US');
 
-String salesMoney(double value) => salesAmountFormat.format(value);
+/// Rounded to a whole rupee; -0.4 is "0", not "-0".
+String salesMoney(double value) => salesAmountFormat.format(value.round());
+String salesPkr(double value) => 'PKR ${salesMoney(value)}';
 String salesQty(double value) => salesQuantityFormat.format(value);
 
 /// Which of the two businesses a Sales page is about.
@@ -22,208 +26,6 @@ String salesTitle(SalesBusiness business) =>
 /// Brand accent for a Sales business (CC or Paani).
 Color salesAccentFor(SalesBusiness business) =>
     business == SalesBusiness.cc ? AppColor.cc : AppColor.paani;
-
-/// A money figure that scales down to fit its slot instead of overflowing.
-class SalesAmount extends StatelessWidget {
-  const SalesAmount({
-    super.key,
-    required this.value,
-    required this.color,
-    this.fontSize = 3.9,
-  });
-
-  final String value;
-  final Color color;
-  final double fontSize;
-
-  @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 42.w),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerRight,
-        child: Text(
-          value,
-          maxLines: 1,
-          style: TextStyle(
-            fontSize: fontSize.sp,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Growth vs the previous period.
-class SalesComparisonChip extends StatelessWidget {
-  const SalesComparisonChip({super.key, required this.comparison});
-
-  final SalesComparison comparison;
-
-  @override
-  Widget build(BuildContext context) {
-    final up = comparison.isUp;
-    final down = comparison.isDown;
-    final color = up
-        ? AppColor.green
-        : down
-        ? AppColor.red
-        : AppColor.grey;
-    final icon = up
-        ? CupertinoIcons.arrow_up_right
-        : down
-        ? CupertinoIcons.arrow_down_right
-        : CupertinoIcons.arrow_right;
-    final percent = comparison.growthPercent;
-    final text = percent == null
-        ? 'No previous period'
-        : '${percent >= 0 ? '+' : ''}${percent.toStringAsFixed(1)}%';
-
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 0.5.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(3.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 3.6.w, color: color),
-          1.width,
-          Text(
-            text,
-            maxLines: 1,
-            style: TextStyle(
-              fontSize: 2.8.sp,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A list card used by the report screens.
-class SalesRowCard extends StatelessWidget {
-  const SalesRowCard({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.trailingValue,
-    required this.accent,
-    this.trailingCaption,
-    this.comparison,
-    this.onTap,
-  });
-
-  final String title;
-  final String subtitle;
-  final String trailingValue;
-  final String? trailingCaption;
-  final Color accent;
-  final SalesComparison? comparison;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SiteCard(
-      onTap: onTap,
-      radius: 18,
-      padding: EdgeInsets.zero,
-      child: Material(
-        color: AppColor.transparent,
-        child: Padding(
-          padding: EdgeInsets.all(4.49.r),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 11.86.r,
-                height: 11.86.r,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(3.85.r),
-                ),
-                child: Text(
-                  title.trim().isEmpty ? '?' : title.trim()[0].toUpperCase(),
-                  style: P.title.copyWith(color: accent, fontSize: 5.sp),
-                ),
-              ),
-              SizedBox(width: 3.53.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: P.title.copyWith(fontSize: 4.2.sp),
-                    ),
-                    0.3.height,
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: P.small,
-                    ),
-                    if (comparison != null) ...[
-                      0.8.height,
-                      SalesComparisonChip(comparison: comparison!),
-                    ],
-                  ],
-                ),
-              ),
-              2.width,
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SalesAmount(value: trailingValue, color: accent),
-                  if (trailingCaption != null)
-                    Text(
-                      trailingCaption!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: P.small.copyWith(fontSize: 3.03.sp),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class SalesSectionLabel extends StatelessWidget {
-  const SalesSectionLabel(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text.toUpperCase(),
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: TextStyle(
-        fontSize: 2.6.sp,
-        fontWeight: FontWeight.bold,
-        letterSpacing: 1.2,
-        color: AppColor.grey,
-      ),
-    );
-  }
-}
 
 /// Loader shown while a Sales report loads. Uses the same animated loader as
 /// the Inventory and HR screens.

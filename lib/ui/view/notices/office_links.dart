@@ -13,8 +13,7 @@ import '../dashboard/HR/attendance_report_view.dart';
 import '../dashboard/HR/employee_attendance_detail_view.dart';
 import '../dashboard/WMS/inventory_dashboard_view.dart';
 import '../dashboard/WMS/inventory_item_detail_view.dart';
-import '../dashboard/sales/sales_client_detail_view.dart';
-import '../dashboard/sales/sales_dashboard_view.dart';
+import '../dashboard/sales/sales_activity_view.dart';
 
 /// The last screen a Sales, Inventory or HR notification is about, without
 /// asking for a site first. Its "target" says which one (the server's
@@ -30,22 +29,24 @@ Widget? officePage(BuildContext context, J notice) {
   };
 }
 
-/// One client's bills open the client; more open the figures of the business.
+/// One bill opens that bill; more bills of a day open the day, only the
+/// client's or the outlet's when they are all of one. Bills of several days
+/// open the daily sales of the period.
 Widget _sales(BuildContext context, J notice, J target, DateTime? day) {
   // Before targets, only the title said it: "Paani: New sales bill".
   final paani = target.has('business')
       ? target.s('business') == 'paani'
       : (notice.s('title') ?? '').startsWith('Paani');
   final business = paani ? SalesBusiness.paani : SalesBusiness.cc;
-  final filters = day == null ? context.read<SalesPeriodController>().filters : SalesFilters(date: day);
-  final client = target.s('client_id');
-  if (client == null) return SalesDashboardScreen(business: business, filters: filters);
-  return SalesClientDetailScreen(
+  if (day == null) {
+    return SalesActivityScreen(business: business, filters: context.read<SalesPeriodController>().filters);
+  }
+  return SalesDayScreen(
     business: business,
-    filters: filters,
-    clientId: client,
-    clientName: target.s('client') ?? 'Client',
-    subtitle: business.label,
+    day: day,
+    billNo: target.s('bill_no'),
+    shopId: target.s('shop_id'),
+    clientId: target.s('client_id'),
   );
 }
 

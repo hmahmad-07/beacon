@@ -27,6 +27,10 @@ class PushService {
   @visibleForTesting
   static PushState? testState;
 
+  /// What the user answers to [ask] in a test.
+  @visibleForTesting
+  static PushState testAnswer = PushState.on;
+
   static const _offKey = 'notices_off', _askedKey = 'notices_asked';
   static const _phone = MethodChannel('parc/notices'); // MainActivity.kt
   static final List<StreamSubscription<Object?>> _listening = [];
@@ -165,6 +169,19 @@ class PushService {
     } catch (_) {
       return PushState.on;
     }
+  }
+
+  /// The phone's question again, when the notifications page opens without the
+  /// permission. Nothing else happens when the phone no longer asks.
+  static Future<PushState> ask() async {
+    if (testState != null) return testState = testAnswer;
+    if (!enabled) return PushState.on;
+    try {
+      if (await _request()) await _connect();
+    } catch (e) {
+      log('Phone notifications: $e');
+    }
+    return state();
   }
 
   /// Asks for the permission when it is missing. After repeated "Don't allow"
