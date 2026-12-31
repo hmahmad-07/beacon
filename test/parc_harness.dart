@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:beacon/core/constants/constants.dart';
 import 'package:beacon/core/controllers/auth_controller.dart';
 import 'package:beacon/core/controllers/employes_controller.dart';
-import 'package:beacon/core/controllers/hr_controller.dart';
 import 'package:beacon/core/controllers/notices_controller.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/controllers/sales_period_controller.dart';
@@ -71,8 +70,10 @@ class FakeServers implements HttpClientAdapter {
       }
       final name = path.split('/').last;
       final one = options.uri.queryParameters.keys.any((k) => k == 'id' || k == 'item_id');
+      final day = options.uri.queryParameters.containsKey('date');
       return _json(
         (one ? officeFixtures['$name?id'] : null) ??
+            (day ? officeFixtures['$name?date'] : null) ??
             officeFixtures[name] ??
             {'error': 1, 'error_msg': 'No sample for $name'},
       );
@@ -176,7 +177,6 @@ Future<void> pumpApp(WidgetTester tester, Widget home, ParcSession session, {dou
         ChangeNotifierProvider(create: (_) => AuthController()),
         ChangeNotifierProvider(create: (_) => NoticesController()),
         ChangeNotifierProvider(create: (_) => EmployesController()),
-        ChangeNotifierProvider(create: (_) => HRController()),
         ChangeNotifierProvider(create: (_) => WMSController()),
         ChangeNotifierProvider(create: (_) => SalesPeriodController()),
         ChangeNotifierProvider(create: (_) => UiController()),

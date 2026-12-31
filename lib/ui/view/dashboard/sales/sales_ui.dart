@@ -182,13 +182,14 @@ class SalesPeriodBar extends StatelessWidget {
     required this.filters,
     required this.onChanged,
     this.dayOnly = false,
+    this.monthOnly = false,
   });
 
   final SalesFilters filters;
   final ValueChanged<SalesFilters> onChanged;
 
-  /// Only single days can be chosen.
-  final bool dayOnly;
+  /// Only single days, or only months, can be chosen.
+  final bool dayOnly, monthOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -256,6 +257,15 @@ class SalesPeriodBar extends StatelessWidget {
   }
 
   Future<void> _choose(BuildContext context) async {
+    if (monthOnly) {
+      await CustomMonthPicker.showMonthPickerDialog(
+        context: context,
+        selectedMonth: salesPeriodDays(filters).$1,
+        onMonthSelected: (m) =>
+            onChanged(SalesFilters(month: m.month, year: m.year)),
+      );
+      return;
+    }
     if (dayOnly) {
       final today = pkToday();
       await CustomDatePicker(

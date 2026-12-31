@@ -4,8 +4,6 @@ import 'package:beacon/core/services/push_service.dart';
 import 'package:beacon/core/utils/json_x.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/ui/view/corpguard/device_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/attendance_report_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/employee_attendance_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_dashboard_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_item_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_activity_view.dart';
@@ -137,11 +135,11 @@ void main() {
       'target': {'item_id': '12', 'item': 'Rice'},
     }, find.byType(InventoryItemDetailView));
     const shop = {'shop_id': 'POS-0003', 'shop': 'Paani', 'date': '2026-12-30'};
-    await go({'link': 'hr', 'target': shop}, find.byType(AttendanceReportView));
+    await go({'link': 'hr', 'target': shop}, find.text('Attendance of a day'));
     await go({
       'link': 'hr',
       'target': {...shop, 'dept_id': 4, 'dept': 'Plant', 'employee': '138', 'name': 'Ali Raza'},
-    }, find.byType(EmployeeAttendanceDetailView));
+    }, find.text('How the salary adds up'));
     await close(tester);
   });
 

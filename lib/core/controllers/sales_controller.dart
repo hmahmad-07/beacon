@@ -1,26 +1,15 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
-import '../constants/constants.dart';
 import '../models/Sales/sales_activity.dart';
 import '../models/Sales/sales_common.dart';
 import '../models/Sales/sales_ledger_directory.dart';
 import '../models/Sales/sales_models.dart';
-import '../network/api_client.dart';
+import '../network/office_api.dart';
 import 'sales_period_controller.dart';
 
-/// Thrown for API-level failures (`error != 0`) and transport failures.
 /// Which client list the clients screen shows (moved here from the view so
 /// the screen's state lives in the controller).
 enum SalesClientKind { internal, external }
-
-class SalesApiException implements Exception {
-  const SalesApiException(this.message);
-  final String message;
-
-  @override
-  String toString() => message;
-}
 
 /// Loads the Sales reports for ONE business. Create one per Sales section,
 /// so Paani and CC never share state.
@@ -568,7 +557,7 @@ class SalesController extends ChangeNotifier {
       });
       last = SalesPageMeta.fromJson(body['meta']).lastPage;
       if (last > 100) {
-        throw const SalesApiException(
+        throw const OfficeApiException(
           'This report is too long for one PDF. Choose a shorter period.',
         );
       }
@@ -582,40 +571,12 @@ class SalesController extends ChangeNotifier {
   }
 
   /// Endpoint: `sales_<cc|paani>_<report>.php`.
-  String _endpoint(String report) =>
-      '${Constants.baseUrl}sales_${business.code}_$report.php';
+  String _endpoint(String report) => 'sales_${business.code}_$report.php';
 
   Future<Map<String, dynamic>> _get(
     String report,
     Map<String, dynamic> query,
-  ) async {
-    try {
-      final response = await ApiClient.dio.get(
-        _endpoint(report),
-        queryParameters: query,
-        options: Options(
-          headers: {
-            'Accept': 'application/json',
-            'Authorization': 'Bearer ${Constants.token}',
-          },
-        ),
-      );
-
-      final body = response.data;
-      if (body is! Map) {
-        throw const SalesApiException('Unexpected response from the server.');
-      }
-      final map = Map<String, dynamic>.from(body);
-      if (salesInt(map['error']) != 0) {
-        throw SalesApiException(
-          salesString(map['error_msg']) ?? 'Could not load this report.',
-        );
-      }
-      return map;
-    } on DioException catch (e) {
-      throw SalesApiException(_dioMessage(e));
-    }
-  }
+  ) => officeGet(_endpoint(report), query);
 
   SalesPage<T> _page<T>(
     Map<String, dynamic> body,
@@ -635,24 +596,8 @@ class SalesController extends ChangeNotifier {
     );
   }
 
-  String _dioMessage(DioException e) {
-    final data = e.response?.data;
-    if (data is Map && salesString(data['error_msg']) != null) {
-      return salesString(data['error_msg'])!;
-    }
-    switch (e.type) {
-      case DioExceptionType.connectionTimeout:
-      case DioExceptionType.sendTimeout:
-      case DioExceptionType.receiveTimeout:
-      case DioExceptionType.connectionError:
-        return 'Could not reach the server. Check your connection and try again.';
-      default:
-        return 'Something went wrong while loading this report.';
-    }
-  }
-
   String _message(Object error) {
-    if (error is SalesApiException) return error.message;
+    if (error is OfficeApiException) return error.message;
     return 'Something went wrong while loading this report.';
   }
 }

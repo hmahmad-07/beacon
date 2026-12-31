@@ -103,10 +103,13 @@ class SalesPageBody extends StatelessWidget {
     this.filters,
     this.onPeriod,
     this.dayOnly = false,
+    this.monthOnly = false,
+    this.label = 'Loading sales…',
     this.top = const [],
   });
 
-  final bool loading, ready, dayOnly;
+  final bool loading, ready, dayOnly, monthOnly;
+  final String label;
   final String? error;
   final Future<void> Function() onRefresh;
   final SalesFilters? filters;
@@ -117,7 +120,7 @@ class SalesPageBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (loading && !ready && error == null) {
-      return const SalesLoadingState(label: 'Loading sales…');
+      return SalesLoadingState(label: label);
     }
     return LoadingLine(
       on: loading,
@@ -131,6 +134,7 @@ class SalesPageBody extends StatelessWidget {
                 SalesPeriodBar(
                   filters: filters!,
                   dayOnly: dayOnly,
+                  monthOnly: monthOnly,
                   onChanged: onPeriod!,
                 ),
               ),
@@ -156,23 +160,32 @@ class SalesPageBody extends StatelessWidget {
 
 /// The one big figure of a page.
 class SalesFigure extends StatelessWidget {
-  const SalesFigure({
+  SalesFigure({
     super.key,
-    required this.business,
+    required SalesBusiness business,
     required this.label,
     required this.value,
     required this.note,
     this.comparison,
-  });
+  }) : accent = salesAccentFor(business);
 
-  final SalesBusiness business;
+  /// In another module.
+  const SalesFigure.of(
+    this.accent, {
+    super.key,
+    required this.label,
+    required this.value,
+    required this.note,
+  }) : comparison = null;
+
+  final Color accent;
   final String label, value, note;
   final SalesComparison? comparison;
 
   @override
   Widget build(BuildContext context) => SalesBlock(
     SalesHero(
-      accent: salesAccentFor(business),
+      accent: accent,
       title: label,
       value: value,
       subtitle: note,
@@ -183,9 +196,13 @@ class SalesFigure extends StatelessWidget {
 
 /// Equal boxes, two in a row. Give two or four.
 class SalesBoxes extends StatelessWidget {
-  const SalesBoxes(this.business, this.boxes, {super.key});
+  SalesBoxes(SalesBusiness business, this.boxes, {super.key})
+    : accent = salesAccentFor(business);
 
-  final SalesBusiness business;
+  /// In another module.
+  const SalesBoxes.of(this.accent, this.boxes, {super.key});
+
+  final Color accent;
   final List<(IconData, String, String)> boxes;
 
   @override
@@ -209,47 +226,70 @@ class SalesBoxes extends StatelessWidget {
     ),
   );
 
-  Widget _box((IconData, String, String) b) => SalesKpi(
-    icon: b.$1,
-    label: b.$2,
-    value: b.$3,
-    accent: salesAccentFor(business),
-  );
+  Widget _box((IconData, String, String) b) =>
+      SalesKpi(icon: b.$1, label: b.$2, value: b.$3, accent: accent);
 }
 
 /// Tiles on one card, or a line that says there are none.
 class SalesList extends StatelessWidget {
-  const SalesList(this.tiles, {super.key, required this.empty});
+  const SalesList(
+    this.tiles, {
+    super.key,
+    required this.empty,
+    this.inset = true,
+  });
 
   final List<Widget> tiles;
   final String empty;
 
+  /// Whether the tiles have an icon at the left.
+  final bool inset;
+
   @override
   Widget build(BuildContext context) => ParcCard(
     padding: EdgeInsets.symmetric(horizontal: 4.17.w, vertical: .59.h),
-    child: tiles.isEmpty ? SalesEmptyState(message: empty) : TileGroup(tiles),
+    child: tiles.isEmpty
+        ? SalesEmptyState(message: empty)
+        : TileGroup(tiles, inset: inset),
   );
 }
 
 /// A chart on a card.
 class SalesChartCard extends StatelessWidget {
-  const SalesChartCard(this.business, this.bars, {super.key});
+  SalesChartCard(SalesBusiness business, this.bars, {super.key})
+    : accent = salesAccentFor(business);
 
-  final SalesBusiness business;
+  /// In another module.
+  const SalesChartCard.of(this.accent, this.bars, {super.key});
+
+  final Color accent;
   final List<SalesBar> bars;
 
   @override
   Widget build(BuildContext context) => ParcCard(
-    child: SalesBarChart(accent: salesAccentFor(business), bars: bars),
+    child: SalesBarChart(accent: accent, bars: bars),
   );
 }
 
 /// A line of a ranking: its place, the name, the amount, and a bar that shows
 /// its share.
 class SalesShareTile extends StatelessWidget {
-  const SalesShareTile({
+  SalesShareTile({
     super.key,
-    required this.business,
+    required SalesBusiness business,
+    required this.place,
+    required this.name,
+    required this.amount,
+    required this.share,
+    this.note,
+    this.shareText,
+    this.onTap,
+  }) : accent = salesAccentFor(business);
+
+  /// In another module.
+  const SalesShareTile.of(
+    this.accent, {
+    super.key,
     required this.place,
     required this.name,
     required this.amount,
@@ -259,7 +299,7 @@ class SalesShareTile extends StatelessWidget {
     this.onTap,
   });
 
-  final SalesBusiness business;
+  final Color accent;
   final int place;
   final String name;
   final String? note, shareText;
@@ -271,7 +311,6 @@ class SalesShareTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = salesAccentFor(business);
     return AppTile(
       leading: Container(
         width: 11.2.r,

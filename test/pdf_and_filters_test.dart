@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'package:beacon/ui/view/dashboard/HR/attendance_report_view.dart';
+import 'package:beacon/core/controllers/hr_scope.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_lists.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/ui/parc/loading.dart';
@@ -132,29 +133,25 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('HR: a page opens with the round indicator, another month shows the line', (tester) async {
+  testWidgets('HR: a page opens with the round indicator, another site shows the line', (tester) async {
     setSize(tester, const Size(390, 844));
     final servers = useFakeServers();
-    final session = ParcSession();
+    final session = ParcSession(), scope = HrScope();
     await tester.runAsync(() => session.signIn('100', 'x'));
     final first = Completer<void>();
     servers.wait = first.future;
-    await pumpApp(
-      tester,
-      const AttendanceReportView(siteName: 'Paani.', siteID: 'POS-0003', deptName: 'Management', deptID: 1),
-      session,
-    );
+    await pumpApp(tester, hrRecordsPage(scope, 'increments'), session);
     expect(find.byType(AppLoadingView), findsOneWidget);
     first.complete();
     await settle(tester);
-    expect(find.text('Hamza Tariq'), findsWidgets);
+    expect(find.text('Newest first'), findsWidgets);
     final next = Completer<void>();
     servers.wait = next.future;
-    await tester.tap(find.byIcon(CupertinoIcons.arrow_clockwise));
+    scope.site = 'POS-0003';
     await settle(tester);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
     expect(find.byType(AppLoadingView), findsNothing);
-    expect(find.text('Hamza Tariq'), findsWidgets);
+    expect(find.text('Newest first'), findsWidgets);
     next.complete();
     await settle(tester);
     expect(find.byType(LinearProgressIndicator), findsNothing);

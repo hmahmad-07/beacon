@@ -742,3633 +742,6 @@
    }
   ]
  },
- "report_attendance.php": {
-  "error": 0,
-  "filters": {
-   "month": "12",
-   "year": "2026",
-   "shop_id": "POS-0003"
-  },
-  "data": {
-   "table_data": [
-    {
-     "status": "P",
-     "total_days": 208
-    },
-    {
-     "status": "A",
-     "total_days": 13
-    },
-    {
-     "status": "H",
-     "total_days": 36
-    },
-    {
-     "status": "PL",
-     "total_days": 13
-    }
-   ],
-   "chart_data": {
-    "labels": [
-     "P",
-     "A",
-     "H",
-     "PL"
-    ],
-    "datasets": [
-     {
-      "label": "Days",
-      "data": [
-       208,
-       13,
-       36,
-       13
-      ]
-     }
-    ]
-   }
-  },
-  "employee": {
-   "id": 1,
-   "employee_code": "130",
-   "name": "Hamza Tariq",
-   "designation": "Officer",
-   "gender": "M",
-   "mobile": "0300 5550100",
-   "job_type": "Permanent",
-   "join_date": "2023-03-01",
-   "shop_id": "POS-0003",
-   "shop_name": "Paani.",
-   "department_id": 1,
-   "department": "Management",
-   "status": "A",
-   "profile_pic": null,
-   "attendance": [
-    {
-     "status": "P",
-     "total_days": 25
-    },
-    {
-     "status": "A",
-     "total_days": 1
-    },
-    {
-     "status": "H",
-     "total_days": 4
-    },
-    {
-     "status": "PL",
-     "total_days": 0
-    }
-   ],
-   "total_days": 30,
-   "daily_attendance": [
-    {
-     "date": "01-Dec-2026",
-     "date_iso": "2026-12-01",
-     "day": "Tue",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "02-Dec-2026",
-     "date_iso": "2026-12-02",
-     "day": "Wed",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "03-Dec-2026",
-     "date_iso": "2026-12-03",
-     "day": "Thu",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "04-Dec-2026",
-     "date_iso": "2026-12-04",
-     "day": "Fri",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "05-Dec-2026",
-     "date_iso": "2026-12-05",
-     "day": "Sat",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "06-Dec-2026",
-     "date_iso": "2026-12-06",
-     "day": "Sun",
-     "status_code": "H",
-     "status": "Holiday",
-     "time_in": null,
-     "time_out": null
-    },
-    {
-     "date": "07-Dec-2026",
-     "date_iso": "2026-12-07",
-     "day": "Mon",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "08-Dec-2026",
-     "date_iso": "2026-12-08",
-     "day": "Tue",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "09-Dec-2026",
-     "date_iso": "2026-12-09",
-     "day": "Wed",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "10-Dec-2026",
-     "date_iso": "2026-12-10",
-     "day": "Thu",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "11-Dec-2026",
-     "date_iso": "2026-12-11",
-     "day": "Fri",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "12-Dec-2026",
-     "date_iso": "2026-12-12",
-     "day": "Sat",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "13-Dec-2026",
-     "date_iso": "2026-12-13",
-     "day": "Sun",
-     "status_code": "H",
-     "status": "Holiday",
-     "time_in": null,
-     "time_out": null
-    },
-    {
-     "date": "14-Dec-2026",
-     "date_iso": "2026-12-14",
-     "day": "Mon",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "15-Dec-2026",
-     "date_iso": "2026-12-15",
-     "day": "Tue",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "16-Dec-2026",
-     "date_iso": "2026-12-16",
-     "day": "Wed",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "17-Dec-2026",
-     "date_iso": "2026-12-17",
-     "day": "Thu",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "18-Dec-2026",
-     "date_iso": "2026-12-18",
-     "day": "Fri",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "19-Dec-2026",
-     "date_iso": "2026-12-19",
-     "day": "Sat",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "20-Dec-2026",
-     "date_iso": "2026-12-20",
-     "day": "Sun",
-     "status_code": "H",
-     "status": "Holiday",
-     "time_in": null,
-     "time_out": null
-    },
-    {
-     "date": "21-Dec-2026",
-     "date_iso": "2026-12-21",
-     "day": "Mon",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "22-Dec-2026",
-     "date_iso": "2026-12-22",
-     "day": "Tue",
-     "status_code": "A",
-     "status": "Absent",
-     "time_in": null,
-     "time_out": null
-    },
-    {
-     "date": "23-Dec-2026",
-     "date_iso": "2026-12-23",
-     "day": "Wed",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "24-Dec-2026",
-     "date_iso": "2026-12-24",
-     "day": "Thu",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "25-Dec-2026",
-     "date_iso": "2026-12-25",
-     "day": "Fri",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "26-Dec-2026",
-     "date_iso": "2026-12-26",
-     "day": "Sat",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "27-Dec-2026",
-     "date_iso": "2026-12-27",
-     "day": "Sun",
-     "status_code": "H",
-     "status": "Holiday",
-     "time_in": null,
-     "time_out": null
-    },
-    {
-     "date": "28-Dec-2026",
-     "date_iso": "2026-12-28",
-     "day": "Mon",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "29-Dec-2026",
-     "date_iso": "2026-12-29",
-     "day": "Tue",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    },
-    {
-     "date": "30-Dec-2026",
-     "date_iso": "2026-12-30",
-     "day": "Wed",
-     "status_code": "P",
-     "status": "Present",
-     "time_in": "09:05",
-     "time_out": "17:32"
-    }
-   ]
-  },
-  "department_employees": [
-   {
-    "id": 1,
-    "employee_code": "130",
-    "name": "Hamza Tariq",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 25
-     },
-     {
-      "status": "A",
-      "total_days": 1
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 0
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 2,
-    "employee_code": "131",
-    "name": "Usman Ghani",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 24
-     },
-     {
-      "status": "A",
-      "total_days": 1
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 1
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 3,
-    "employee_code": "132",
-    "name": "Bilal Ahmed",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 22
-     },
-     {
-      "status": "A",
-      "total_days": 3
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 1
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 4,
-    "employee_code": "133",
-    "name": "Farhan Saeed",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 24
-     },
-     {
-      "status": "A",
-      "total_days": 0
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 2
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 5,
-    "employee_code": "134",
-    "name": "Imran Shahid",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 22
-     },
-     {
-      "status": "A",
-      "total_days": 1
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 3
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 6,
-    "employee_code": "135",
-    "name": "Kashif Mehmood",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 23
-     },
-     {
-      "status": "A",
-      "total_days": 2
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 1
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 7,
-    "employee_code": "136",
-    "name": "Zeeshan Ali Muhammad Rafiq",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 22
-     },
-     {
-      "status": "A",
-      "total_days": 1
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 3
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 8,
-    "employee_code": "137",
-    "name": "Adnan Yousaf",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 22
-     },
-     {
-      "status": "A",
-      "total_days": 3
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 1
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   },
-   {
-    "id": 9,
-    "employee_code": "138",
-    "name": "Rizwan Haider",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "attendance": [
-     {
-      "status": "P",
-      "total_days": 24
-     },
-     {
-      "status": "A",
-      "total_days": 1
-     },
-     {
-      "status": "H",
-      "total_days": 4
-     },
-     {
-      "status": "PL",
-      "total_days": 1
-     }
-    ],
-    "total_days": 30,
-    "daily_attendance": [
-     {
-      "date": "01-Dec-2026",
-      "date_iso": "2026-12-01",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "02-Dec-2026",
-      "date_iso": "2026-12-02",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "03-Dec-2026",
-      "date_iso": "2026-12-03",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "04-Dec-2026",
-      "date_iso": "2026-12-04",
-      "day": "Fri",
-      "status_code": "PL",
-      "status": "PL",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "05-Dec-2026",
-      "date_iso": "2026-12-05",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "06-Dec-2026",
-      "date_iso": "2026-12-06",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "07-Dec-2026",
-      "date_iso": "2026-12-07",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "08-Dec-2026",
-      "date_iso": "2026-12-08",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "09-Dec-2026",
-      "date_iso": "2026-12-09",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "10-Dec-2026",
-      "date_iso": "2026-12-10",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "11-Dec-2026",
-      "date_iso": "2026-12-11",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "12-Dec-2026",
-      "date_iso": "2026-12-12",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "13-Dec-2026",
-      "date_iso": "2026-12-13",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "14-Dec-2026",
-      "date_iso": "2026-12-14",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "15-Dec-2026",
-      "date_iso": "2026-12-15",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "16-Dec-2026",
-      "date_iso": "2026-12-16",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "17-Dec-2026",
-      "date_iso": "2026-12-17",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "18-Dec-2026",
-      "date_iso": "2026-12-18",
-      "day": "Fri",
-      "status_code": "A",
-      "status": "Absent",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "19-Dec-2026",
-      "date_iso": "2026-12-19",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "20-Dec-2026",
-      "date_iso": "2026-12-20",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "21-Dec-2026",
-      "date_iso": "2026-12-21",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "22-Dec-2026",
-      "date_iso": "2026-12-22",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "23-Dec-2026",
-      "date_iso": "2026-12-23",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "24-Dec-2026",
-      "date_iso": "2026-12-24",
-      "day": "Thu",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "25-Dec-2026",
-      "date_iso": "2026-12-25",
-      "day": "Fri",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "26-Dec-2026",
-      "date_iso": "2026-12-26",
-      "day": "Sat",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "27-Dec-2026",
-      "date_iso": "2026-12-27",
-      "day": "Sun",
-      "status_code": "H",
-      "status": "Holiday",
-      "time_in": null,
-      "time_out": null
-     },
-     {
-      "date": "28-Dec-2026",
-      "date_iso": "2026-12-28",
-      "day": "Mon",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "29-Dec-2026",
-      "date_iso": "2026-12-29",
-      "day": "Tue",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     },
-     {
-      "date": "30-Dec-2026",
-      "date_iso": "2026-12-30",
-      "day": "Wed",
-      "status_code": "P",
-      "status": "Present",
-      "time_in": "09:05",
-      "time_out": "17:32"
-     }
-    ]
-   }
-  ],
-  "total_department_employees": 9
- },
- "report_budget_headcount.php": {
-  "error": 0,
-  "filters": {
-   "month": "12",
-   "year": "2026",
-   "shop_id": "POS-0003"
-  },
-  "data": {
-   "table_data": [
-    {
-     "department": "Management",
-     "actual_headcount": 9,
-     "budget_headcount": 10
-    },
-    {
-     "department": "IT",
-     "actual_headcount": 4,
-     "budget_headcount": 4
-    },
-    {
-     "department": "Kitchen",
-     "actual_headcount": 22,
-     "budget_headcount": 25
-    },
-    {
-     "department": "Production",
-     "actual_headcount": 31,
-     "budget_headcount": 28
-    }
-   ],
-   "chart_data": {
-    "labels": [
-     "Management",
-     "IT",
-     "Kitchen",
-     "Production"
-    ],
-    "datasets": [
-     {
-      "label": "Actual",
-      "data": [
-       9,
-       4,
-       22,
-       31
-      ]
-     },
-     {
-      "label": "Budget",
-      "data": [
-       10,
-       4,
-       25,
-       28
-      ]
-     }
-    ]
-   }
-  }
- },
- "report_dept_cost.php": {
-  "error": 0,
-  "filters": {
-   "month": "12",
-   "year": "2026",
-   "shop_id": "POS-0003"
-  },
-  "data": {
-   "table_data": [
-    {
-     "department": "Management",
-     "total_salary": 466000
-    }
-   ],
-   "chart_data": {
-    "labels": [
-     "Management"
-    ],
-    "datasets": [
-     {
-      "data": [
-       466000
-      ]
-     }
-    ]
-   }
-  },
-  "department_employees": [
-   {
-    "id": 1,
-    "employee_code": "130",
-    "name": "Hamza Tariq",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 95000,
-    "paid_salary": 47500
-   },
-   {
-    "id": 2,
-    "employee_code": "131",
-    "name": "Usman Ghani",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 72000,
-    "paid_salary": 72000
-   },
-   {
-    "id": 3,
-    "employee_code": "132",
-    "name": "Bilal Ahmed",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 64000,
-    "paid_salary": 64000
-   },
-   {
-    "id": 4,
-    "employee_code": "133",
-    "name": "Farhan Saeed",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 58000,
-    "paid_salary": 58000
-   },
-   {
-    "id": 5,
-    "employee_code": "134",
-    "name": "Imran Shahid",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 41000,
-    "paid_salary": 20500
-   },
-   {
-    "id": 6,
-    "employee_code": "135",
-    "name": "Kashif Mehmood",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 38000,
-    "paid_salary": 38000
-   },
-   {
-    "id": 7,
-    "employee_code": "136",
-    "name": "Zeeshan Ali Muhammad Rafiq",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 36000,
-    "paid_salary": 36000
-   },
-   {
-    "id": 8,
-    "employee_code": "137",
-    "name": "Adnan Yousaf",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 32000,
-    "paid_salary": 32000
-   },
-   {
-    "id": 9,
-    "employee_code": "138",
-    "name": "Rizwan Haider",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null,
-    "salary": 30000,
-    "paid_salary": 15000
-   }
-  ],
-  "total_department_employees": 9,
-  "department_totals": {
-   "total_salary": 466000
-  }
- },
- "report_dept_headcount.php": {
-  "error": 0,
-  "filters": {
-   "month": "12",
-   "year": "2026",
-   "shop_id": "POS-0003"
-  },
-  "data": {
-   "table_data": [
-    {
-     "department": "Management",
-     "headcount": 9
-    },
-    {
-     "department": "IT",
-     "headcount": 4
-    },
-    {
-     "department": "Kitchen",
-     "headcount": 22
-    },
-    {
-     "department": "Production",
-     "headcount": 31
-    }
-   ],
-   "chart_data": {
-    "labels": [
-     "Management",
-     "IT",
-     "Kitchen",
-     "Production"
-    ],
-    "datasets": [
-     {
-      "label": "Headcount",
-      "data": [
-       9,
-       4,
-       22,
-       31
-      ]
-     }
-    ]
-   }
-  }
- },
- "report_hr_summary.php": {
-  "error": 0,
-  "filters": {
-   "month": "12",
-   "year": "2026",
-   "shop_id": "POS-0003"
-  },
-  "data": {
-   "kpi_cards": {
-    "total_headcount": 66,
-    "total_salary_paid": 2140000,
-    "total_gross_salary": 2365000,
-    "new_joiners": 4,
-    "total_leavers": 2
-   }
-  }
- },
- "report_salary_type.php": {
-  "error": 0,
-  "filters": {
-   "month": "12",
-   "year": "2026",
-   "shop_id": "POS-0003"
-  },
-  "data": {
-   "table_data": [
-    {
-     "job_type": "Permanent",
-     "total_salary": 200000
-    },
-    {
-     "job_type": "Contract",
-     "total_salary": 168000
-    },
-    {
-     "job_type": "Daily Wages",
-     "total_salary": 98000
-    }
-   ],
-   "chart_data": {
-    "labels": [
-     "Permanent",
-     "Contract",
-     "Daily Wages"
-    ],
-    "datasets": [
-     {
-      "data": [
-       200000,
-       168000,
-       98000
-      ]
-     }
-    ]
-   }
-  },
-  "department_employees": [
-   {
-    "id": 1,
-    "employee_code": "130",
-    "name": "Hamza Tariq",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 2,
-    "employee_code": "131",
-    "name": "Usman Ghani",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 3,
-    "employee_code": "132",
-    "name": "Bilal Ahmed",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 4,
-    "employee_code": "133",
-    "name": "Farhan Saeed",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 5,
-    "employee_code": "134",
-    "name": "Imran Shahid",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 6,
-    "employee_code": "135",
-    "name": "Kashif Mehmood",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 7,
-    "employee_code": "136",
-    "name": "Zeeshan Ali Muhammad Rafiq",
-    "designation": "Officer",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Permanent",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 8,
-    "employee_code": "137",
-    "name": "Adnan Yousaf",
-    "designation": "Manager",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Contract",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   },
-   {
-    "id": 9,
-    "employee_code": "138",
-    "name": "Rizwan Haider",
-    "designation": "Assistant",
-    "gender": "M",
-    "mobile": "0300 5550100",
-    "job_type": "Daily Wages",
-    "join_date": "2023-03-01",
-    "shop_id": "POS-0003",
-    "shop_name": "Paani.",
-    "department_id": 1,
-    "department": "Management",
-    "status": "A",
-    "profile_pic": null
-   }
-  ],
-  "total_department_employees": 9
- },
  "shop_departments.php": {
   "error": 0,
   "total_shops": 4,
@@ -7362,6 +3735,2804 @@
    "per_page": 50,
    "total": 6,
    "last_page": 1
+  }
+ },
+ "hr_overview.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": {
+   "month": "2026-12",
+   "people": 116,
+   "job_types": [
+    {
+     "name": "Permanent",
+     "count": 57
+    },
+    {
+     "name": "Daily wages",
+     "count": 37
+    },
+    {
+     "name": "Temporary",
+     "count": 21
+    },
+    {
+     "name": "Contract",
+     "count": 1
+    }
+   ],
+   "sites": [
+    {
+     "site": "POS-0002",
+     "people": 59,
+     "name": "CORPORATE CANTEEN"
+    },
+    {
+     "site": "POS-0003",
+     "people": 28,
+     "name": "PAANI 76"
+    },
+    {
+     "site": "POS-0009",
+     "people": 14,
+     "name": "BEACON AMTEX"
+    },
+    {
+     "site": "POS-0010",
+     "people": 6,
+     "name": "RABIA TRUST HOSPITAL"
+    },
+    {
+     "site": "POS-0011",
+     "people": 6,
+     "name": "ALAZEEM FOUNDATION"
+    }
+   ],
+   "today": {
+    "date": "2026-12-31",
+    "present": 51,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 2,
+    "absent": 0,
+    "came": 55,
+    "due": 58,
+    "rate": 94.8,
+    "unmarked": 56,
+    "people": 116
+   },
+   "joined": 6,
+   "left": 0,
+   "salary": {
+    "month": "2026-11",
+    "payable": 4042042,
+    "basic": 3942100,
+    "allowances": 513797,
+    "deductions": 413855,
+    "days": 27,
+    "people": 98,
+    "parts": [
+     {
+      "key": "basic",
+      "name": "Basic salary",
+      "amount": 3942100
+     },
+     {
+      "key": "fuel",
+      "name": "Fuel allowance",
+      "amount": 456432
+     },
+     {
+      "key": "mobile",
+      "name": "Mobile allowance",
+      "amount": 37725
+     },
+     {
+      "key": "extra",
+      "name": "Extra amount",
+      "amount": 19640
+     },
+     {
+      "key": "unpaid_days",
+      "name": "Days not worked",
+      "amount": -172500
+     },
+     {
+      "key": "insurance",
+      "name": "Insurance",
+      "amount": -47727
+     },
+     {
+      "key": "tax",
+      "name": "Income tax",
+      "amount": -41096
+     },
+     {
+      "key": "eobi",
+      "name": "EOBI",
+      "amount": -19274
+     },
+     {
+      "key": "loan",
+      "name": "Loan",
+      "amount": -13508
+     },
+     {
+      "key": "advance",
+      "name": "Advance",
+      "amount": -105000
+     },
+     {
+      "key": "fine",
+      "name": "Fine",
+      "amount": -14750
+     }
+    ]
+   }
+  }
+ },
+ "hr_people.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": [
+   {
+    "code": "138",
+    "name": "HAMZA TARIQ",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": "2026-01-05"
+   },
+   {
+    "code": "139",
+    "name": "ALI RAZA",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-02-05"
+   },
+   {
+    "code": "140",
+    "name": "SANA IQBAL",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-03-05"
+   },
+   {
+    "code": "141",
+    "name": "BILAL AHMED",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-04-05"
+   },
+   {
+    "code": "142",
+    "name": "MUHAMMAD USMAN GHANI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-05-05"
+   },
+   {
+    "code": "143",
+    "name": "KASHIF MEHMOOD",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": null
+   },
+   {
+    "code": "144",
+    "name": "NADIA PERVEEN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-07-05"
+   },
+   {
+    "code": "145",
+    "name": "IMRAN SHAH",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-08-05"
+   },
+   {
+    "code": "146",
+    "name": "ZEESHAN ALI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-09-05"
+   },
+   {
+    "code": "147",
+    "name": "FAISAL KHAN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-01-05"
+   }
+  ],
+  "summary": {
+   "people": 10,
+   "departments": [
+    {
+     "name": "ADMINISTRATION",
+     "count": 2,
+     "amount": 0
+    },
+    {
+     "name": "FINANCE",
+     "count": 2,
+     "amount": 0
+    },
+    {
+     "name": "IT",
+     "count": 2,
+     "amount": 0
+    },
+    {
+     "name": "KITCHEN",
+     "count": 2,
+     "amount": 0
+    },
+    {
+     "name": "SUPPLY CHAIN",
+     "count": 2,
+     "amount": 0
+    }
+   ],
+   "sites": [
+    {
+     "name": "CORPORATE CANTEEN",
+     "count": 5,
+     "amount": 0
+    },
+    {
+     "name": "PAANI 76",
+     "count": 5,
+     "amount": 0
+    }
+   ],
+   "job_types": [
+    {
+     "name": "Permanent",
+     "count": 7,
+     "amount": 0
+    },
+    {
+     "name": "Daily wages",
+     "count": 3,
+     "amount": 0
+    }
+   ]
+  }
+ },
+ "hr_attendance.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": [
+   {
+    "date": "2026-12-31",
+    "present": 53,
+    "late": 1,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 1,
+    "came": 55,
+    "due": 59,
+    "rate": 93.2,
+    "unmarked": 4,
+    "people": 116
+   },
+   {
+    "date": "2026-12-30",
+    "present": 52,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 0,
+    "came": 52,
+    "due": 54,
+    "rate": 96.3,
+    "unmarked": 3,
+    "people": 116
+   },
+   {
+    "date": "2026-12-29",
+    "present": 51,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 5,
+    "came": 57,
+    "due": 63,
+    "rate": 90.5,
+    "unmarked": 2,
+    "people": 116
+   },
+   {
+    "date": "2026-12-28",
+    "present": 50,
+    "late": 3,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 4,
+    "came": 54,
+    "due": 58,
+    "rate": 93.1,
+    "unmarked": 1,
+    "people": 116
+   },
+   {
+    "date": "2026-12-27",
+    "present": 9,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 45,
+    "absent": 3,
+    "came": 9,
+    "due": 15,
+    "rate": 60.0,
+    "unmarked": 0,
+    "people": 116
+   },
+   {
+    "date": "2026-12-26",
+    "present": 55,
+    "late": 1,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 2,
+    "came": 58,
+    "due": 62,
+    "rate": 93.5,
+    "unmarked": 8,
+    "people": 116
+   },
+   {
+    "date": "2026-12-25",
+    "present": 54,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 1,
+    "holiday": 70,
+    "rest": 3,
+    "absent": 1,
+    "came": 55,
+    "due": 57,
+    "rate": 96.5,
+    "unmarked": 7,
+    "people": 116
+   },
+   {
+    "date": "2026-12-24",
+    "present": 53,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 0,
+    "came": 57,
+    "due": 57,
+    "rate": 100.0,
+    "unmarked": 6,
+    "people": 116
+   },
+   {
+    "date": "2026-12-23",
+    "present": 52,
+    "late": 3,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 5,
+    "came": 57,
+    "due": 65,
+    "rate": 87.7,
+    "unmarked": 5,
+    "people": 116
+   },
+   {
+    "date": "2026-12-22",
+    "present": 51,
+    "late": 2,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 4,
+    "came": 54,
+    "due": 60,
+    "rate": 90.0,
+    "unmarked": 4,
+    "people": 116
+   },
+   {
+    "date": "2026-12-21",
+    "present": 50,
+    "late": 1,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 3,
+    "came": 51,
+    "due": 55,
+    "rate": 92.7,
+    "unmarked": 3,
+    "people": 116
+   },
+   {
+    "date": "2026-12-20",
+    "present": 9,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 45,
+    "absent": 2,
+    "came": 11,
+    "due": 13,
+    "rate": 84.6,
+    "unmarked": 2,
+    "people": 116
+   },
+   {
+    "date": "2026-12-19",
+    "present": 55,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 1,
+    "came": 60,
+    "due": 64,
+    "rate": 93.8,
+    "unmarked": 1,
+    "people": 116
+   },
+   {
+    "date": "2026-12-18",
+    "present": 54,
+    "late": 3,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 0,
+    "came": 57,
+    "due": 59,
+    "rate": 96.6,
+    "unmarked": 0,
+    "people": 116
+   },
+   {
+    "date": "2026-12-17",
+    "present": 53,
+    "late": 2,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 5,
+    "came": 57,
+    "due": 63,
+    "rate": 90.5,
+    "unmarked": 8,
+    "people": 116
+   },
+   {
+    "date": "2026-12-16",
+    "present": 52,
+    "late": 1,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 4,
+    "came": 54,
+    "due": 58,
+    "rate": 93.1,
+    "unmarked": 7,
+    "people": 116
+   },
+   {
+    "date": "2026-12-15",
+    "present": 51,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 3,
+    "came": 51,
+    "due": 57,
+    "rate": 89.5,
+    "unmarked": 6,
+    "people": 116
+   },
+   {
+    "date": "2026-12-14",
+    "present": 50,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 2,
+    "came": 56,
+    "due": 60,
+    "rate": 93.3,
+    "unmarked": 5,
+    "people": 116
+   },
+   {
+    "date": "2026-12-13",
+    "present": 9,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 45,
+    "absent": 1,
+    "came": 10,
+    "due": 12,
+    "rate": 83.3,
+    "unmarked": 4,
+    "people": 116
+   },
+   {
+    "date": "2026-12-12",
+    "present": 55,
+    "late": 2,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 0,
+    "came": 57,
+    "due": 57,
+    "rate": 100.0,
+    "unmarked": 3,
+    "people": 116
+   },
+   {
+    "date": "2026-12-11",
+    "present": 54,
+    "late": 1,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 5,
+    "came": 57,
+    "due": 65,
+    "rate": 87.7,
+    "unmarked": 2,
+    "people": 116
+   },
+   {
+    "date": "2026-12-10",
+    "present": 53,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 4,
+    "came": 54,
+    "due": 60,
+    "rate": 90.0,
+    "unmarked": 1,
+    "people": 116
+   },
+   {
+    "date": "2026-12-09",
+    "present": 52,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 3,
+    "came": 56,
+    "due": 60,
+    "rate": 93.3,
+    "unmarked": 0,
+    "people": 116
+   },
+   {
+    "date": "2026-12-08",
+    "present": 51,
+    "late": 3,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 2,
+    "came": 56,
+    "due": 58,
+    "rate": 96.6,
+    "unmarked": 8,
+    "people": 116
+   },
+   {
+    "date": "2026-12-07",
+    "present": 50,
+    "late": 2,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 1,
+    "came": 53,
+    "due": 57,
+    "rate": 93.0,
+    "unmarked": 7,
+    "people": 116
+   },
+   {
+    "date": "2026-12-06",
+    "present": 9,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 45,
+    "absent": 0,
+    "came": 9,
+    "due": 11,
+    "rate": 81.8,
+    "unmarked": 6,
+    "people": 116
+   },
+   {
+    "date": "2026-12-05",
+    "present": 55,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 5,
+    "came": 57,
+    "due": 63,
+    "rate": 90.5,
+    "unmarked": 5,
+    "people": 116
+   },
+   {
+    "date": "2026-12-04",
+    "present": 54,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 4,
+    "came": 59,
+    "due": 63,
+    "rate": 93.7,
+    "unmarked": 4,
+    "people": 116
+   },
+   {
+    "date": "2026-12-03",
+    "present": 53,
+    "late": 3,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 3,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 3,
+    "came": 56,
+    "due": 62,
+    "rate": 90.3,
+    "unmarked": 3,
+    "people": 116
+   },
+   {
+    "date": "2026-12-02",
+    "present": 52,
+    "late": 2,
+    "short": 0,
+    "outdoor": 0,
+    "half": 2,
+    "leave": 2,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 2,
+    "came": 56,
+    "due": 60,
+    "rate": 93.3,
+    "unmarked": 2,
+    "people": 116
+   },
+   {
+    "date": "2026-12-01",
+    "present": 51,
+    "late": 1,
+    "short": 0,
+    "outdoor": 0,
+    "half": 1,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 3,
+    "absent": 1,
+    "came": 53,
+    "due": 55,
+    "rate": 96.4,
+    "unmarked": 1,
+    "people": 116
+   }
+  ],
+  "summary": {
+   "present": 1452,
+   "late": 55,
+   "short": 0,
+   "outdoor": 0,
+   "half": 31,
+   "leave": 48,
+   "holiday": 70,
+   "rest": 261,
+   "absent": 76,
+   "came": 1538,
+   "due": 1662,
+   "rate": 92.5
+  },
+  "people": [
+   {
+    "code": "138",
+    "name": "HAMZA TARIQ",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": "2026-01-05",
+    "present": 20,
+    "late": 0,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 0,
+    "came": 20,
+    "due": 20,
+    "rate": 100.0
+   },
+   {
+    "code": "139",
+    "name": "ALI RAZA",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-02-05",
+    "present": 19,
+    "late": 1,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 1,
+    "came": 20,
+    "due": 22,
+    "rate": 90.9
+   },
+   {
+    "code": "140",
+    "name": "SANA IQBAL",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-03-05",
+    "present": 18,
+    "late": 2,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 2,
+    "came": 20,
+    "due": 22,
+    "rate": 90.9
+   },
+   {
+    "code": "141",
+    "name": "BILAL AHMED",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-04-05",
+    "present": 17,
+    "late": 3,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 3,
+    "came": 20,
+    "due": 24,
+    "rate": 83.3
+   },
+   {
+    "code": "142",
+    "name": "MUHAMMAD USMAN GHANI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-05-05",
+    "present": 16,
+    "late": 4,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 0,
+    "came": 20,
+    "due": 20,
+    "rate": 100.0
+   },
+   {
+    "code": "143",
+    "name": "KASHIF MEHMOOD",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": null,
+    "present": 15,
+    "late": 5,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 1,
+    "came": 20,
+    "due": 22,
+    "rate": 90.9
+   },
+   {
+    "code": "144",
+    "name": "NADIA PERVEEN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-07-05",
+    "present": 14,
+    "late": 6,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 2,
+    "came": 20,
+    "due": 22,
+    "rate": 90.9
+   },
+   {
+    "code": "145",
+    "name": "IMRAN SHAH",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-08-05",
+    "present": 13,
+    "late": 7,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 3,
+    "came": 20,
+    "due": 24,
+    "rate": 83.3
+   },
+   {
+    "code": "146",
+    "name": "ZEESHAN ALI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-09-05",
+    "present": 12,
+    "late": 8,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 0,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 0,
+    "came": 20,
+    "due": 20,
+    "rate": 100.0
+   },
+   {
+    "code": "147",
+    "name": "FAISAL KHAN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-01-05",
+    "present": 11,
+    "late": 9,
+    "short": 0,
+    "outdoor": 0,
+    "half": 0,
+    "leave": 1,
+    "holiday": 0,
+    "rest": 4,
+    "absent": 1,
+    "came": 20,
+    "due": 22,
+    "rate": 90.9
+   }
+  ],
+  "month": "2026-12"
+ },
+ "hr_attendance.php?date": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": [
+   {
+    "code": "138",
+    "name": "HAMZA TARIQ",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": "2026-01-05",
+    "kind": "present",
+    "in": "08:10",
+    "out": null,
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "139",
+    "name": "ALI RAZA",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-02-05",
+    "kind": "late",
+    "in": "09:11",
+    "out": "17:01",
+    "hours": 8.1,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "140",
+    "name": "SANA IQBAL",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-03-05",
+    "kind": "leave",
+    "in": null,
+    "out": null,
+    "hours": 0,
+    "leave": "Casual leave",
+    "still_in": false
+   },
+   {
+    "code": "141",
+    "name": "BILAL AHMED",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-04-05",
+    "kind": "present",
+    "in": "09:13",
+    "out": null,
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "142",
+    "name": "MUHAMMAD USMAN GHANI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-05-05",
+    "kind": "absent",
+    "in": null,
+    "out": null,
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "143",
+    "name": "KASHIF MEHMOOD",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": null,
+    "kind": "unmarked",
+    "in": null,
+    "out": null,
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "144",
+    "name": "NADIA PERVEEN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-07-05",
+    "kind": "rest",
+    "in": null,
+    "out": null,
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "145",
+    "name": "IMRAN SHAH",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-08-05",
+    "kind": "present",
+    "in": "09:17",
+    "out": null,
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "146",
+    "name": "ZEESHAN ALI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-09-05",
+    "kind": "half",
+    "in": "08:18",
+    "out": "17:08",
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   },
+   {
+    "code": "147",
+    "name": "FAISAL KHAN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-01-05",
+    "kind": "present",
+    "in": "09:19",
+    "out": null,
+    "hours": 0,
+    "leave": null,
+    "still_in": false
+   }
+  ],
+  "summary": {
+   "present": 4,
+   "late": 1,
+   "short": 0,
+   "outdoor": 0,
+   "half": 1,
+   "leave": 1,
+   "holiday": 0,
+   "rest": 1,
+   "absent": 1,
+   "came": 6,
+   "due": 8,
+   "rate": 75.0,
+   "unmarked": 1,
+   "people": 10
+  },
+  "date": "2026-12-31"
+ },
+ "hr_salary.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": [
+   {
+    "code": "138",
+    "name": "HAMZA TARIQ",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": "2026-01-05",
+    "payable": 90000,
+    "basic": 90000,
+    "allowances": 0,
+    "deductions": 0,
+    "days": 30,
+    "sheets": 1
+   },
+   {
+    "code": "139",
+    "name": "ALI RAZA",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-02-05",
+    "payable": 90800,
+    "basic": 83000,
+    "allowances": 9000,
+    "deductions": 1200,
+    "days": 29,
+    "sheets": 1
+   },
+   {
+    "code": "140",
+    "name": "SANA IQBAL",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-03-05",
+    "payable": 73600,
+    "basic": 76000,
+    "allowances": 0,
+    "deductions": 2400,
+    "days": 28,
+    "sheets": 1
+   },
+   {
+    "code": "141",
+    "name": "BILAL AHMED",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-04-05",
+    "payable": 74400,
+    "basic": 69000,
+    "allowances": 9000,
+    "deductions": 3600,
+    "days": 30,
+    "sheets": 1
+   },
+   {
+    "code": "142",
+    "name": "MUHAMMAD USMAN GHANI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-05-05",
+    "payable": 57200,
+    "basic": 62000,
+    "allowances": 0,
+    "deductions": 4800,
+    "days": 29,
+    "sheets": 1
+   },
+   {
+    "code": "143",
+    "name": "KASHIF MEHMOOD",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": null,
+    "payable": 58000,
+    "basic": 55000,
+    "allowances": 9000,
+    "deductions": 6000,
+    "days": 28,
+    "sheets": 1
+   },
+   {
+    "code": "144",
+    "name": "NADIA PERVEEN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-07-05",
+    "payable": 40800,
+    "basic": 48000,
+    "allowances": 0,
+    "deductions": 7200,
+    "days": 30,
+    "sheets": 1
+   },
+   {
+    "code": "145",
+    "name": "IMRAN SHAH",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-08-05",
+    "payable": 41600,
+    "basic": 41000,
+    "allowances": 9000,
+    "deductions": 8400,
+    "days": 29,
+    "sheets": 1
+   },
+   {
+    "code": "146",
+    "name": "ZEESHAN ALI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-09-05",
+    "payable": 24400,
+    "basic": 34000,
+    "allowances": 0,
+    "deductions": 9600,
+    "days": 28,
+    "sheets": 1
+   },
+   {
+    "code": "147",
+    "name": "FAISAL KHAN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-01-05",
+    "payable": 25200,
+    "basic": 27000,
+    "allowances": 9000,
+    "deductions": 10800,
+    "days": 30,
+    "sheets": 1
+   }
+  ],
+  "summary": {
+   "payable": 4042042,
+   "basic": 3942100,
+   "allowances": 513797,
+   "deductions": 413855,
+   "days": 27,
+   "people": 98,
+   "parts": [
+    {
+     "key": "basic",
+     "name": "Basic salary",
+     "amount": 3942100
+    },
+    {
+     "key": "fuel",
+     "name": "Fuel allowance",
+     "amount": 456432
+    },
+    {
+     "key": "mobile",
+     "name": "Mobile allowance",
+     "amount": 37725
+    },
+    {
+     "key": "extra",
+     "name": "Extra amount",
+     "amount": 19640
+    },
+    {
+     "key": "unpaid_days",
+     "name": "Days not worked",
+     "amount": -172500
+    },
+    {
+     "key": "insurance",
+     "name": "Insurance",
+     "amount": -47727
+    },
+    {
+     "key": "tax",
+     "name": "Income tax",
+     "amount": -41096
+    },
+    {
+     "key": "eobi",
+     "name": "EOBI",
+     "amount": -19274
+    },
+    {
+     "key": "loan",
+     "name": "Loan",
+     "amount": -13508
+    },
+    {
+     "key": "advance",
+     "name": "Advance",
+     "amount": -105000
+    },
+    {
+     "key": "fine",
+     "name": "Fine",
+     "amount": -14750
+    }
+   ],
+   "departments": [
+    {
+     "name": "ADMINISTRATION",
+     "count": 2,
+     "amount": 900000
+    },
+    {
+     "name": "FINANCE",
+     "count": 2,
+     "amount": 900000
+    },
+    {
+     "name": "IT",
+     "count": 2,
+     "amount": 900000
+    },
+    {
+     "name": "KITCHEN",
+     "count": 2,
+     "amount": 900000
+    },
+    {
+     "name": "SUPPLY CHAIN",
+     "count": 2,
+     "amount": 900000
+    }
+   ],
+   "sites": [
+    {
+     "name": "CORPORATE CANTEEN",
+     "count": 5,
+     "amount": 1800000
+    },
+    {
+     "name": "PAANI 76",
+     "count": 5,
+     "amount": 1800000
+    }
+   ],
+   "outside": [
+    {
+     "key": "mobile",
+     "name": "Mobile allowance",
+     "amount": 12500
+    },
+    {
+     "key": "maintenance",
+     "name": "Maintenance allowance",
+     "amount": 5000
+    }
+   ]
+  },
+  "months": [
+   {
+    "month": "2025-12",
+    "payable": 3100000
+   },
+   {
+    "month": "2026-01",
+    "payable": 3407818
+   },
+   {
+    "month": "2026-02",
+    "payable": 3235668
+   },
+   {
+    "month": "2026-03",
+    "payable": 3288951
+   },
+   {
+    "month": "2026-04",
+    "payable": 3958689
+   },
+   {
+    "month": "2026-05",
+    "payable": 3340281
+   },
+   {
+    "month": "2026-06",
+    "payable": 3927727
+   },
+   {
+    "month": "2026-07",
+    "payable": 3833595
+   },
+   {
+    "month": "2026-08",
+    "payable": 3768422
+   },
+   {
+    "month": "2026-09",
+    "payable": 4281391
+   },
+   {
+    "month": "2026-10",
+    "payable": 4950468
+   },
+   {
+    "month": "2026-11",
+    "payable": 4042042
+   }
+  ],
+  "sheets": [
+   {
+    "sheet": "38",
+    "date": "2026-11-15",
+    "type": "Daily wages",
+    "note": "1st to 15th",
+    "people": 35,
+    "payable": 539290
+   },
+   {
+    "sheet": "40",
+    "date": "2026-11-30",
+    "type": "Monthly staff",
+    "note": "AUTO",
+    "people": 59,
+    "payable": 3727000
+   }
+  ],
+  "double_sheets": [
+   {
+    "date": "2026-11-15",
+    "people": 30,
+    "sheets": [
+     {
+      "sheet": "38",
+      "payable": 539290
+     },
+     {
+      "sheet": "41",
+      "payable": 512725
+     }
+    ]
+   }
+  ],
+  "last_month": "2026-11",
+  "month": "2026-11"
+ },
+ "hr_moves.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": {
+   "joined": [
+    {
+     "code": "138",
+     "name": "HAMZA TARIQ",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "ADMINISTRATION",
+     "designation": "MANAGER",
+     "joined": "2026-01-05",
+     "date": "2026-12-28",
+     "still_here": true
+    },
+    {
+     "code": "139",
+     "name": "ALI RAZA",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "department": "KITCHEN",
+     "designation": "COOK",
+     "joined": "2026-02-05",
+     "date": "2026-12-27",
+     "still_here": true
+    },
+    {
+     "code": "140",
+     "name": "SANA IQBAL",
+     "photo": null,
+     "job_type": "Daily wages",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "SUPPLY CHAIN",
+     "designation": "DRIVER",
+     "joined": "2026-03-05",
+     "date": "2026-12-26",
+     "still_here": true
+    },
+    {
+     "code": "141",
+     "name": "BILAL AHMED",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "department": "IT",
+     "designation": "DEVELOPER",
+     "joined": "2026-04-05",
+     "date": "2026-12-25",
+     "still_here": true
+    },
+    {
+     "code": "142",
+     "name": "MUHAMMAD USMAN GHANI",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "FINANCE",
+     "designation": "ACCOUNTANT",
+     "joined": "2026-05-05",
+     "date": "2026-12-24",
+     "still_here": true
+    },
+    {
+     "code": "143",
+     "name": "KASHIF MEHMOOD",
+     "photo": null,
+     "job_type": "Daily wages",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "department": "ADMINISTRATION",
+     "designation": "MANAGER",
+     "joined": null,
+     "date": "2026-12-23",
+     "still_here": true
+    }
+   ],
+   "left": [
+    {
+     "code": "146",
+     "name": "ZEESHAN ALI",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "IT",
+     "designation": "DEVELOPER",
+     "joined": "2026-09-05",
+     "date": "2026-12-10",
+     "reason": null,
+     "way": "Resigned"
+    }
+   ]
+  },
+  "months": [
+   {
+    "month": "2026-01",
+    "joined": 9,
+    "left": 13
+   },
+   {
+    "month": "2026-02",
+    "joined": 3,
+    "left": 2
+   },
+   {
+    "month": "2026-03",
+    "joined": 10,
+    "left": 5
+   },
+   {
+    "month": "2026-04",
+    "joined": 27,
+    "left": 8
+   },
+   {
+    "month": "2026-05",
+    "joined": 7,
+    "left": 6
+   },
+   {
+    "month": "2026-06",
+    "joined": 4,
+    "left": 19
+   },
+   {
+    "month": "2026-07",
+    "joined": 15,
+    "left": 4
+   },
+   {
+    "month": "2026-08",
+    "joined": 9,
+    "left": 6
+   },
+   {
+    "month": "2026-09",
+    "joined": 23,
+    "left": 14
+   },
+   {
+    "month": "2026-10",
+    "joined": 19,
+    "left": 9
+   },
+   {
+    "month": "2026-11",
+    "joined": 1,
+    "left": 9
+   },
+   {
+    "month": "2026-12",
+    "joined": 6,
+    "left": 1
+   }
+  ],
+  "month": "2026-12",
+  "without_joining_date": 12
+ },
+ "hr_leaves.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": [
+   {
+    "code": "138",
+    "name": "HAMZA TARIQ",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": "2026-01-05",
+    "date": "2026-12-20",
+    "leave": "Sick leave",
+    "days": 0.5
+   },
+   {
+    "code": "139",
+    "name": "ALI RAZA",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-02-05",
+    "date": "2026-12-19",
+    "leave": "Casual leave",
+    "days": 1
+   },
+   {
+    "code": "140",
+    "name": "SANA IQBAL",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-03-05",
+    "date": "2026-12-18",
+    "leave": "Sick leave",
+    "days": 1
+   },
+   {
+    "code": "141",
+    "name": "BILAL AHMED",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-04-05",
+    "date": "2026-12-17",
+    "leave": "Casual leave",
+    "days": 1
+   }
+  ],
+  "balances": [
+   {
+    "code": "138",
+    "name": "HAMZA TARIQ",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": "2026-01-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 14.0,
+    "total": 19.5
+   },
+   {
+    "code": "139",
+    "name": "ALI RAZA",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-02-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 13.0,
+    "total": 18.5
+   },
+   {
+    "code": "140",
+    "name": "SANA IQBAL",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-03-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 12.0,
+    "total": 17.5
+   },
+   {
+    "code": "141",
+    "name": "BILAL AHMED",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-04-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 11.0,
+    "total": 16.5
+   },
+   {
+    "code": "142",
+    "name": "MUHAMMAD USMAN GHANI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-05-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 10.0,
+    "total": 15.5
+   },
+   {
+    "code": "143",
+    "name": "KASHIF MEHMOOD",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": null,
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 9.0,
+    "total": 14.5
+   },
+   {
+    "code": "144",
+    "name": "NADIA PERVEEN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "KITCHEN",
+    "designation": "COOK",
+    "joined": "2026-07-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 8.0,
+    "total": 13.5
+   },
+   {
+    "code": "145",
+    "name": "IMRAN SHAH",
+    "photo": null,
+    "job_type": "Daily wages",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "SUPPLY CHAIN",
+    "designation": "DRIVER",
+    "joined": "2026-08-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 7.0,
+    "total": 12.5
+   },
+   {
+    "code": "146",
+    "name": "ZEESHAN ALI",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "IT",
+    "designation": "DEVELOPER",
+    "joined": "2026-09-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 6.0,
+    "total": 11.5
+   },
+   {
+    "code": "147",
+    "name": "FAISAL KHAN",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "department": "FINANCE",
+    "designation": "ACCOUNTANT",
+    "joined": "2026-01-05",
+    "casual": 3.0,
+    "sick": 2.5,
+    "annual": 5.0,
+    "total": 10.5
+   }
+  ],
+  "month": "2026-12",
+  "summary": {
+   "days": 3.5,
+   "kinds": [
+    {
+     "name": "Casual leave",
+     "days": 2
+    },
+    {
+     "name": "Sick leave",
+     "days": 1.5
+    }
+   ],
+   "left": {
+    "casual": 158,
+    "sick": 120.5,
+    "annual": 174.33
+   }
+  }
+ },
+ "hr_records.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": [
+   {
+    "date": "2026-11-25",
+    "title": "Loan",
+    "note": "Two parts",
+    "amount": 10000,
+    "open": 4000,
+    "state": null,
+    "person": {
+     "code": "138",
+     "name": "HAMZA TARIQ",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "ADMINISTRATION",
+     "designation": "MANAGER",
+     "joined": "2026-01-05"
+    }
+   },
+   {
+    "date": "2026-11-24",
+    "title": "Current month salary",
+    "note": null,
+    "amount": 10500,
+    "open": 0,
+    "state": null,
+    "person": {
+     "code": "139",
+     "name": "ALI RAZA",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "department": "KITCHEN",
+     "designation": "COOK",
+     "joined": "2026-02-05"
+    }
+   },
+   {
+    "date": "2026-11-23",
+    "title": "Loan",
+    "note": null,
+    "amount": 11000,
+    "open": 0,
+    "state": null,
+    "person": {
+     "code": "140",
+     "name": "SANA IQBAL",
+     "photo": null,
+     "job_type": "Daily wages",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "SUPPLY CHAIN",
+     "designation": "DRIVER",
+     "joined": "2026-03-05"
+    }
+   },
+   {
+    "date": "2026-11-22",
+    "title": "Current month salary",
+    "note": null,
+    "amount": 11500,
+    "open": 0,
+    "state": null,
+    "person": {
+     "code": "141",
+     "name": "BILAL AHMED",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "department": "IT",
+     "designation": "DEVELOPER",
+     "joined": "2026-04-05"
+    }
+   },
+   {
+    "date": "2026-11-21",
+    "title": "Loan",
+    "note": null,
+    "amount": 12000,
+    "open": 0,
+    "state": null,
+    "person": {
+     "code": "142",
+     "name": "MUHAMMAD USMAN GHANI",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "FINANCE",
+     "designation": "ACCOUNTANT",
+     "joined": "2026-05-05"
+    }
+   },
+   {
+    "date": "2026-11-20",
+    "title": "Current month salary",
+    "note": null,
+    "amount": 12500,
+    "open": 0,
+    "state": null,
+    "person": {
+     "code": "143",
+     "name": "KASHIF MEHMOOD",
+     "photo": null,
+     "job_type": "Daily wages",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "department": "ADMINISTRATION",
+     "designation": "MANAGER",
+     "joined": null
+    }
+   },
+   {
+    "date": "2026-11-19",
+    "title": "Loan",
+    "note": null,
+    "amount": 13000,
+    "open": 0,
+    "state": null,
+    "person": {
+     "code": "144",
+     "name": "NADIA PERVEEN",
+     "photo": null,
+     "job_type": "Permanent",
+     "site": "POS-0002",
+     "site_name": "CORPORATE CANTEEN",
+     "department": "KITCHEN",
+     "designation": "COOK",
+     "joined": "2026-07-05"
+    }
+   },
+   {
+    "date": "2026-11-18",
+    "title": "Current month salary",
+    "note": null,
+    "amount": 13500,
+    "open": 0,
+    "state": null,
+    "person": {
+     "code": "145",
+     "name": "IMRAN SHAH",
+     "photo": null,
+     "job_type": "Daily wages",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "department": "SUPPLY CHAIN",
+     "designation": "DRIVER",
+     "joined": "2026-08-05"
+    }
+   }
+  ],
+  "summary": {
+   "count": 8,
+   "people": 8,
+   "amount": 94000,
+   "open": 4000
+  }
+ },
+ "hr_person.php": {
+  "error": 0,
+  "error_msg": "ok",
+  "data": {
+   "person": {
+    "code": "138",
+    "name": "HAMZA TARIQ",
+    "photo": null,
+    "job_type": "Permanent",
+    "site": "POS-0002",
+    "site_name": "CORPORATE CANTEEN",
+    "department": "ADMINISTRATION",
+    "designation": "MANAGER",
+    "joined": "2026-01-05",
+    "gender": "M",
+    "mobile": "0300 1234567",
+    "active": true,
+    "status": "A",
+    "left_on": null,
+    "left_reason": null,
+    "basic": 80000,
+    "shift": "09:00 - 17:00"
+   },
+   "month": "2026-12",
+   "allowances": [
+    {
+     "name": "Fuel allowance",
+     "amount": 9000
+    },
+    {
+     "name": "Insurance",
+     "amount": -900
+    }
+   ],
+   "attendance": {
+    "totals": {
+     "present": 23,
+     "late": 3,
+     "short": 0,
+     "outdoor": 0,
+     "half": 0,
+     "leave": 1,
+     "holiday": 0,
+     "rest": 4,
+     "absent": 0,
+     "came": 26,
+     "due": 27,
+     "rate": 96.3
+    },
+    "days": [
+     {
+      "date": "2026-12-31",
+      "kind": "present",
+      "in": "09:04",
+      "out": null,
+      "hours": 8,
+      "leave": null,
+      "still_in": true
+     },
+     {
+      "date": "2026-12-30",
+      "kind": "present",
+      "in": "09:03",
+      "out": "17:13",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-29",
+      "kind": "present",
+      "in": "09:02",
+      "out": "17:12",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-28",
+      "kind": "late",
+      "in": "09:01",
+      "out": "17:11",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-27",
+      "kind": "rest",
+      "in": null,
+      "out": null,
+      "hours": 8,
+      "leave": "Weekly rest",
+      "still_in": false
+     },
+     {
+      "date": "2026-12-26",
+      "kind": "present",
+      "in": "09:08",
+      "out": "17:18",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-25",
+      "kind": "present",
+      "in": "09:07",
+      "out": "17:17",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-24",
+      "kind": "present",
+      "in": "09:06",
+      "out": "17:16",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-23",
+      "kind": "present",
+      "in": "09:05",
+      "out": "17:15",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-22",
+      "kind": "present",
+      "in": "09:04",
+      "out": "17:14",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-21",
+      "kind": "late",
+      "in": "09:03",
+      "out": "17:13",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-20",
+      "kind": "rest",
+      "in": null,
+      "out": null,
+      "hours": 8,
+      "leave": "Weekly rest",
+      "still_in": false
+     },
+     {
+      "date": "2026-12-19",
+      "kind": "present",
+      "in": "09:01",
+      "out": "17:11",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-18",
+      "kind": "present",
+      "in": "09:00",
+      "out": "17:10",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-17",
+      "kind": "present",
+      "in": "09:08",
+      "out": "17:18",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-16",
+      "kind": "present",
+      "in": "09:07",
+      "out": "17:17",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-15",
+      "kind": "leave",
+      "in": null,
+      "out": null,
+      "hours": 8,
+      "leave": "Sick leave",
+      "still_in": false
+     },
+     {
+      "date": "2026-12-14",
+      "kind": "late",
+      "in": "09:05",
+      "out": "17:15",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-13",
+      "kind": "rest",
+      "in": null,
+      "out": null,
+      "hours": 8,
+      "leave": "Weekly rest",
+      "still_in": false
+     },
+     {
+      "date": "2026-12-12",
+      "kind": "present",
+      "in": "09:03",
+      "out": "17:13",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-11",
+      "kind": "present",
+      "in": "09:02",
+      "out": "17:12",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-10",
+      "kind": "present",
+      "in": "09:01",
+      "out": "17:11",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-09",
+      "kind": "present",
+      "in": "09:00",
+      "out": "17:10",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-08",
+      "kind": "present",
+      "in": "09:08",
+      "out": "17:18",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-07",
+      "kind": "late",
+      "in": "09:07",
+      "out": "17:17",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-06",
+      "kind": "rest",
+      "in": null,
+      "out": null,
+      "hours": 8,
+      "leave": "Weekly rest",
+      "still_in": false
+     },
+     {
+      "date": "2026-12-05",
+      "kind": "present",
+      "in": "09:05",
+      "out": "17:15",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-04",
+      "kind": "present",
+      "in": "09:04",
+      "out": "17:14",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-03",
+      "kind": "present",
+      "in": "09:03",
+      "out": "17:13",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-02",
+      "kind": "present",
+      "in": "09:02",
+      "out": "17:12",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     },
+     {
+      "date": "2026-12-01",
+      "kind": "present",
+      "in": "09:01",
+      "out": "17:11",
+      "hours": 8,
+      "leave": null,
+      "still_in": false
+     }
+    ]
+   },
+   "salaries": [
+    {
+     "month": "2026-11",
+     "double": [
+      {
+       "date": "2026-11-15",
+       "people": 30,
+       "sheets": [
+        {
+         "sheet": "38",
+         "payable": 539290
+        },
+        {
+         "sheet": "41",
+         "payable": 512725
+        }
+       ]
+      }
+     ],
+     "payable": 80841,
+     "basic": 78842,
+     "allowances": 10276,
+     "deductions": 8277,
+     "days": 27,
+     "people": 1,
+     "parts": [
+      {
+       "key": "basic",
+       "name": "Basic salary",
+       "amount": 78842
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel allowance",
+       "amount": 9129
+      },
+      {
+       "key": "mobile",
+       "name": "Mobile allowance",
+       "amount": 754
+      },
+      {
+       "key": "extra",
+       "name": "Extra amount",
+       "amount": 393
+      },
+      {
+       "key": "unpaid_days",
+       "name": "Days not worked",
+       "amount": -3450
+      },
+      {
+       "key": "insurance",
+       "name": "Insurance",
+       "amount": -955
+      },
+      {
+       "key": "tax",
+       "name": "Income tax",
+       "amount": -822
+      },
+      {
+       "key": "eobi",
+       "name": "EOBI",
+       "amount": -385
+      },
+      {
+       "key": "loan",
+       "name": "Loan",
+       "amount": -270
+      },
+      {
+       "key": "advance",
+       "name": "Advance",
+       "amount": -2100
+      },
+      {
+       "key": "fine",
+       "name": "Fine",
+       "amount": -295
+      }
+     ]
+    },
+    {
+     "month": "2026-10",
+     "double": [],
+     "payable": 80841,
+     "basic": 78842,
+     "allowances": 10276,
+     "deductions": 8277,
+     "days": 27,
+     "people": 1,
+     "parts": [
+      {
+       "key": "basic",
+       "name": "Basic salary",
+       "amount": 78842
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel allowance",
+       "amount": 9129
+      },
+      {
+       "key": "mobile",
+       "name": "Mobile allowance",
+       "amount": 754
+      },
+      {
+       "key": "extra",
+       "name": "Extra amount",
+       "amount": 393
+      },
+      {
+       "key": "unpaid_days",
+       "name": "Days not worked",
+       "amount": -3450
+      },
+      {
+       "key": "insurance",
+       "name": "Insurance",
+       "amount": -955
+      },
+      {
+       "key": "tax",
+       "name": "Income tax",
+       "amount": -822
+      },
+      {
+       "key": "eobi",
+       "name": "EOBI",
+       "amount": -385
+      },
+      {
+       "key": "loan",
+       "name": "Loan",
+       "amount": -270
+      },
+      {
+       "key": "advance",
+       "name": "Advance",
+       "amount": -2100
+      },
+      {
+       "key": "fine",
+       "name": "Fine",
+       "amount": -295
+      }
+     ]
+    },
+    {
+     "month": "2026-09",
+     "double": [],
+     "payable": 80841,
+     "basic": 78842,
+     "allowances": 10276,
+     "deductions": 8277,
+     "days": 27,
+     "people": 1,
+     "parts": [
+      {
+       "key": "basic",
+       "name": "Basic salary",
+       "amount": 78842
+      },
+      {
+       "key": "fuel",
+       "name": "Fuel allowance",
+       "amount": 9129
+      },
+      {
+       "key": "mobile",
+       "name": "Mobile allowance",
+       "amount": 754
+      },
+      {
+       "key": "extra",
+       "name": "Extra amount",
+       "amount": 393
+      },
+      {
+       "key": "unpaid_days",
+       "name": "Days not worked",
+       "amount": -3450
+      },
+      {
+       "key": "insurance",
+       "name": "Insurance",
+       "amount": -955
+      },
+      {
+       "key": "tax",
+       "name": "Income tax",
+       "amount": -822
+      },
+      {
+       "key": "eobi",
+       "name": "EOBI",
+       "amount": -385
+      },
+      {
+       "key": "loan",
+       "name": "Loan",
+       "amount": -270
+      },
+      {
+       "key": "advance",
+       "name": "Advance",
+       "amount": -2100
+      },
+      {
+       "key": "fine",
+       "name": "Fine",
+       "amount": -295
+      }
+     ]
+    }
+   ],
+   "leaves": {
+    "casual": 3,
+    "sick": 2.5,
+    "annual": 14
+   },
+   "records": [
+    {
+     "kind": "advances",
+     "date": "2026-11-10",
+     "title": "Loan",
+     "note": null,
+     "amount": 10000,
+     "open": 0,
+     "state": null
+    },
+    {
+     "kind": "increments",
+     "date": "2026-07-01",
+     "title": "Annual",
+     "note": null,
+     "amount": 5000,
+     "open": 0,
+     "state": null
+    }
+   ]
   }
  }
 }

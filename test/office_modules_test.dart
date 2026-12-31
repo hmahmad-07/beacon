@@ -1,3 +1,10 @@
+import 'package:beacon/core/extensions/routes.dart';
+import 'package:beacon/core/controllers/hr_scope.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_attendance_view.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_hub_view.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_lists.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_person_view.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_salary_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_reports.dart';
 import 'package:beacon/core/controllers/sales_controller.dart';
 import 'dart:io';
@@ -6,27 +13,13 @@ import 'package:beacon/ui/view/dashboard/sales/sales_ui.dart';
 import 'package:beacon/core/utils/json_x.dart';
 import 'package:beacon/core/network/parc_api.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
-import 'package:beacon/core/models/HR/attendance_report_model.dart';
-import 'package:beacon/core/models/HR/department_salary_cost_model.dart';
 import 'package:beacon/core/models/Sales/sales_common.dart';
 import 'package:beacon/core/models/project_model.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/ui/components/site_design.dart';
-import 'package:beacon/ui/view/dashboard/HR/attendance_report_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/budget_headcount_report_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/emp_salary_type_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/employee_attendance_detail_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/employee_salary_detail_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/headcount_report_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/hr_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/monthly_hr_report_view.dart';
-import 'package:beacon/ui/view/dashboard/HR/salary_cost_report_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_dashboard_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_expiry_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_hub_view.dart';
-import 'package:beacon/ui/view/dashboard/department_picker_view.dart';
-import 'package:beacon/core/models/Employees/employes_model.dart';
-import 'package:beacon/core/models/module_model.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_item_detail_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_items_view.dart';
 import 'package:beacon/ui/view/dashboard/WMS/inventory_stock_report_view.dart';
@@ -48,85 +41,30 @@ import 'parc_harness.dart';
 void main() {
   setUpAll(loadFonts);
 
-  const site = 'Paani.', id = 'POS-0003', dept = 'Management', logo = 'assets/paani.png';
+  const id = 'POS-0003';
+  final hr = HrScope(month: DateTime(2026, 12));
   const filters = SalesFilters(month: 12, year: 2026);
   Widget wrap(Widget child, [Color? accent]) => SiteScope.wrap(accent: accent ?? AppColor.paani, child: child);
   Widget store(Widget child) => wrap(child, AppColor.inventory);
 
   final screens = <String, (Widget, String)>{
-    'hr': (
-      HumanResourceView(siteName: site, siteID: id, deptName: dept, deptID: 1, clr: AppColor.paani, siteImage: logo),
-      'Attendance',
-    ),
-    'hr attendance': (
-      wrap(const AttendanceReportView(siteName: site, siteID: id, deptName: dept, deptID: 1, siteImage: logo)),
-      'Hamza Tariq',
-    ),
-    'hr cost': (
-      wrap(const SalaryCostReportView(siteName: site, siteID: id, deptName: dept, deptID: 1, siteImage: logo)),
-      'Hamza Tariq',
-    ),
-    'hr types': (
-      wrap(const EmpSalaryTypeView(siteName: site, siteID: id, deptName: dept, deptID: 1, siteImage: logo)),
-      'Hamza Tariq',
-    ),
-    'hr headcount': (
-      wrap(const HeadcountReportView(siteName: site, siteID: id, deptName: dept, deptID: 1, siteImage: logo)),
-      'Headcount',
-    ),
-    'hr budget': (
-      wrap(const BudgetHeadcountReportView(siteName: site, siteID: id, deptName: dept, deptID: 1, siteImage: logo)),
-      'Budget vs Actual',
-    ),
-    'hr month': (
-      wrap(const MonthlyHRReportView(siteName: site, siteID: id, deptName: dept, deptID: 1, siteImage: logo)),
-      'New Joiners',
-    ),
-    'hr attendance of one': (
-      wrap(
-        EmployeeAttendanceDetailView(
-          siteName: site,
-          siteID: id,
-          deptName: dept,
-          deptID: 1,
-          employee: AttendanceReportModel.fromJson(officeFixtures['report_attendance.php']).departmentEmployees!.first,
-          initialMonth: DateTime(2026, 12),
-          siteImage: logo,
-        ),
-      ),
-      'Hamza Tariq',
-    ),
-    'hr salary of one': (
-      wrap(
-        EmployeeSalaryDetailView(
-          siteName: site,
-          deptName: dept,
-          employee: SalaryCostEmployee.fromJson(officeFixtures['report_dept_cost.php']['department_employees'][0]),
-          reportMonth: DateTime(2026, 12),
-        ),
-      ),
-      'Hamza Tariq',
-    ),
+    'hr': (const HrHubView(), 'Salary of November 2026'),
+    'hr of a site': (const HrHubView(site: id), 'Who is at work today'),
+    'hr attendance': (hrAttendancePage(hr), 'Most absent'),
+    'hr day': (hrDayPage(hr, DateTime(2026, 12, 31)), 'Hamza Tariq'),
+    'hr salary': (hrSalaryPage(HrScope(month: DateTime(2026, 11))), 'How it adds up'),
+    'hr person': (hrPersonPage(hr, '138'), 'Hamza Tariq'),
+    'hr people': (hrPeoplePage(hr), 'Departments'),
+    'hr moves': (hrMovesPage(hr), '+5'),
+    'hr leaves': (hrLeavesPage(hr), 'Who was on leave'),
+    for (final kind in ['advances', 'increments', 'settlements', 'chargesheets', 'encashments'])
+      'hr $kind': (hrRecordsPage(hr, kind), 'Newest first'),
     'sales': (Scaffold(body: wrap(SalesHubView(business: AppProject.paani))), 'Money and orders'),
     'inventory': (
       Scaffold(
         body: InventoryHubView(siteName: 'All sites', accentColor: AppColor.inventory),
       ),
       "Today's activity",
-    ),
-    'hr departments': (
-      Scaffold(
-        body: DepartmentGrid(
-          module: AppModule.hr,
-          shop: Shop(
-            shopId: id,
-            shopName: site,
-            departments: [Department(departmentId: 1, departmentName: dept)],
-          ),
-          accentColor: AppColor.paani,
-        ),
-      ),
-      dept,
     ),
     'sales dashboard': (
       wrap(const SalesDashboardScreen(business: SalesBusiness.paani, filters: filters)),
@@ -137,10 +75,7 @@ void main() {
       wrap(SalesDayScreen(business: SalesBusiness.cc, day: DateTime(2026, 12, 31))),
       'Rabia Trust Hospital',
     ),
-    'sales outlets': (
-      wrap(const SalesOutletsScreen(business: SalesBusiness.cc, filters: filters)),
-      'CC TUCK SHOP',
-    ),
+    'sales outlets': (wrap(const SalesOutletsScreen(business: SalesBusiness.cc, filters: filters)), 'CC TUCK SHOP'),
     'sales bill': (
       SalesDayScreen(business: SalesBusiness.cc, day: DateTime(2026, 12, 31), billNo: '10452'),
       'All bills of this day',
@@ -181,6 +116,51 @@ void main() {
     ),
     'finance': (const FinanceView(), 'Coming soon'),
   };
+
+  testWidgets('HR: a month, a site and a person', (tester) async {
+    setSize(tester, const Size(390, 844));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    Map<String, String> last(String file) =>
+        servers.asked.lastWhere((u) => u.path.endsWith('hr_$file.php')).queryParameters;
+    Future<void> tap(Finder what) async {
+      await tester.scrollUntilVisible(what, 200, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(what);
+      await tester.tap(what);
+      await settle(tester);
+    }
+
+    await pumpApp(tester, const HrHubView(), ParcSession());
+    expect(last('overview').containsKey('site'), isFalse);
+    await tester.tap(find.text('Paani.'));
+    await settle(tester);
+    expect(last('overview')['site'], id);
+    final month = last('overview')['month'];
+    await tester.tap(find.byIcon(CupertinoIcons.chevron_left));
+    await settle(tester);
+    expect(last('overview')['month'], isNot(month));
+    // The salary opens in the month that has one, for the site chosen.
+    await tap(find.text('Total to pay'));
+    expect(last('salary'), {'month': '2026-11', 'site': id});
+    expect(find.textContaining('two salary sheets of 15 November'), findsOneWidget);
+    final apart = find.textContaining('mobile allowance PKR 12,500, maintenance allowance PKR 5,000');
+    await tester.scrollUntilVisible(apart, 200, scrollable: find.byType(Scrollable).first);
+    AppRoutes.pop();
+    await settle(tester);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await settle(tester);
+    await tap(find.text('Who is at work today'));
+    expect(last('attendance')['date'], isNotNull);
+    await tester.enterText(find.byType(EditableText).last, 'sana');
+    await settle(tester);
+    expect(find.text('Ali Raza'), findsNothing);
+    await tester.tap(find.text('Sana Iqbal'));
+    await settle(tester);
+    expect(last('person')['code'], '140');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
 
   testWidgets('a month, its days and a day with its bills', (tester) async {
     setSize(tester, const Size(390, 844));

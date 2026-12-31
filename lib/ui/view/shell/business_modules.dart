@@ -19,6 +19,7 @@ import '../admin/admin_views.dart';
 import '../alazeem/alazeem_views.dart';
 import '../corpguard/corpguard_views.dart';
 import '../costing/costing_views.dart';
+import '../dashboard/hr_module/hr_hub_view.dart';
 import '../dashboard/WMS/inventory_hub_view.dart';
 import '../dashboard/site_home_view.dart';
 import '../fieldflo/fieldflo_views.dart';
@@ -157,6 +158,11 @@ void openBusinessModule(BuildContext context, AppModule module) {
     );
     return;
   }
+  // HR shows all sites together and has the sites on its page.
+  if (module.id == AppModule.hr.id) {
+    AppRoutes.push(const HrHubView());
+    return;
+  }
   showParcSheet(
     context,
     title: '${module.title}: choose a site',
@@ -178,7 +184,7 @@ class _SitePicker extends StatelessWidget {
       final all = SiteEntry.fromShops(emp.shops);
       final sites = [
         for (final s in all)
-          if (module.id == AppModule.sales.id ? s.hasSales : s.hasModules) s,
+          if (s.hasSales) s,
       ];
       final waiting = all.isEmpty && !emp.sitesLoadFailed && (emp.isLoading || emp.sitesDetailModel == null);
       return ListView(

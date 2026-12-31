@@ -11,7 +11,6 @@ import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'core/network/internet_connectivity.dart';
 import 'package:beacon/core/resources/app_colors.dart';
-import 'package:beacon/core/controllers/hr_controller.dart';
 import 'package:beacon/core/controllers/wms_controller.dart';
 import 'package:beacon/core/controllers/auth_controller.dart';
 import 'package:beacon/core/controllers/employes_controller.dart';
@@ -60,7 +59,6 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ParcSession()),
         ChangeNotifierProvider(create: (_) => NoticesController()),
         ChangeNotifierProvider(create: (_) => EmployesController()),
-        ChangeNotifierProvider(create: (_) => HRController()),
         ChangeNotifierProvider(create: (_) => WMSController()),
         ChangeNotifierProvider(create: (_) => ConnectivityController()),
         ChangeNotifierProvider(create: (_) => SalesPeriodController()),

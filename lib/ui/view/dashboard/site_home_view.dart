@@ -7,7 +7,7 @@ import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/core/utils/utils.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
 import 'package:beacon/ui/components/site_widgets.dart';
-import 'package:beacon/ui/view/dashboard/department_picker_view.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_widgets.dart';
 import 'package:beacon/core/controllers/ui_controller.dart';
@@ -91,32 +91,17 @@ void openSiteModule(BuildContext context, SiteEntry site, AppModule m) {
     return;
   }
 
-  final shop = site.shop, project = site.project;
-  final heroTag = 'site-logo-${site.name}';
-  final Widget? body = m.id == AppModule.sales.id
-      ? (project == null ? null : SalesHubView(business: project))
-      : (shop == null
-            ? null
-            : DepartmentGrid(
-                module: m,
-                shop: shop,
-                accentColor: site.accent,
-                siteImage: site.asset,
-                siteName: site.name,
-                description: m.subtitle,
-                heroTag: heroTag,
-              ));
-  if (body == null) return;
-
+  if (m.id == AppModule.hr.id) {
+    AppRoutes.push(HrHubView(site: site.shop?.shopId));
+    return;
+  }
+  final project = site.project;
+  if (project == null) return;
   AppRoutes.push(
     Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: CustomAppBar(
-        title: m.id == AppModule.sales.id && project != null
-            ? salesTitle(SalesHubView.salesBusinessFor(project))
-            : m.title,
-      ),
-      body: body,
+      appBar: CustomAppBar(title: salesTitle(SalesHubView.salesBusinessFor(project))),
+      body: SalesHubView(business: project),
     ),
   );
 }

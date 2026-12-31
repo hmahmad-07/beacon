@@ -3,6 +3,7 @@ import 'package:beacon/core/constants/constants.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/network/parc_api.dart';
+import 'package:beacon/ui/view/dashboard/hr_module/hr_hub_view.dart';
 import 'package:beacon/ui/view/auth/login_view.dart';
 import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/fieldflo/fieldflo_views.dart';
@@ -48,7 +49,7 @@ void main() {
     expect(servers.asked.where((u) => u.path.contains('login')), hasLength(1));
     await tester.tap(find.text('HR'));
     await settle(tester);
-    expect(find.text('HR: choose a site'), findsOneWidget);
+    expect(find.byType(HrHubView), findsOneWidget);
     await close(tester);
   });
 
