@@ -1,12 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Only what the app uses. Google Play asks for a reason for each one. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <!-- Number on the app icon: Oppo, Realme and OnePlus from Android 16 on -->
     <uses-permission android:name="com.oplus.notification.permission.BADGE_DIGITAL"/>
-    <!-- Number on the app icon: Infinix, Tecno and itel (the others come with app_badge_plus) -->
     <uses-permission android:name="com.transsion.XOSLauncher.permission.CHANGE_BADGE"/>
     <uses-permission android:name="com.transsion.hilauncher.permission.CHANGE_BADGE"/>
 
@@ -22,7 +19,6 @@
             android:name="com.google.android.geo.API_KEY"
             android:value="${MAPS_API_KEY}" />
 
-        <!-- Notifications while the app is closed: channel (MainActivity), icon and colour -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="parc_alerts" />
@@ -33,7 +29,6 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/notification_gold" />
 
-        <!-- Puts the unread number on the app icon, also while the app is closed -->
         <receiver
             android:name=".BadgeReceiver"
             android:exported="true"
@@ -72,7 +67,6 @@
 
     <queries>
 
-        <!-- Home screens that take the number for the app icon (AppBadge.kt) -->
         <provider android:authorities="com.android.badge" />
         <provider android:authorities="com.transsion.XOSLauncher.unreadprovider" />
         <provider android:authorities="com.transsion.hilauncher.unreadprovider" />

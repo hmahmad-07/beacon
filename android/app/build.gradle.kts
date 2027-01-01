@@ -17,8 +17,6 @@ if (secretsFile.exists()) {
 
 val apiKey: String = secretsProperties.getProperty("MAPS_API_KEY") ?: ""
 
-// The upload key for Google Play: android/key.properties and android/app/upload-keystore.jks.
-// Neither is ever in git.
 val keyProperties = Properties()
 val keyFile = rootProject.file("key.properties")
 
