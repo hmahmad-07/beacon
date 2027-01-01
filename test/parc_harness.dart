@@ -122,6 +122,27 @@ class FakeServers implements HttpClientAdapter {
         'data': {'unread': key.endsWith('/read') && (options.data as Map)['id'] == null ? 0 : 2},
       });
     }
+    if (key == '/profile') {
+      final form = options.data as FormData;
+      changes.add('profile ${Map.fromEntries(form.fields)} ${form.files.map((f) => f.key).join()}');
+      final email = {for (final f in form.fields) f.key: f.value}['email'];
+      if (email == 'taken@example.com') {
+        return _json({
+          'error': {
+            'code': 'invalid',
+            'message': 'Another user already has this email.',
+            'fields': {'email': 'Another user already has this email.'},
+          },
+        }, 422);
+      }
+      final user = (fixtures['/me'] as Map)['data']['user'] as Map;
+      return _json({
+        'data': {
+          'changed': <String>[],
+          'user': {...user, ...Map.fromEntries(form.fields)},
+        },
+      });
+    }
     if (key == '/auth/check') return _json({'data': <String, Object>{}});
     if ((noSections || salesOnly) && const ['/auth/login', '/me', '/home'].contains(key)) {
       final user = {

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -28,6 +29,7 @@ class ParcSession extends ChangeNotifier {
   J get user => _me.j('user');
   bool get isAdmin => user.b('is_admin');
   bool canOpen(String app) => user.j('apps').b(app);
+
   /// HR, Sales or Inventory: the modules answered by the old admin server.
   bool get hasModules => const ['hr', 'sales', 'inventory'].any(canOpen);
 
@@ -74,6 +76,22 @@ class ParcSession extends ChangeNotifier {
     } on ParcError catch (e) {
       log('PARC profile: $e');
     }
+  }
+
+  /// The person's own phone, email, address and photo. Throws a [ParcError]
+  /// when the server does not accept something.
+  Future<void> updateProfile(Map<String, String> values, {Uint8List? photo, bool removePhoto = false}) async {
+    final data = await ParcApi.postForm(
+      '/profile',
+      FormData.fromMap({
+        ...values,
+        if (photo != null) 'photo': MultipartFile.fromBytes(photo, filename: 'photo.jpg'),
+        if (removePhoto) 'remove_photo': '1',
+      }),
+    );
+    _show(J({..._me.raw, 'user': data.j('user').raw}));
+    await _save();
+    notifyListeners();
   }
 
   Future<void> signOut() async {

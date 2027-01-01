@@ -19,7 +19,8 @@ import '../privacy/terms_conditions_view.dart';
 import '../profile/profile_view.dart';
 import 'home_tab.dart';
 
-/// The dark menu at the left, in the look of the dashboard's.
+/// The dark menu at the left, in the look of the dashboard's, with a small
+/// gold top.
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
@@ -37,7 +38,7 @@ class AppDrawer extends StatelessWidget {
     }
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
       child: Drawer(
         width: (MediaQuery.sizeOf(context).width * .7).clamp(0, 340),
         backgroundColor: const Color(0xFF0B0E17),
@@ -66,66 +67,73 @@ class AppDrawer extends StatelessWidget {
                   colors: [Color(0x241C91B5), Color(0x001C91B5)],
                 ),
               ),
-              child: SafeArea(
-                child: Column(
-                  children: [
-                    const _Brand(),
-                    Expanded(
-                      child: ListView(
-                        padding: EdgeInsets.fromLTRB(3.85.w, 0.59.h, 3.85.w, 1.78.h),
-                        children: entering(from: const Offset(-28, 0), [
-                          _Person(name: name, session: session, onTap: () => open(const ProfileView())),
-                          SizedBox(height: 1.78.h),
-                          _Link(
-                            CupertinoIcons.house_fill,
-                            'Home',
-                            on: true,
-                            onTap: () => Scaffold.of(context).closeDrawer(),
-                          ),
-                          _Link(CupertinoIcons.person_fill, 'My profile', onTap: () => open(const ProfileView())),
-                          _Link(
-                            CupertinoIcons.bell_fill,
-                            'Notifications',
-                            count: unread,
-                            onTap: () => open(const NotificationsView()),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(3.21.w, 2.07.h, 3.21.w, 0.89.h),
-                            child: Text(
-                              'ABOUT',
-                              style: TextStyle(
-                                fontSize: 2.74.sp,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1,
-                                color: _faint,
-                              ),
+              child: Column(
+                children: [
+                  const _Brand(),
+                  Expanded(
+                    child: SafeArea(
+                      top: false,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: ListView(
+                              padding: EdgeInsets.fromLTRB(3.85.w, 1.93.h, 3.85.w, 1.78.h),
+                              children: entering(from: const Offset(-28, 0), [
+                                _Person(name: name, session: session, onTap: () => open(const ProfileView())),
+                                SizedBox(height: 1.78.h),
+                                _Link(
+                                  CupertinoIcons.house_fill,
+                                  'Home',
+                                  on: true,
+                                  onTap: () => Scaffold.of(context).closeDrawer(),
+                                ),
+                                _Link(CupertinoIcons.person_fill, 'My profile', onTap: () => open(const ProfileView())),
+                                _Link(
+                                  CupertinoIcons.bell_fill,
+                                  'Notifications',
+                                  count: unread,
+                                  onTap: () => open(const NotificationsView()),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.fromLTRB(3.21.w, 2.07.h, 3.21.w, 0.89.h),
+                                  child: Text(
+                                    'ABOUT',
+                                    style: TextStyle(
+                                      fontSize: 2.74.sp,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1,
+                                      color: _faint,
+                                    ),
+                                  ),
+                                ),
+                                _Link(
+                                  CupertinoIcons.hand_raised_fill,
+                                  'Privacy policy',
+                                  onTap: () => open(const PrivacyPolicyView()),
+                                ),
+                                _Link(
+                                  CupertinoIcons.doc_plaintext,
+                                  'Terms and conditions',
+                                  onTap: () => open(const TermsConditionsView()),
+                                ),
+                              ]),
                             ),
                           ),
-                          _Link(
-                            CupertinoIcons.hand_raised_fill,
-                            'Privacy policy',
-                            onTap: () => open(const PrivacyPolicyView()),
+                          Container(height: 1, color: Colors.white.withValues(alpha: .07)),
+                          Padding(
+                            padding: EdgeInsets.fromLTRB(3.85.w, 1.18.h, 3.85.w, 1.48.h),
+                            child: _Link(
+                              CupertinoIcons.square_arrow_right,
+                              'Sign out',
+                              color: const Color(0xFFFDA4AF),
+                              onTap: () => confirmLogout(context),
+                            ),
                           ),
-                          _Link(
-                            CupertinoIcons.doc_plaintext,
-                            'Terms and conditions',
-                            onTap: () => open(const TermsConditionsView()),
-                          ),
-                        ]),
+                        ],
                       ),
                     ),
-                    Container(height: 1, color: Colors.white.withValues(alpha: .07)),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(3.85.w, 1.18.h, 3.85.w, 1.48.h),
-                      child: _Link(
-                        CupertinoIcons.square_arrow_right,
-                        'Sign out',
-                        color: const Color(0xFFFDA4AF),
-                        onTap: () => confirmLogout(context),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -135,44 +143,52 @@ class AppDrawer extends StatelessWidget {
   }
 }
 
+/// The small gold top, up to the phone's status bar.
 class _Brand extends StatelessWidget {
   const _Brand();
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(5.77.w, 2.07.h, 3.21.w, 1.78.h),
-    child: Row(
-      children: [
-        Container(
-          width: 14.1.r,
-          height: 14.1.r,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4.17.r),
-            border: Border.all(color: P.gold.withValues(alpha: .45)),
-            image: const DecorationImage(image: AssetImage('assets/units/parc.png'), fit: BoxFit.cover),
-          ),
-        ),
-        SizedBox(width: 3.85.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('PARC', style: P.h2.copyWith(color: Colors.white)),
-              Text(
-                'Everything in one place',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 3.32.sp, fontWeight: FontWeight.w600, color: P.goldLight),
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFFF6DB90), P.gold, Color(0xFFBC8624)],
+      ),
+    ),
+    child: SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(5.77.w, 1.33.h, 5.77.w, 1.48.h),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(3.21.r),
+              child: Image.asset('assets/units/parc.png', width: 10.58.r, height: 10.58.r, fit: BoxFit.cover),
+            ),
+            SizedBox(width: 3.21.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('PARC', style: P.title.copyWith(color: P.night, height: 1.2)),
+                  Text(
+                    'Everything in one place',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: P.small.copyWith(
+                      fontSize: 3.03.sp,
+                      height: 1.25,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF3B2A08),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-        IconButton(
-          tooltip: 'Close menu',
-          onPressed: () => Scaffold.of(context).closeDrawer(),
-          icon: Icon(CupertinoIcons.xmark, color: AppDrawer._faint, size: 6.09.r),
-        ),
-      ],
+      ),
     ),
   );
 }

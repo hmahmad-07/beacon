@@ -39,6 +39,10 @@
 	<string>$(MAPS_API_KEY)</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>PARC shows field visits on a map. Your own location is not read or saved.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>So that you can take a picture for your profile.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>So that you can choose a picture for your profile.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>So that you can save a picture or report you share from PARC to your photos.</string>
 	<key>UIApplicationSceneManifest</key>

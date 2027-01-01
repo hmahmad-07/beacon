@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/ui/parc/widgets.dart';
@@ -18,15 +21,20 @@ import 'package:beacon/ui/view/people/month_view.dart';
 import 'package:beacon/ui/view/people/people_view.dart';
 import 'package:beacon/ui/view/privacy/privacy_policy_view.dart';
 import 'package:beacon/ui/view/privacy/terms_conditions_view.dart';
+import 'package:beacon/ui/view/profile/edit_profile_view.dart';
 import 'package:beacon/ui/view/profile/profile_view.dart';
 import 'package:beacon/ui/view/shell/app_drawer.dart';
 import 'package:beacon/ui/view/shell/business_modules.dart';
 import 'package:beacon/ui/view/whatsapp/chat_view.dart';
 import 'package:beacon/ui/view/whatsapp/whatsapp_view.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'parc_harness.dart';
+
+/// A picture of one dot.
+const _dot = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
 /// Every screen of the unified backend, on small and large phones and with
 /// large text: it must show its data and nothing may run out of its place.
@@ -73,7 +81,8 @@ void main() {
     'rate': (const RateView(id: 29), 'At the market'),
     'pricing rules': (const PricingRulesView(), 'Target gross profit'),
     'admin': (const AdminView(), 'Designations'),
-    'profile': (const ProfileView(), 'You may open'),
+    'profile': (const ProfileView(), 'Employee code'),
+    'edit profile': (const EditProfileView(), 'Save changes'),
     'notifications': (const NotificationsView(), 'Hamza Tariq booked an order'),
   };
 
@@ -161,6 +170,72 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
   }
+
+  testWidgets('only an admin sees the admin portal', (tester) async {
+    setSize(tester, const Size(390, 844));
+    useFakeServers().salesOnly = true;
+    final session = ParcSession();
+    await tester.runAsync(() => session.signIn('9', 'x'));
+    expect(session.isAdmin, isFalse);
+    await pumpApp(tester, const HomeView(), session);
+    expect(find.text('Admin'), findsNothing);
+    await tester.tap(find.byTooltip('Menu'));
+    await settle(tester);
+    expect(find.byType(AppDrawer), findsOneWidget);
+    expect(find.text('Admin'), findsNothing);
+    expect(find.byTooltip('Close menu'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('a person changes their own profile', (tester) async {
+    setSize(tester, const Size(390, 1100));
+    final servers = useFakeServers();
+    final session = ParcSession();
+    await tester.runAsync(() => session.signIn('100', 'x'));
+    await pumpApp(tester, const ProfileView(), session);
+    expect(find.text('You may open'), findsNothing);
+    await tester.tap(find.text('Edit profile'));
+    await settle(tester);
+    Finder field(String label) =>
+        find.byWidgetPredicate((w) => w is CupertinoTextField && w.placeholder == 'Add your ${label.toLowerCase()}');
+
+    // Nothing changed yet: nothing to save.
+    await tester.tap(find.text('Save changes'));
+    await settle(tester);
+    expect(servers.changes, isEmpty);
+
+    await tester.enterText(field('Email'), 'taken@example.com');
+    await tester.enterText(field('Phone'), '0321 2222222');
+    await tester.pump();
+    await tester.tap(find.text('Save changes'));
+    await settle(tester);
+    expect(find.text('Another user already has this email.'), findsOneWidget);
+    expect(find.byType(EditProfileView), findsOneWidget);
+
+    // Going back asks first.
+    await tester.tap(find.byTooltip('Back'));
+    await settle(tester);
+    expect(find.text('Leave without saving?'), findsOneWidget);
+    await tester.tap(find.text('Stay'));
+    await settle(tester);
+
+    await tester.enterText(field('Email'), 'new@example.com');
+    EditProfileView.pick = (_) async => Uint8List.fromList(base64Decode(_dot));
+    await tester.tap(find.text('Change photo'));
+    await settle(tester);
+    await tester.tap(find.text('Choose from photos'));
+    await settle(tester);
+    await tester.tap(find.text('Save changes'));
+    await settle(tester);
+    expect(servers.changes.last, 'profile {phone: 0321 2222222, email: new@example.com} photo');
+    expect(find.byType(EditProfileView), findsNothing);
+    expect(find.text('0321 2222222'), findsOneWidget);
+    expect(session.user.s('email'), 'new@example.com');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 6));
+  });
 
   testWidgets('an unreadable answer shows a message, not a crash', (tester) async {
     setSize(tester, const Size(390, 844));

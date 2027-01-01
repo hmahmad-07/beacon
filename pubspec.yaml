@@ -36,9 +36,9 @@ dependencies:
   flutter_staggered_animations: ^1.1.1
   firebase_messaging: ^16.7.1
   app_badge_plus: ^1.4.0
-  # One exact version: its code was read before it went in.
   app_update_kit: 1.0.0
   video_player: ^2.14.1
+  image_picker: ^1.2.0
 
 dev_dependencies:
   flutter_test:

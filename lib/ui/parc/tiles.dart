@@ -409,7 +409,7 @@ class Facts extends StatelessWidget {
       () {
         final (icon, tone) = factLook(label);
         final text = value ?? '–';
-        final long = text.length > 22 || text.contains('\n') || label.length + text.length > 34;
+        final long = text.length > 22 || text.contains('@') || text.contains('\n') || label.length + text.length > 34;
         if (!long) {
           return AppTile(
             leading: TileIcon(icon, tone: tone),

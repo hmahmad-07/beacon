@@ -1,19 +1,21 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/constants.dart';
 import '../../../core/controllers/parc_session.dart';
+import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../components/custom_appbar.dart';
 import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
-import '../shell/business_modules.dart';
 import '../shell/home_tab.dart';
+import 'edit_profile_view.dart';
 
-/// The signed-in person: details and the modules they may open. Changes are
-/// made on the dashboard.
+/// The signed-in person's details; their own phone, email, address and photo
+/// can be changed, the company's details only on the dashboard.
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
 
@@ -23,7 +25,6 @@ class ProfileView extends StatelessWidget {
     final user = session.user;
     final name = signedInName(session);
     final site = user.j('site');
-    final modules = [for (final m in modulesFor(context, session)) m.title];
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: const CustomAppBar(title: 'My profile'),
@@ -52,23 +53,19 @@ class ProfileView extends StatelessWidget {
             child: Facts([
               ('Employee code', user.s('code') ?? (Constants.code.isEmpty ? null : Constants.code)),
               ('Email', user.s('email')),
-              if (user.has('phone')) ('Phone', user.s('phone')),
+              ('Phone', user.s('phone')),
+              if (user.has('address')) ('Address', user.s('address')),
               if (site.has('name')) ('Site', site.s('name')),
               if (user.has('department')) ('Department', user.s('department')),
               if (user.has('designation')) ('Designation', user.s('designation')),
             ]),
           ),
-          const Heading('You may open'),
-          ParcCard(
-            child: modules.isEmpty
-                ? Text('Nothing yet. The Super Admin gives access on the dashboard.', style: P.body)
-                : Wrap(
-                    spacing: 2.56.r,
-                    runSpacing: 2.56.r,
-                    children: [for (final m in modules) ToneTag(m, tone: 'gold')],
-                  ),
+          PillButton(
+            'Edit profile',
+            icon: CupertinoIcons.pencil,
+            wide: true,
+            onTap: () => AppRoutes.push(const EditProfileView()),
           ),
-          Text('To change your details or password, ask the Super Admin.', style: P.small),
         ]),
       ),
     );

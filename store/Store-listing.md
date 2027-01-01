@@ -49,7 +49,7 @@ All figures and names in the pictures are samples.
 
 - **Login for the reviewer:** both stores ask for one. Make a separate demo user on the dashboard for it, not the CEO's.
 - **Privacy policy:** a public web address is needed in both.
-- **Data the app handles:** name, employee code, email and phone of the signed-in person; the address of the phone for notifications. Nothing is sold or used for advertising, there is no tracking, and everything travels encrypted.
-- **Permissions:** notifications only. No camera, location, microphone, contacts or calls.
+- **Data the app handles:** name, employee code, email, phone, address and photo of the signed-in person; the address of the phone for notifications. Nothing is sold or used for advertising, there is no tracking, and everything travels encrypted.
+- **Permissions:** notifications. iPhone also asks for the camera or photos, only when someone changes the picture of their profile. No location, microphone, contacts or calls.
 - **Encryption question of Apple:** already answered in the app (standard HTTPS only).
 - **Each new release:** raise the version in `pubspec.yaml`, e.g. `1.0.1+2`. The number after + must always go up.

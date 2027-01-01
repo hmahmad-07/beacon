@@ -6,10 +6,13 @@ import '../utils/json_x.dart';
 
 /// A failed request, with a sentence that can be shown to the user.
 class ParcError implements Exception {
-  const ParcError(this.code, this.message);
+  const ParcError(this.code, this.message, [this.fields = const {}]);
 
   final String code;
   final String message;
+
+  /// What is wrong with each field of a form.
+  final Map<String, String> fields;
 
   bool get loginEnded => code == 'login_required';
 
@@ -56,6 +59,16 @@ class ParcApi {
       path,
       data: body,
       options: Options(headers: authHeaders),
+    ),
+    retry: false,
+  );
+
+  /// A form, e.g. with a photo.
+  static Future<J> postForm(String path, FormData form) => _send(
+    () => dio.post<dynamic>(
+      path,
+      data: form,
+      options: Options(headers: authHeaders, sendTimeout: const Duration(minutes: 2)),
     ),
     retry: false,
   );
@@ -107,7 +120,9 @@ class ParcApi {
     final sent = J.of(e.response?.data).j('error');
     final ParcError error;
     if (sent.s('message') != null) {
-      error = ParcError(sent.s('code') ?? 'error', sent.s('message')!);
+      error = ParcError(sent.s('code') ?? 'error', sent.s('message')!, {
+        for (final e in sent.j('fields').raw.entries) e.key: '${e.value}',
+      });
     } else if (status == null) {
       error = const ParcError('offline', 'The server could not be reached. Check your internet and try again.');
     } else if (status == 401) {
