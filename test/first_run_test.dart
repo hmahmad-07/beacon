@@ -25,7 +25,7 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
       await settle(tester);
       expect(find.byType(OnboardingView), findsOneWidget);
-      for (final title in ['Every module, one tap away', 'Know as it happens', 'Made for you']) {
+      for (final title in ['The whole picture first', 'Know as it happens', 'Made for you']) {
         await tester.tap(find.text('Next'));
         await settle(tester);
         expect(find.text(title), findsOneWidget);

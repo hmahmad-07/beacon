@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 import '../../../../core/controllers/hr_scope.dart';
 import '../../../../core/utils/json_x.dart';
+import '../../../parc/charts.dart';
 import '../../../parc/widgets.dart';
 import '../sales/sales_frame.dart';
 import 'hr_attendance_view.dart';
@@ -10,8 +11,9 @@ import 'hr_page.dart';
 import 'hr_parts.dart';
 import 'hr_salary_view.dart';
 
-/// First page of HR: how many work here, who is at work, the last salary,
-/// and where to look further.
+/// First page of HR: how many work here, who is at work today and in the last
+/// two weeks, where they work and what they are paid; below it, where to look
+/// further.
 class HrHubView extends StatefulWidget {
   const HrHubView({super.key, this.site});
 
@@ -43,6 +45,7 @@ class _HrHubViewState extends State<HrHubView> {
 
   List<Widget> _children(HrView v) {
     final d = v.body.j('data'), today = d.j('today'), salary = d.j('salary'), types = d.l('job_types');
+    final days = d.l('days'), sites = d.l('sites'), salaries = d.l('salaries');
     final month = dayText('${_scope.monthKey}-01', 'MMM');
     final salaryMonth = DateTime.tryParse('${salary.s('month')}-01') ?? _scope.month;
     void openSalary() => pushHr(hrSalaryPage(_scope.at(salaryMonth)));
@@ -68,22 +71,74 @@ class _HrHubViewState extends State<HrHubView> {
         (CupertinoIcons.person_badge_plus_fill, 'Joined in $month', '${d.i('joined')}'),
         (CupertinoIcons.person_badge_minus_fill, 'Left in $month', '${d.i('left')}'),
       ]),
-      SalesList([
-        AppTile(
-          leading: TileIcon(CupertinoIcons.person_crop_circle_badge_checkmark, color: v.accent),
-          title: 'Who is at work today',
-          note: [
-            for (final (n, word) in [
-              (today.i('late'), 'late'),
-              (today.i('leave') + today.i('rest') + today.i('holiday'), 'on leave or rest'),
-              (today.i('absent'), 'absent'),
-              (today.i('unmarked'), 'not in yet'),
+      Heading('Today', onMore: () => pushHr(hrDayPage(_scope, pkToday()))),
+      ParcCard(
+        onTap: () => pushHr(hrDayPage(_scope, pkToday())),
+        child: RingChart(
+          center: '${today.i('came')}',
+          note: 'at work',
+          shares: false,
+          parts: [
+            for (final (name, n, color) in [
+              ('On time', today.i('came') - today.i('late'), const Color(0xFF0F766E)),
+              ('Late', today.i('late'), const Color(0xFFD4A843)),
+              ('On leave or rest', today.i('leave') + today.i('rest') + today.i('holiday'), const Color(0xFF1C91B5)),
+              ('Absent', today.i('absent'), const Color(0xFFBE123C)),
+              ('Not in yet', today.i('unmarked'), chartRest),
             ])
-              if (n > 0) '$n $word',
-          ].join(' · '),
-          onTap: () => pushHr(hrDayPage(_scope, pkToday())),
+              if (n > 0) (name: name, value: n.toDouble(), text: '$n', color: color),
+          ],
         ),
-      ], empty: ''),
+      ),
+      if (days.length > 1) ...[
+        Heading('People at work', note: 'Last 14 days', onMore: () => pushHr(hrAttendancePage(_scope))),
+        ParcCard(
+          child: BarChart(
+            color: v.accent,
+            text: (n) => hrPeople(n.round()),
+            bars: [
+              for (final x in days)
+                ChartBar(
+                  dayText(x.s('date'), 'd'),
+                  x.i('came').toDouble(),
+                  full: dayText(x.s('date'), 'EEEE, d MMMM'),
+                  highlight: x.s('date') == isoDay(pkToday()),
+                ),
+            ],
+          ),
+        ),
+      ],
+      if (_scope.site == null && sites.length > 1) ...[
+        const Heading('Where people work'),
+        ParcCard(
+          child: RingChart(
+            center: '${d.i('people')}',
+            note: 'people',
+            shares: false,
+            parts: ringParts([
+              for (final x in sites) (_scope.nameOf(x.s('site') ?? '', x.s('name')), x.i('people').toDouble()),
+            ], (n) => '${n.round()}'),
+          ),
+        ),
+      ],
+      if (salaries.where((x) => x.i('payable') > 0).length > 1) ...[
+        Heading('Salaries', note: 'Last 6 months', onMore: openSalary),
+        ParcCard(
+          child: BarChart(
+            color: v.accent,
+            text: hrPkr,
+            bars: [
+              for (final x in salaries)
+                ChartBar(
+                  dayText('${x.s('month')}-01', 'MMM'),
+                  (x.n('payable') ?? 0).toDouble(),
+                  full: dayText('${x.s('month')}-01', 'MMMM yyyy'),
+                  highlight: x.s('month') == salary.s('month'),
+                ),
+            ],
+          ),
+        ),
+      ],
       if (!salary.isEmpty) ...[
         Heading('Salary of ${dayText(isoDay(salaryMonth), 'MMMM yyyy')}', onMore: openSalary),
         SalesList([

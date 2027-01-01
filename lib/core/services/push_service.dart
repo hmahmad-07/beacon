@@ -6,13 +6,11 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../network/parc_api.dart';
 
-/// Whether this phone rings: on, turned off by the user in the app, or not
-/// allowed by the phone.
-enum PushState { on, off, notAllowed }
+/// Whether this phone may ring for the app.
+enum PushState { on, notAllowed }
 
 /// Notifications on the phone, through Firebase. The phone shows them itself
 /// while the app is in the background or closed; while it is open, [start]'s
@@ -31,7 +29,6 @@ class PushService {
   @visibleForTesting
   static PushState testAnswer = PushState.on;
 
-  static const _offKey = 'notices_off', _askedKey = 'notices_asked';
   static const _phone = MethodChannel('parc/notices'); // MainActivity.kt
   static final List<StreamSubscription<Object?>> _listening = [];
 
@@ -59,41 +56,19 @@ class PushService {
     }
   }
 
-  /// The phone's model, its home screen and what it answered to the last number.
-  static Future<String?> badgeReport() async {
-    if (!enabled || _isIPhone) return null;
+  /// The phone's permission question when the app is opened for the first time,
+  /// before signing in. [start] asks it again each time the app opens without it.
+  static Future<void> askAtFirst() async {
+    if (!enabled) return;
     try {
-      return await _phone.invokeMethod<String>('badgeReport');
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Puts a 5 on the app icon and goes to the home screen. The real number
-  /// comes back when the app is opened again.
-  static Future<void> badgeTest() async {
-    try {
-      await _phone.invokeMethod<void>('badgeTest');
+      if (!await _allowed()) await _request();
     } catch (e) {
-      log('App icon number: $e');
+      log('Phone notifications: $e');
     }
   }
 
-  /// Whether the phone has a page for [openPopups].
-  static bool get hasPopupPage => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-
-  /// The phone's page where notifications may pop up on the screen. Many phones
-  /// (Xiaomi, Oppo, Vivo, Infinix) have that off for a new app, and only the user can switch it on.
-  static Future<void> openPopups() async {
-    try {
-      await _phone.invokeMethod<void>('openPopups');
-    } catch (_) {
-      await openAppSettings();
-    }
-  }
-
-  /// After signing in and when the app opens. The permission is asked once per
-  /// sign-in; later the notifications page has "Allow".
+  /// After signing in and when the app opens. Asks for the permission when it
+  /// is missing; a phone that was refused for good no longer shows the question.
   static Future<void> start({
     required void Function(Map<String, dynamic> data, String title, String body) onArrived,
     required void Function(Map<String, dynamic> data) onOpened,
@@ -115,11 +90,7 @@ class PushService {
       final opener = await messaging.getInitialMessage();
       if (opener != null) onOpened(opener.data);
 
-      final store = await SharedPreferences.getInstance();
-      if (!(store.getBool(_askedKey) ?? false)) {
-        await store.setBool(_askedKey, true);
-        await _request();
-      }
+      if (!await _allowed()) await _request();
       await _connect();
     } catch (e) {
       // E.g. a phone without Google Play services: the list in the app still works.
@@ -140,11 +111,8 @@ class PushService {
     return status == AuthorizationStatus.authorized || status == AuthorizationStatus.provisional;
   }
 
-  static Future<bool> _isOff() async => (await SharedPreferences.getInstance()).getBool(_offKey) ?? false;
-
   /// Gives this phone's address to the server.
   static Future<void> _connect() async {
-    if (await _isOff()) return;
     final messaging = FirebaseMessaging.instance;
     if (_isIPhone && await messaging.getAPNSToken() == null) return;
     final token = await messaging.getToken();
@@ -152,7 +120,7 @@ class PushService {
   }
 
   static Future<void> _register(String token) async {
-    if (ParcApi.token.isEmpty || await _isOff()) return;
+    if (ParcApi.token.isEmpty) return;
     try {
       await ParcApi.post('/notifications/phone', {'token': token, 'platform': _isIPhone ? 'ios' : 'android'});
     } on ParcError catch (e) {
@@ -164,8 +132,7 @@ class PushService {
     if (testState != null) return testState!;
     if (!enabled) return PushState.on;
     try {
-      if (!await _allowed()) return PushState.notAllowed;
-      return await _isOff() ? PushState.off : PushState.on;
+      return await _allowed() ? PushState.on : PushState.notAllowed;
     } catch (_) {
       return PushState.on;
     }
@@ -186,11 +153,10 @@ class PushService {
 
   /// Asks for the permission when it is missing. After repeated "Don't allow"
   /// the phone no longer shows its question, so its settings page opens.
-  static Future<PushState> turnOn() async {
+  static Future<PushState> allow() async {
     if (testState != null) return testState = PushState.on;
     if (!enabled) return PushState.on;
     try {
-      await (await SharedPreferences.getInstance()).remove(_offKey);
       if (!await _allowed()) {
         final waited = Stopwatch()..start();
         final allowed = await _request();
@@ -204,20 +170,6 @@ class PushService {
     return state();
   }
 
-  /// This phone stops ringing; the list in the app goes on.
-  static Future<PushState> turnOff() async {
-    if (testState != null) return testState = PushState.off;
-    if (!enabled) return PushState.on;
-    try {
-      // Firebase forgets this phone's address, so nothing can reach it.
-      await FirebaseMessaging.instance.deleteToken().timeout(const Duration(seconds: 8));
-      await (await SharedPreferences.getInstance()).setBool(_offKey, true);
-    } catch (e) {
-      log('Phone notifications: $e');
-    }
-    return state();
-  }
-
   /// On sign-out: this phone gets no more notifications, even when the server
   /// could not be told. The next person is asked again.
   static Future<void> stop() async {
@@ -225,9 +177,6 @@ class PushService {
     _stopListening();
     unawaited(badge(0));
     try {
-      final store = await SharedPreferences.getInstance();
-      await store.remove(_offKey);
-      await store.remove(_askedKey);
       await FirebaseMessaging.instance.deleteToken().timeout(const Duration(seconds: 4));
     } catch (e) {
       log('Phone notifications: $e');

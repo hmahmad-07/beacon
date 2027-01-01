@@ -18,7 +18,7 @@ class ParcError implements Exception {
 }
 
 /// The unified backend's mobile API: sign-in to the app, FieldFlo, Al Azeem,
-/// CorpGuard, people and admin lists. [ApiClient] serves the HR, Sales and
+/// WhatsApp, people and admin lists. [ApiClient] serves the HR, Sales and
 /// Inventory modules from the admin server.
 class ParcApi {
   ParcApi._();

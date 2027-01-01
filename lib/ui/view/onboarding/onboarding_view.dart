@@ -7,6 +7,7 @@ import '../../../core/controllers/onboarding_controller.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/onboarding_store.dart';
+import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../splash_view.dart';
@@ -14,8 +15,8 @@ import '../startup_flow.dart';
 
 typedef _Page = ({String title, String text, Widget picture});
 
-/// First-run introduction, shown once after the splash: a picture of the app
-/// on the night colour, and what it means below it.
+/// The introduction, shown only when the app is opened for the first time:
+/// what it holds, in four pictures that move with the finger.
 class OnboardingView extends StatefulWidget implements EdgeToEdge {
   const OnboardingView({super.key});
 
@@ -33,18 +34,18 @@ class _OnboardingViewState extends State<OnboardingView> {
       picture: _UnitsPicture(),
     ),
     (
-      title: 'Every module, one tap away',
-      text: 'Field visits, checklists, phones, costing, sales, stock and staff. Open a module and see its day.',
-      picture: _ModulesPicture(),
+      title: 'The whole picture first',
+      text: 'Every module opens with its figures and graphs. The details are one tap further.',
+      picture: _FiguresPicture(),
     ),
     (
       title: 'Know as it happens',
-      text: 'A check-in, an order or an approval reaches you as a notification, also when the app is closed.',
+      text: 'A sale, a check-in or an approval reaches you as a notification, also when the app is closed.',
       picture: _NoticesPicture(),
     ),
     (
       title: 'Made for you',
-      text: 'Sign in once with your employee code. You see only the modules you are allowed to open.',
+      text: 'Sign in once with your employee code. You see only what you are allowed to open.',
       picture: _LoginPicture(),
     ),
   ];
@@ -67,15 +68,24 @@ class _OnboardingViewState extends State<OnboardingView> {
       builder: (context, ob, _) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light.copyWith(
           statusBarColor: Colors.transparent,
-          systemNavigationBarColor: P.cream,
-          systemNavigationBarIconBrightness: Brightness.dark,
+          systemNavigationBarColor: SplashView.night,
+          systemNavigationBarIconBrightness: Brightness.light,
         ),
         child: Scaffold(
           backgroundColor: SplashView.night,
-          body: Column(
+          body: Stack(
             children: [
-              Expanded(flex: 19, child: _pictures(ob)),
-              Expanded(flex: 11, child: _words(ob)),
+              Positioned.fill(child: _Glow(_pages)),
+              SafeArea(
+                child: Column(
+                  children: [
+                    _top(ob),
+                    Expanded(flex: 20, child: _pictures(ob)),
+                    Expanded(flex: 11, child: _words(ob)),
+                    _button(ob),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -83,125 +93,110 @@ class _OnboardingViewState extends State<OnboardingView> {
     ),
   );
 
-  Widget _pictures(OnboardingController ob) => DecoratedBox(
-    decoration: const BoxDecoration(
-      gradient: RadialGradient(center: Alignment.topRight, radius: 1.3, colors: [Color(0x38E5B952), Color(0x00E5B952)]),
-    ),
-    child: DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment.bottomLeft,
-          radius: 1.1,
-          colors: [Color(0x331C91B5), Color(0x001C91B5)],
-        ),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(5.77.w, 1.18.h, 3.21.w, 0),
-              child: Row(
-                children: [
-                  Image.asset('assets/units/parc-mark.png', height: 8.33.r, semanticLabel: 'PARC'),
-                  const Spacer(),
-                  AnimatedOpacity(
-                    opacity: ob.isLast ? 0 : 1,
-                    duration: const Duration(milliseconds: 250),
-                    child: TextButton(
-                      onPressed: ob.isLast ? null : _finish,
-                      child: Text(
-                        'Skip',
-                        style: P.body.copyWith(color: Colors.white.withValues(alpha: .8), fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ),
-                ],
+  /// The mark, and how far one is, as lines that fill.
+  Widget _top(OnboardingController ob) => Padding(
+    padding: EdgeInsets.fromLTRB(6.41.w, 1.18.h, 3.85.w, 0),
+    child: Row(
+      children: [
+        Image.asset('assets/units/parc-mark.png', height: 8.33.r, semanticLabel: 'PARC'),
+        SizedBox(width: 5.w),
+        for (var i = 0; i < ob.pageCount; i++)
+          Expanded(
+            child: Container(
+              height: 1.r,
+              margin: EdgeInsets.only(right: 1.6.w),
+              alignment: Alignment.centerLeft,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: .16),
+                borderRadius: BorderRadius.circular(99),
               ),
-            ),
-            Expanded(
-              child: PageView.builder(
-                controller: _pages,
-                itemCount: _content.length,
-                onPageChanged: ob.setPage,
-                itemBuilder: (context, i) => Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      // A fixed drawing that is only scaled, never laid out again.
-                      child: MediaQuery.withNoTextScaling(
-                        child: SizedBox(width: 320, height: 300, child: _content[i].picture),
-                      ),
-                    ),
-                  ),
+              child: AnimatedFractionallySizedBox(
+                duration: Motion.of(context, const Duration(milliseconds: 420)),
+                curve: Motion.curve,
+                widthFactor: i <= ob.page ? 1 : 0,
+                heightFactor: 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(gradient: P.goldFill, borderRadius: BorderRadius.circular(99)),
                 ),
               ),
             ),
-          ],
+          ),
+        AnimatedOpacity(
+          opacity: ob.isLast ? 0 : 1,
+          duration: const Duration(milliseconds: 250),
+          child: TextButton(
+            onPressed: ob.isLast ? null : _finish,
+            child: Text(
+              'Skip',
+              style: P.body.copyWith(color: Colors.white.withValues(alpha: .8), fontWeight: FontWeight.w700),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _pictures(OnboardingController ob) => PageView.builder(
+    controller: _pages,
+    itemCount: _content.length,
+    onPageChanged: ob.setPage,
+    itemBuilder: (context, i) => AnimatedBuilder(
+      animation: _pages,
+      builder: (context, picture) {
+        final off = _offset(i);
+        // A page that leaves goes a little slower, smaller and paler.
+        return Opacity(
+          opacity: (1 - off.abs() * .8).clamp(0, 1),
+          child: Transform.translate(
+            offset: Offset(off * -60, 0),
+            child: Transform.scale(scale: 1 - off.abs().clamp(0, 1) * .16, child: picture),
+          ),
+        );
+      },
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            // A fixed drawing that is only scaled, never laid out again.
+            child: MediaQuery.withNoTextScaling(
+              child: SizedBox(
+                width: 320,
+                height: 300,
+                child: Enter(key: ValueKey('$i-${ob.page == i}'), scale: .9, child: _content[i].picture),
+              ),
+            ),
+          ),
         ),
       ),
     ),
   );
 
+  double _offset(int i) {
+    if (!_pages.hasClients || !_pages.position.haveDimensions) return 0;
+    return (_pages.page ?? 0) - i;
+  }
+
   Widget _words(OnboardingController ob) {
     final page = _content[ob.page];
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: P.cream,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(9.62.r)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(7.05.w, 3.55.h, 7.05.w, 2.37.h),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 7.69.w),
+      child: AnimatedSwitcher(
+        duration: Motion.of(context, const Duration(milliseconds: 320)),
+        child: SingleChildScrollView(
+          key: ValueKey(ob.page),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 320),
-                  layoutBuilder: (current, previous) =>
-                      Stack(alignment: Alignment.topLeft, children: [...previous, ?current]),
-                  child: SingleChildScrollView(
-                    key: ValueKey(ob.page),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(page.title, style: P.h1.copyWith(fontSize: 8.33.sp)),
-                        SizedBox(height: 1.48.h),
-                        Text(page.text, style: P.body.copyWith(fontSize: 4.49.sp)),
-                      ],
-                    ),
-                  ),
-                ),
+              Text(
+                page.title,
+                textAlign: TextAlign.center,
+                style: P.h1.copyWith(fontSize: 7.7.sp, color: Colors.white),
               ),
               SizedBox(height: 1.48.h),
-              Row(
-                children: [
-                  for (var i = 0; i < ob.pageCount; i++)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 280),
-                      margin: EdgeInsets.only(right: 1.6.w),
-                      width: i == ob.page ? 7.69.r : 2.24.r,
-                      height: 2.24.r,
-                      decoration: BoxDecoration(
-                        color: i == ob.page ? P.goldDeep : const Color(0xFFD9D4C7),
-                        borderRadius: BorderRadius.circular(99),
-                      ),
-                    ),
-                  const Spacer(),
-                  PillButton(
-                    ob.isLast ? 'Get started' : 'Next',
-                    look: ob.isLast ? ButtonLook.gold : ButtonLook.dark,
-                    trailing: CupertinoIcons.arrow_right,
-                    onTap: ob.isLast
-                        ? _finish
-                        : () =>
-                              _pages.nextPage(duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic),
-                  ),
-                ],
+              Text(
+                page.text,
+                textAlign: TextAlign.center,
+                style: P.body.copyWith(fontSize: 4.2.sp, color: Colors.white.withValues(alpha: .74)),
               ),
             ],
           ),
@@ -209,6 +204,51 @@ class _OnboardingViewState extends State<OnboardingView> {
       ),
     );
   }
+
+  Widget _button(OnboardingController ob) => Padding(
+    padding: EdgeInsets.fromLTRB(7.69.w, 1.2.h, 7.69.w, 2.6.h),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 460),
+      child: SizedBox(
+        width: double.infinity,
+        child: PillButton(
+          ob.isLast ? 'Get started' : 'Next',
+          look: ButtonLook.gold,
+          trailing: CupertinoIcons.arrow_right,
+          onTap: ob.isLast
+              ? _finish
+              : () => _pages.nextPage(duration: const Duration(milliseconds: 480), curve: Curves.easeOutCubic),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Gold and blue light on the night colour, which wanders as the pages turn.
+class _Glow extends StatelessWidget {
+  const _Glow(this.pages);
+
+  final PageController pages;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: pages,
+    builder: (context, _) {
+      final at = pages.hasClients && pages.position.haveDimensions ? pages.page ?? 0 : 0.0;
+      Widget light(Alignment place, Color color, double radius) => DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(center: place, radius: radius, colors: [color, color.withValues(alpha: 0)]),
+        ),
+        child: const SizedBox.expand(),
+      );
+      return Stack(
+        children: [
+          light(Alignment(1.1 - at * .7, -1 + at * .12), const Color(0x40E5B952), 1.15),
+          light(Alignment(-1.1 + at * .7, .25), const Color(0x331C91B5), 1),
+        ],
+      );
+    },
+  );
 }
 
 // ------------------------------------------------------------------ pictures, drawn on 320 x 300
@@ -289,7 +329,7 @@ class _Card extends StatelessWidget {
 class _Badge extends StatelessWidget {
   const _Badge(this.icon, this.light, this.dark, {this.size = 46});
 
-  _Badge.of(Section s) : icon = s.icon, light = s.light, dark = s.dark, size = 46;
+  _Badge.of(Section s, {this.size = 46}) : icon = s.icon, light = s.light, dark = s.dark;
 
   final IconData icon;
   final Color light, dark;
@@ -310,40 +350,140 @@ class _Badge extends StatelessWidget {
 const _title = TextStyle(fontSize: 13.5, height: 1.25, fontWeight: FontWeight.w700, color: P.ink);
 const _note = TextStyle(fontSize: 11.5, height: 1.35, color: P.muted);
 
-/// A piece of Home: six module tiles.
-class _ModulesPicture extends StatelessWidget {
-  const _ModulesPicture();
+/// A module's first page in small: the figure, the days and how it is divided.
+class _FiguresPicture extends StatelessWidget {
+  const _FiguresPicture();
+
+  static const _days = [.42, .58, .5, .74, .62, .86, 1.0];
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.center,
-    runAlignment: WrapAlignment.center,
-    spacing: 12,
-    runSpacing: 12,
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
     children: [
-      for (final (label, badge) in [
-        ('FieldFlo', _Badge.of(Section.fieldflo)),
-        ('Al Azeem', _Badge.of(Section.alazeem)),
-        ('CorpGuard', _Badge.of(Section.corpguard)),
-        ('Costing', _Badge.of(Section.costing)),
-        ('Sales', const _Badge(CupertinoIcons.chart_bar_fill, Color(0xFF38BDF8), Color(0xFF1D4ED8))),
-        ('Inventory', const _Badge(CupertinoIcons.cube_box_fill, Color(0xFFE5B952), Color(0xFFA5741D))),
-      ])
-        SizedBox(
-          width: 98,
-          child: _Card(
-            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 6),
-            child: Column(
-              children: [
-                badge,
-                const SizedBox(height: 10),
-                Text(label, maxLines: 1, style: _title),
-              ],
-            ),
+      Positioned(
+        left: 14,
+        right: 14,
+        top: 8,
+        child: _Card(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Row(
+                children: [
+                  _Badge(CupertinoIcons.chart_bar_fill, P.goldLight, P.goldDeep, size: 40),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Sales', style: _title),
+                        Text('Day by day', style: _note),
+                      ],
+                    ),
+                  ),
+                  Icon(CupertinoIcons.arrow_up_right, size: 20, color: P.ok),
+                ],
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                height: 104,
+                child: Grow(
+                  1,
+                  builder: (context, v) => Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (final (i, d) in _days.indexed)
+                        Expanded(
+                          child: Container(
+                            height: 104 * d * v,
+                            margin: const EdgeInsets.symmetric(horizontal: 5),
+                            decoration: BoxDecoration(
+                              gradient: i == _days.length - 1 ? P.goldFill : null,
+                              color: i == _days.length - 1 ? null : const Color(0xFFF0E2BD),
+                              borderRadius: const BorderRadius.vertical(top: Radius.circular(7)),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
+      ),
+      Positioned(
+        left: 0,
+        bottom: 0,
+        width: 176,
+        child: _Card(
+          child: Row(
+            children: [
+              SizedBox(
+                width: 54,
+                height: 54,
+                child: Grow(1, builder: (context, v) => CustomPaint(painter: _SmallRing(v))),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Stock', style: _title),
+                    Text('What it is', style: _note),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      Positioned(
+        right: 0,
+        bottom: 14,
+        width: 132,
+        child: _Card(
+          child: Row(
+            children: [
+              _Badge.of(Section.whatsapp, size: 36),
+              const SizedBox(width: 10),
+              const Expanded(child: Text('WhatsApp', style: _title, maxLines: 1)),
+            ],
+          ),
+        ),
+      ),
     ],
   );
+}
+
+class _SmallRing extends CustomPainter {
+  const _SmallRing(this.grown);
+
+  final double grown;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final arc = (Offset.zero & size).deflate(5);
+    var at = -1.57;
+    for (final (part, color) in const [(.5, P.gold), (.3, Color(0xFF1C91B5)), (.2, Color(0xFF0F766E))]) {
+      final sweep = 6.283 * part * grown;
+      canvas.drawArc(
+        arc,
+        at,
+        sweep - .08 * grown,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 10
+          ..color = color,
+      );
+      at += sweep;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SmallRing old) => old.grown != grown;
 }
 
 /// Three notifications, the newest in front.

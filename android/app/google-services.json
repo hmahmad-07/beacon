@@ -7,9 +7,47 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:744026879062:android:3517707b013eedb30bf7f7",
+        "android_client_info": {
+          "package_name": "com.erp.app.admin.parc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbf8aCXdk7coAoW8zcBpER_XC3-2BLIrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:744026879062:android:89136dd98b83471f0bf7f7",
         "android_client_info": {
-          "package_name": "com.mtm.beacon.app"
+          "package_name": "com.mtm.centrex.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbf8aCXdk7coAoW8zcBpER_XC3-2BLIrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:744026879062:android:cddd05f532686e1d0bf7f7",
+        "android_client_info": {
+          "package_name": "com.salesflo.mtm.app.android.ios"
         }
       },
       "oauth_client": [],

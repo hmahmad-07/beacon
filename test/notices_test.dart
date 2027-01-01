@@ -1,15 +1,14 @@
+import 'package:beacon/ui/view/whatsapp/chat_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/services/push_service.dart';
 import 'package:beacon/core/utils/json_x.dart';
 import 'package:beacon/core/extensions/routes.dart';
-import 'package:beacon/ui/view/corpguard/device_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_activity_view.dart';
 import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/fieldflo/visit_view.dart';
 import 'package:beacon/ui/view/notices/notice_links.dart';
 import 'package:beacon/ui/view/notices/notifications_view.dart';
-import 'package:beacon/ui/view/settings/settings_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'parc_harness.dart';
@@ -39,7 +38,7 @@ void main() {
     await tester.tap(find.byType(NoticeBell));
     await settle(tester);
     expect(find.byType(NotificationsView), findsOneWidget);
-    expect(find.text('RTH office phone'), findsOneWidget);
+    expect(find.text('New customer: Hina Raza'), findsOneWidget);
     await close(tester);
   });
 
@@ -52,19 +51,52 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('a notification says where it is from and has every record', (tester) async {
+    await open(tester, const NotificationsView());
+    expect(find.text('Paani · FieldFlo'), findsOneWidget);
+    expect(find.text('Rabia Trust Hospital · WhatsApp'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Show all 5'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Allied Hospital'), findsOneWidget);
+    expect(find.text('5 new sales bills'), findsOneWidget);
+    expect(find.text('Bill 1412 · Paani 76 · by Sajid Mehmood'), findsOneWidget);
+    expect(find.text('PKR 184,500'), findsOneWidget);
+    expect(find.text('Serena Hotel'), findsNothing);
+    await tester.ensureVisible(find.text('Show all 5'));
+    await settle(tester);
+    await tester.tap(find.text('Show all 5'));
+    await settle(tester);
+    // It opens the list and not the page behind the notification.
+    expect(find.text('Serena Hotel'), findsOneWidget);
+    expect(find.byType(NotificationsView), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
+
+  testWidgets('"Mark all read" reads all of them at once', (tester) async {
+    final servers = await open(tester);
+    await tester.tap(find.byType(NoticeBell));
+    await settle(tester);
+    expect(find.text('3 unread'), findsOneWidget);
+    await tester.tap(find.text('Mark all read'));
+    await settle(tester);
+    expect(servers.changes, ['POST /notifications/read {}']);
+    expect(find.text('Mark all read'), findsNothing);
+    await close(tester);
+  });
+
   testWidgets('a swipe shows Delete, a tap on it deletes', (tester) async {
     final servers = await open(tester, const NotificationsView());
     expect(find.text('Delete'), findsNothing);
-    await tester.drag(find.text('RTH office phone'), const Offset(-360, 0));
+    await tester.drag(find.text('New customer: Hina Raza'), const Offset(-360, 0));
     await settle(tester);
     // The swipe alone deletes nothing, and a tap on the row closes it again.
-    expect(find.text('RTH office phone'), findsOneWidget);
+    expect(find.text('New customer: Hina Raza'), findsOneWidget);
     expect(servers.changes, isEmpty);
-    await tester.tapAt(tester.getCenter(find.text('RTH office phone')) + const Offset(60, 0));
+    await tester.tapAt(tester.getCenter(find.text('New customer: Hina Raza')) + const Offset(60, 0));
     await settle(tester);
     expect(find.text('Delete'), findsNothing);
     expect(servers.changes, isEmpty);
-    for (final title in ['RTH office phone', 'Hamza Tariq booked an order']) {
+    for (final title in ['New customer: Hina Raza', 'Hamza Tariq booked an order']) {
       await tester.drag(find.text(title), const Offset(-360, 0));
       await settle(tester);
       await tester.tap(find.text('Delete'));
@@ -79,7 +111,7 @@ void main() {
   testWidgets('while the app is open a banner shows, and a tap opens the list', (tester) async {
     await open(tester);
     NoticeBanner.show(
-      const J({'id': '8', 'kind': 'cg_alert', 'link': 'device', 'link_id': '5', 'link_date': ''}),
+      const J({'id': '8', 'kind': 'wa_chat', 'link': 'wa_chat', 'link_id': '7', 'link_date': ''}),
       'Phone alert',
       'USB debugging was turned on',
     );
@@ -93,9 +125,9 @@ void main() {
     openNotices();
     await settle(tester);
     expect(find.byType(NotificationsView), findsOneWidget);
-    await tester.tap(find.text('RTH office phone'));
+    await tester.tap(find.text('New customer: Hina Raza'));
     await settle(tester);
-    expect(find.byType(DeviceView), findsOneWidget);
+    expect(find.byType(ChatView), findsOneWidget);
     await close(tester);
   });
 
@@ -148,6 +180,20 @@ void main() {
       'link': 'finance',
       'target': {'business': 'POS-0002', 'date': '2026-12-24'},
     }, find.text('Vouchers of a day'));
+    await go({'link': 'purchasing'}, find.text('Still to come'));
+    await go({
+      'link': 'purchasing',
+      'target': {'order': 'PO/182', 'supplier': 'CITY PACKAGES', 'amount': '32760', 'date': '2026-12-31'},
+    }, find.text('PKR 32,760'));
+    await go({'link': 'vehicles'}, find.text('Latest trips'));
+    await go({
+      'link': 'vehicles',
+      'target': {'trip': '152', 'site': 'POS-0003', 'date': '2026-12-29'},
+    }, find.text('Went to'));
+    await go({
+      'link': 'vehicles',
+      'target': {'site': 'POS-0003', 'date': '2026-12-30'},
+    }, find.text('Trips of a day'));
     const shop = {'shop_id': 'POS-0003', 'shop': 'Paani', 'date': '2026-12-30'};
     await go({'link': 'hr', 'target': shop}, find.text('Attendance of a day'));
     await go({
@@ -167,16 +213,10 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('the page has no switch in its bar; the one in Settings turns this phone off and on', (tester) async {
+  testWidgets('there is no switch: only the phone decides', (tester) async {
     await open(tester, const NotificationsView());
     expect(find.byType(CupertinoSwitch), findsNothing);
-    AppRoutes.push(const SettingsView());
-    await settle(tester);
-    for (final state in [PushState.off, PushState.on]) {
-      await tester.tap(find.byType(CupertinoSwitch));
-      await settle(tester);
-      expect(PushService.testState, state);
-    }
+    expect(find.text('Allow'), findsNothing);
     await close(tester);
   });
 

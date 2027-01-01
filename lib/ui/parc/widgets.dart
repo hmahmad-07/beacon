@@ -608,10 +608,13 @@ class PhotoGrid extends StatelessWidget {
 }
 
 class PhotoView extends StatefulWidget implements EdgeToEdge {
-  const PhotoView({super.key, required this.photos, this.start = 0});
+  const PhotoView({super.key, required this.photos, this.start = 0, this.needsLogin = false});
 
   final List<String> photos;
   final int start;
+
+  /// Photos that only a signed-in person may see.
+  final bool needsLogin;
 
   @override
   State<PhotoView> createState() => _PhotoViewState();
@@ -644,7 +647,9 @@ class _PhotoViewState extends State<PhotoView> {
           for (final url in widget.photos)
             InteractiveViewer(
               maxScale: 5,
-              child: Center(child: NetPhoto(url, fit: BoxFit.contain)),
+              child: Center(
+                child: NetPhoto(url, fit: BoxFit.contain, needsLogin: widget.needsLogin),
+              ),
             ),
         ],
       ),
@@ -923,14 +928,17 @@ class MenuGrid extends StatelessWidget implements Flush {
 
 /// Horizontal bars, longest first: "Android 14 ▬▬▬ 6".
 class Bars extends StatelessWidget {
-  const Bars(this.rows, {super.key, required this.section});
+  const Bars(this.rows, {super.key, required this.section, this.whole});
+
+  /// The length of a full bar, e.g. 100 for percents; the longest row without it.
+  final num? whole;
 
   final List<(String label, num value, String text)> rows;
   final Section section;
 
   @override
   Widget build(BuildContext context) {
-    final top = rows.fold<num>(1, (m, r) => r.$2 > m ? r.$2 : m);
+    final top = whole ?? rows.fold<num>(1, (m, r) => r.$2 > m ? r.$2 : m);
     return Column(
       children: [
         for (final r in rows)

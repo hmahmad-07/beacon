@@ -36,6 +36,8 @@ void main() {
 
   testWidgets('Home has the tile and it opens Costing, then a quotation', (tester) async {
     await open(tester, const HomeView());
+    await tester.ensureVisible(find.text('Costing').first);
+    await settle(tester);
     await tester.tap(find.text('Costing').first);
     await settle(tester);
     expect(find.byType(CostingView), findsOneWidget);
@@ -65,7 +67,10 @@ void main() {
   });
 
   testWidgets('a PDF that does not come gives a message and can be tried again', (tester) async {
-    await open(tester, PdfPage(title: 'Invoice', name: 'x.pdf', load: () => ParcApi.file('/costing/quotations/99/document.pdf')));
+    await open(
+      tester,
+      PdfPage(title: 'Invoice', name: 'x.pdf', load: () => ParcApi.file('/costing/quotations/99/document.pdf')),
+    );
     expect(find.text('Try again'), findsOneWidget);
     await close(tester);
   });

@@ -6,18 +6,22 @@ import '../../../../core/controllers/sales_period_controller.dart';
 import '../../../../core/extensions/routes.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/project_model.dart';
+import '../../../../core/utils/json_x.dart';
 import '../../../components/site_design.dart' hide AppTile;
+import '../../../parc/charts.dart';
 import '../../../parc/widgets.dart';
 import 'sales_activity_view.dart';
+import 'sales_client_detail_view.dart';
 import 'sales_clients_view.dart';
 import 'sales_dashboard_view.dart';
 import 'sales_frame.dart';
 import 'sales_reports.dart';
 import 'sales_salespersons_view.dart';
+import 'sales_ui.dart';
 import 'sales_widgets.dart';
 
-/// First page of Sales for one business: how much was sold, the last days,
-/// and where to look further.
+/// First page of Sales for one business: how much was sold, day by day and in
+/// 12 months, what and to whom; below it, where to look further.
 class SalesHubView extends StatelessWidget {
   const SalesHubView({
     super.key,
@@ -89,6 +93,88 @@ class SalesHubView extends StatelessWidget {
                     salesMoney(d.kpis.returnAmount.abs()),
                   ),
                 ]),
+                if (a.days.length > 1) ...[
+                  const Heading('Day by day'),
+                  SalesChartCard.of(accent, [
+                    for (final day in a.days.reversed)
+                      SalesBar(
+                        label: dayText(day.date, 'd'),
+                        value: day.totals.salesAmount,
+                        full: dayText(day.date, 'EEEE, d MMMM'),
+                        note:
+                            '${salesCount(day.totals.orderCount, 'bill')} · ${salesCount(day.clientCount, 'client')}',
+                        highlight: day.date == isoDay(pkToday()),
+                      ),
+                  ]),
+                ],
+                Heading(
+                  'Last 12 months',
+                  onMore: () => pushInSite(
+                    accent,
+                    SalesDashboardScreen(business: b, filters: c.filters),
+                  ),
+                ),
+                SalesChartCard.of(accent, [
+                  for (final m in d.monthlyTrend)
+                    SalesBar(
+                      label: salesMonthKeyLabel(m.label),
+                      value: m.salesAmount,
+                      full: salesMonthKeyFull(m.label),
+                      highlight:
+                          m.label == isoMonth(salesPeriodDays(c.filters).$2),
+                    ),
+                ]),
+                if (d.kpis.salesAmount > 0 && d.topSkus.length > 1) ...[
+                  Heading(
+                    'What was sold',
+                    onMore: () => pushInSite(accent, salesProductsPage(b)),
+                  ),
+                  ParcCard(
+                    child: RingChart(
+                      center: salesCount(d.kpis.orderCount, 'bill'),
+                      note: 'in this period',
+                      parts: ringParts(
+                        [for (final x in d.topSkus) (x.name, x.salesAmount)],
+                        salesMoney,
+                        total: d.kpis.salesAmount,
+                      ),
+                    ),
+                  ),
+                ],
+                if (d.topClients.isNotEmpty) ...[
+                  Heading(
+                    'Best clients',
+                    onMore: () => pushInSite(
+                      accent,
+                      SalesClientsScreen(business: b, filters: c.filters),
+                    ),
+                  ),
+                  SalesList([
+                    for (final (i, x) in d.topClients.take(5).indexed)
+                      SalesShareTile(
+                        business: b,
+                        place: i + 1,
+                        name: x.name,
+                        amount: x.salesAmount,
+                        share: d.kpis.salesAmount <= 0
+                            ? 0
+                            : x.salesAmount / d.kpis.salesAmount,
+                        shareText: d.kpis.salesAmount <= 0
+                            ? null
+                            : '${(100 * x.salesAmount / d.kpis.salesAmount).toStringAsFixed(1)}%',
+                        onTap: () => pushInSite(
+                          accent,
+                          SalesClientDetailScreen(
+                            business: b,
+                            filters: c.filters,
+                            clientId: x.id,
+                            clientName: x.name,
+                            subtitle: b.label,
+                          ),
+                        ),
+                      ),
+                  ], empty: ''),
+                ],
                 Heading(
                   'Daily sales',
                   onMore: () => pushInSite(
@@ -182,6 +268,13 @@ class SalesHubView extends StatelessWidget {
           'Client balances',
           'Who still has to pay, and how much',
           salesBalancesPage,
+        ),
+      if (sections.contains('rates'))
+        row(
+          CupertinoIcons.tag_fill,
+          'Client rates',
+          'The rate of each client, and what changed',
+          salesRatesPage,
         ),
       if (sections.contains('invoices'))
         row(

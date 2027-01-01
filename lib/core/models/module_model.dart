@@ -42,5 +42,28 @@ class AppModule {
     icon: BoxIcons.bx_wallet,
   );
 
+  static const purchasing = AppModule(
+    id: "purchasing",
+    title: "Purchasing",
+    subtitle: "Suppliers, prices & orders",
+    icon: BoxIcons.bxs_cart,
+  );
+
+  /// Not on Home (Ahmad, 1 Jan 2027: nothing for the CEO). The pages and
+  /// their API stay for a transport manager.
+  static const vehicles = AppModule(
+    id: "vehicles",
+    title: "Vehicles",
+    subtitle: "Trips, fuel & bottles",
+    icon: BoxIcons.bxs_truck,
+  );
+
+  /// The tick on the dashboard that opens it. Purchasing has Inventory's.
+  String get access => id == vehicles.id
+      ? "operations"
+      : id == purchasing.id
+      ? "inventory"
+      : id;
+
   static const List<AppModule> all = [hr, inventory, sales];
 }

@@ -126,7 +126,7 @@ void main() {
     await settle(tester);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
     expect(find.byType(AppLoadingView), findsNothing);
-    expect(find.text('Menu'), findsOneWidget);
+    expect(find.textContaining('people active'), findsOneWidget);
     next.complete();
     await settle(tester);
     expect(find.byType(LinearProgressIndicator), findsNothing);

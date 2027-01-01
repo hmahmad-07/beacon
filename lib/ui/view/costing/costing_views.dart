@@ -7,6 +7,7 @@ import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
 import '../../parc/motion.dart';
+import '../../parc/charts.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../people/person_widgets.dart';
@@ -58,6 +59,35 @@ class CostingView extends StatelessWidget {
             onTap: () => push(const QuotesView(low: true)),
           ),
         ]),
+        if (d.l('trend').isNotEmpty) ...[
+          Heading('Quoted and confirmed', note: 'Last 6 months', onMore: () => push(const CostingReportsView())),
+          ParcCard(
+            child: BarChart(
+              color: Section.costing.light,
+              secondColor: Section.costing.dark,
+              names: const ('Quoted', 'Confirmed'),
+              text: money,
+              bars: [
+                for (final x in d.l('trend'))
+                  ChartBar(
+                    dayText('${x.s('month')}-01', 'MMM'),
+                    (x.n('quoted') ?? 0).toDouble(),
+                    second: (x.n('won') ?? 0).toDouble(),
+                    full: dayText('${x.s('month')}-01', 'MMMM yyyy'),
+                    highlight: x.s('month') == d.s('month'),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (d.l('top_dishes').length > 1) ...[
+          const Heading('Most quoted dishes', note: 'Last 90 days'),
+          ParcCard(
+            child: Bars(section: Section.costing, [
+              for (final t in d.l('top_dishes').take(5)) (t.s('name') ?? '', t.i('count'), '${t.i('count')}'),
+            ]),
+          ),
+        ],
         DayActivity.office('costing', tick: d.raw),
         const Heading('Menu'),
         MenuGrid(section: Section.costing, [

@@ -1,6 +1,7 @@
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/controllers/hr_scope.dart';
 import 'package:beacon/ui/view/dashboard/finance_module/finance_accounts_view.dart';
+import 'package:beacon/ui/view/dashboard/finance_module/finance_aging_view.dart';
 import 'package:beacon/ui/view/dashboard/finance_module/finance_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/finance_module/finance_profit_view.dart';
 import 'package:beacon/ui/view/dashboard/finance_module/finance_vouchers_view.dart';
@@ -13,7 +14,10 @@ import 'package:beacon/ui/view/dashboard/stock_module/stock_hub_view.dart';
 import 'package:beacon/ui/view/dashboard/stock_module/stock_item_view.dart';
 import 'package:beacon/ui/view/dashboard/stock_module/stock_lists.dart';
 import 'package:beacon/ui/view/dashboard/stock_module/stock_moves_view.dart';
+import 'package:beacon/ui/view/dashboard/purchase_module/purchase_hub_view.dart';
+import 'package:beacon/ui/view/dashboard/purchase_module/purchase_lists.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_reports.dart';
+import 'package:beacon/ui/view/dashboard/vehicle_module/vehicles_view.dart';
 import 'package:beacon/core/controllers/sales_controller.dart';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
@@ -53,7 +57,7 @@ void main() {
 
   final screens = <String, (Widget, String)>{
     'hr': (const HrHubView(), 'Salary of November 2026'),
-    'hr of a site': (const HrHubView(site: id), 'Who is at work today'),
+    'hr of a site': (const HrHubView(site: id), 'People at work'),
     'hr attendance': (hrAttendancePage(hr), 'Most absent'),
     'hr day': (hrDayPage(hr, DateTime(2026, 12, 31)), 'Hamza Tariq'),
     'hr salary': (hrSalaryPage(HrScope(month: DateTime(2026, 11))), 'How it adds up'),
@@ -87,6 +91,13 @@ void main() {
     'sales balances': (salesBalancesPage(SalesBusiness.cc), 'Serena Hotel'),
     'sales ledger': (salesLedgerPage(SalesBusiness.cc, 'CUS-0240', 'Carrefour'), 'Bank receipt voucher 88'),
     'sales orders': (salesOrdersPage(SalesBusiness.paani), 'Order 60'),
+    'sales rates': (salesRatesPage(SalesBusiness.cc), 'Latest changes'),
+    'sales rates waiting': (salesWaitingRatesPage(SalesBusiness.cc), 'Newest first'),
+    'sales rate changes': (salesRateChangesPage(SalesBusiness.cc), 'Went down'),
+    'sales rates of a client': (
+      salesClientRatesPage(SalesBusiness.cc, 'CUS-2', 'Rabia Trust Hospital'),
+      'What changed',
+    ),
     'sales clients': (
       wrap(const SalesClientsScreen(business: SalesBusiness.paani, filters: filters)),
       'Allied Hospital',
@@ -139,6 +150,12 @@ void main() {
     ),
     for (final kind in ['clients', 'suppliers', 'advances'])
       'finance $kind': (financePartiesPage(books, kind), 'Search a name'),
+    for (final kind in ['clients', 'suppliers'])
+      'finance age $kind': (financeAgingPage(books, kind), 'Older than 90 days'),
+    'finance age of one group': (
+      financeAgingPage(books, 'clients', group: ('d60', '31 to 60 days')),
+      'Highest amount first',
+    ),
     'finance ledger': (
       financeLedgerPage(books, const J({'code': '01010030001', 'name': 'PLANT AND MACHINERY'})),
       'Month by month',
@@ -148,6 +165,23 @@ void main() {
     'finance ledgers': (financeLedgersPage(books), 'Of an account'),
     'finance vouchers': (financeVouchersPage(books), 'Kinds of voucher'),
     'finance day': (financeDayPage(books, DateTime(2026, 12, 24)), 'Vouchers of a day'),
+    'purchasing': (const PurchaseHubView(), 'What became dearer'),
+    'purchasing suppliers': (purchaseSuppliersPage(PurchaseScope()), 'Highest first'),
+    'purchasing supplier': (
+      purchaseSupplierPage(PurchaseScope(), const J({'id': 'SUP-2', 'name': 'MADINA POULTRY'})),
+      'Others were cheaper',
+    ),
+    'purchasing prices': (purchasePricesPage(PurchaseScope()), 'Cheaper, highest saving first'),
+    'purchasing item': (
+      purchaseItemPage(PurchaseScope(), const J({'id': '2', 'name': 'CHICKEN BONELESS'})),
+      'Last purchases',
+    ),
+    'purchasing orders': (purchaseOrdersPage(PurchaseScope()), 'Asked for, not ordered'),
+    'purchasing quotes': (purchaseQuotesPage(PurchaseScope()), 'One price only, highest first'),
+    'vehicles': (const VehiclesHubView(), 'Drivers'),
+    'vehicle trips': (vehicleTripsPage(VehicleScope()), 'Newest first'),
+    'vehicle day': (vehicleDayPage(VehicleScope(), DateTime(2026, 12, 30)), 'Trips of a day'),
+    'vehicle trip': (vehicleTripPage(VehicleScope(), '152'), 'Went to'),
     'finance voucher': (financeVoucherPage(books, '7'), 'To (debit)'),
   };
 
@@ -156,6 +190,11 @@ void main() {
     useFakeServers();
     ParcApi.token = 'test-token';
     final day = pkToday();
+    // The newest day of the sample is today, whenever this runs.
+    final newest = officeFixtures['hr_person.php']['data']['attendance']['days'][0] as Map;
+    final sampleDay = newest['date'];
+    newest['date'] = isoDay(day);
+    addTearDown(() => newest['date'] = sampleDay);
     await pumpApp(tester, hrDayPage(HrScope(), day), ParcSession());
     // In at CC, over to the hospital, and back at CC.
     expect(find.text('In 9:04 AM · 4 h 36 min'), findsOneWidget);
@@ -172,6 +211,94 @@ void main() {
     expect(find.text('2:20 PM – 4:50 PM'), findsOneWidget);
     expect(find.text('Market Visit'), findsOneWidget);
     expect(find.text('Came in'), findsOneWidget); // today is not worked out yet
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('how old the money of a client is, down to the voucher', (tester) async {
+    setSize(tester, const Size(390, 2400));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    Map<String, String> last(String file) =>
+        servers.asked.lastWhere((u) => u.path.endsWith('finance_$file.php')).queryParameters;
+    await pumpApp(tester, financeAgingPage(FinanceScope(), 'clients'), ParcSession());
+    await tester.tap(find.text('Older than 90 days'));
+    await settle(tester);
+    // Only who has something that old.
+    expect(find.text('Sitara Chemicals'), findsOneWidget);
+    expect(find.text('Serena Hotel'), findsNothing);
+    await tester.tap(find.text('Sitara Chemicals'));
+    await settle(tester);
+    expect(last('aging')['party'], 'CUS-91');
+    expect(find.text('Last payment'), findsOneWidget);
+    expect(find.textContaining('left of'), findsOneWidget);
+    await tester.tap(find.text('Full ledger'));
+    await settle(tester);
+    expect(last('lines')['party'], 'CUS-91');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('Purchasing: a dearer item, its supplier, a delivery and an order', (tester) async {
+    setSize(tester, const Size(390, 3000));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    Map<String, String> last(String file) =>
+        servers.asked.lastWhere((u) => u.path.endsWith('$file.php')).queryParameters;
+    Future<void> tap(Finder what) async {
+      await Scrollable.ensureVisible(tester.element(what), alignment: .4);
+      await settle(tester);
+      await tester.tap(what);
+      await settle(tester);
+    }
+
+    await pumpApp(tester, const PurchaseHubView(), ParcSession());
+    expect(find.text('7.7% more than in November'), findsOneWidget);
+    await tap(find.text('Corporate Canteen').first);
+    expect(last('purchasing_overview')['business'], 'POS-0002');
+    await tap(find.textContaining('was ').first);
+    expect(last('purchasing_prices'), containsPair('business', 'POS-0002'));
+    expect(last('purchasing_prices')['id'], isNotNull);
+    await tap(find.text('Fresh Mandi Supply').first);
+    expect(last('purchasing_suppliers')['party'], 'SUP-5');
+    await tap(find.text('CC Store').first);
+    // A delivery is Inventory's document, whatever business was chosen here.
+    expect(last('inventory_document')['doc'], startsWith('P|'));
+    AppRoutes.pop();
+    AppRoutes.pop();
+    AppRoutes.pop();
+    await settle(tester);
+    await tap(find.text('Orders'));
+    await tap(find.text('City Packages').first);
+    expect(last('inventory_document'), {'kind': 'purchase_orders', 'no': 'PO/182'});
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('Vehicles: a site, a vehicle, another month and a trip', (tester) async {
+    setSize(tester, const Size(390, 3000));
+    final servers = useFakeServers();
+    ParcApi.token = 'test-token';
+    Map<String, String> last(String file) =>
+        servers.asked.lastWhere((u) => u.path.endsWith('vehicles_$file.php')).queryParameters;
+    await pumpApp(tester, const VehiclesHubView(), ParcSession());
+    expect(find.text('Kilometres were written for 42 of 67 trips.'), findsOneWidget);
+    await tester.tap(find.text('Paani.').first);
+    await settle(tester);
+    expect(last('overview')['site'], 'POS-0003');
+    await tester.tap(find.text('27 trips · 4,529 bottles').first);
+    await settle(tester);
+    expect(last('trips')['vehicle'], 'VEH-0003');
+    await tester.tap(find.text('November 2026'));
+    await settle(tester);
+    expect(last('trips')['month'], '2026-11');
+    await tester.tap(find.textContaining('Muhammad Akram').first);
+    await settle(tester);
+    expect(last('trip')['id'], isNotNull);
+    expect(find.text('Serena Hotel'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 2));
@@ -197,7 +324,8 @@ void main() {
         servers.asked.lastWhere((u) => u.path.endsWith('hr_$file.php')).queryParameters;
     Future<void> tap(Finder what) async {
       await tester.scrollUntilVisible(what, 200, scrollable: find.byType(Scrollable).first);
-      await tester.ensureVisible(what);
+      await Scrollable.ensureVisible(tester.element(what), alignment: .4);
+      await settle(tester);
       await tester.tap(what);
       await settle(tester);
     }
@@ -221,7 +349,7 @@ void main() {
     await settle(tester);
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
     await settle(tester);
-    await tap(find.text('Who is at work today'));
+    await tap(find.text('Not in yet')); // on the card of today
     expect(last('attendance')['date'], isNotNull);
     await tester.enterText(find.byType(EditableText).last, 'sana');
     await settle(tester);
@@ -242,7 +370,7 @@ void main() {
         servers.asked.lastWhere((u) => u.path.endsWith('inventory_$file.php')).queryParameters;
     Future<void> tap(Finder what) async {
       await tester.scrollUntilVisible(what, 200, scrollable: find.byType(Scrollable).first);
-      await tester.ensureVisible(what);
+      await Scrollable.ensureVisible(tester.element(what), alignment: .4);
       await settle(tester);
       await tester.tap(what);
       await settle(tester);
@@ -290,7 +418,7 @@ void main() {
         servers.asked.lastWhere((u) => u.path.endsWith('finance_$file.php')).queryParameters;
     Future<void> tap(Finder what) async {
       await tester.scrollUntilVisible(what, 200, scrollable: find.byType(Scrollable).first);
-      await tester.ensureVisible(what);
+      await Scrollable.ensureVisible(tester.element(what), alignment: .4);
       await settle(tester);
       await tester.tap(what);
       await settle(tester);
@@ -402,7 +530,9 @@ void main() {
       expect(last(file).queryParameters['month'], isNot(month));
     }
     expect(find.textContaining('not marked as sales'), findsNothing); // the dashboard sample has none
-    await tester.scrollUntilVisible(find.text('Tuesday').first, 200, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(find.text('Tuesday'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.text('Tuesday').first);
+    await settle(tester);
     await tester.tap(find.text('Tuesday').first);
     await settle(tester);
     expect(find.byType(SalesDayScreen), findsOneWidget);
@@ -491,11 +621,15 @@ void main() {
           salesBalancesPage(p),
           salesLedgerPage(p, 'CUS-0240', 'Carrefour'),
           salesOrdersPage(p),
+          salesRatesPage(p),
+          salesRateChangesPage(p),
+          salesWaitingRatesPage(p),
+          salesClientRatesPage(p, 'CUS-2', 'Rabia Trust Hospital'),
         ].cast<SalesReportPage>())
           page.title: page.pdf(
             page.report == 'balances'
                 ? J.of(all)
-                : J.of(await SalesController(business: p).fetchAll(page.report, const {})),
+                : J.of(await SalesController(business: p).fetchAll(page.report, {...page.query, ...page.pdfQuery})),
             'December 2026',
           ),
       };
@@ -537,6 +671,7 @@ void main() {
     ('phone', Size(390, 844), 1.0),
     ('phone, larger text', Size(390, 844), 1.2),
     ('tablet', Size(800, 1200), 1.0),
+    ('large tablet', Size(1032, 1376), 1.0),
   ]) {
     screens.forEach((title, screen) {
       testWidgets('$title on $name', (tester) async {

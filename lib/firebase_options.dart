@@ -46,18 +46,17 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBbf8aCXdk7coAoW8zcBpER_XC3-2BLIrI',
-    appId: '1:744026879062:android:89136dd98b83471f0bf7f7',
+    appId: '1:744026879062:android:3517707b013eedb30bf7f7',
     messagingSenderId: '744026879062',
     projectId: 'beacon-8f765',
     storageBucket: 'beacon-8f765.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDi-d5TuthKyqHgc-LjlorJnZjCV9MhQH4',
-    appId: '1:744026879062:ios:a400dcebd5089aa40bf7f7',
+    appId: '1:744026879062:ios:907c3c99a24ece670bf7f7',
     messagingSenderId: '744026879062',
     projectId: 'beacon-8f765',
     storageBucket: 'beacon-8f765.firebasestorage.app',
-    iosBundleId: 'com.mtm.beacon.app',
+    iosBundleId: 'com.erp.app.admin.parc',
   );
 }

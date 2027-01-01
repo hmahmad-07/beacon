@@ -17,7 +17,6 @@ import '../notices/notifications_view.dart';
 import '../privacy/privacy_policy_view.dart';
 import '../privacy/terms_conditions_view.dart';
 import '../profile/profile_view.dart';
-import '../settings/settings_view.dart';
 import 'home_tab.dart';
 
 /// The dark menu at the left, in the look of the dashboard's.
@@ -90,7 +89,6 @@ class AppDrawer extends StatelessWidget {
                             count: unread,
                             onTap: () => open(const NotificationsView()),
                           ),
-                          _Link(CupertinoIcons.gear_alt_fill, 'Settings', onTap: () => open(const SettingsView())),
                           Padding(
                             padding: EdgeInsets.fromLTRB(3.21.w, 2.07.h, 3.21.w, 0.89.h),
                             child: Text(

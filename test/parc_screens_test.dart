@@ -5,8 +5,6 @@ import 'package:beacon/ui/view/admin/admin_views.dart';
 import 'package:beacon/ui/view/alazeem/alazeem_views.dart';
 import 'package:beacon/ui/view/alazeem/sheet_view.dart';
 import 'package:beacon/ui/view/auth/login_view.dart';
-import 'package:beacon/ui/view/corpguard/corpguard_views.dart';
-import 'package:beacon/ui/view/corpguard/device_view.dart';
 import 'package:beacon/ui/view/costing/costing_views.dart';
 import 'package:beacon/ui/view/costing/dish_views.dart';
 import 'package:beacon/ui/view/costing/quote_view.dart';
@@ -21,9 +19,10 @@ import 'package:beacon/ui/view/people/people_view.dart';
 import 'package:beacon/ui/view/privacy/privacy_policy_view.dart';
 import 'package:beacon/ui/view/privacy/terms_conditions_view.dart';
 import 'package:beacon/ui/view/profile/profile_view.dart';
-import 'package:beacon/ui/view/settings/settings_view.dart';
 import 'package:beacon/ui/view/shell/app_drawer.dart';
 import 'package:beacon/ui/view/shell/business_modules.dart';
+import 'package:beacon/ui/view/whatsapp/chat_view.dart';
+import 'package:beacon/ui/view/whatsapp/whatsapp_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,22 +51,15 @@ void main() {
     'tasks': (const TasksView(), 'Tasks ticked'),
     'checklists': (const ChecklistsView(), 'Reports to'),
     'sheet': (const SheetView(id: 1), 'Rizwan Haider'),
-    'devices': (const DevicesView(), 'RTH office phone'),
-    'device': (const DeviceView(id: 5), 'Phone details'),
-    'apps': (const AppsView(), 'WhatsApp'),
-    'app': (const AppView(package: 'com.whatsapp'), 'Versions'),
-    'usage': (const UsageView(), 'By phone'),
-    'events': (const EventsView(), 'USB debugging turned on'),
-    'enroll': (const EnrollView(), 'Enrollment codes'),
-    'policies': (const PoliciesView(), 'Company-wide policy'),
-    'policy': (const PolicyView(id: 1), 'Compliance rules'),
+    'whatsapp': (const WhatsAppView(), 'Company numbers'),
+    'chats': (const ChatsView(), 'Sitara Chemicals'),
+    'chat': (const ChatView(id: 7), 'Quotation.pdf'),
     'users': (const UsersView(), 'Demo Admin'),
     'sites': (const ListsView(kind: 'sites', title: 'Sites'), 'Paani'),
     'activity': (const ActivityView(), 'Activity log'),
     'costing': (const CostingView(), 'Pricing rules'),
     'costing reports': (const CostingReportsView(), 'Most quoted dishes'),
     'coming events': (const ComingEventsView(), 'Rafhan Maize Products'),
-    'phone statistics': (const PhoneStatsView(), 'Android versions'),
     'quotations': (const QuotesView(), 'Kohinoor Weaving'),
     'margin watch': (const QuotesView(low: true), 'Margin watch'),
     'quotation': (const QuoteView(id: 9), 'Ingredients needed'),
@@ -82,7 +74,6 @@ void main() {
     'pricing rules': (const PricingRulesView(), 'Target gross profit'),
     'admin': (const AdminView(), 'Designations'),
     'profile': (const ProfileView(), 'You may open'),
-    'settings': (const SettingsView(), 'App permissions'),
     'notifications': (const NotificationsView(), 'Hamza Tariq booked an order'),
   };
 
@@ -90,6 +81,7 @@ void main() {
     ('small phone', Size(320, 640), 1.0),
     ('phone, large text', Size(360, 780), 1.35),
     ('tablet', Size(800, 1200), 1.0),
+    ('large tablet', Size(1032, 1376), 1.0),
   ]) {
     screens.forEach((title, screen) {
       testWidgets('$title on $name', (tester) async {
@@ -129,13 +121,13 @@ void main() {
       }
 
       for (final (title, text) in const [
-        ('FieldFlo', 'City Grill Restaurant'),
-        ('Al Azeem', 'activity'),
-        ('CorpGuard', "Today's activity"),
-        ('Costing', 'Allied Hospital'),
+        ('FieldFlo', 'Booked value'),
+        ('Al Azeem', 'Average progress'),
+        ('WhatsApp', 'Waiting for an answer'),
+        ('Costing', 'Quoted and confirmed'),
         ('Admin', 'All users'),
       ]) {
-        final tile = find.descendant(of: find.byType(ModuleGrid), matching: find.text(title));
+        final tile = find.descendant(of: find.byType(ModuleList), matching: find.text(title));
         await tester.ensureVisible(tile);
         await tester.pump();
         await tester.tap(tile);
@@ -150,7 +142,6 @@ void main() {
       for (final (link, page) in const [
         ('My profile', ProfileView),
         ('Notifications', NotificationsView),
-        ('Settings', SettingsView),
         ('Privacy policy', PrivacyPolicyView),
         ('Terms and conditions', TermsConditionsView),
       ]) {

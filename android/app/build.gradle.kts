@@ -17,8 +17,17 @@ if (secretsFile.exists()) {
 
 val apiKey: String = secretsProperties.getProperty("MAPS_API_KEY") ?: ""
 
+// The upload key for Google Play: android/key.properties and android/app/upload-keystore.jks.
+// Neither is ever in git.
+val keyProperties = Properties()
+val keyFile = rootProject.file("key.properties")
+
+if (keyFile.exists()) {
+    keyProperties.load(FileInputStream(keyFile))
+}
+
 android {
-    namespace = "com.mtm.beacon.app"
+    namespace = "com.erp.app.admin.parc"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion // "27.0.12077973"
 
@@ -32,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.mtm.beacon.app"
+        applicationId = "com.erp.app.admin.parc"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutter.versionCode
@@ -40,9 +49,21 @@ android {
         manifestPlaceholders["MAPS_API_KEY"] = apiKey
     }
 
+    signingConfigs {
+        if (keyFile.exists()) {
+            create("release") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            // Without key.properties the build still runs on a phone, but Google Play refuses it.
+            signingConfig = signingConfigs.getByName(if (keyFile.exists()) "release" else "debug")
         }
     }
 }

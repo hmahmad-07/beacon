@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 import '../../../../core/controllers/hr_scope.dart';
 import '../../../../core/utils/json_x.dart';
+import '../../../parc/charts.dart';
 import '../../../parc/widgets.dart';
 import '../hr_module/hr_page.dart';
 import '../hr_module/hr_parts.dart';
@@ -10,8 +11,9 @@ import 'stock_lists.dart';
 import 'stock_moves_view.dart';
 import 'stock_parts.dart';
 
-/// First page of Inventory: what the stock is worth, what came in and went
-/// out, the latest documents, each store, and where to look further.
+/// First page of Inventory: what the stock is worth and what it is, what came
+/// in and went out in 12 months, each store and the latest documents; below
+/// it, where to look further.
 class StockHubView extends StatefulWidget {
   const StockHubView({super.key});
 
@@ -38,7 +40,14 @@ class _StockHubViewState extends State<StockHubView> {
   );
 
   List<Widget> _children(HrView v) {
-    final d = v.body.j('data'), stock = d.j('stock'), moves = d.j('moves'), orders = d.j('orders');
+    final d = v.body.j('data'),
+        stock = d.j('stock'),
+        moves = d.j('moves'),
+        orders = d.j('orders'),
+        months = d.l('months');
+    final types = ringParts([
+      for (final t in d.l('types')) (plainName(t.s('name')), (t.n('value') ?? 0).toDouble()),
+    ], hrMoney);
     final month = dayText('${_scope.monthKey}-01', 'MMM'), monthName = dayText('${_scope.monthKey}-01', 'MMMM');
     // What moved between stores leaves the total as it is, but not one store's.
     final moved = (moves.n('moved_in') ?? 0) - (moves.n('moved_out') ?? 0);
@@ -65,6 +74,37 @@ class _StockHubViewState extends State<StockHubView> {
         (CupertinoIcons.cube_box_fill, 'Items in stock', hrMoney(stock.i('in_stock'))),
         (CupertinoIcons.exclamationmark_triangle_fill, 'Items below zero', hrMoney(stock.i('below_zero'))),
       ]),
+      if (months.length > 1) ...[
+        Heading('Purchased and used', note: '12 months', onMore: () => pushHr(stockFlowPage(_scope, 'bought'))),
+        ParcCard(
+          child: BarChart(
+            color: v.accent,
+            secondColor: chartColors[1],
+            names: const ('Purchased', 'Used and sold'),
+            text: hrMoney,
+            bars: [
+              for (final x in months)
+                ChartBar(
+                  dayText('${x.s('month')}-01', 'MMM'),
+                  (x.n('bought') ?? 0).toDouble(),
+                  second: (x.n('used') ?? 0).toDouble(),
+                  full: dayText('${x.s('month')}-01', 'MMMM yyyy'),
+                  highlight: x.s('month') == _scope.monthKey,
+                ),
+            ],
+          ),
+        ),
+      ],
+      if (types.length > 1) ...[
+        Heading('What the stock is', onMore: () => pushHr(stockBalancePage(_scope))),
+        ParcCard(
+          child: RingChart(center: '${d.l('types').length}', note: 'kinds of items', parts: types),
+        ),
+      ],
+      if (_scope.site == null) ...[
+        const Heading('Stores'),
+        SalesList(stockShares(v.accent, d.l('stores'), onTap: (s) => _scope.site = s.s('id')), empty: 'No stores.'),
+      ],
       Heading('Latest movements', onMore: () => pushHr(stockDaysPage(_scope))),
       SalesList([
         for (final x in d.l('latest').take(3)) stockDocumentTile(_scope, v, x, day: true),
@@ -113,10 +153,6 @@ class _StockHubViewState extends State<StockHubView> {
         empty: '',
         inset: false,
       ),
-      if (_scope.site == null) ...[
-        const Heading('Stores'),
-        SalesList(stockShares(v.accent, d.l('stores'), onTap: (s) => _scope.site = s.s('id')), empty: 'No stores.'),
-      ],
       const Heading('Other documents'),
       SalesList([
         row(

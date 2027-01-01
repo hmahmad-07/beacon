@@ -78,7 +78,7 @@ abstract final class P {
 enum Section {
   fieldflo('FieldFlo', CupertinoIcons.location_solid, Color(0xFF38B6DB), Color(0xFF0F6D8C)),
   alazeem('Al Azeem', CupertinoIcons.checkmark_rectangle_fill, Color(0xFFD9A35F), Color(0xFF8F5520)),
-  corpguard('CorpGuard', CupertinoIcons.shield_fill, Color(0xFF3B82F6), Color(0xFF1E3A6E)),
+  whatsapp('WhatsApp', CupertinoIcons.chat_bubble_2_fill, Color(0xFF34C46B), Color(0xFF0F6B3A)),
   costing('Costing', CupertinoIcons.plus_slash_minus, Color(0xFFF08A4B), Color(0xFFB23A0E)),
   admin('Admin', CupertinoIcons.person_crop_circle_badge_checkmark, Color(0xFFF0CC6C), Color(0xFFB07D1F)),
   parc('PARC', CupertinoIcons.square_grid_2x2_fill, Color(0xFF273043), Color(0xFF0B0E14));

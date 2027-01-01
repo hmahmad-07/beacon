@@ -8,6 +8,7 @@ import '../../../../core/models/Sales/sales_models.dart';
 import '../../../../core/resources/app_colors.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../components/site_design.dart';
+import '../../../parc/charts.dart';
 import 'package:beacon/ui/parc/theme.dart';
 import 'package:beacon/ui/parc/widgets.dart' show NightHero;
 import '../../../components/custom_date_picker.dart';
@@ -531,10 +532,15 @@ class SalesBar {
     required this.label,
     required this.value,
     this.highlight = false,
+    this.full,
+    this.note,
   });
 
   final String label;
   final double value;
+
+  /// What the line above the chart calls it, and one more fact.
+  final String? full, note;
   final bool highlight;
 }
 
@@ -553,7 +559,7 @@ List<SalesBar> salesBarsFrom(
   ];
 }
 
-/// Vertical bar chart. Heights are relative to the largest bar.
+/// The app's bar chart, for the Sales screens.
 class SalesBarChart extends StatelessWidget {
   const SalesBarChart({super.key, required this.bars, required this.accent});
 
@@ -561,79 +567,22 @@ class SalesBarChart extends StatelessWidget {
   final Color accent;
 
   @override
-  Widget build(BuildContext context) {
-    if (bars.isEmpty) {
-      return const SalesEmptyState(message: "No data for this period.");
-    }
-    final maxValue = bars.fold<double>(
-      0,
-      (m, bar) => bar.value > m ? bar.value : m,
-    );
-
-    return SizedBox(
-      height: 24.h,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          for (final (i, bar) in bars.indexed)
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 0.4.w),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: FractionallySizedBox(
-                          heightFactor: _ratio(bar.value, maxValue),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: bar.highlight
-                                  ? accent
-                                  : accent.withValues(alpha: 0.4),
-                              borderRadius: BorderRadius.vertical(
-                                top: Radius.circular(1.5.w),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    1.height,
-                    // A month of days has room for every fifth label only;
-                    // that one may be wider than its bar.
-                    SizedBox(
-                      height: 2.2.h,
-                      child: bars.length > 14 && i % 5 != 0
-                          ? null
-                          : OverflowBox(
-                              maxWidth: bars.length > 14 ? 12.w : null,
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Text(
-                                  bar.label,
-                                  maxLines: 1,
-                                  style: TextStyle(
-                                    fontSize: 2.6.sp,
-                                    color: AppColor.grey,
-                                  ),
-                                ),
-                              ),
-                            ),
-                    ),
-                  ],
-                ),
+  Widget build(BuildContext context) => bars.isEmpty
+      ? const SalesEmptyState(message: "No data for this period.")
+      : BarChart(
+          color: accent,
+          text: salesMoney,
+          bars: [
+            for (final b in bars)
+              ChartBar(
+                b.label,
+                b.value,
+                full: b.full,
+                note: b.note,
+                highlight: b.highlight,
               ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  double _ratio(double value, double max) {
-    if (max <= 0 || value <= 0) return 0.02;
-    return (value / max).clamp(0.02, 1.0).toDouble();
-  }
+          ],
+        );
 }
 
 // ============================================================ Sheets

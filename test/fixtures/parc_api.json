@@ -25,12 +25,14 @@
     "apps": {
      "fieldflo": true,
      "alazeem": true,
-     "corpguard": true,
+     "corpguard": false,
      "hr": true,
      "sales": true,
      "inventory": true,
      "finance": true,
-     "costing": true
+     "operations": true,
+     "costing": true,
+     "whatsapp": true
     },
     "is_admin": true
    }
@@ -60,12 +62,14 @@
     "apps": {
      "fieldflo": true,
      "alazeem": true,
-     "corpguard": true,
+     "corpguard": false,
      "hr": true,
      "sales": true,
      "inventory": true,
      "finance": true,
-     "costing": true
+     "operations": true,
+     "costing": true,
+     "whatsapp": true
     },
     "is_admin": true
    },
@@ -426,12 +430,6 @@
     "people": 5,
     "started": 4,
     "ticks": 41
-   },
-   "corpguard": {
-    "total": 5,
-    "online": 3,
-    "silent": 1,
-    "attention": 2
    },
    "recent": [
     {
@@ -1092,7 +1090,7 @@
      "id": 1,
      "time": "09:27 AM",
      "place": "Canal View Pharmacy",
-     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "detail": "Mr. Aslam \u00b7 D Ground, Peoples Colony, Faisalabad",
      "channel": "Retail",
      "status": {
       "text": "Productive",
@@ -1127,7 +1125,7 @@
      "id": 2,
      "time": "09:51 AM",
      "place": "City Grill Restaurant",
-     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "detail": "Mr. Aslam \u00b7 D Ground, Peoples Colony, Faisalabad",
      "channel": "Horeca",
      "status": {
       "text": "Productive",
@@ -1154,7 +1152,7 @@
      "id": 3,
      "time": "10:15 AM",
      "place": "Al Noor General Store",
-     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "detail": "Mr. Aslam \u00b7 D Ground, Peoples Colony, Faisalabad",
      "channel": "Horeca",
      "status": {
       "text": "Non-productive",
@@ -1172,7 +1170,7 @@
      "id": 4,
      "time": "10:39 AM",
      "place": "Bismillah Mart",
-     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "detail": "Mr. Aslam \u00b7 D Ground, Peoples Colony, Faisalabad",
      "channel": "Wholesale",
      "status": {
       "text": "Productive",
@@ -1215,7 +1213,7 @@
      "id": 5,
      "time": "11:03 AM",
      "place": "Bismillah Mart",
-     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "detail": "Mr. Aslam \u00b7 D Ground, Peoples Colony, Faisalabad",
      "channel": "Retail",
      "status": {
       "text": "Productive",
@@ -1258,7 +1256,7 @@
      "id": 6,
      "time": "11:27 AM",
      "place": "City Grill Restaurant",
-     "detail": "Mr. Aslam · D Ground, Peoples Colony, Faisalabad",
+     "detail": "Mr. Aslam \u00b7 D Ground, Peoples Colony, Faisalabad",
      "channel": "Wholesale",
      "status": {
       "text": "Productive",
@@ -1310,42 +1308,42 @@
      "lng": 73.079,
      "kind": "visit",
      "n": 1,
-     "label": "1. Canal View Pharmacy · 09:27 AM · Productive"
+     "label": "1. Canal View Pharmacy \u00b7 09:27 AM \u00b7 Productive"
     },
     {
      "lat": 31.421499999999998,
      "lng": 73.08399999999999,
      "kind": "visit",
      "n": 2,
-     "label": "2. City Grill Restaurant · 09:51 AM · Productive"
+     "label": "2. City Grill Restaurant \u00b7 09:51 AM \u00b7 Productive"
     },
     {
      "lat": 31.425,
      "lng": 73.089,
      "kind": "visit",
      "n": 3,
-     "label": "3. Al Noor General Store · 10:15 AM · Non-productive"
+     "label": "3. Al Noor General Store \u00b7 10:15 AM \u00b7 Non-productive"
     },
     {
      "lat": 31.4285,
      "lng": 73.079,
      "kind": "visit",
      "n": 4,
-     "label": "4. Bismillah Mart · 10:39 AM · Productive"
+     "label": "4. Bismillah Mart \u00b7 10:39 AM \u00b7 Productive"
     },
     {
      "lat": 31.432,
      "lng": 73.08399999999999,
      "kind": "visit",
      "n": 5,
-     "label": "5. Bismillah Mart · 11:03 AM · Productive"
+     "label": "5. Bismillah Mart \u00b7 11:03 AM \u00b7 Productive"
     },
     {
      "lat": 31.435499999999998,
      "lng": 73.089,
      "kind": "visit",
      "n": 6,
-     "label": "6. City Grill Restaurant · 11:27 AM · Productive"
+     "label": "6. City Grill Restaurant \u00b7 11:27 AM \u00b7 Productive"
     }
    ]
   }
@@ -1651,6 +1649,57 @@
      "stay": null,
      "first_visit": null,
      "last_visit": null
+    }
+   ],
+   "trend": [
+    {
+     "date": "2026-12-24",
+     "present": 6,
+     "visits": 24,
+     "productive": 8,
+     "value": 84200
+    },
+    {
+     "date": "2026-12-25",
+     "present": 7,
+     "visits": 28,
+     "productive": 10,
+     "value": 97500
+    },
+    {
+     "date": "2026-12-26",
+     "present": 5,
+     "visits": 19,
+     "productive": 6,
+     "value": 61300
+    },
+    {
+     "date": "2026-12-27",
+     "present": 7,
+     "visits": 33,
+     "productive": 12,
+     "value": 121800
+    },
+    {
+     "date": "2026-12-28",
+     "present": 0,
+     "visits": 0,
+     "productive": 0,
+     "value": 0
+    },
+    {
+     "date": "2026-12-29",
+     "present": 6,
+     "visits": 26,
+     "productive": 9,
+     "value": 90400
+    },
+    {
+     "date": "2026-12-30",
+     "present": 7,
+     "visits": 31,
+     "productive": 10,
+     "value": 108950
     }
    ]
   }
@@ -3027,7 +3076,44 @@
     "complete": 1,
     "partial": 3,
     "none": 1
-   }
+   },
+   "trend": [
+    {
+     "date": "2026-12-24",
+     "people": 5,
+     "average": 72
+    },
+    {
+     "date": "2026-12-25",
+     "people": 5,
+     "average": 81
+    },
+    {
+     "date": "2026-12-26",
+     "people": 5,
+     "average": 64
+    },
+    {
+     "date": "2026-12-27",
+     "people": 5,
+     "average": 88
+    },
+    {
+     "date": "2026-12-28",
+     "people": 5,
+     "average": 0
+    },
+    {
+     "date": "2026-12-29",
+     "people": 5,
+     "average": 79
+    },
+    {
+     "date": "2026-12-30",
+     "people": 5,
+     "average": 48
+    }
+   ]
   }
  },
  "/alazeem/tasks": {
@@ -3052,7 +3138,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "08:00 PM Sharp",
      "task": "Shift Sign-Off & Biometric Out-Scan: Final physical count of all cats, verify doors/windows latched, confirm zero odors, and scan biometric exit.",
      "frequency": null,
@@ -3079,7 +3165,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "07:30 PM",
      "task": "Night Litter Deep-Scoop: Thoroughly scoop all litter boxes across the house; wipe down surrounding litter area.",
      "frequency": null,
@@ -3106,7 +3192,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "07:00 PM",
      "task": "Evening Play & Cuddle Session: Evening relaxation session with wands/ribbons; verify all cats are calm and settled.",
      "frequency": null,
@@ -3133,7 +3219,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "05:30 PM - 07:00 PM",
      "task": "Daily Colony Pram Walks (Rotational): Conduct 30-minute secured push-stroller walks in the colony for scheduled cats (Ensure stroller is 100% zipped & escape-proof).",
      "frequency": null,
@@ -3160,7 +3246,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "05:00 PM Sharp",
      "task": "05:00 PM Mandatory Reporting: Upload evening task photos and individual photos of all cats to WhatsApp group and Salesforce application.",
      "frequency": null,
@@ -3187,7 +3273,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "04:30 PM",
      "task": "Evening Feeding & Evening Supplements: Refresh bowls, dispense evening meal/supplements as prescribed.",
      "frequency": null,
@@ -3214,7 +3300,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "04:00 PM",
      "task": "Afternoon Welfare & Social Check: Conduct gentle interaction, check coat cleanliness, and inspect quarantine cats.",
      "frequency": null,
@@ -3241,7 +3327,7 @@
       "alazeem_role": "Caretaker"
      },
      "role": "Caretaker",
-     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "section": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "time": "03:00 PM",
      "task": "Hydration Top-Up & Rest Observation: Refill fresh bottled water in bowls; ensure quiet resting environment.",
      "frequency": null,
@@ -3336,7 +3422,7 @@
       },
       {
        "time": "08:15 AM",
-       "task": "Feeding & Hydration Oversight: Audit Caretaker's 8:00 AM feeding routine—verify bowls washed in kitchen sink with unscented soap, correct Dr. Usama diet served, and 100% bottled water supplied.",
+       "task": "Feeding & Hydration Oversight: Audit Caretaker's 8:00 AM feeding routine\u2014verify bowls washed in kitchen sink with unscented soap, correct Dr. Usama diet served, and 100% bottled water supplied.",
        "frequency": "Daily"
       }
      ]
@@ -3508,7 +3594,7 @@
      ]
     },
     {
-     "title": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM – 08:00 PM)",
+     "title": "2. Hour-by-Hour Daily Cat Care Schedule (08:00 AM \u2013 08:00 PM)",
      "items": [
       {
        "time": "08:00 AM",
@@ -3635,1228 +3721,6 @@
      ]
     }
    ]
-  }
- },
- "/corpguard": {
-  "data": {
-   "totals": {
-    "phones": 5,
-    "online": 3,
-    "offline": 1,
-    "silent": 1,
-    "attention": 2,
-    "codes_open": 0,
-    "low_storage": 1,
-    "low_battery": 2
-   },
-   "sites": [
-    {
-     "site": {
-      "id": 1,
-      "name": "Corporate Canteen",
-      "label": "CC",
-      "key": "cc"
-     },
-     "total": 1,
-     "online": 0,
-     "attention": 1
-    },
-    {
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "total": 2,
-     "online": 2,
-     "attention": 0
-    },
-    {
-     "site": {
-      "id": 3,
-      "name": "Al Azeem Foundation",
-      "label": "AA",
-      "key": "aa"
-     },
-     "total": 1,
-     "online": 1,
-     "attention": 0
-    },
-    {
-     "site": {
-      "id": 4,
-      "name": "Rabia Trust Hospital",
-      "label": "RTH",
-      "key": "rth"
-     },
-     "total": 1,
-     "online": 0,
-     "attention": 1
-    }
-   ],
-   "android": [
-    {
-     "label": "Android 15",
-     "n": 1
-    },
-    {
-     "label": "Android 14",
-     "n": 2
-    },
-    {
-     "label": "Android 13",
-     "n": 2
-    }
-   ],
-   "patches": [
-    {
-     "label": "Up to 3 months",
-     "n": 2
-    },
-    {
-     "label": "3–6 months",
-     "n": 1
-    },
-    {
-     "label": "Older than 6 months",
-     "n": 2
-    },
-    {
-     "label": "Unknown",
-     "n": 0
-    }
-   ],
-   "attention": [
-    {
-     "id": 5,
-     "title": "RTH office phone",
-     "site": {
-      "id": 4,
-      "name": "Rabia Trust Hospital",
-      "label": "RTH",
-      "key": "rth"
-     },
-     "person": {
-      "id": 9,
-      "name": "Adnan Yousaf",
-      "code": "190",
-      "photo": null,
-      "site": {
-       "id": 4,
-       "name": "Rabia Trust Hospital",
-       "label": "RTH",
-       "key": "rth"
-      },
-      "designation": "Quality Officer",
-      "department": "Sales & Marketing",
-      "fieldflo_role": "Staff",
-      "alazeem_role": null
-     },
-     "state": {
-      "key": "silent",
-      "text": "Not checking in",
-      "tone": "bad"
-     },
-     "compliance": {
-      "key": "attention",
-      "text": "Needs attention",
-      "tone": "warn"
-     },
-     "issues": [
-      "USB debugging is on",
-      "Security update is 332 days old (01 Feb 2026)"
-     ],
-     "model": "Vivo Vivo Y17s",
-     "android": "13",
-     "battery": 8,
-     "charging": false,
-     "storage_free": 42949672960,
-     "storage_total": 137438953472,
-     "apps": 148,
-     "last_seen": "2026-12-27T04:26:16+05:00"
-    },
-    {
-     "id": 3,
-     "title": "CC store phone",
-     "site": {
-      "id": 1,
-      "name": "Corporate Canteen",
-      "label": "CC",
-      "key": "cc"
-     },
-     "person": {
-      "id": 6,
-      "name": "Imran Shahid",
-      "code": "170",
-      "photo": null,
-      "site": {
-       "id": 1,
-       "name": "Corporate Canteen",
-       "label": "CC",
-       "key": "cc"
-      },
-      "designation": "Quality Officer",
-      "department": "Sales & Marketing",
-      "fieldflo_role": "Staff",
-      "alazeem_role": null
-     },
-     "state": {
-      "key": "offline",
-      "text": "Offline",
-      "tone": "warn"
-     },
-     "compliance": {
-      "key": "attention",
-      "text": "Needs attention",
-      "tone": "warn"
-     },
-     "issues": [
-      "No screen lock",
-      "Security update is 304 days old (01 Mar 2026)",
-      "Storage almost full (6% free)"
-     ],
-     "model": "Infinix Infinix Hot 40",
-     "android": "14",
-     "battery": 17,
-     "charging": false,
-     "storage_free": 8589934592,
-     "storage_total": 137438953472,
-     "apps": 148,
-     "last_seen": "2026-12-30T03:26:16+05:00"
-    }
-   ],
-   "events": [
-    {
-     "at": "2026-12-30T11:26:16+05:00",
-     "severity": "info",
-     "text": "Policy accepted",
-     "device_id": 1,
-     "device": "Paani sales phone 1",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T10:26:16+05:00",
-     "severity": "info",
-     "text": "Checked in after 3 hours offline",
-     "device_id": 2,
-     "device": "Paani sales phone 2",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T09:26:16+05:00",
-     "severity": "warning",
-     "text": "Screen lock turned off",
-     "device_id": 3,
-     "device": "CC store phone",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T08:26:16+05:00",
-     "severity": "info",
-     "text": "Phone enrolled",
-     "device_id": 4,
-     "device": "AA caretaker phone",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T07:26:16+05:00",
-     "severity": "critical",
-     "text": "USB debugging turned on",
-     "device_id": 5,
-     "device": "RTH office phone",
-     "from": "Phone"
-    }
-   ],
-   "top_apps": [
-    {
-     "package": "com.android.chrome",
-     "label": "Chrome",
-     "n": 5
-    },
-    {
-     "package": "com.example.fieldflo",
-     "label": "FieldFlo",
-     "n": 5
-    },
-    {
-     "package": "com.google.android.gm",
-     "label": "Gmail",
-     "n": 5
-    },
-    {
-     "package": "com.google.android.youtube",
-     "label": "YouTube",
-     "n": 5
-    },
-    {
-     "package": "com.whatsapp",
-     "label": "WhatsApp",
-     "n": 5
-    }
-   ],
-   "top_usage": [
-    {
-     "package": "com.google.android.youtube",
-     "label": "YouTube",
-     "seconds": 101427
-    },
-    {
-     "package": "com.example.fieldflo",
-     "label": "FieldFlo",
-     "seconds": 96518
-    },
-    {
-     "package": "com.google.android.gm",
-     "label": "Gmail",
-     "seconds": 93628
-    },
-    {
-     "package": "com.whatsapp",
-     "label": "WhatsApp",
-     "seconds": 92070
-    },
-    {
-     "package": "com.android.chrome",
-     "label": "Chrome",
-     "seconds": 91532
-    }
-   ]
-  }
- },
- "/corpguard/devices": {
-  "data": {
-   "rows": [
-    {
-     "id": 3,
-     "title": "CC store phone",
-     "site": {
-      "id": 1,
-      "name": "Corporate Canteen",
-      "label": "CC",
-      "key": "cc"
-     },
-     "person": {
-      "id": 6,
-      "name": "Imran Shahid",
-      "code": "170",
-      "photo": null,
-      "site": {
-       "id": 1,
-       "name": "Corporate Canteen",
-       "label": "CC",
-       "key": "cc"
-      },
-      "designation": "Quality Officer",
-      "department": "Sales & Marketing",
-      "fieldflo_role": "Staff",
-      "alazeem_role": null
-     },
-     "state": {
-      "key": "offline",
-      "text": "Offline",
-      "tone": "warn"
-     },
-     "compliance": {
-      "key": "attention",
-      "text": "Needs attention",
-      "tone": "warn"
-     },
-     "issues": [
-      "No screen lock",
-      "Security update is 304 days old (01 Mar 2026)",
-      "Storage almost full (6% free)"
-     ],
-     "model": "Infinix Infinix Hot 40",
-     "android": "14",
-     "battery": 17,
-     "charging": false,
-     "storage_free": 8589934592,
-     "storage_total": 137438953472,
-     "apps": 148,
-     "last_seen": "2026-12-30T03:26:16+05:00"
-    },
-    {
-     "id": 1,
-     "title": "Paani sales phone 1",
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "person": {
-      "id": 2,
-      "name": "Hamza Tariq",
-      "code": "138",
-      "photo": null,
-      "site": {
-       "id": 2,
-       "name": "Paani",
-       "label": "Paani",
-       "key": "paani"
-      },
-      "designation": "Territory Sales Manager",
-      "department": "Sales & Marketing",
-      "fieldflo_role": "TSM",
-      "alazeem_role": null
-     },
-     "state": {
-      "key": "online",
-      "text": "Online",
-      "tone": "ok"
-     },
-     "compliance": {
-      "key": "compliant",
-      "text": "Compliant",
-      "tone": "ok"
-     },
-     "issues": [],
-     "model": "Samsung Galaxy A15",
-     "android": "14",
-     "battery": 82,
-     "charging": false,
-     "storage_free": 55834574848,
-     "storage_total": 137438953472,
-     "apps": 148,
-     "last_seen": "2026-12-30T12:24:16+05:00"
-    },
-    {
-     "id": 2,
-     "title": "Paani sales phone 2",
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "person": {
-      "id": 3,
-      "name": "Usman Ghani",
-      "code": "142",
-      "photo": null,
-      "site": {
-       "id": 2,
-       "name": "Paani",
-       "label": "Paani",
-       "key": "paani"
-      },
-      "designation": "Territory Sales Manager",
-      "department": "Sales & Marketing",
-      "fieldflo_role": "TSM",
-      "alazeem_role": null
-     },
-     "state": {
-      "key": "online",
-      "text": "Online",
-      "tone": "ok"
-     },
-     "compliance": {
-      "key": "compliant",
-      "text": "Compliant",
-      "tone": "ok"
-     },
-     "issues": [],
-     "model": "Xiaomi Redmi 13C",
-     "android": "13",
-     "battery": 46,
-     "charging": true,
-     "storage_free": 33285996544,
-     "storage_total": 137438953472,
-     "apps": 148,
-     "last_seen": "2026-12-30T12:12:16+05:00"
-    },
-    {
-     "id": 4,
-     "title": "AA caretaker phone",
-     "site": {
-      "id": 3,
-      "name": "Al Azeem Foundation",
-      "label": "AA",
-      "key": "aa"
-     },
-     "person": {
-      "id": 10,
-      "name": "Rizwan Haider",
-      "code": "501",
-      "photo": null,
-      "site": {
-       "id": 3,
-       "name": "Al Azeem Foundation",
-       "label": "AA",
-       "key": "aa"
-      },
-      "designation": "Quality Officer",
-      "department": "Sales & Marketing",
-      "fieldflo_role": null,
-      "alazeem_role": "Caretaker"
-     },
-     "state": {
-      "key": "online",
-      "text": "Online",
-      "tone": "ok"
-     },
-     "compliance": {
-      "key": "compliant",
-      "text": "Compliant",
-      "tone": "ok"
-     },
-     "issues": [],
-     "model": "Samsung Galaxy A05",
-     "android": "15",
-     "battery": 64,
-     "charging": false,
-     "storage_free": 96636764160,
-     "storage_total": 137438953472,
-     "apps": 148,
-     "last_seen": "2026-12-30T11:56:16+05:00"
-    },
-    {
-     "id": 5,
-     "title": "RTH office phone",
-     "site": {
-      "id": 4,
-      "name": "Rabia Trust Hospital",
-      "label": "RTH",
-      "key": "rth"
-     },
-     "person": {
-      "id": 9,
-      "name": "Adnan Yousaf",
-      "code": "190",
-      "photo": null,
-      "site": {
-       "id": 4,
-       "name": "Rabia Trust Hospital",
-       "label": "RTH",
-       "key": "rth"
-      },
-      "designation": "Quality Officer",
-      "department": "Sales & Marketing",
-      "fieldflo_role": "Staff",
-      "alazeem_role": null
-     },
-     "state": {
-      "key": "silent",
-      "text": "Not checking in",
-      "tone": "bad"
-     },
-     "compliance": {
-      "key": "attention",
-      "text": "Needs attention",
-      "tone": "warn"
-     },
-     "issues": [
-      "USB debugging is on",
-      "Security update is 332 days old (01 Feb 2026)"
-     ],
-     "model": "Vivo Vivo Y17s",
-     "android": "13",
-     "battery": 8,
-     "charging": false,
-     "storage_free": 42949672960,
-     "storage_total": 137438953472,
-     "apps": 148,
-     "last_seen": "2026-12-27T04:26:16+05:00"
-    }
-   ],
-   "page": 1,
-   "pages": 1,
-   "total": 5
-  }
- },
- "/corpguard/devices/5": {
-  "data": {
-   "id": 5,
-   "title": "RTH office phone",
-   "site": {
-    "id": 4,
-    "name": "Rabia Trust Hospital",
-    "label": "RTH",
-    "key": "rth"
-   },
-   "person": {
-    "id": 9,
-    "name": "Adnan Yousaf",
-    "code": "190",
-    "photo": null,
-    "site": {
-     "id": 4,
-     "name": "Rabia Trust Hospital",
-     "label": "RTH",
-     "key": "rth"
-    },
-    "designation": "Quality Officer",
-    "department": "Sales & Marketing",
-    "fieldflo_role": "Staff",
-    "alazeem_role": null
-   },
-   "state": {
-    "key": "silent",
-    "text": "Not checking in",
-    "tone": "bad"
-   },
-   "compliance": {
-    "key": "attention",
-    "text": "Needs attention",
-    "tone": "warn"
-   },
-   "issues": [
-    "USB debugging is on",
-    "Security update is 332 days old (01 Feb 2026)"
-   ],
-   "model": "Vivo Vivo Y17s",
-   "android": "13",
-   "battery": 8,
-   "charging": false,
-   "storage_free": 42949672960,
-   "storage_total": 137438953472,
-   "apps": 148,
-   "last_seen": "2026-12-27T04:26:16+05:00",
-   "device_name": null,
-   "sdk": 34,
-   "network": "wifi",
-   "security_patch": "2026-02-01",
-   "battery_health": null,
-   "ram_total": 6442450944,
-   "ram_free": null,
-   "sim": null,
-   "agent": "1.0.3",
-   "enrolled": "2026-12-30T12:26:16+05:00",
-   "reported": null,
-   "revoked": null,
-   "notes": null,
-   "user_apps": 5,
-   "security": {
-    "screen_lock": true,
-    "encrypted": true,
-    "usb_debugging": true,
-    "developer_options": true,
-    "usage_access": true
-   },
-   "capabilities": [
-    {
-     "label": "Device details",
-     "state": "No data",
-     "tone": "plain"
-    },
-    {
-     "label": "Battery",
-     "state": "No data",
-     "tone": "plain"
-    },
-    {
-     "label": "Storage",
-     "state": "No data",
-     "tone": "plain"
-    },
-    {
-     "label": "Network type",
-     "state": "No data",
-     "tone": "plain"
-    },
-    {
-     "label": "Security settings",
-     "state": "No data",
-     "tone": "plain"
-    },
-    {
-     "label": "Installed apps",
-     "state": "No data",
-     "tone": "plain"
-    },
-    {
-     "label": "App usage (Usage access)",
-     "state": "Granted",
-     "tone": "ok"
-    },
-    {
-     "label": "Notifications",
-     "state": "No data",
-     "tone": "plain"
-    }
-   ],
-   "usage_total": 88850,
-   "usage_days": [
-    {
-     "date": "2026-12-24",
-     "seconds": 15756
-    },
-    {
-     "date": "2026-12-25",
-     "seconds": 13783
-    },
-    {
-     "date": "2026-12-26",
-     "seconds": 14815
-    },
-    {
-     "date": "2026-12-27",
-     "seconds": 11983
-    },
-    {
-     "date": "2026-12-28",
-     "seconds": 16153
-    },
-    {
-     "date": "2026-12-29",
-     "seconds": 7626
-    },
-    {
-     "date": "2026-12-30",
-     "seconds": 8734
-    }
-   ],
-   "usage_apps": [
-    {
-     "package": "com.android.chrome",
-     "label": "Chrome",
-     "icon": null,
-     "seconds": 21275,
-     "opened": 134
-    },
-    {
-     "package": "com.whatsapp",
-     "label": "WhatsApp",
-     "icon": null,
-     "seconds": 18031,
-     "opened": 183
-    },
-    {
-     "package": "com.example.fieldflo",
-     "label": "FieldFlo",
-     "icon": null,
-     "seconds": 17837,
-     "opened": 160
-    },
-    {
-     "package": "com.google.android.gm",
-     "label": "Gmail",
-     "icon": null,
-     "seconds": 16052,
-     "opened": 94
-    },
-    {
-     "package": "com.google.android.youtube",
-     "label": "YouTube",
-     "icon": null,
-     "seconds": 15655,
-     "opened": 144
-    }
-   ],
-   "app_list": [
-    {
-     "package": "com.android.chrome",
-     "label": "Chrome",
-     "icon": null,
-     "version": "2.0.1",
-     "system": false,
-     "enabled": true,
-     "updated": "2026-12-30T12:26:16+05:00",
-     "size": 32505856,
-     "from": "Play Store",
-     "permissions": 2
-    },
-    {
-     "package": "com.example.fieldflo",
-     "label": "FieldFlo",
-     "icon": null,
-     "version": "2.0.1",
-     "system": false,
-     "enabled": true,
-     "updated": "2026-12-30T12:26:16+05:00",
-     "size": 120586240,
-     "from": "Play Store",
-     "permissions": 2
-    },
-    {
-     "package": "com.google.android.gm",
-     "label": "Gmail",
-     "icon": null,
-     "version": "2.0.1",
-     "system": false,
-     "enabled": true,
-     "updated": "2026-12-30T12:26:16+05:00",
-     "size": 184549376,
-     "from": "Play Store",
-     "permissions": 2
-    },
-    {
-     "package": "com.whatsapp",
-     "label": "WhatsApp",
-     "icon": null,
-     "version": "2.0.1",
-     "system": false,
-     "enabled": true,
-     "updated": "2026-12-30T12:26:16+05:00",
-     "size": 103809024,
-     "from": "Play Store",
-     "permissions": 2
-    },
-    {
-     "package": "com.google.android.youtube",
-     "label": "YouTube",
-     "icon": null,
-     "version": "2.0.1",
-     "system": false,
-     "enabled": true,
-     "updated": "2026-12-30T12:26:16+05:00",
-     "size": 105906176,
-     "from": "Play Store",
-     "permissions": 2
-    }
-   ],
-   "removed_apps": [],
-   "events": [
-    {
-     "at": "2026-12-30T07:26:16+05:00",
-     "severity": "critical",
-     "text": "USB debugging turned on",
-     "device_id": 5,
-     "device": "RTH office phone",
-     "from": "Phone"
-    }
-   ],
-   "syncs": [
-    {
-     "at": "2026-12-30T12:26:16+05:00",
-     "kind": "Device details",
-     "items": 21,
-     "bytes": 1800,
-     "status": "ok",
-     "device": "RTH office phone",
-     "device_id": 5
-    },
-    {
-     "at": "2026-12-30T12:26:16+05:00",
-     "kind": "App list",
-     "items": 41,
-     "bytes": 2700,
-     "status": "ok",
-     "device": "RTH office phone",
-     "device_id": 5
-    },
-    {
-     "at": "2026-12-30T12:26:16+05:00",
-     "kind": "Check-in",
-     "items": 1,
-     "bytes": 900,
-     "status": "ok",
-     "device": "RTH office phone",
-     "device_id": 5
-    },
-    {
-     "at": "2026-12-30T12:26:16+05:00",
-     "kind": "App usage",
-     "items": 61,
-     "bytes": 3600,
-     "status": "ok",
-     "device": "RTH office phone",
-     "device_id": 5
-    }
-   ],
-   "commands": [],
-   "policy": {
-    "name": "Company-wide policy",
-    "version": 1
-   },
-   "notices": []
-  }
- },
- "/corpguard/apps": {
-  "data": {
-   "rows": [
-    {
-     "package": "com.android.chrome",
-     "label": "Chrome",
-     "icon": null,
-     "phones": 5,
-     "newest": "2.1.1",
-     "outdated": 3,
-     "system": false
-    },
-    {
-     "package": "com.example.fieldflo",
-     "label": "FieldFlo",
-     "icon": null,
-     "phones": 5,
-     "newest": "2.1.1",
-     "outdated": 3,
-     "system": false
-    },
-    {
-     "package": "com.google.android.gm",
-     "label": "Gmail",
-     "icon": null,
-     "phones": 5,
-     "newest": "2.1.1",
-     "outdated": 3,
-     "system": false
-    },
-    {
-     "package": "com.whatsapp",
-     "label": "WhatsApp",
-     "icon": null,
-     "phones": 5,
-     "newest": "2.1.1",
-     "outdated": 3,
-     "system": false
-    },
-    {
-     "package": "com.google.android.youtube",
-     "label": "YouTube",
-     "icon": null,
-     "phones": 5,
-     "newest": "2.1.1",
-     "outdated": 3,
-     "system": false
-    }
-   ],
-   "page": 1,
-   "pages": 1,
-   "total": 5
-  }
- },
- "/corpguard/apps/com.whatsapp": {
-  "data": {
-   "package": "com.whatsapp",
-   "label": "WhatsApp",
-   "icon": null,
-   "versions": [
-    {
-     "label": "2.0.1",
-     "n": 3
-    },
-    {
-     "label": "2.1.1",
-     "n": 2
-    }
-   ],
-   "rows": [
-    {
-     "device_id": 2,
-     "device": "Paani sales phone 2",
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "version": "2.1.1",
-     "seconds": 21199
-    },
-    {
-     "device_id": 4,
-     "device": "AA caretaker phone",
-     "site": {
-      "id": 3,
-      "name": "Al Azeem Foundation",
-      "label": "AA",
-      "key": "aa"
-     },
-     "version": "2.1.1",
-     "seconds": 20749
-    },
-    {
-     "device_id": 1,
-     "device": "Paani sales phone 1",
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "version": "2.0.1",
-     "seconds": 16476
-    },
-    {
-     "device_id": 3,
-     "device": "CC store phone",
-     "site": {
-      "id": 1,
-      "name": "Corporate Canteen",
-      "label": "CC",
-      "key": "cc"
-     },
-     "version": "2.0.1",
-     "seconds": 15615
-    },
-    {
-     "device_id": 5,
-     "device": "RTH office phone",
-     "site": {
-      "id": 4,
-      "name": "Rabia Trust Hospital",
-      "label": "RTH",
-      "key": "rth"
-     },
-     "version": "2.0.1",
-     "seconds": 18031
-    }
-   ]
-  }
- },
- "/corpguard/usage": {
-  "data": {
-   "rows": [
-    {
-     "package": "com.google.android.youtube",
-     "label": "YouTube",
-     "icon": null,
-     "seconds": 101427,
-     "opened": 703,
-     "phones": 5
-    },
-    {
-     "package": "com.example.fieldflo",
-     "label": "FieldFlo",
-     "icon": null,
-     "seconds": 96518,
-     "opened": 690,
-     "phones": 5
-    },
-    {
-     "package": "com.google.android.gm",
-     "label": "Gmail",
-     "icon": null,
-     "seconds": 93628,
-     "opened": 739,
-     "phones": 5
-    },
-    {
-     "package": "com.whatsapp",
-     "label": "WhatsApp",
-     "icon": null,
-     "seconds": 92070,
-     "opened": 603,
-     "phones": 5
-    },
-    {
-     "package": "com.android.chrome",
-     "label": "Chrome",
-     "icon": null,
-     "seconds": 91532,
-     "opened": 671,
-     "phones": 5
-    }
-   ],
-   "page": 1,
-   "pages": 1,
-   "total": 5,
-   "from": "2026-12-24",
-   "to": "2026-12-30",
-   "with_access": 5,
-   "device_count": 5,
-   "phones": [
-    {
-     "id": 4,
-     "title": "AA caretaker phone",
-     "site": {
-      "id": 3,
-      "name": "Al Azeem Foundation",
-      "label": "AA",
-      "key": "aa"
-     },
-     "seconds": 106885
-    },
-    {
-     "id": 2,
-     "title": "Paani sales phone 2",
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "seconds": 106853
-    },
-    {
-     "id": 1,
-     "title": "Paani sales phone 1",
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "seconds": 95980
-    },
-    {
-     "id": 5,
-     "title": "RTH office phone",
-     "site": {
-      "id": 4,
-      "name": "Rabia Trust Hospital",
-      "label": "RTH",
-      "key": "rth"
-     },
-     "seconds": 88850
-    },
-    {
-     "id": 3,
-     "title": "CC store phone",
-     "site": {
-      "id": 1,
-      "name": "Corporate Canteen",
-      "label": "CC",
-      "key": "cc"
-     },
-     "seconds": 76607
-    }
-   ]
-  }
- },
- "/corpguard/events": {
-  "data": {
-   "rows": [
-    {
-     "at": "2026-12-30T11:26:16+05:00",
-     "severity": "info",
-     "text": "Policy accepted",
-     "device_id": 1,
-     "device": "Paani sales phone 1",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T10:26:16+05:00",
-     "severity": "info",
-     "text": "Checked in after 3 hours offline",
-     "device_id": 2,
-     "device": "Paani sales phone 2",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T09:26:16+05:00",
-     "severity": "warning",
-     "text": "Screen lock turned off",
-     "device_id": 3,
-     "device": "CC store phone",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T08:26:16+05:00",
-     "severity": "info",
-     "text": "Phone enrolled",
-     "device_id": 4,
-     "device": "AA caretaker phone",
-     "from": "Phone"
-    },
-    {
-     "at": "2026-12-30T07:26:16+05:00",
-     "severity": "critical",
-     "text": "USB debugging turned on",
-     "device_id": 5,
-     "device": "RTH office phone",
-     "from": "Phone"
-    }
-   ],
-   "page": 1,
-   "pages": 1,
-   "total": 5,
-   "view": "events"
-  }
- },
- "/corpguard/enroll": {
-  "data": {
-   "rows": [],
-   "page": 1,
-   "pages": 1,
-   "total": 0
-  }
- },
- "/corpguard/policies": {
-  "data": {
-   "company": {
-    "id": 1,
-    "name": "Company-wide policy",
-    "site": null,
-    "version": 1,
-    "phones": 5,
-    "updated": "2026-12-30T12:26:14+05:00"
-   },
-   "sites": [
-    {
-     "site": {
-      "id": 1,
-      "name": "Corporate Canteen",
-      "label": "CC",
-      "key": "cc"
-     },
-     "policy": null
-    },
-    {
-     "site": {
-      "id": 2,
-      "name": "Paani",
-      "label": "Paani",
-      "key": "paani"
-     },
-     "policy": null
-    },
-    {
-     "site": {
-      "id": 3,
-      "name": "Al Azeem Foundation",
-      "label": "AA",
-      "key": "aa"
-     },
-     "policy": null
-    },
-    {
-     "site": {
-      "id": 4,
-      "name": "Rabia Trust Hospital",
-      "label": "RTH",
-      "key": "rth"
-     },
-     "policy": null
-    }
-   ]
-  }
- },
- "/corpguard/policies/1": {
-  "data": {
-   "id": 1,
-   "name": "Company-wide policy",
-   "version": 1,
-   "settings": {
-    "heartbeat_minutes": 60,
-    "inventory_hours": 6,
-    "apps_hours": 24,
-    "app_inventory": true,
-    "usage_summary": true,
-    "usage_days": 7,
-    "modules": {
-     "contacts": false,
-     "sms": false,
-     "call_log": false,
-     "location": false,
-     "files": false
-    },
-    "compliance": {
-     "require_screen_lock": true,
-     "require_encryption": true,
-     "allow_usb_debugging": false,
-     "max_patch_age_days": 180,
-     "min_free_storage_pct": 10,
-     "max_offline_hours": 48
-    },
-    "blocked_apps": [],
-    "required_apps": [],
-    "support": {
-     "name": "IT Department",
-     "phone": "",
-     "email": ""
-    },
-    "retention": {
-     "inventory_days": 90,
-     "usage_days": 180,
-     "events_days": 365,
-     "sync_days": 90
-    }
-   },
-   "notice": "This phone is company property and is enrolled in CorpGuard, the company's device management system.\n\nWhy: the IT department keeps a list of company phones so they can be kept secure, up to date and working, and so a lost or faulty phone can be found in the records quickly.\n\nWhat is sent: the phone's make, model and Android version, security update level, battery, storage and memory, network type (Wi-Fi or mobile data), whether a screen lock and encryption are on, the list of installed apps with their versions, and (if you allow usage access) how long each app was used per day.\n\nWhat is never collected: your messages, calls, contacts, photos, files, location, passwords or anything you type.\n\nWho can see it: the CEO, the IT department and your subsidiary's CorpGuard administrator, on the company dashboard. Every view and export is logged.\n\nHow long it is kept: device details for 90 days, app usage for 180 days, security events for one year. When the phone is returned or removed from CorpGuard, collection stops.\n\nYou can see exactly what CorpGuard sends in the app under \"What CorpGuard sends\". Questions: contact the IT department.",
-   "updated": "2026-12-30T12:26:14+05:00"
   }
  },
  "/admin/users": {
@@ -5164,42 +4028,93 @@
      "kind": "ff_order",
      "app": "fieldflo",
      "title": "Hamza Tariq booked an order",
-     "body": "PKR 10,200 · City Grill Restaurant",
+     "body": "PKR 10,200 \u00b7 City Grill Restaurant",
      "at": "2026-12-30T13:58:00+05:00",
      "read": false,
      "person": {
       "name": "Hamza Tariq",
-      "photo": null
+      "photo": null,
+      "designation": "Sales Officer"
      },
      "link": "visit",
      "link_id": 1,
-     "link_date": null
+     "link_date": null,
+     "site": {
+      "id": "POS-0003",
+      "key": "paani",
+      "name": "Paani"
+     },
+     "details": [],
+     "more": 0,
+     "total": ""
     },
     {
      "id": 8,
-     "kind": "cg_alert",
-     "app": "corpguard",
-     "title": "RTH office phone",
-     "body": "Adnan Yousaf: USB debugging was turned on",
+     "kind": "wa_chat",
+     "app": "whatsapp",
+     "title": "New customer: Hina Raza",
+     "body": "RTH reception \u00b7 Is the doctor in today?",
      "at": "2026-12-30T13:51:00+05:00",
      "read": false,
      "person": null,
-     "link": "device",
-     "link_id": 5,
-     "link_date": null
+     "link": "wa_chat",
+     "link_id": 7,
+     "link_date": null,
+     "site": {
+      "id": null,
+      "key": "rth",
+      "name": "Rabia Trust Hospital"
+     },
+     "details": [],
+     "more": 0,
+     "total": ""
     },
     {
      "id": 7,
      "kind": "erp_sales",
      "app": "sales",
      "title": "Paani: 5 new sales bills",
-     "body": "PKR 184,500 · Allied Hospital, Madina Traders, Al Noor General Store and 2 more",
+     "body": "PKR 184,500 \u00b7 Allied Hospital, Madina Traders, Al Noor General Store and 2 more",
      "at": "2026-12-30T13:45:00+05:00",
      "read": false,
      "person": null,
      "link": "sales",
      "link_id": null,
-     "link_date": null
+     "link_date": null,
+     "site": {
+      "id": "POS-0003",
+      "key": "paani",
+      "name": "Paani"
+     },
+     "details": [
+      {
+       "name": "ALLIED HOSPITAL",
+       "note": "Bill 1412 \u00b7 PAANI 76 \u00b7 by SAJID MEHMOOD",
+       "value": "PKR 96,000"
+      },
+      {
+       "name": "MADINA TRADERS",
+       "note": "Bill 1413 \u00b7 PAANI 76 \u00b7 by SAJID MEHMOOD",
+       "value": "PKR 41,500"
+      },
+      {
+       "name": "AL NOOR GENERAL STORE",
+       "note": "Bill 1414 \u00b7 PAANI 76 \u00b7 by SAJID MEHMOOD",
+       "value": "PKR 22,000"
+      },
+      {
+       "name": "CITY GRILL RESTAURANT",
+       "note": "Bill 1415 \u00b7 PAANI 76 \u00b7 by SAJID MEHMOOD",
+       "value": "PKR 15,000"
+      },
+      {
+       "name": "SERENA HOTEL",
+       "note": "Bill 1416 \u00b7 PAANI 76 \u00b7 by SAJID MEHMOOD",
+       "value": "PKR 10,000"
+      }
+     ],
+     "more": 0,
+     "total": "PKR 184,500"
     },
     {
      "id": 6,
@@ -5211,53 +4126,87 @@
      "read": true,
      "person": {
       "name": "Rizwan Haider",
-      "photo": null
+      "photo": null,
+      "designation": "Caretaker"
      },
      "link": "sheet",
      "link_id": 1,
-     "link_date": null
+     "link_date": null,
+     "site": {
+      "id": null,
+      "key": "aa",
+      "name": "Al Azeem Foundation"
+     },
+     "details": [],
+     "more": 0,
+     "total": ""
     },
     {
      "id": 5,
      "kind": "ff_check_in",
      "app": "fieldflo",
      "title": "Zeeshan Ali Muhammad Rafiq checked in",
-     "body": "09:25 AM · Kohinoor City, Jaranwala Road, Faisalabad",
+     "body": "09:25 AM \u00b7 Kohinoor City, Jaranwala Road, Faisalabad",
      "at": "2026-12-30T09:10:00+05:00",
      "read": true,
      "person": {
       "name": "Zeeshan Ali Muhammad Rafiq",
-      "photo": null
+      "photo": null,
+      "designation": "Sales Officer"
      },
      "link": "day",
      "link_id": 2,
-     "link_date": "2026-12-30"
+     "link_date": "2026-12-30",
+     "site": {
+      "id": "POS-0002",
+      "key": "cc",
+      "name": "Corporate Canteen"
+     },
+     "details": [],
+     "more": 0,
+     "total": ""
     },
     {
      "id": 4,
      "kind": "erp_stock",
      "app": "inventory",
      "title": "Stock received: 2 documents",
-     "body": "14 items · Main Store",
+     "body": "14 items \u00b7 Main Store",
      "at": "2026-12-29T13:00:00+05:00",
      "read": true,
      "person": null,
      "link": "inventory",
      "link_id": null,
-     "link_date": null
+     "link_date": null,
+     "site": {
+      "id": "POS-0002",
+      "key": "cc",
+      "name": "Corporate Canteen"
+     },
+     "details": [],
+     "more": 0,
+     "total": ""
     },
     {
      "id": 21,
      "kind": "cc_order",
      "app": "costing",
      "title": "Order confirmed: Rafhan Maize Products",
-     "body": "PKR 250,000 · margin 34.1% · advance PKR 150,000 · 04 Jan 2027",
+     "body": "PKR 250,000 \u00b7 margin 34.1% \u00b7 advance PKR 150,000 \u00b7 04 Jan 2027",
      "at": "2026-12-29T13:00:00+05:00",
      "read": true,
      "person": null,
      "link": "quote",
      "link_id": 1,
-     "link_date": null
+     "link_date": null,
+     "site": {
+      "id": "POS-0002",
+      "key": "cc",
+      "name": "Corporate Canteen"
+     },
+     "details": [],
+     "more": 0,
+     "total": ""
     }
    ],
    "page": 1,
@@ -5266,12 +4215,12 @@
    "unread": 3,
    "apps": [
     "alazeem",
-    "corpguard",
     "costing",
     "fieldflo",
     "hr",
     "inventory",
-    "sales"
+    "sales",
+    "whatsapp"
    ]
   }
  },
@@ -5455,7 +4404,7 @@
      "margin": 14586.66,
      "margin_pct": 22.1,
      "low": false,
-     "reason": "Margin 13.8% is below the CEO minimum of 15% — Finance: Regular customer, agreed by phone"
+     "reason": "Margin 13.8% is below the CEO minimum of 15% \u2014 Finance: Regular customer, agreed by phone"
     },
     {
      "id": 8,
@@ -5693,7 +4642,7 @@
      "margin": 14586.66,
      "margin_pct": 22.1,
      "low": false,
-     "reason": "Margin 13.8% is below the CEO minimum of 15% — Finance: Regular customer, agreed by phone"
+     "reason": "Margin 13.8% is below the CEO minimum of 15% \u2014 Finance: Regular customer, agreed by phone"
     },
     {
      "id": 8,
@@ -5957,7 +4906,7 @@
     "time": "1:30 PM",
     "service": "Delivery + catering",
     "place_label": "Venue",
-    "guest_mix": "175 men · 75 women",
+    "guest_mix": "175 men \u00b7 75 women",
     "inquiry": "WhatsApp",
     "note": null,
     "internal_note": null
@@ -6766,7 +5715,7 @@
     "time": "1:30 PM",
     "service": "Delivery + catering",
     "place_label": "Venue",
-    "guest_mix": "42 men · 18 women",
+    "guest_mix": "42 men \u00b7 18 women",
     "inquiry": "WhatsApp",
     "note": null,
     "internal_note": null
@@ -7116,8 +6065,8 @@
    "margin": 14586.66,
    "margin_pct": 22.1,
    "low": false,
-   "reason": "Margin 13.8% is below the CEO minimum of 15% — Finance: Regular customer, agreed by phone",
-   "status_text": "Approved · ready to send",
+   "reason": "Margin 13.8% is below the CEO minimum of 15% \u2014 Finance: Regular customer, agreed by phone",
+   "status_text": "Approved \u00b7 ready to send",
    "invoice": null,
    "valid_until": "2027-01-06",
    "document": "quotation",
@@ -7165,7 +6114,7 @@
     "time": "1:30 PM",
     "service": "Delivery + catering",
     "place_label": "Venue",
-    "guest_mix": "28 men · 12 women",
+    "guest_mix": "28 men \u00b7 12 women",
     "inquiry": "WhatsApp",
     "note": null,
     "internal_note": null
@@ -8158,7 +7107,7 @@
     "Vegetables"
    ],
    "updated": "2026-12-30T08:42:39+05:00",
-   "message": "6 of 7 sources updated · 10 items to check",
+   "message": "6 of 7 sources updated \u00b7 10 items to check",
    "schedule": "Monday and Thursday at 8:00 AM"
   }
  },
@@ -8448,7 +7397,7 @@
      "kind": "ff_order",
      "app": "",
      "title": "Hamza Tariq booked an order",
-     "body": "PKR 10,200 · City Grill Restaurant",
+     "body": "PKR 10,200 \u00b7 City Grill Restaurant",
      "at": "2026-12-30T13:58:00+05:00",
      "read": true,
      "person": {
@@ -8465,7 +7414,7 @@
      "kind": "ff_visit",
      "app": "",
      "title": "Hamza Tariq visited City Grill Restaurant",
-     "body": "Horeca · D Ground",
+     "body": "Horeca \u00b7 D Ground",
      "at": "2026-12-30T13:40:00+05:00",
      "read": true,
      "person": {
@@ -8506,7 +7455,7 @@
      "kind": "erp_sales",
      "app": "",
      "title": "Paani: New sales bill",
-     "body": "PKR 18,500 · Allied Hospital",
+     "body": "PKR 18,500 \u00b7 Allied Hospital",
      "at": "2026-12-30T13:45:00+05:00",
      "read": true,
      "person": null,
@@ -8521,6 +7470,774 @@
      }
     }
    ]
+  }
+ },
+ "/whatsapp": {
+  "data": {
+   "days": 7,
+   "received": 79,
+   "sent": 55,
+   "chats": 12,
+   "waiting": 5,
+   "new": 2,
+   "replies": 55,
+   "reply": "32 min",
+   "reply_seconds": 1920,
+   "per_day": [
+    {
+     "date": "2026-12-26",
+     "received": 11,
+     "sent": 6
+    },
+    {
+     "date": "2026-12-27",
+     "received": 13,
+     "sent": 7
+    },
+    {
+     "date": "2026-12-28",
+     "received": 9,
+     "sent": 8
+    },
+    {
+     "date": "2026-12-29",
+     "received": 11,
+     "sent": 10
+    },
+    {
+     "date": "2026-12-30",
+     "received": 12,
+     "sent": 9
+    },
+    {
+     "date": "2026-12-31",
+     "received": 18,
+     "sent": 13
+    },
+    {
+     "date": "2027-01-01",
+     "received": 5,
+     "sent": 2
+    }
+   ],
+   "per_hour": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    12,
+    3,
+    11,
+    6,
+    4,
+    9,
+    4,
+    3,
+    8,
+    4,
+    5,
+    4,
+    0,
+    0
+   ],
+   "numbers": [
+    {
+     "id": 4,
+     "title": "CC catering",
+     "phone": "+92 300 1112201",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "status": "connected",
+     "holder": {
+      "name": "Hamza Tariq",
+      "photo": "https://x.test/media/users/fa835b564e9144c8bd3e9c7cfb9e85f4.jpg",
+      "designation": "Territory Sales Manager"
+     },
+     "received": 25,
+     "sent": 15,
+     "chats": 4,
+     "waiting": 2,
+     "reply": "30 min",
+     "last_at": "2026-12-31T22:13:52+05:00"
+    },
+    {
+     "id": 5,
+     "title": "Paani sales",
+     "phone": "+92 300 1112202",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "status": "connected",
+     "holder": {
+      "name": "Usman Ghani",
+      "photo": "https://x.test/media/users/c029ba41c2cf47f1936c9167313a6248.jpg",
+      "designation": "Territory Sales Manager"
+     },
+     "received": 30,
+     "sent": 22,
+     "chats": 4,
+     "waiting": 1,
+     "reply": "38 min",
+     "last_at": "2027-01-01T09:24:52+05:00"
+    },
+    {
+     "id": 6,
+     "title": "Al Azeem office",
+     "phone": "+92 300 1112203",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "status": "connected",
+     "holder": {
+      "name": "Bilal Ahmed",
+      "photo": null,
+      "designation": "Territory Sales Manager"
+     },
+     "received": 24,
+     "sent": 18,
+     "chats": 4,
+     "waiting": 2,
+     "reply": "14 min",
+     "last_at": "2027-01-01T12:06:52+05:00"
+    }
+   ],
+   "waiting_chats": [
+    {
+     "id": 13,
+     "name": "Sitara Chemicals",
+     "phone": "+92 300 5550100",
+     "number_id": 4,
+     "number": "CC catering",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "at": "2026-12-31T18:02:52+05:00",
+     "text": "Assalam o alaikum, please share the rate for 120 people",
+     "mine": false,
+     "waiting": true,
+     "waited": "18h 12m",
+     "new": 1
+    },
+    {
+     "id": 16,
+     "name": "Kohinoor Weaving",
+     "phone": "+92 300 5550103",
+     "number_id": 4,
+     "number": "CC catering",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "at": "2026-12-31T19:56:52+05:00",
+     "text": "Can we change the menu for Friday?",
+     "mine": false,
+     "waiting": true,
+     "waited": "16h 18m",
+     "new": 1
+    },
+    {
+     "id": 20,
+     "name": "Chenab Club",
+     "phone": "+92 300 5550107",
+     "number_id": 5,
+     "number": "Paani sales",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "at": "2027-01-01T09:24:52+05:00",
+     "text": "Please send 20 bottles today",
+     "mine": false,
+     "waiting": true,
+     "waited": "2h 50m",
+     "new": 1
+    },
+    {
+     "id": 24,
+     "name": "Al Fatah Store",
+     "phone": "+92 300 5550111",
+     "number_id": 6,
+     "number": "Al Azeem office",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "at": "2027-01-01T10:26:52+05:00",
+     "text": "Thank you",
+     "mine": false,
+     "waiting": true,
+     "waited": "1h 48m",
+     "new": 1
+    },
+    {
+     "id": 18,
+     "name": "Bilal Ahmed",
+     "phone": "+92 300 5550105",
+     "number_id": 6,
+     "number": "Al Azeem office",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "at": "2027-01-01T12:06:52+05:00",
+     "text": "\ud83c\udfb5 Audio",
+     "mine": false,
+     "waiting": true,
+     "waited": "8 min",
+     "new": 1
+    }
+   ]
+  }
+ },
+ "/whatsapp/chats": {
+  "data": {
+   "rows": [
+    {
+     "id": 18,
+     "name": "Bilal Ahmed",
+     "phone": "+92 300 5550105",
+     "number_id": 6,
+     "number": "Al Azeem office",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "at": "2027-01-01T12:06:52+05:00",
+     "text": "\ud83c\udfb5 Audio",
+     "mine": false,
+     "waiting": true,
+     "waited": "8 min",
+     "new": 1
+    },
+    {
+     "id": 24,
+     "name": "Al Fatah Store",
+     "phone": "+92 300 5550111",
+     "number_id": 6,
+     "number": "Al Azeem office",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "at": "2027-01-01T10:26:52+05:00",
+     "text": "Thank you",
+     "mine": false,
+     "waiting": true,
+     "waited": "1h 48m",
+     "new": 1
+    },
+    {
+     "id": 20,
+     "name": "Chenab Club",
+     "phone": "+92 300 5550107",
+     "number_id": 5,
+     "number": "Paani sales",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "at": "2027-01-01T09:24:52+05:00",
+     "text": "Please send 20 bottles today",
+     "mine": false,
+     "waiting": true,
+     "waited": "2h 50m",
+     "new": 1
+    },
+    {
+     "id": 22,
+     "name": "Usman Traders",
+     "phone": "+92 300 5550109",
+     "number_id": 4,
+     "number": "CC catering",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "at": "2026-12-31T22:13:52+05:00",
+     "text": "Yes, it will reach you by 4 PM",
+     "mine": true,
+     "waiting": false,
+     "waited": null,
+     "new": 0
+    },
+    {
+     "id": 19,
+     "name": "Sara Khan",
+     "phone": "+92 300 5550106",
+     "number_id": 4,
+     "number": "CC catering",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "at": "2026-12-31T21:14:52+05:00",
+     "text": "Walaikum salam, sharing it now",
+     "mine": true,
+     "waiting": false,
+     "waited": null,
+     "new": 0
+    },
+    {
+     "id": 16,
+     "name": "Kohinoor Weaving",
+     "phone": "+92 300 5550103",
+     "number_id": 4,
+     "number": "CC catering",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "at": "2026-12-31T19:56:52+05:00",
+     "text": "Can we change the menu for Friday?",
+     "mine": false,
+     "waiting": true,
+     "waited": "16h 18m",
+     "new": 1
+    },
+    {
+     "id": 23,
+     "name": "Hina Raza",
+     "phone": "+92 300 5550110",
+     "number_id": 5,
+     "number": "Paani sales",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "at": "2026-12-31T19:02:52+05:00",
+     "text": "Done, please check",
+     "mine": true,
+     "waiting": false,
+     "waited": null,
+     "new": 0
+    },
+    {
+     "id": 14,
+     "name": "Allied Hospital",
+     "phone": "+92 300 5550101",
+     "number_id": 5,
+     "number": "Paani sales",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "at": "2026-12-31T18:45:52+05:00",
+     "text": "Yes, it will reach you by 4 PM",
+     "mine": true,
+     "waiting": false,
+     "waited": null,
+     "new": 0
+    },
+    {
+     "id": 13,
+     "name": "Sitara Chemicals",
+     "phone": "+92 300 5550100",
+     "number_id": 4,
+     "number": "CC catering",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "at": "2026-12-31T18:02:52+05:00",
+     "text": "Assalam o alaikum, please share the rate for 120 people",
+     "mine": false,
+     "waiting": true,
+     "waited": "18h 12m",
+     "new": 1
+    },
+    {
+     "id": 17,
+     "name": "Noor Mart",
+     "phone": "+92 300 5550104",
+     "number_id": 5,
+     "number": "Paani sales",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "at": "2026-12-31T12:47:52+05:00",
+     "text": "Yes, it will reach you by 4 PM",
+     "mine": true,
+     "waiting": false,
+     "waited": null,
+     "new": 0
+    },
+    {
+     "id": 21,
+     "name": "Masood Textile",
+     "phone": "+92 300 5550108",
+     "number_id": 6,
+     "number": "Al Azeem office",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "at": "2026-12-31T12:40:52+05:00",
+     "text": "Yes, it will reach you by 4 PM",
+     "mine": true,
+     "waiting": false,
+     "waited": null,
+     "new": 0
+    },
+    {
+     "id": 15,
+     "name": "City Grill",
+     "phone": "+92 300 5550102",
+     "number_id": 6,
+     "number": "Al Azeem office",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "at": "2026-12-31T11:09:52+05:00",
+     "text": "Done, please check",
+     "mine": true,
+     "waiting": false,
+     "waited": null,
+     "new": 0
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 12,
+   "numbers": [
+    {
+     "id": 4,
+     "title": "CC catering",
+     "phone": "+92 300 1112201",
+     "site": {
+      "id": 1,
+      "name": "Corporate Canteen",
+      "label": "CC",
+      "key": "cc"
+     },
+     "status": "connected",
+     "holder": {
+      "name": "Hamza Tariq",
+      "photo": "https://x.test/media/users/fa835b564e9144c8bd3e9c7cfb9e85f4.jpg",
+      "designation": "Territory Sales Manager"
+     }
+    },
+    {
+     "id": 5,
+     "title": "Paani sales",
+     "phone": "+92 300 1112202",
+     "site": {
+      "id": 2,
+      "name": "Paani",
+      "label": "Paani",
+      "key": "paani"
+     },
+     "status": "connected",
+     "holder": {
+      "name": "Usman Ghani",
+      "photo": "https://x.test/media/users/c029ba41c2cf47f1936c9167313a6248.jpg",
+      "designation": "Territory Sales Manager"
+     }
+    },
+    {
+     "id": 6,
+     "title": "Al Azeem office",
+     "phone": "+92 300 1112203",
+     "site": {
+      "id": 3,
+      "name": "Al Azeem Foundation",
+      "label": "AA",
+      "key": "aa"
+     },
+     "status": "connected",
+     "holder": {
+      "name": "Bilal Ahmed",
+      "photo": null,
+      "designation": "Territory Sales Manager"
+     }
+    }
+   ]
+  }
+ },
+ "/whatsapp/chats/7": {
+  "data": {
+   "rows": [
+    {
+     "id": 657,
+     "mine": false,
+     "type": "text",
+     "label": null,
+     "text": null,
+     "at": "2026-12-27T19:56:52+05:00",
+     "status": null,
+     "edited": false,
+     "deleted": true,
+     "file": null
+    },
+    {
+     "id": 658,
+     "mine": true,
+     "type": "text",
+     "label": null,
+     "text": "Done, please check",
+     "at": "2026-12-27T20:01:52+05:00",
+     "status": "read",
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 659,
+     "mine": false,
+     "type": "text",
+     "label": null,
+     "text": "Thank you",
+     "at": "2026-12-28T19:44:52+05:00",
+     "status": null,
+     "edited": true,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 660,
+     "mine": true,
+     "type": "text",
+     "label": null,
+     "text": "Yes, it will reach you by 4 PM",
+     "at": "2026-12-28T20:17:52+05:00",
+     "status": "delivered",
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 661,
+     "mine": false,
+     "type": "text",
+     "label": null,
+     "text": "Can we change the menu for Friday?",
+     "at": "2026-12-29T10:07:52+05:00",
+     "status": null,
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 662,
+     "mine": true,
+     "type": "text",
+     "label": null,
+     "text": "Done, please check",
+     "at": "2026-12-29T10:47:52+05:00",
+     "status": "read",
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 663,
+     "mine": false,
+     "type": "text",
+     "label": null,
+     "text": "Assalam o alaikum, please share the rate for 120 people",
+     "at": "2026-12-30T16:38:52+05:00",
+     "status": null,
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 664,
+     "mine": true,
+     "type": "text",
+     "label": null,
+     "text": "Done, please check",
+     "at": "2026-12-30T16:42:52+05:00",
+     "status": "delivered",
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 665,
+     "mine": false,
+     "type": "text",
+     "label": null,
+     "text": "Is the delivery on its way?",
+     "at": "2026-12-31T12:52:52+05:00",
+     "status": null,
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 666,
+     "mine": false,
+     "type": "text",
+     "label": null,
+     "text": "Thank you",
+     "at": "2027-01-01T11:11:52+05:00",
+     "status": null,
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 667,
+     "mine": true,
+     "type": "text",
+     "label": null,
+     "text": "Walaikum salam, sharing it now",
+     "at": "2027-01-01T11:35:52+05:00",
+     "status": "delivered",
+     "edited": false,
+     "deleted": false,
+     "file": null
+    },
+    {
+     "id": 864,
+     "mine": false,
+     "type": "image",
+     "label": "Photo",
+     "text": "The receipt",
+     "at": "2027-01-01T12:04:52+05:00",
+     "status": null,
+     "edited": false,
+     "deleted": false,
+     "file": {
+      "id": 4,
+      "mime": "image/jpeg",
+      "name": null,
+      "size": 48200,
+      "ready": true,
+      "shown": true
+     }
+    },
+    {
+     "id": 865,
+     "mine": true,
+     "type": "document",
+     "label": "Document",
+     "text": null,
+     "at": "2027-01-01T12:05:52+05:00",
+     "status": "read",
+     "edited": false,
+     "deleted": false,
+     "file": {
+      "id": 5,
+      "mime": "application/pdf",
+      "name": "Quotation.pdf",
+      "size": 48200,
+      "ready": true,
+      "shown": true
+     }
+    },
+    {
+     "id": 866,
+     "mine": false,
+     "type": "audio",
+     "label": "Voice or audio",
+     "text": null,
+     "at": "2027-01-01T12:06:52+05:00",
+     "status": null,
+     "edited": false,
+     "deleted": false,
+     "file": {
+      "id": 6,
+      "mime": "audio/ogg",
+      "name": null,
+      "size": 48200,
+      "ready": true,
+      "shown": true
+     }
+    }
+   ],
+   "page": 1,
+   "pages": 1,
+   "total": 54,
+   "chat": {
+    "id": 7,
+    "name": "Bilal Ahmed",
+    "phone": "+92 300 5550105",
+    "number_id": 6,
+    "number": "Al Azeem office",
+    "site": {
+     "id": 3,
+     "name": "Al Azeem Foundation",
+     "label": "AA",
+     "key": "aa"
+    },
+    "at": "2027-01-01T12:06:52+05:00",
+    "text": "\ud83c\udfb5 Audio",
+    "mine": false,
+    "waiting": true,
+    "waited": "8 min",
+    "new": 1
+   },
+   "number": {
+    "id": 6,
+    "title": "Al Azeem office",
+    "phone": "+92 300 1112203",
+    "site": {
+     "id": 3,
+     "name": "Al Azeem Foundation",
+     "label": "AA",
+     "key": "aa"
+    },
+    "status": "connected",
+    "holder": {
+     "name": "Bilal Ahmed",
+     "photo": null,
+     "designation": "Territory Sales Manager"
+    }
+   }
   }
  }
 }

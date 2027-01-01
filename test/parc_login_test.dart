@@ -110,7 +110,7 @@ void main() {
     final servers = await open(tester);
     await signIn(tester, '100');
     servers.parcEnded = true;
-    await tester.tap(find.text('CorpGuard').last);
+    await tester.tap(find.text('WhatsApp').last);
     await settle(tester);
     expect(find.text('Session expired'), findsOneWidget);
     await close(tester);

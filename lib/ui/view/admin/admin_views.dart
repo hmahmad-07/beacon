@@ -147,7 +147,7 @@ class UsersView extends StatelessWidget {
                 ? 'Nothing'
                 : [
                     for (final v in u.strings('views'))
-                      const {'fieldflo': 'FieldFlo', 'alazeem': 'Al Azeem', 'corpguard': 'CorpGuard'}[v] ?? v,
+                      const {'fieldflo': 'FieldFlo', 'alazeem': 'Al Azeem', 'whatsapp': 'WhatsApp'}[v] ?? v,
                   ].join(', '),
           ),
           ('Last app login', u.has('last_app_login') ? when(u.s('last_app_login')) : 'Never'),

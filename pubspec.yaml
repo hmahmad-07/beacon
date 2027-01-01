@@ -1,5 +1,5 @@
 name: beacon
-description: "A new Flutter project."
+description: "PARC: the company's sales, people, stock, money and field work on the phone."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -19,37 +19,26 @@ dependencies:
   flutter_secure_storage: ^10.0.0
   shared_preferences: ^2.5.5
   dio: ^5.9.0
-  google_fonts: ^6.3.2
   iconsx_plus: ^1.0.1
   intl: ^0.20.2
   connectivity_plus: ^7.0.0
   cached_network_image: ^3.4.1
-  image_picker: ^1.2.0
-  skeletonizer: ^2.1.0+1
-  flutter_staggered_grid_view: ^0.7.0
   url_launcher: ^6.3.2
-  file_picker: ^10.3.3
   syncfusion_flutter_pdfviewer: ^30.2.7
   permission_handler: ^12.0.1
-  shimmer: ^3.0.0
-  pinput: ^6.0.1
-  intl_phone_field: ^3.2.0
-  animated_text_kit: ^4.3.0
-  fl_chart: ^1.2.0
   geocoding: ^4.0.0
-  geolocator: ^14.0.2
   nominatim_flutter: ^0.0.8
   google_maps_flutter: ^2.17.0
-  flutter_polyline_points: ^3.1.0
   pdf: ^3.12.0
   printing: ^5.14.3
   share_plus: ^12.0.2
-  path_provider: ^2.1.5
   firebase_core: ^4.10.0
-  firebase_remote_config: ^6.5.3
   flutter_staggered_animations: ^1.1.1
   firebase_messaging: ^16.7.1
   app_badge_plus: ^1.4.0
+  # One exact version: its code was read before it went in.
+  app_update_kit: 1.0.0
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:

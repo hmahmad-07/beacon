@@ -6,6 +6,7 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
+import '../../parc/charts.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../notices/day_activity.dart';
@@ -20,7 +21,7 @@ class AlAzeemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ApiPage(
     path: '/alazeem/daily',
-    params: const {'range': 'today'},
+    params: const {'range': 'today', 'trend': '1'},
     fresh: true,
     title: 'Al Azeem',
     filters: (context, q) => [
@@ -68,6 +69,33 @@ class AlAzeemView extends StatelessWidget {
             ],
           ),
         ),
+        if (d.l('trend').any((x) => x.i('people') > 0)) ...[
+          const Heading('Average progress', note: 'Last 7 days'),
+          ParcCard(
+            child: BarChart(
+              color: Section.alazeem.dark,
+              text: (n) => '${n.round()}%',
+              bars: [
+                for (final x in d.l('trend'))
+                  ChartBar(
+                    dayText(x.s('date'), 'EEE'),
+                    x.i('average').toDouble(),
+                    full: dayText(x.s('date'), 'EEEE, d MMMM'),
+                    highlight: x == d.l('trend').last,
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (q.rows.isNotEmpty) ...[
+          const Heading('Each person'),
+          ParcCard(
+            child: Bars(section: Section.alazeem, whole: 100, [
+              for (final r in q.rows.take(8))
+                (r.j('person').s('name') ?? '', r.i('percent'), '${r.i('done')} of ${r.i('total')}'),
+            ]),
+          ),
+        ],
         DayActivity.of(
           _ticked(q.rows),
           day: q.rows.firstOrNull?.s('date'),

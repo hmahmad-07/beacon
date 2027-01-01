@@ -27,8 +27,8 @@ class NoticesController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The number on the app icon; none while notifications are off for this phone.
-  void _onIcon() => unawaited(PushService.badge(phone == PushState.off ? 0 : unread));
+  /// The number on the app icon.
+  void _onIcon() => unawaited(PushService.badge(unread));
 
   void arrived() {
     unread++;
@@ -52,6 +52,16 @@ class NoticesController extends ChangeNotifier {
     }
   }
 
+  /// Every notification of this person, not only those on screen.
+  Future<ParcError?> readAll() async {
+    try {
+      setUnread((await ParcApi.post('/notifications/read', {})).i('unread'));
+      return null;
+    } on ParcError catch (e) {
+      return e;
+    }
+  }
+
   /// Removes one notification from this person's list.
   Future<ParcError?> remove(int id) async {
     unawaited(PushService.clear(id));
@@ -63,9 +73,9 @@ class NoticesController extends ChangeNotifier {
     }
   }
 
-  /// The one switch, and "Allow" when the phone does not let the app ring.
-  Future<void> ring(bool on) async {
-    phone = on ? await PushService.turnOn() : await PushService.turnOff();
+  /// "Allow" on the notifications page.
+  Future<void> allow() async {
+    phone = await PushService.allow();
     _onIcon();
     notifyListeners();
   }

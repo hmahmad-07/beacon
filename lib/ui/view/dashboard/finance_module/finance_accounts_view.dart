@@ -10,6 +10,7 @@ import '../sales/sales_activity_view.dart' show SalesDayBadge;
 import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
 import '../stock_module/stock_parts.dart' show StockRows, stockWhen;
+import 'finance_aging_view.dart';
 import 'finance_parts.dart';
 import 'finance_vouchers_view.dart';
 
@@ -193,7 +194,7 @@ Widget financePartiesPage(HrScope scope, String kind) {
         note: 'Last entry ${dayText(p.s('latest'), 'd MMM yyyy')}',
         noteLines: 1,
         value: hrMoney((p.n('closing') ?? 0).abs()),
-        onTap: () => pushHr(_partyPage(scope, kind, p)),
+        onTap: () => pushHr(financePartyPage(scope, kind, p)),
       );
       List<J> only(bool Function(double) test) => [
         for (final p in rows)
@@ -218,6 +219,15 @@ Widget financePartiesPage(HrScope scope, String kind) {
             hrMoney(s.n('less')),
           ),
         ]),
+        if (kind != 'advances')
+          SalesList([
+            AppTile(
+              leading: TileIcon(CupertinoIcons.clock_fill, color: v.accent),
+              title: 'How old it is',
+              note: 'Waiting for 30, 60, 90 days or longer',
+              onTap: () => pushHr(financeAgingPage(scope, kind)),
+            ),
+          ], empty: ''),
         const HrSearchPlace(),
         Heading(label),
         StockRows(only((c) => c >= .5), tile, empty: v.search.isEmpty ? 'Nobody.' : 'Nobody found.'),
@@ -268,7 +278,8 @@ String hrPeopleOf(int n, String kind) => salesCount(n, switch (kind) {
   _ => 'name',
 });
 
-Widget _partyPage(HrScope scope, String kind, J party) {
+/// The ledger of one client or supplier.
+Widget financePartyPage(HrScope scope, String kind, J party) {
   final (_, label, ahead, more, less) = _kinds[kind]!;
   final id = party.s('party') ?? '';
   return _linesPage(

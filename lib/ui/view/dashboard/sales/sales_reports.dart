@@ -286,6 +286,7 @@ class SalesReportPage extends StatefulWidget {
     this.query = const {},
     this.search,
     this.period = true,
+    this.pdfQuery = const {},
   });
 
   final SalesBusiness business;
@@ -300,6 +301,9 @@ class SalesReportPage extends StatefulWidget {
 
   /// Whether the period can be chosen.
   final bool period;
+
+  /// Asked for the PDF beside [query], where it has more than the page.
+  final Map<String, String> pdfQuery;
   final List<Widget> Function(J body, SalesFilters filters) children;
   final SalesPdf Function(J all, String period) pdf;
 
@@ -386,7 +390,12 @@ class _SalesReportPageState extends State<SalesReportPage> {
           widget.title,
           '${salesBusinessName(widget.business)} ${widget.title} $label',
           () async => widget.pdf(
-            J.of(await _api.fetchAll(widget.report, _query())),
+            J.of(
+              await _api.fetchAll(widget.report, {
+                ..._query(),
+                ...widget.pdfQuery,
+              }),
+            ),
             label,
           ),
         ),
@@ -866,6 +875,375 @@ String _entry(J e) {
   final name = (e.s('doc_name') ?? 'Entry').toLowerCase();
   return '${name[0].toUpperCase()}${name.substring(1)} ${e.s('doc_no') ?? ''}'
       .trim();
+}
+
+/// "95" or "95.5".
+String _rate(J row, String key) => salesRateFormat.format(_n(row, key));
+
+/// A rate that became another one; on the page of one client without its name.
+Widget _rateChangeTile(
+  J c,
+  Color accent, {
+  bool client = true,
+  VoidCallback? onTap,
+}) {
+  final before = _n(c, 'before'), rate = _n(c, 'rate');
+  final percent = before <= 0 ? null : 100 * (rate - before) / before;
+  return AppTile(
+    leading: SalesDayBadge(c.s('date') ?? '', accent),
+    title: (client ? c.s('client_name') : c.s('product')) ?? '-',
+    note: [
+      if (client) c.s('product') ?? '-',
+      before <= 0 ? 'first rate' : 'was ${_rate(c, 'before')}',
+    ].join(' · '),
+    value: _rate(c, 'rate'),
+    valueNote: percent == null
+        ? null
+        : '${percent < 0 ? '–' : '+'}${percent.abs().toStringAsFixed(1)}%',
+    onTap: onTap,
+  );
+}
+
+SalesTable _rateChangesTable(List<J> rows, {bool client = true}) => SalesTable(
+  'Changes',
+  [
+    const SalesColumn('Date', flex: 2),
+    if (client) const SalesColumn('Client', flex: 4),
+    const SalesColumn('Product', flex: 4),
+    const SalesColumn('Before', right: true, flex: 1.6),
+    const SalesColumn('New rate', right: true, flex: 1.6),
+  ],
+  [
+    for (final c in rows)
+      [
+        salesDayKeyFull(c.s('date') ?? ''),
+        if (client) c.s('client_name') ?? '-',
+        c.s('product') ?? '-',
+        _rate(c, 'before'),
+        _rate(c, 'rate'),
+      ],
+  ],
+);
+
+/// Every client with rates of its own, and the latest changes.
+Widget salesRatesPage(SalesBusiness b) {
+  final accent = salesAccentFor(b);
+  void open(J c) => pushInSite(
+    accent,
+    salesClientRatesPage(
+      b,
+      c.s('client_id') ?? '',
+      c.s('client_name') ?? 'Client',
+    ),
+  );
+  return SalesReportPage(
+    business: b,
+    report: 'rates',
+    title: 'Client rates',
+    search: 'Search a client',
+    period: false,
+    pdfQuery: const {'view': 'all'},
+    children: (body, _) {
+      final s = body.j('summary');
+      return [
+        SalesFigure(
+          business: b,
+          label: 'Clients with agreed rates',
+          value: '${s.i('clients')}',
+          note: salesCount(s.i('rates'), 'rate'),
+        ),
+        if (s.i('waiting') > 0)
+          SalesList([
+            AppTile(
+              leading: TileIcon(CupertinoIcons.clock_fill, color: accent),
+              title: 'Waiting for approval',
+              note: 'Rates that are not in force yet',
+              value: '${s.i('waiting')}',
+              onTap: () => pushInSite(accent, salesWaitingRatesPage(b)),
+            ),
+          ], empty: ''),
+        if (body.l('changes').isNotEmpty) ...[
+          Heading(
+            'Latest changes',
+            onMore: () => pushInSite(accent, salesRateChangesPage(b)),
+          ),
+          SalesList([
+            for (final c in body.l('changes'))
+              _rateChangeTile(c, accent, onTap: () => open(c)),
+          ], empty: ''),
+        ],
+        const SalesSearchPlace(),
+        const Heading('Clients'),
+        SalesList([
+          for (final c in body.l('data'))
+            AppTile(
+              leading: TileIcon(CupertinoIcons.person_fill, color: accent),
+              title: c.s('client_name') ?? '-',
+              note: [
+                salesCount(c.i('products'), 'product'),
+                if (c.has('changed'))
+                  'changed ${salesDayKeyFull(c.s('changed')!)}',
+              ].join(' · '),
+              onTap: () => open(c),
+            ),
+        ], empty: 'No client found.'),
+      ];
+    },
+    pdf: (all, _) => SalesPdf(
+      business: salesBusinessName(b),
+      title: 'Client rates',
+      period: salesDayKeyFull(isoDay(pkToday())),
+      color: accent.toARGB32(),
+      facts: [
+        ('Clients', '${all.j('summary').i('clients')}'),
+        ('Rates', '${all.j('summary').i('rates')}'),
+      ],
+      tables: [
+        SalesTable(
+          'Rates',
+          const [
+            SalesColumn('Client', flex: 4),
+            SalesColumn('Product', flex: 4),
+            SalesColumn('Rate', right: true, flex: 1.6),
+            SalesColumn('Set on', right: true, flex: 2),
+          ],
+          [
+            for (final r in all.l('data'))
+              [
+                r.s('client_name') ?? '-',
+                r.s('product') ?? '-',
+                _rate(r, 'rate'),
+                r.has('since') ? salesDayKeyFull(r.s('since')!) : '',
+              ],
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+/// A rate that is asked for, beside the one in force.
+Widget _waitingTile(
+  J r,
+  Color accent, {
+  bool client = true,
+  VoidCallback? onTap,
+}) => AppTile(
+  leading: TileIcon(CupertinoIcons.clock_fill, color: accent),
+  title: (client ? r.s('client_name') : r.s('product')) ?? '-',
+  note: [
+    if (client) r.s('product') ?? '-',
+    if (r.has('now')) 'now ${_rate(r, 'now')}' else 'no rate yet',
+  ].join(' · '),
+  value: _rate(r, 'rate'),
+  onTap: onTap,
+);
+
+/// Rates that are not approved yet.
+Widget salesWaitingRatesPage(SalesBusiness b) {
+  final accent = salesAccentFor(b);
+  return SalesReportPage(
+    business: b,
+    report: 'rates',
+    title: 'Waiting for approval',
+    query: const {'view': 'waiting'},
+    search: 'Search a client or product',
+    period: false,
+    children: (body, _) => [
+      SalesFigure(
+        business: b,
+        label: 'Rates waiting',
+        value: '${body.j('summary').i('waiting')}',
+        note: 'For ${salesCount(body.j('summary').i('clients'), 'client')}',
+      ),
+      const SalesSearchPlace(),
+      const Heading('Newest first'),
+      SalesList([
+        for (final r in body.l('data'))
+          _waitingTile(
+            r,
+            accent,
+            onTap: () => pushInSite(
+              accent,
+              salesClientRatesPage(
+                b,
+                r.s('client_id') ?? '',
+                r.s('client_name') ?? 'Client',
+              ),
+            ),
+          ),
+      ], empty: 'No rate is waiting.'),
+    ],
+    pdf: (all, _) => SalesPdf(
+      business: salesBusinessName(b),
+      title: 'Rates waiting for approval',
+      period: salesDayKeyFull(isoDay(pkToday())),
+      color: accent.toARGB32(),
+      facts: [('Rates', '${all.j('summary').i('waiting')}')],
+      tables: [
+        SalesTable(
+          'Rates',
+          const [
+            SalesColumn('Client', flex: 4),
+            SalesColumn('Product', flex: 4),
+            SalesColumn('Now', right: true, flex: 1.6),
+            SalesColumn('Asked for', right: true, flex: 1.8),
+          ],
+          [
+            for (final r in all.l('data'))
+              [
+                r.s('client_name') ?? '-',
+                r.s('product') ?? '-',
+                r.has('now') ? _rate(r, 'now') : '',
+                _rate(r, 'rate'),
+              ],
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+/// Every change of a rate in the period.
+Widget salesRateChangesPage(SalesBusiness b) {
+  final accent = salesAccentFor(b);
+  return SalesReportPage(
+    business: b,
+    report: 'rates',
+    title: 'Changed rates',
+    query: const {'view': 'changes'},
+    search: 'Search a client or product',
+    children: (body, _) {
+      final s = body.j('summary');
+      return [
+        SalesFigure(
+          business: b,
+          label: 'Rates changed',
+          value: '${s.i('changes')}',
+          note: 'For ${salesCount(s.i('clients'), 'client')}',
+        ),
+        SalesBoxes(b, [
+          (CupertinoIcons.arrow_up_right, 'Went up', '${s.i('up')}'),
+          (CupertinoIcons.arrow_down_right, 'Went down', '${s.i('down')}'),
+        ]),
+        const SalesSearchPlace(),
+        const Heading('Newest first'),
+        SalesList([
+          for (final c in body.l('data'))
+            _rateChangeTile(
+              c,
+              accent,
+              onTap: () => pushInSite(
+                accent,
+                salesClientRatesPage(
+                  b,
+                  c.s('client_id') ?? '',
+                  c.s('client_name') ?? 'Client',
+                ),
+              ),
+            ),
+        ], empty: 'No rate changed in this period.'),
+      ];
+    },
+    pdf: (all, period) => SalesPdf(
+      business: salesBusinessName(b),
+      title: 'Changed rates',
+      period: period,
+      color: accent.toARGB32(),
+      facts: [
+        ('Changes', '${all.j('summary').i('changes')}'),
+        ('Went up', '${all.j('summary').i('up')}'),
+        ('Went down', '${all.j('summary').i('down')}'),
+      ],
+      tables: [_rateChangesTable(all.l('data'))],
+    ),
+  );
+}
+
+/// One client's rate for each product, and every change.
+Widget salesClientRatesPage(SalesBusiness b, String clientId, String name) {
+  final accent = salesAccentFor(b);
+  return SalesReportPage(
+    business: b,
+    report: 'rates',
+    title: name,
+    query: {'client_id': clientId},
+    period: false,
+    children: (body, _) {
+      final differ = body.j('summary').i('differ');
+      return [
+        SalesFigure(
+          business: b,
+          label: 'Products with an agreed rate',
+          value: '${body.j('summary').i('rates')}',
+          note: differ > 0
+              ? '${salesCount(differ, 'product')} last billed at another rate'
+              : '',
+        ),
+        const Heading('Rates'),
+        SalesList([
+          for (final r in body.l('data'))
+            AppTile(
+              leading: TileIcon(CupertinoIcons.tag_fill, color: accent),
+              title: r.s('product') ?? '-',
+              note: [
+                if (r.has('since')) 'Set on ${salesDayKeyFull(r.s('since')!)}',
+                if (r.has('billed') &&
+                    (_n(r, 'billed') - _n(r, 'rate')).abs() >= .01)
+                  'last billed at ${_rate(r, 'billed')}',
+              ].join(' · '),
+              value: _rate(r, 'rate'),
+              valueNote: _n(r, 'discount') > 0
+                  ? '${_rate(r, 'discount')}% discount'
+                  : null,
+            ),
+        ], empty: 'No agreed rates.'),
+        if (body.l('waiting').isNotEmpty) ...[
+          const Heading('Waiting for approval'),
+          SalesList([
+            for (final r in body.l('waiting'))
+              _waitingTile(r, accent, client: false),
+          ], empty: ''),
+        ],
+        if (body.l('changes').isNotEmpty) ...[
+          const Heading('What changed'),
+          SalesList([
+            for (final c in body.l('changes'))
+              _rateChangeTile(c, accent, client: false),
+          ], empty: ''),
+        ],
+      ];
+    },
+    pdf: (all, _) => SalesPdf(
+      business: salesBusinessName(b),
+      title: 'Client rates',
+      period: '$name · ${salesDayKeyFull(isoDay(pkToday()))}',
+      color: accent.toARGB32(),
+      facts: [('Products', '${all.j('summary').i('rates')}')],
+      tables: [
+        SalesTable(
+          'Rates',
+          const [
+            SalesColumn('Product', flex: 5),
+            SalesColumn('Rate', right: true, flex: 1.6),
+            SalesColumn('Set on', right: true, flex: 2),
+            SalesColumn('Last billed', right: true, flex: 1.8),
+          ],
+          [
+            for (final r in all.l('data'))
+              [
+                r.s('product') ?? '-',
+                _rate(r, 'rate'),
+                r.has('since') ? salesDayKeyFull(r.s('since')!) : '',
+                r.has('billed') ? _rate(r, 'billed') : '',
+              ],
+          ],
+        ),
+        if (all.l('changes').isNotEmpty)
+          _rateChangesTable(all.l('changes'), client: false),
+      ],
+    ),
+  );
 }
 
 /// Sale orders and what is still to be delivered.

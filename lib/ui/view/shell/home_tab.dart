@@ -52,16 +52,10 @@ class HomeTab extends StatelessWidget {
                 icon: CupertinoIcons.lock,
               )
             else ...[
-              if (erp.isNotEmpty) ...[
-                const _Title('ERP', 'Business reports'),
-                ErpGrid(erp),
-              ],
+              if (erp.isNotEmpty) ...[const _Title('ERP', 'Business reports'), ErpGrid(erp)],
               if (others.isNotEmpty) ...[
-                _Title(
-                  erp.isEmpty ? 'Modules' : 'Other modules',
-                  'Apps and tools',
-                ),
-                ModuleGrid(others),
+                _Title(erp.isEmpty ? 'Modules' : 'Other modules', 'Apps and tools'),
+                ModuleList(others, start: erp.length + 2),
               ],
             ],
           ],
@@ -71,8 +65,7 @@ class HomeTab extends StatelessWidget {
   }
 }
 
-String signedInName(ParcSession session) =>
-    titleCase(session.user.s('name') ?? Constants.name);
+String signedInName(ParcSession session) => titleCase(session.user.s('name') ?? Constants.name);
 
 const homeActions = <Widget>[NoticeBell()];
 
@@ -92,9 +85,7 @@ class _Me extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: () => AppRoutes.push(const ProfileView()),
           child: Avatar(
-            session.user.isEmpty
-                ? J({'name': name.isEmpty ? 'P' : name})
-                : session.user,
+            session.user.isEmpty ? J({'name': name.isEmpty ? 'P' : name}) : session.user,
             size: 17.95.r,
             ring: true,
           ),
@@ -152,10 +143,7 @@ class _Welcome extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: 1.78.h),
-            child: Container(
-              height: 1,
-              color: Colors.white.withValues(alpha: .12),
-            ),
+            child: Container(height: 1, color: Colors.white.withValues(alpha: .12)),
           ),
           Row(
             children: [
@@ -194,10 +182,7 @@ class _Logos extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(2.56.r),
             border: Border.all(color: Colors.white.withValues(alpha: .25)),
-            image: DecorationImage(
-              image: AssetImage('assets/units/$key.png'),
-              fit: BoxFit.cover,
-            ),
+            image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
           ),
         ),
     ],
@@ -212,7 +197,7 @@ class _Title extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(5.77.w, 2.67.h, 5.77.w, 1.48.h),
+    padding: EdgeInsets.fromLTRB(5.77.w, 3.3.h, 5.77.w, 1.6.h),
     child: Row(
       children: [
         Expanded(child: Text(text, style: P.h2)),

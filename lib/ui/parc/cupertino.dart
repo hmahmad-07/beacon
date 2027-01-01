@@ -11,6 +11,7 @@ Future<bool> askYes(
   required String title,
   required String message,
   required String yes,
+  String no = 'Cancel',
   bool danger = false,
 }) async =>
     await showCupertinoDialog<bool>(
@@ -20,7 +21,7 @@ Future<bool> askYes(
         title: Text(title),
         content: Text(message),
         actions: [
-          CupertinoDialogAction(onPressed: () => AppRoutes.pop(false), child: const Text('Cancel')),
+          CupertinoDialogAction(onPressed: () => AppRoutes.pop(false), child: Text(no)),
           CupertinoDialogAction(
             isDestructiveAction: danger,
             isDefaultAction: !danger,

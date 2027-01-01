@@ -9,6 +9,7 @@ import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/motion.dart';
 import '../../parc/page.dart';
+import '../../parc/charts.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../people/day_view.dart';
@@ -25,6 +26,7 @@ class FieldFloView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ApiPage(
     path: '/fieldflo/daily',
+    params: const {'trend': '1'},
     fresh: true,
     title: 'FieldFlo',
     filters: (context, q) => [
@@ -36,8 +38,65 @@ class FieldFloView extends StatelessWidget {
     blocks: (context, q, d) {
       final t = d.j('totals');
       final admin = context.read<ParcSession>().isAdmin;
+      final week = d.l('trend');
+      final best = [
+        for (final r in d.l('rows'))
+          if ((r.n('value') ?? 0) > 0) r,
+      ]..sort((a, b) => b.n('value')!.compareTo(a.n('value')!));
       return [
         TeamHero(t),
+        if (week.any((x) => x.i('visits') > 0)) ...[
+          const Heading('Booked value', note: 'Last 7 days'),
+          ParcCard(
+            child: BarChart(
+              color: Section.fieldflo.dark,
+              text: (n) => 'PKR ${money(n)}',
+              bars: [
+                for (final x in week)
+                  ChartBar(
+                    dayText(x.s('date'), 'EEE'),
+                    (x.n('value') ?? 0).toDouble(),
+                    full: dayText(x.s('date'), 'EEEE, d MMMM'),
+                    note: '${x.i('visits')} visits · ${x.i('productive')} with an order · ${x.i('present')} people',
+                    highlight: x.s('date') == d.s('date'),
+                  ),
+              ],
+            ),
+          ),
+        ],
+        if (t.i('visits') > 0) ...[
+          const Heading('Visits'),
+          ParcCard(
+            child: RingChart(
+              center: '${t.i('visits')}',
+              note: 'visits',
+              shares: false,
+              parts: [
+                (
+                  name: 'With an order',
+                  value: t.i('productive').toDouble(),
+                  text: '${t.i('productive')}',
+                  color: Section.fieldflo.dark,
+                ),
+                (
+                  name: 'No order',
+                  value: (t.i('visits') - t.i('productive')).clamp(0, 1 << 30).toDouble(),
+                  text: '${(t.i('visits') - t.i('productive')).clamp(0, 1 << 30)}',
+                  color: chartRest,
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (best.isNotEmpty) ...[
+          const Heading('Best of the day'),
+          ParcCard(
+            child: Bars(section: Section.fieldflo, [
+              for (final r in best.take(5))
+                (r.j('person').s('name') ?? '', r.n('value') ?? 0, 'PKR ${money(r.n('value'))}'),
+            ]),
+          ),
+        ],
         DayActivity(
           '/fieldflo/activity',
           params: {'date': d.s('date') ?? ''},

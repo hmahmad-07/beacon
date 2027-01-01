@@ -14,6 +14,7 @@ import 'package:beacon/core/network/api_client.dart';
 import 'package:beacon/core/network/parc_api.dart';
 import 'package:beacon/core/resources/app_colors.dart';
 import 'package:beacon/core/services/push_service.dart';
+import 'package:beacon/core/services/update_service.dart';
 import 'package:beacon/ui/view/people/day_view.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -75,8 +76,15 @@ class FakeServers implements HttpClientAdapter {
           options.uri.queryParameters['flow'] ??
           options.uri.queryParameters['span'];
       final no = options.uri.queryParameters.containsKey('no');
+      final q = options.uri.queryParameters;
+      final of = q.containsKey('vehicle')
+          ? 'vehicle'
+          : q.containsKey('party')
+          ? 'party'
+          : (q['view'] ?? (q.containsKey('client_id') ? 'client_id' : null));
       return _json(
-        (no ? officeFixtures['$name?no'] : null) ??
+        (of != null ? officeFixtures['$name?$of'] : null) ??
+            (no ? officeFixtures['$name?no'] : null) ??
             (kind != null ? officeFixtures['$name?$kind'] : null) ??
             (one ? officeFixtures['$name?id'] : null) ??
             (day ? officeFixtures['$name?date'] : null) ??
@@ -111,7 +119,7 @@ class FakeServers implements HttpClientAdapter {
     if (key.startsWith('/notifications') && options.method != 'GET') {
       changes.add('${options.method} $key ${jsonEncode(options.data)}');
       return _json({
-        'data': {'unread': 2},
+        'data': {'unread': key.endsWith('/read') && (options.data as Map)['id'] == null ? 0 : 2},
       });
     }
     if (key == '/auth/check') return _json({'data': <String, Object>{}});
@@ -156,6 +164,7 @@ FakeServers useFakeServers() {
   Constants.name = '';
   DayMap.enabled = false;
   PushService.enabled = false;
+  UpdateService.enabled = false;
   PushService.testState = PushState.on;
   FlutterSecureStorage.setMockInitialValues({});
   return servers;

@@ -87,6 +87,16 @@ class SalesClientDetailScreen extends StatelessWidget {
                       salesLedgerPage(business, clientId, clientName),
                     ),
                   ),
+                  if (d.clientRates > 0)
+                    AppTile(
+                      leading: TileIcon(CupertinoIcons.tag_fill, color: accent),
+                      title: 'Rates',
+                      note: 'The rate of each product, and what changed',
+                      onTap: () => pushInSite(
+                        accent,
+                        salesClientRatesPage(business, clientId, clientName),
+                      ),
+                    ),
                 ], empty: ''),
                 const Heading('What was bought'),
                 SalesList([

@@ -989,7 +989,8 @@
      "sales_amount": 2780913,
      "sales_quantity": 9000
     }
-   ]
+   ],
+   "client_rates": 2
   }
  },
  "sales_paani_client_detail.php": {
@@ -1435,7 +1436,13 @@
     "sales_amount": 221749.6,
     "sales_quantity": 798
    }
-  ]
+  ],
+  "sections": {
+   "invoices": true,
+   "orders": true,
+   "rates": true,
+   "balances": true
+  }
  },
  "sales_cc_activity.php": {
   "error": 0,
@@ -3030,7 +3037,105 @@
       "amount": -14750
      }
     ]
-   }
+   },
+   "days": [
+    {
+     "date": "2026-12-18",
+     "came": 61,
+     "people": 110
+    },
+    {
+     "date": "2026-12-19",
+     "came": 58,
+     "people": 110
+    },
+    {
+     "date": "2026-12-20",
+     "came": 12,
+     "people": 110
+    },
+    {
+     "date": "2026-12-21",
+     "came": 63,
+     "people": 110
+    },
+    {
+     "date": "2026-12-22",
+     "came": 60,
+     "people": 110
+    },
+    {
+     "date": "2026-12-23",
+     "came": 62,
+     "people": 110
+    },
+    {
+     "date": "2026-12-24",
+     "came": 59,
+     "people": 110
+    },
+    {
+     "date": "2026-12-25",
+     "came": 57,
+     "people": 110
+    },
+    {
+     "date": "2026-12-26",
+     "came": 9,
+     "people": 110
+    },
+    {
+     "date": "2026-12-27",
+     "came": 61,
+     "people": 110
+    },
+    {
+     "date": "2026-12-28",
+     "came": 64,
+     "people": 110
+    },
+    {
+     "date": "2026-12-29",
+     "came": 60,
+     "people": 110
+    },
+    {
+     "date": "2026-12-30",
+     "came": 58,
+     "people": 110
+    },
+    {
+     "date": "2026-12-31",
+     "came": 55,
+     "people": 110
+    }
+   ],
+   "salaries": [
+    {
+     "month": "2026-06",
+     "payable": 3712000
+    },
+    {
+     "month": "2026-07",
+     "payable": 3760400
+    },
+    {
+     "month": "2026-08",
+     "payable": 3801200
+    },
+    {
+     "month": "2026-09",
+     "payable": 3925100
+    },
+    {
+     "month": "2026-10",
+     "payable": 3980300
+    },
+    {
+     "month": "2026-11",
+     "payable": 4042042
+    }
+   ]
   }
  },
  "hr_people.php": {
@@ -8325,7 +8430,69 @@
    "orders": {
     "count": 8,
     "waiting": 1
-   }
+   },
+   "months": [
+    {
+     "month": "2026-01",
+     "bought": 28100,
+     "used": 21000
+    },
+    {
+     "month": "2026-02",
+     "bought": 30400,
+     "used": 22400
+    },
+    {
+     "month": "2026-03",
+     "bought": 26700,
+     "used": 19800
+    },
+    {
+     "month": "2026-04",
+     "bought": 33100,
+     "used": 25100
+    },
+    {
+     "month": "2026-05",
+     "bought": 35200,
+     "used": 27000
+    },
+    {
+     "month": "2026-06",
+     "bought": 31800,
+     "used": 24400
+    },
+    {
+     "month": "2026-07",
+     "bought": 36400,
+     "used": 28200
+    },
+    {
+     "month": "2026-08",
+     "bought": 38100,
+     "used": 30100
+    },
+    {
+     "month": "2026-09",
+     "bought": 34200,
+     "used": 27400
+    },
+    {
+     "month": "2026-10",
+     "bought": 39800,
+     "used": 31900
+    },
+    {
+     "month": "2026-11",
+     "bought": 41200,
+     "used": 33800
+    },
+    {
+     "month": "2026-12",
+     "bought": 32100,
+     "used": 10227
+    }
+   ]
   }
  },
  "inventory_records.php": {
@@ -9279,7 +9446,127 @@
     "receipts": 3,
     "receipts_amount": 8025,
     "vouchers": 1
-   }
+   },
+   "months": [
+    {
+     "month": "2026-05",
+     "complete": true,
+     "income": 4700000,
+     "costs": 2950000,
+     "profit": 1750000
+    },
+    {
+     "month": "2026-06",
+     "complete": true,
+     "income": 4740000,
+     "costs": 2965000,
+     "profit": 1775000
+    },
+    {
+     "month": "2026-07",
+     "complete": true,
+     "income": 4780000,
+     "costs": 2980000,
+     "profit": 1800000
+    },
+    {
+     "month": "2026-08",
+     "complete": true,
+     "income": 4820000,
+     "costs": 2995000,
+     "profit": 1825000
+    },
+    {
+     "month": "2026-09",
+     "complete": true,
+     "income": 4860000,
+     "costs": 3010000,
+     "profit": 1850000
+    },
+    {
+     "month": "2026-10",
+     "complete": true,
+     "income": 4900000,
+     "costs": 3025000,
+     "profit": 1875000
+    },
+    {
+     "month": "2026-11",
+     "complete": true,
+     "income": 4940000,
+     "costs": 3040000,
+     "profit": 1900000
+    },
+    {
+     "month": "2026-12",
+     "complete": false,
+     "income": 4980000,
+     "costs": 3055000,
+     "profit": 1925000
+    }
+   ],
+   "days": [
+    {
+     "date": "2026-12-05",
+     "in": 0,
+     "out": 90350
+    },
+    {
+     "date": "2026-12-06",
+     "in": 190000,
+     "out": 0
+    },
+    {
+     "date": "2026-12-08",
+     "in": 0,
+     "out": 96000
+    },
+    {
+     "date": "2026-12-09",
+     "in": 210000,
+     "out": 2700
+    },
+    {
+     "date": "2026-12-10",
+     "in": 0,
+     "out": 64000
+    },
+    {
+     "date": "2026-12-12",
+     "in": 230000,
+     "out": 0
+    },
+    {
+     "date": "2026-12-14",
+     "in": 0,
+     "out": 118000
+    },
+    {
+     "date": "2026-12-16",
+     "in": 410000,
+     "out": 52000
+    },
+    {
+     "date": "2026-12-18",
+     "in": 380000,
+     "out": 91000
+    },
+    {
+     "date": "2026-12-21",
+     "in": 520000,
+     "out": 133000
+    },
+    {
+     "date": "2026-12-23",
+     "in": 290000,
+     "out": 210000
+    },
+    {
+     "date": "2026-12-25",
+     "in": 210000,
+     "out": 224300
+    }
+   ]
   }
  },
  "finance_parties.php?advances": {
@@ -10344,5 +10631,6881 @@
   "to": "2026-11-30",
   "first_month": "2026-05",
   "month": "2026-11"
+ },
+ "finance_aging.php?clients": {
+  "error": 0,
+  "error_msg": "Ages of the balances retrieved successfully",
+  "data": [
+   {
+    "party": "CUS-91",
+    "name": "SITARA CHEMICALS",
+    "open": 15152000,
+    "d30": 324000,
+    "d60": 2419000,
+    "d90": 2414000,
+    "older": 9995000,
+    "group": "older",
+    "days": 214,
+    "since": "2026-05-31",
+    "paid": "2026-12-15",
+    "paid_amount": 250000
+   },
+   {
+    "party": "CUS-93",
+    "name": "SERENA HOTEL",
+    "open": 904000,
+    "d30": 648000,
+    "d60": 256000,
+    "d90": 0,
+    "older": 0,
+    "group": "d60",
+    "days": 42,
+    "since": "2026-11-19",
+    "paid": "2026-12-21",
+    "paid_amount": 290000
+   },
+   {
+    "party": "CUS-92",
+    "name": "ALLIED HOSPITAL",
+    "open": 888000,
+    "d30": 606000,
+    "d60": 282000,
+    "d90": 0,
+    "older": 0,
+    "group": "d60",
+    "days": 45,
+    "since": "2026-11-16",
+    "paid": "2026-12-18",
+    "paid_amount": 270000
+   },
+   {
+    "party": "CUS-94",
+    "name": "MASOOD TEXTILE",
+    "open": 444000,
+    "d30": 303000,
+    "d60": 141000,
+    "d90": 0,
+    "older": 0,
+    "group": "d60",
+    "days": 51,
+    "since": "2026-11-10",
+    "paid": "2026-12-12",
+    "paid_amount": 230000
+   }
+  ],
+  "entries": [],
+  "summary": {
+   "d30": 1881000,
+   "d60": 3098000,
+   "d90": 2414000,
+   "older": 9995000,
+   "open": 17388000,
+   "people": 4
+  },
+  "month": "2026-12",
+  "until": "2026-12-31"
+ },
+ "finance_aging.php?party": {
+  "error": 0,
+  "error_msg": "Ages of the balances retrieved successfully",
+  "data": [
+   {
+    "party": "CUS-91",
+    "name": "SITARA CHEMICALS",
+    "open": 15152000,
+    "d30": 324000,
+    "d60": 2419000,
+    "d90": 2414000,
+    "older": 9995000,
+    "group": "older",
+    "days": 214,
+    "since": "2026-05-31",
+    "paid": "2026-12-15",
+    "paid_amount": 250000
+   }
+  ],
+  "entries": [
+   {
+    "id": "1274",
+    "no": "374",
+    "kind": "Sale",
+    "date": "2026-12-13",
+    "business_name": "Paani",
+    "text": "SALE INVOICE",
+    "amount": 324000,
+    "open": 324000,
+    "days": 18,
+    "group": "d30"
+   },
+   {
+    "id": "1255",
+    "no": "355",
+    "kind": "Journal entry",
+    "date": "2026-11-30",
+    "business_name": "Corporate Canteen",
+    "text": "SALE OF THE MONTH",
+    "amount": 2100000,
+    "open": 2100000,
+    "days": 31,
+    "group": "d60"
+   },
+   {
+    "id": "1237",
+    "no": "337",
+    "kind": "Sale",
+    "date": "2026-11-13",
+    "business_name": "Paani",
+    "text": "SALE INVOICE",
+    "amount": 319000,
+    "open": 319000,
+    "days": 48,
+    "group": "d60"
+   },
+   {
+    "id": "1218",
+    "no": "318",
+    "kind": "Journal entry",
+    "date": "2026-10-31",
+    "business_name": "Corporate Canteen",
+    "text": "SALE OF THE MONTH",
+    "amount": 2100000,
+    "open": 2100000,
+    "days": 61,
+    "group": "d90"
+   },
+   {
+    "id": "1200",
+    "no": "300",
+    "kind": "Sale",
+    "date": "2026-10-13",
+    "business_name": "Paani",
+    "text": "SALE INVOICE",
+    "amount": 314000,
+    "open": 314000,
+    "days": 79,
+    "group": "d90"
+   },
+   {
+    "id": "1181",
+    "no": "281",
+    "kind": "Journal entry",
+    "date": "2026-09-30",
+    "business_name": "Corporate Canteen",
+    "text": "SALE OF THE MONTH",
+    "amount": 2100000,
+    "open": 2100000,
+    "days": 92,
+    "group": "older"
+   },
+   {
+    "id": "1163",
+    "no": "263",
+    "kind": "Sale",
+    "date": "2026-09-13",
+    "business_name": "Paani",
+    "text": "SALE INVOICE",
+    "amount": 309000,
+    "open": 309000,
+    "days": 109,
+    "group": "older"
+   },
+   {
+    "id": "1144",
+    "no": "244",
+    "kind": "Journal entry",
+    "date": "2026-08-31",
+    "business_name": "Corporate Canteen",
+    "text": "SALE OF THE MONTH",
+    "amount": 2100000,
+    "open": 2100000,
+    "days": 122,
+    "group": "older"
+   },
+   {
+    "id": "1126",
+    "no": "226",
+    "kind": "Sale",
+    "date": "2026-08-13",
+    "business_name": "Paani",
+    "text": "SALE INVOICE",
+    "amount": 304000,
+    "open": 304000,
+    "days": 140,
+    "group": "older"
+   },
+   {
+    "id": "1107",
+    "no": "207",
+    "kind": "Journal entry",
+    "date": "2026-07-31",
+    "business_name": "Corporate Canteen",
+    "text": "SALE OF THE MONTH",
+    "amount": 2100000,
+    "open": 2100000,
+    "days": 153,
+    "group": "older"
+   },
+   {
+    "id": "1089",
+    "no": "189",
+    "kind": "Sale",
+    "date": "2026-07-13",
+    "business_name": "Paani",
+    "text": "SALE INVOICE",
+    "amount": 299000,
+    "open": 299000,
+    "days": 171,
+    "group": "older"
+   },
+   {
+    "id": "1070",
+    "no": "170",
+    "kind": "Journal entry",
+    "date": "2026-06-30",
+    "business_name": "Corporate Canteen",
+    "text": "SALE OF THE MONTH",
+    "amount": 2100000,
+    "open": 2100000,
+    "days": 184,
+    "group": "older"
+   },
+   {
+    "id": "1052",
+    "no": "152",
+    "kind": "Sale",
+    "date": "2026-06-13",
+    "business_name": "Paani",
+    "text": "SALE INVOICE",
+    "amount": 294000,
+    "open": 294000,
+    "days": 201,
+    "group": "older"
+   },
+   {
+    "id": "1033",
+    "no": "133",
+    "kind": "Journal entry",
+    "date": "2026-05-31",
+    "business_name": "Corporate Canteen",
+    "text": "SALE OF THE MONTH",
+    "amount": 2100000,
+    "open": 389000,
+    "days": 214,
+    "group": "older"
+   }
+  ],
+  "summary": {
+   "d30": 324000,
+   "d60": 2419000,
+   "d90": 2414000,
+   "older": 9995000,
+   "open": 15152000,
+   "people": 1
+  },
+  "month": "2026-12",
+  "until": "2026-12-31"
+ },
+ "finance_aging.php?suppliers": {
+  "error": 0,
+  "error_msg": "Ages of the balances retrieved successfully",
+  "data": [
+   {
+    "party": "SUP-2",
+    "name": "MADINA POULTRY",
+    "open": 1296000,
+    "d30": 108000,
+    "d60": 108000,
+    "d90": 108000,
+    "older": 972000,
+    "group": "older",
+    "days": 260,
+    "since": "2026-04-15",
+    "paid": "2026-12-08",
+    "paid_amount": 96000
+   },
+   {
+    "party": "",
+    "name": "No name on the voucher",
+    "open": 15000,
+    "d30": 0,
+    "d60": 0,
+    "d90": 0,
+    "older": 15000,
+    "group": "older",
+    "days": 107,
+    "since": "2026-09-15",
+    "paid": null,
+    "paid_amount": null
+   },
+   {
+    "party": "SUP-6",
+    "name": "PAK PLASTIC",
+    "open": 128000,
+    "d30": 128000,
+    "d60": 0,
+    "d90": 0,
+    "older": 0,
+    "group": "d30",
+    "days": 12,
+    "since": "2026-12-19",
+    "paid": "2026-12-20",
+    "paid_amount": 128000
+   },
+   {
+    "party": "SUP-5",
+    "name": "FRESH MANDI SUPPLY",
+    "open": 120000,
+    "d30": 120000,
+    "d60": 0,
+    "d90": 0,
+    "older": 0,
+    "group": "d30",
+    "days": 15,
+    "since": "2026-12-16",
+    "paid": "2026-12-17",
+    "paid_amount": 120000
+   },
+   {
+    "party": "SUP-4",
+    "name": "PUNJAB OIL MILLS",
+    "open": 112000,
+    "d30": 112000,
+    "d60": 0,
+    "d90": 0,
+    "older": 0,
+    "group": "d30",
+    "days": 18,
+    "since": "2026-12-13",
+    "paid": "2026-12-14",
+    "paid_amount": 112000
+   },
+   {
+    "party": "SUP-3",
+    "name": "CITY PACKAGES",
+    "open": 104000,
+    "d30": 104000,
+    "d60": 0,
+    "d90": 0,
+    "older": 0,
+    "group": "d30",
+    "days": 21,
+    "since": "2026-12-10",
+    "paid": "2026-12-11",
+    "paid_amount": 104000
+   },
+   {
+    "party": "SUP-1",
+    "name": "AL FATAH TRADERS",
+    "open": 88000,
+    "d30": 88000,
+    "d60": 0,
+    "d90": 0,
+    "older": 0,
+    "group": "d30",
+    "days": 27,
+    "since": "2026-12-04",
+    "paid": "2026-12-05",
+    "paid_amount": 88000
+   }
+  ],
+  "entries": [],
+  "summary": {
+   "d30": 660000,
+   "d60": 108000,
+   "d90": 108000,
+   "older": 987000,
+   "open": 1863000,
+   "people": 7
+  },
+  "month": "2026-12",
+  "until": "2026-12-31"
+ },
+ "sales_cc_rates.php": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "products": 2,
+    "changed": "2026-12-20"
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "products": 1,
+    "changed": "2026-12-08"
+   }
+  ],
+  "changes": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "date": "2026-12-20",
+    "before": 95,
+    "rate": 100
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   }
+  ],
+  "waiting": [],
+  "summary": {
+   "clients": 2,
+   "rates": 3,
+   "waiting": 2,
+   "changed_30_days": 3
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 2,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "sales_cc_rates.php?all": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 420,
+    "discount": 0,
+    "since": "2026-12-08"
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "rate": 100,
+    "discount": 0,
+    "since": "2026-12-20"
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 420,
+    "discount": 0,
+    "since": "2026-12-08"
+   }
+  ],
+  "changes": [],
+  "waiting": [],
+  "summary": {
+   "clients": 2,
+   "rates": 3,
+   "waiting": 2,
+   "changed_30_days": 3
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 3,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "sales_cc_rates.php?changes": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "date": "2026-12-20",
+    "before": 95,
+    "rate": 100
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   }
+  ],
+  "changes": [],
+  "waiting": [],
+  "summary": {
+   "changes": 3,
+   "up": 1,
+   "down": 2,
+   "clients": 2
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 3,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2026-12-01",
+   "date_to": "2026-12-31",
+   "month": 12,
+   "year": 2026,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "sales_cc_rates.php?client_id": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 420,
+    "discount": 0,
+    "since": "2026-12-08",
+    "billed": 400,
+    "billed_on": "2026-12-31"
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "rate": 100,
+    "discount": 0,
+    "since": "2026-12-20",
+    "billed": 100,
+    "billed_on": "2026-12-31"
+   }
+  ],
+  "changes": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "date": "2026-12-20",
+    "before": 95,
+    "rate": 100
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   }
+  ],
+  "waiting": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 435,
+    "discount": 0,
+    "since": "2026-12-29",
+    "now": 420
+   }
+  ],
+  "summary": {
+   "rates": 2,
+   "waiting": 1,
+   "changes": 2,
+   "differ": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 2,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": "CUS-2",
+   "q": null
+  }
+ },
+ "sales_paani_rates.php": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "products": 2,
+    "changed": "2026-12-20"
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "products": 1,
+    "changed": "2026-12-08"
+   }
+  ],
+  "changes": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "date": "2026-12-20",
+    "before": 95,
+    "rate": 100
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   }
+  ],
+  "waiting": [],
+  "summary": {
+   "clients": 2,
+   "rates": 3,
+   "waiting": 2,
+   "changed_30_days": 3
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 2,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "sales_paani_rates.php?all": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 420,
+    "discount": 0,
+    "since": "2026-12-08"
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "rate": 100,
+    "discount": 0,
+    "since": "2026-12-20"
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 420,
+    "discount": 0,
+    "since": "2026-12-08"
+   }
+  ],
+  "changes": [],
+  "waiting": [],
+  "summary": {
+   "clients": 2,
+   "rates": 3,
+   "waiting": 2,
+   "changed_30_days": 3
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 3,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "sales_paani_rates.php?changes": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "date": "2026-12-20",
+    "before": 95,
+    "rate": 100
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   }
+  ],
+  "changes": [],
+  "waiting": [],
+  "summary": {
+   "changes": 3,
+   "up": 1,
+   "down": 2,
+   "clients": 2
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 3,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2026-12-01",
+   "date_to": "2026-12-31",
+   "month": 12,
+   "year": 2026,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "sales_paani_rates.php?client_id": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 420,
+    "discount": 0,
+    "since": "2026-12-08",
+    "billed": 400,
+    "billed_on": "2026-12-31"
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "rate": 100,
+    "discount": 0,
+    "since": "2026-12-20",
+    "billed": 100,
+    "billed_on": "2026-12-31"
+   }
+  ],
+  "changes": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "date": "2026-12-20",
+    "before": 95,
+    "rate": 100
+   },
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "date": "2026-12-08",
+    "before": 440,
+    "rate": 420
+   }
+  ],
+  "waiting": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 435,
+    "discount": 0,
+    "since": "2026-12-29",
+    "now": 420
+   }
+  ],
+  "summary": {
+   "rates": 2,
+   "waiting": 1,
+   "changes": 2,
+   "differ": 1
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 2,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": "CUS-2",
+   "q": null
+  }
+ },
+ "vehicles_trips.php": {
+  "error": 0,
+  "error_msg": "Trips retrieved successfully",
+  "data": [
+   {
+    "id": "157",
+    "date": "2026-12-31",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 86083,
+    "end_km": 86164,
+    "km": 81,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 86,
+    "bottles_back": 27,
+    "clients": 1,
+    "note": null,
+    "open": true
+   },
+   {
+    "id": "156",
+    "date": "2026-12-31",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 56558,
+    "end_km": 56587,
+    "km": 29,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 202,
+    "bottles_back": 6,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "155",
+    "date": "2026-12-30",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19971,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "154",
+    "date": "2026-12-30",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 85957,
+    "end_km": 86083,
+    "km": 126,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 143,
+    "bottles_back": 26,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "153",
+    "date": "2026-12-30",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56483,
+    "end_km": 56558,
+    "km": 75,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 171,
+    "bottles_back": 40,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "152",
+    "date": "2026-12-29",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 85842,
+    "end_km": null,
+    "km": null,
+    "fuel": 45,
+    "toll": 110,
+    "bottles_out": 213,
+    "bottles_back": 29,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "151",
+    "date": "2026-12-29",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56433,
+    "end_km": 56483,
+    "km": 50,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 160,
+    "bottles_back": 20,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "150",
+    "date": "2026-12-28",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19949,
+    "end_km": 19971,
+    "km": 22,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "149",
+    "date": "2026-12-28",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 85778,
+    "end_km": null,
+    "km": null,
+    "fuel": 45,
+    "toll": 110,
+    "bottles_out": 157,
+    "bottles_back": 1,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "148",
+    "date": "2026-12-28",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56388,
+    "end_km": 56433,
+    "km": 45,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 89,
+    "bottles_back": 18,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "147",
+    "date": "2026-12-26",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 85678,
+    "end_km": 85778,
+    "km": 100,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 193,
+    "bottles_back": 19,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "146",
+    "date": "2026-12-26",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 56327,
+    "end_km": 56388,
+    "km": 61,
+    "fuel": 0,
+    "toll": 110,
+    "bottles_out": 186,
+    "bottles_back": 15,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "145",
+    "date": "2026-12-25",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19902,
+    "end_km": 19949,
+    "km": 47,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": "TYRE CHANGED",
+    "open": false
+   },
+   {
+    "id": "144",
+    "date": "2026-12-25",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 85578,
+    "end_km": null,
+    "km": null,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 183,
+    "bottles_back": 22,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "143",
+    "date": "2026-12-25",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 56274,
+    "end_km": 56327,
+    "km": 53,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 204,
+    "bottles_back": 29,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "142",
+    "date": "2026-12-24",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 85507,
+    "end_km": 85578,
+    "km": 71,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 118,
+    "bottles_back": 10,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "141",
+    "date": "2026-12-24",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56201,
+    "end_km": 56274,
+    "km": 73,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 208,
+    "bottles_back": 7,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "140",
+    "date": "2026-12-23",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19884,
+    "end_km": null,
+    "km": null,
+    "fuel": 5,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "139",
+    "date": "2026-12-23",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 85466,
+    "end_km": 85507,
+    "km": 41,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 215,
+    "bottles_back": 2,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "138",
+    "date": "2026-12-23",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56173,
+    "end_km": 56201,
+    "km": 28,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 189,
+    "bottles_back": 31,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "137",
+    "date": "2026-12-22",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 85390,
+    "end_km": 85466,
+    "km": 76,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 194,
+    "bottles_back": 16,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "136",
+    "date": "2026-12-22",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56059,
+    "end_km": null,
+    "km": null,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 140,
+    "bottles_back": 19,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "135",
+    "date": "2026-12-21",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19855,
+    "end_km": 19884,
+    "km": 29,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "134",
+    "date": "2026-12-21",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 85251,
+    "end_km": 85390,
+    "km": 139,
+    "fuel": 0,
+    "toll": 110,
+    "bottles_out": 105,
+    "bottles_back": 10,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "133",
+    "date": "2026-12-21",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55946,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 216,
+    "bottles_back": 20,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "132",
+    "date": "2026-12-19",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 85113,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 70,
+    "bottles_back": 19,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "131",
+    "date": "2026-12-19",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55857,
+    "end_km": 55946,
+    "km": 89,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 199,
+    "bottles_back": 21,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "130",
+    "date": "2026-12-18",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19831,
+    "end_km": 19855,
+    "km": 24,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "129",
+    "date": "2026-12-18",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 85041,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 199,
+    "bottles_back": 36,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "128",
+    "date": "2026-12-18",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55817,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 82,
+    "bottles_back": 6,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "127",
+    "date": "2026-12-17",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 85002,
+    "end_km": 85041,
+    "km": 39,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 153,
+    "bottles_back": 32,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "126",
+    "date": "2026-12-17",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55741,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 182,
+    "bottles_back": 37,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "125",
+    "date": "2026-12-16",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19811,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "124",
+    "date": "2026-12-16",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84874,
+    "end_km": 85002,
+    "km": 128,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 189,
+    "bottles_back": 25,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "123",
+    "date": "2026-12-16",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55662,
+    "end_km": 55741,
+    "km": 79,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 96,
+    "bottles_back": 23,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "122",
+    "date": "2026-12-15",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 84766,
+    "end_km": 84874,
+    "km": 108,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 126,
+    "bottles_back": 21,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "121",
+    "date": "2026-12-15",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55530,
+    "end_km": null,
+    "km": null,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 191,
+    "bottles_back": 22,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "120",
+    "date": "2026-12-14",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19766,
+    "end_km": 19811,
+    "km": 45,
+    "fuel": 5,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "119",
+    "date": "2026-12-14",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84637,
+    "end_km": 84766,
+    "km": 129,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 120,
+    "bottles_back": 38,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "118",
+    "date": "2026-12-14",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55489,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 124,
+    "bottles_back": 21,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "117",
+    "date": "2026-12-12",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84583,
+    "end_km": 84637,
+    "km": 54,
+    "fuel": 0,
+    "toll": 110,
+    "bottles_out": 87,
+    "bottles_back": 17,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "116",
+    "date": "2026-12-12",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55461,
+    "end_km": 55489,
+    "km": 28,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 69,
+    "bottles_back": 12,
+    "clients": 1,
+    "note": "TYRE CHANGED",
+    "open": false
+   },
+   {
+    "id": "115",
+    "date": "2026-12-11",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19722,
+    "end_km": 19766,
+    "km": 44,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "114",
+    "date": "2026-12-11",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84547,
+    "end_km": 84583,
+    "km": 36,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 124,
+    "bottles_back": 28,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "113",
+    "date": "2026-12-11",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55390,
+    "end_km": 55461,
+    "km": 71,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 123,
+    "bottles_back": 25,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "112",
+    "date": "2026-12-10",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84520,
+    "end_km": null,
+    "km": null,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 108,
+    "bottles_back": 21,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "111",
+    "date": "2026-12-10",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55319,
+    "end_km": 55390,
+    "km": 71,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 180,
+    "bottles_back": 17,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "110",
+    "date": "2026-12-09",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19690,
+    "end_km": 19722,
+    "km": 32,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "109",
+    "date": "2026-12-09",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84405,
+    "end_km": 84520,
+    "km": 115,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 137,
+    "bottles_back": 32,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "108",
+    "date": "2026-12-09",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55280,
+    "end_km": 55319,
+    "km": 39,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 172,
+    "bottles_back": 29,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "107",
+    "date": "2026-12-08",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84265,
+    "end_km": 84405,
+    "km": 140,
+    "fuel": 0,
+    "toll": 110,
+    "bottles_out": 216,
+    "bottles_back": 37,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "106",
+    "date": "2026-12-08",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55147,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 185,
+    "bottles_back": 10,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "105",
+    "date": "2026-12-07",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19668,
+    "end_km": null,
+    "km": null,
+    "fuel": 5,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "104",
+    "date": "2026-12-07",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84178,
+    "end_km": 84265,
+    "km": 87,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 110,
+    "bottles_back": 16,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "103",
+    "date": "2026-12-07",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55044,
+    "end_km": 55147,
+    "km": 103,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 203,
+    "bottles_back": 4,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "102",
+    "date": "2026-12-05",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 84086,
+    "end_km": 84178,
+    "km": 92,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 90,
+    "bottles_back": 12,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "101",
+    "date": "2026-12-05",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 54964,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 204,
+    "bottles_back": 40,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "100",
+    "date": "2026-12-04",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19627,
+    "end_km": 19668,
+    "km": 41,
+    "fuel": 5,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "99",
+    "date": "2026-12-04",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 83951,
+    "end_km": null,
+    "km": null,
+    "fuel": 20,
+    "toll": 110,
+    "bottles_out": 191,
+    "bottles_back": 6,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "98",
+    "date": "2026-12-04",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 54918,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 185,
+    "bottles_back": 40,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "97",
+    "date": "2026-12-03",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 83916,
+    "end_km": 83951,
+    "km": 35,
+    "fuel": 0,
+    "toll": 110,
+    "bottles_out": 84,
+    "bottles_back": 21,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "96",
+    "date": "2026-12-03",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 54897,
+    "end_km": 54918,
+    "km": 21,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 149,
+    "bottles_back": 36,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "95",
+    "date": "2026-12-02",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19583,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "94",
+    "date": "2026-12-02",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Evening",
+    "start_km": 83882,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 117,
+    "bottles_back": 4,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "93",
+    "date": "2026-12-02",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 54837,
+    "end_km": null,
+    "km": null,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 207,
+    "bottles_back": 3,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "92",
+    "date": "2026-12-01",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 83839,
+    "end_km": null,
+    "km": null,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 105,
+    "bottles_back": 36,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "91",
+    "date": "2026-12-01",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 54726,
+    "end_km": null,
+    "km": null,
+    "fuel": 20,
+    "toll": 110,
+    "bottles_out": 213,
+    "bottles_back": 24,
+    "clients": 4,
+    "note": null,
+    "open": false
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-12-31",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 110,
+    "km_trips": 2,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 288,
+    "bottles_back": 33,
+    "last": "2026-12-31"
+   },
+   {
+    "date": "2026-12-30",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 201,
+    "km_trips": 2,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 314,
+    "bottles_back": 66,
+    "last": "2026-12-30"
+   },
+   {
+    "date": "2026-12-29",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 50,
+    "km_trips": 1,
+    "fuel": 65,
+    "fuel_times": 2,
+    "toll": 330,
+    "bottles_out": 373,
+    "bottles_back": 49,
+    "last": "2026-12-29"
+   },
+   {
+    "date": "2026-12-28",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 67,
+    "km_trips": 2,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 330,
+    "bottles_out": 246,
+    "bottles_back": 19,
+    "last": "2026-12-28"
+   },
+   {
+    "date": "2026-12-26",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 161,
+    "km_trips": 2,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 330,
+    "bottles_out": 379,
+    "bottles_back": 34,
+    "last": "2026-12-26"
+   },
+   {
+    "date": "2026-12-25",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 100,
+    "km_trips": 2,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 387,
+    "bottles_back": 51,
+    "last": "2026-12-25"
+   },
+   {
+    "date": "2026-12-24",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 144,
+    "km_trips": 2,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 326,
+    "bottles_back": 17,
+    "last": "2026-12-24"
+   },
+   {
+    "date": "2026-12-23",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 69,
+    "km_trips": 2,
+    "fuel": 25,
+    "fuel_times": 2,
+    "toll": 440,
+    "bottles_out": 404,
+    "bottles_back": 33,
+    "last": "2026-12-23"
+   },
+   {
+    "date": "2026-12-22",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 76,
+    "km_trips": 1,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 334,
+    "bottles_back": 35,
+    "last": "2026-12-22"
+   },
+   {
+    "date": "2026-12-21",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 168,
+    "km_trips": 2,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 330,
+    "bottles_out": 321,
+    "bottles_back": 30,
+    "last": "2026-12-21"
+   },
+   {
+    "date": "2026-12-19",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 89,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 269,
+    "bottles_back": 40,
+    "last": "2026-12-19"
+   },
+   {
+    "date": "2026-12-18",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 24,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 281,
+    "bottles_back": 42,
+    "last": "2026-12-18"
+   },
+   {
+    "date": "2026-12-17",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 39,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 335,
+    "bottles_back": 69,
+    "last": "2026-12-17"
+   },
+   {
+    "date": "2026-12-16",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 207,
+    "km_trips": 2,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 285,
+    "bottles_back": 48,
+    "last": "2026-12-16"
+   },
+   {
+    "date": "2026-12-15",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 108,
+    "km_trips": 1,
+    "fuel": 40,
+    "fuel_times": 2,
+    "toll": 440,
+    "bottles_out": 317,
+    "bottles_back": 43,
+    "last": "2026-12-15"
+   },
+   {
+    "date": "2026-12-14",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 174,
+    "km_trips": 2,
+    "fuel": 5,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 244,
+    "bottles_back": 59,
+    "last": "2026-12-14"
+   },
+   {
+    "date": "2026-12-12",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 82,
+    "km_trips": 2,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 330,
+    "bottles_out": 156,
+    "bottles_back": 29,
+    "last": "2026-12-12"
+   },
+   {
+    "date": "2026-12-11",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 151,
+    "km_trips": 3,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 247,
+    "bottles_back": 53,
+    "last": "2026-12-11"
+   },
+   {
+    "date": "2026-12-10",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 71,
+    "km_trips": 1,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 288,
+    "bottles_back": 38,
+    "last": "2026-12-10"
+   },
+   {
+    "date": "2026-12-09",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 186,
+    "km_trips": 3,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 309,
+    "bottles_back": 61,
+    "last": "2026-12-09"
+   },
+   {
+    "date": "2026-12-08",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 140,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 330,
+    "bottles_out": 401,
+    "bottles_back": 47,
+    "last": "2026-12-08"
+   },
+   {
+    "date": "2026-12-07",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 190,
+    "km_trips": 2,
+    "fuel": 5,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 313,
+    "bottles_back": 20,
+    "last": "2026-12-07"
+   },
+   {
+    "date": "2026-12-05",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 92,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 294,
+    "bottles_back": 52,
+    "last": "2026-12-05"
+   },
+   {
+    "date": "2026-12-04",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 41,
+    "km_trips": 1,
+    "fuel": 25,
+    "fuel_times": 2,
+    "toll": 330,
+    "bottles_out": 376,
+    "bottles_back": 46,
+    "last": "2026-12-04"
+   },
+   {
+    "date": "2026-12-03",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 56,
+    "km_trips": 2,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 330,
+    "bottles_out": 233,
+    "bottles_back": 57,
+    "last": "2026-12-03"
+   },
+   {
+    "date": "2026-12-02",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 440,
+    "bottles_out": 324,
+    "bottles_back": 7,
+    "last": "2026-12-02"
+   },
+   {
+    "date": "2026-12-01",
+    "trips": 2,
+    "vehicles": 2,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 65,
+    "fuel_times": 2,
+    "toll": 330,
+    "bottles_out": 318,
+    "bottles_back": 60,
+    "last": "2026-12-01"
+   }
+  ],
+  "months": [],
+  "summary": {
+   "trips": 67,
+   "vehicles": 3,
+   "days": 27,
+   "km": 2796,
+   "km_trips": 42,
+   "fuel": 580,
+   "fuel_times": 22,
+   "toll": 10890,
+   "bottles_out": 8362,
+   "bottles_back": 1138
+  },
+  "month": "2026-12"
+ },
+ "vehicles_trips.php?vehicle": {
+  "error": 0,
+  "error_msg": "Trips retrieved successfully",
+  "data": [
+   {
+    "id": "156",
+    "date": "2026-12-31",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 56558,
+    "end_km": 56587,
+    "km": 29,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 202,
+    "bottles_back": 6,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "153",
+    "date": "2026-12-30",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56483,
+    "end_km": 56558,
+    "km": 75,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 171,
+    "bottles_back": 40,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "151",
+    "date": "2026-12-29",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56433,
+    "end_km": 56483,
+    "km": 50,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 160,
+    "bottles_back": 20,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "148",
+    "date": "2026-12-28",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56388,
+    "end_km": 56433,
+    "km": 45,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 89,
+    "bottles_back": 18,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "146",
+    "date": "2026-12-26",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 56327,
+    "end_km": 56388,
+    "km": 61,
+    "fuel": 0,
+    "toll": 110,
+    "bottles_out": 186,
+    "bottles_back": 15,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "143",
+    "date": "2026-12-25",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 56274,
+    "end_km": 56327,
+    "km": 53,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 204,
+    "bottles_back": 29,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "141",
+    "date": "2026-12-24",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56201,
+    "end_km": 56274,
+    "km": 73,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 208,
+    "bottles_back": 7,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "138",
+    "date": "2026-12-23",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56173,
+    "end_km": 56201,
+    "km": 28,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 189,
+    "bottles_back": 31,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "136",
+    "date": "2026-12-22",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56059,
+    "end_km": null,
+    "km": null,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 140,
+    "bottles_back": 19,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "133",
+    "date": "2026-12-21",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55946,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 216,
+    "bottles_back": 20,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "131",
+    "date": "2026-12-19",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55857,
+    "end_km": 55946,
+    "km": 89,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 199,
+    "bottles_back": 21,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "128",
+    "date": "2026-12-18",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55817,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 82,
+    "bottles_back": 6,
+    "clients": 4,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "126",
+    "date": "2026-12-17",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55741,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 182,
+    "bottles_back": 37,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "123",
+    "date": "2026-12-16",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55662,
+    "end_km": 55741,
+    "km": 79,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 96,
+    "bottles_back": 23,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "121",
+    "date": "2026-12-15",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55530,
+    "end_km": null,
+    "km": null,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 191,
+    "bottles_back": 22,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "118",
+    "date": "2026-12-14",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55489,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 124,
+    "bottles_back": 21,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "116",
+    "date": "2026-12-12",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55461,
+    "end_km": 55489,
+    "km": 28,
+    "fuel": 45,
+    "toll": 220,
+    "bottles_out": 69,
+    "bottles_back": 12,
+    "clients": 1,
+    "note": "TYRE CHANGED",
+    "open": false
+   },
+   {
+    "id": "113",
+    "date": "2026-12-11",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55390,
+    "end_km": 55461,
+    "km": 71,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 123,
+    "bottles_back": 25,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "111",
+    "date": "2026-12-10",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55319,
+    "end_km": 55390,
+    "km": 71,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 180,
+    "bottles_back": 17,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "108",
+    "date": "2026-12-09",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 55280,
+    "end_km": 55319,
+    "km": 39,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 172,
+    "bottles_back": 29,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "106",
+    "date": "2026-12-08",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55147,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 185,
+    "bottles_back": 10,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "103",
+    "date": "2026-12-07",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 55044,
+    "end_km": 55147,
+    "km": 103,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 203,
+    "bottles_back": 4,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "101",
+    "date": "2026-12-05",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 54964,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 204,
+    "bottles_back": 40,
+    "clients": 3,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "98",
+    "date": "2026-12-04",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 54918,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 185,
+    "bottles_back": 40,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "96",
+    "date": "2026-12-03",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 54897,
+    "end_km": 54918,
+    "km": 21,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 149,
+    "bottles_back": 36,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "93",
+    "date": "2026-12-02",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 54837,
+    "end_km": null,
+    "km": null,
+    "fuel": 20,
+    "toll": 220,
+    "bottles_out": 207,
+    "bottles_back": 3,
+    "clients": 1,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "91",
+    "date": "2026-12-01",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Morning",
+    "start_km": 54726,
+    "end_km": null,
+    "km": null,
+    "fuel": 20,
+    "toll": 110,
+    "bottles_out": 213,
+    "bottles_back": 24,
+    "clients": 4,
+    "note": null,
+    "open": false
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-12-31",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 29,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 202,
+    "bottles_back": 6,
+    "last": "2026-12-31"
+   },
+   {
+    "date": "2026-12-30",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 75,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 171,
+    "bottles_back": 40,
+    "last": "2026-12-30"
+   },
+   {
+    "date": "2026-12-29",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 50,
+    "km_trips": 1,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 220,
+    "bottles_out": 160,
+    "bottles_back": 20,
+    "last": "2026-12-29"
+   },
+   {
+    "date": "2026-12-28",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 45,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 89,
+    "bottles_back": 18,
+    "last": "2026-12-28"
+   },
+   {
+    "date": "2026-12-26",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 61,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 110,
+    "bottles_out": 186,
+    "bottles_back": 15,
+    "last": "2026-12-26"
+   },
+   {
+    "date": "2026-12-25",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 53,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 204,
+    "bottles_back": 29,
+    "last": "2026-12-25"
+   },
+   {
+    "date": "2026-12-24",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 73,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 208,
+    "bottles_back": 7,
+    "last": "2026-12-24"
+   },
+   {
+    "date": "2026-12-23",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 28,
+    "km_trips": 1,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 220,
+    "bottles_out": 189,
+    "bottles_back": 31,
+    "last": "2026-12-23"
+   },
+   {
+    "date": "2026-12-22",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 220,
+    "bottles_out": 140,
+    "bottles_back": 19,
+    "last": "2026-12-22"
+   },
+   {
+    "date": "2026-12-21",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 216,
+    "bottles_back": 20,
+    "last": "2026-12-21"
+   },
+   {
+    "date": "2026-12-19",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 89,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 199,
+    "bottles_back": 21,
+    "last": "2026-12-19"
+   },
+   {
+    "date": "2026-12-18",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 82,
+    "bottles_back": 6,
+    "last": "2026-12-18"
+   },
+   {
+    "date": "2026-12-17",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 182,
+    "bottles_back": 37,
+    "last": "2026-12-17"
+   },
+   {
+    "date": "2026-12-16",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 79,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 96,
+    "bottles_back": 23,
+    "last": "2026-12-16"
+   },
+   {
+    "date": "2026-12-15",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 220,
+    "bottles_out": 191,
+    "bottles_back": 22,
+    "last": "2026-12-15"
+   },
+   {
+    "date": "2026-12-14",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 124,
+    "bottles_back": 21,
+    "last": "2026-12-14"
+   },
+   {
+    "date": "2026-12-12",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 28,
+    "km_trips": 1,
+    "fuel": 45,
+    "fuel_times": 1,
+    "toll": 220,
+    "bottles_out": 69,
+    "bottles_back": 12,
+    "last": "2026-12-12"
+   },
+   {
+    "date": "2026-12-11",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 71,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 123,
+    "bottles_back": 25,
+    "last": "2026-12-11"
+   },
+   {
+    "date": "2026-12-10",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 71,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 180,
+    "bottles_back": 17,
+    "last": "2026-12-10"
+   },
+   {
+    "date": "2026-12-09",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 39,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 172,
+    "bottles_back": 29,
+    "last": "2026-12-09"
+   },
+   {
+    "date": "2026-12-08",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 185,
+    "bottles_back": 10,
+    "last": "2026-12-08"
+   },
+   {
+    "date": "2026-12-07",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 103,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 203,
+    "bottles_back": 4,
+    "last": "2026-12-07"
+   },
+   {
+    "date": "2026-12-05",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 204,
+    "bottles_back": 40,
+    "last": "2026-12-05"
+   },
+   {
+    "date": "2026-12-04",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 185,
+    "bottles_back": 40,
+    "last": "2026-12-04"
+   },
+   {
+    "date": "2026-12-03",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 21,
+    "km_trips": 1,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 220,
+    "bottles_out": 149,
+    "bottles_back": 36,
+    "last": "2026-12-03"
+   },
+   {
+    "date": "2026-12-02",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 220,
+    "bottles_out": 207,
+    "bottles_back": 3,
+    "last": "2026-12-02"
+   },
+   {
+    "date": "2026-12-01",
+    "trips": 1,
+    "vehicles": 1,
+    "days": 1,
+    "km": 0,
+    "km_trips": 0,
+    "fuel": 20,
+    "fuel_times": 1,
+    "toll": 110,
+    "bottles_out": 213,
+    "bottles_back": 24,
+    "last": "2026-12-01"
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-12",
+    "trips": 27,
+    "vehicles": 1,
+    "days": 27,
+    "km": 915,
+    "km_trips": 16,
+    "fuel": 190,
+    "fuel_times": 7,
+    "toll": 5720,
+    "bottles_out": 4529,
+    "bottles_back": 575,
+    "last": "2026-12-31"
+   },
+   {
+    "month": "2026-11",
+    "trips": 25,
+    "vehicles": 1,
+    "days": 25,
+    "km": 1584,
+    "km_trips": 21,
+    "fuel": 260,
+    "fuel_times": 8,
+    "toll": 4620,
+    "bottles_out": 3262,
+    "bottles_back": 486,
+    "last": "2026-11-30"
+   },
+   {
+    "month": "2026-10",
+    "trips": 11,
+    "vehicles": 1,
+    "days": 11,
+    "km": 520,
+    "km_trips": 7,
+    "fuel": 190,
+    "fuel_times": 7,
+    "toll": 2200,
+    "bottles_out": 1434,
+    "bottles_back": 209,
+    "last": "2026-10-31"
+   }
+  ],
+  "summary": {
+   "trips": 27,
+   "vehicles": 1,
+   "days": 27,
+   "km": 915,
+   "km_trips": 16,
+   "fuel": 190,
+   "fuel_times": 7,
+   "toll": 5720,
+   "bottles_out": 4529,
+   "bottles_back": 575
+  },
+  "month": "2026-12"
+ },
+ "vehicles_overview.php": {
+  "error": 0,
+  "error_msg": "Vehicles retrieved successfully",
+  "data": {
+   "vehicles": [
+    {
+     "vehicle": "VEH-0002",
+     "vehicle_name": "SUZUKI PICKUP FDK-2231",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "trips": 27,
+     "vehicles": 1,
+     "days": 27,
+     "km": 1597,
+     "km_trips": 18,
+     "fuel": 370,
+     "fuel_times": 11,
+     "toll": 5170,
+     "bottles_out": 3833,
+     "bottles_back": 563,
+     "last": "2026-12-31"
+    },
+    {
+     "vehicle": "VEH-0003",
+     "vehicle_name": "SHEHZORE FDS-4410",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "trips": 27,
+     "vehicles": 1,
+     "days": 27,
+     "km": 915,
+     "km_trips": 16,
+     "fuel": 190,
+     "fuel_times": 7,
+     "toll": 5720,
+     "bottles_out": 4529,
+     "bottles_back": 575,
+     "last": "2026-12-31"
+    },
+    {
+     "vehicle": "VEH-0010",
+     "vehicle_name": "MOTORBIKE FDB-981",
+     "site": "POS-0006",
+     "site_name": "PAANI 24-D",
+     "trips": 13,
+     "vehicles": 1,
+     "days": 13,
+     "km": 284,
+     "km_trips": 8,
+     "fuel": 20,
+     "fuel_times": 4,
+     "toll": 0,
+     "bottles_out": 0,
+     "bottles_back": 0,
+     "last": "2026-12-30"
+    }
+   ],
+   "drivers": [
+    {
+     "driver": "IMRAN ALI",
+     "trips": 27,
+     "vehicles": 1,
+     "days": 27,
+     "km": 1597,
+     "km_trips": 18,
+     "fuel": 370,
+     "fuel_times": 11,
+     "toll": 5170,
+     "bottles_out": 3833,
+     "bottles_back": 563,
+     "last": "2026-12-31"
+    },
+    {
+     "driver": "MUHAMMAD AKRAM",
+     "trips": 27,
+     "vehicles": 1,
+     "days": 27,
+     "km": 915,
+     "km_trips": 16,
+     "fuel": 190,
+     "fuel_times": 7,
+     "toll": 5720,
+     "bottles_out": 4529,
+     "bottles_back": 575,
+     "last": "2026-12-31"
+    },
+    {
+     "driver": "SAJID MEHMOOD",
+     "trips": 13,
+     "vehicles": 1,
+     "days": 13,
+     "km": 284,
+     "km_trips": 8,
+     "fuel": 20,
+     "fuel_times": 4,
+     "toll": 0,
+     "bottles_out": 0,
+     "bottles_back": 0,
+     "last": "2026-12-30"
+    }
+   ],
+   "days": [
+    {
+     "date": "2026-12-31",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 110,
+     "km_trips": 2,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 440,
+     "bottles_out": 288,
+     "bottles_back": 33,
+     "last": "2026-12-31"
+    },
+    {
+     "date": "2026-12-30",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 201,
+     "km_trips": 2,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 440,
+     "bottles_out": 314,
+     "bottles_back": 66,
+     "last": "2026-12-30"
+    },
+    {
+     "date": "2026-12-29",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 50,
+     "km_trips": 1,
+     "fuel": 65,
+     "fuel_times": 2,
+     "toll": 330,
+     "bottles_out": 373,
+     "bottles_back": 49,
+     "last": "2026-12-29"
+    },
+    {
+     "date": "2026-12-28",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 67,
+     "km_trips": 2,
+     "fuel": 45,
+     "fuel_times": 1,
+     "toll": 330,
+     "bottles_out": 246,
+     "bottles_back": 19,
+     "last": "2026-12-28"
+    },
+    {
+     "date": "2026-12-26",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 161,
+     "km_trips": 2,
+     "fuel": 20,
+     "fuel_times": 1,
+     "toll": 330,
+     "bottles_out": 379,
+     "bottles_back": 34,
+     "last": "2026-12-26"
+    },
+    {
+     "date": "2026-12-25",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 100,
+     "km_trips": 2,
+     "fuel": 45,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 387,
+     "bottles_back": 51,
+     "last": "2026-12-25"
+    },
+    {
+     "date": "2026-12-24",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 144,
+     "km_trips": 2,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 440,
+     "bottles_out": 326,
+     "bottles_back": 17,
+     "last": "2026-12-24"
+    },
+    {
+     "date": "2026-12-23",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 69,
+     "km_trips": 2,
+     "fuel": 25,
+     "fuel_times": 2,
+     "toll": 440,
+     "bottles_out": 404,
+     "bottles_back": 33,
+     "last": "2026-12-23"
+    },
+    {
+     "date": "2026-12-22",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 76,
+     "km_trips": 1,
+     "fuel": 45,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 334,
+     "bottles_back": 35,
+     "last": "2026-12-22"
+    },
+    {
+     "date": "2026-12-21",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 168,
+     "km_trips": 2,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 330,
+     "bottles_out": 321,
+     "bottles_back": 30,
+     "last": "2026-12-21"
+    },
+    {
+     "date": "2026-12-19",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 89,
+     "km_trips": 1,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 440,
+     "bottles_out": 269,
+     "bottles_back": 40,
+     "last": "2026-12-19"
+    },
+    {
+     "date": "2026-12-18",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 24,
+     "km_trips": 1,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 440,
+     "bottles_out": 281,
+     "bottles_back": 42,
+     "last": "2026-12-18"
+    },
+    {
+     "date": "2026-12-17",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 39,
+     "km_trips": 1,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 440,
+     "bottles_out": 335,
+     "bottles_back": 69,
+     "last": "2026-12-17"
+    },
+    {
+     "date": "2026-12-16",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 207,
+     "km_trips": 2,
+     "fuel": 20,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 285,
+     "bottles_back": 48,
+     "last": "2026-12-16"
+    },
+    {
+     "date": "2026-12-15",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 108,
+     "km_trips": 1,
+     "fuel": 40,
+     "fuel_times": 2,
+     "toll": 440,
+     "bottles_out": 317,
+     "bottles_back": 43,
+     "last": "2026-12-15"
+    },
+    {
+     "date": "2026-12-14",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 174,
+     "km_trips": 2,
+     "fuel": 5,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 244,
+     "bottles_back": 59,
+     "last": "2026-12-14"
+    },
+    {
+     "date": "2026-12-12",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 82,
+     "km_trips": 2,
+     "fuel": 45,
+     "fuel_times": 1,
+     "toll": 330,
+     "bottles_out": 156,
+     "bottles_back": 29,
+     "last": "2026-12-12"
+    },
+    {
+     "date": "2026-12-11",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 151,
+     "km_trips": 3,
+     "fuel": 20,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 247,
+     "bottles_back": 53,
+     "last": "2026-12-11"
+    },
+    {
+     "date": "2026-12-10",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 71,
+     "km_trips": 1,
+     "fuel": 45,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 288,
+     "bottles_back": 38,
+     "last": "2026-12-10"
+    },
+    {
+     "date": "2026-12-09",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 186,
+     "km_trips": 3,
+     "fuel": 45,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 309,
+     "bottles_back": 61,
+     "last": "2026-12-09"
+    },
+    {
+     "date": "2026-12-08",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 140,
+     "km_trips": 1,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 330,
+     "bottles_out": 401,
+     "bottles_back": 47,
+     "last": "2026-12-08"
+    },
+    {
+     "date": "2026-12-07",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 190,
+     "km_trips": 2,
+     "fuel": 5,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 313,
+     "bottles_back": 20,
+     "last": "2026-12-07"
+    },
+    {
+     "date": "2026-12-05",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 92,
+     "km_trips": 1,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 440,
+     "bottles_out": 294,
+     "bottles_back": 52,
+     "last": "2026-12-05"
+    },
+    {
+     "date": "2026-12-04",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 41,
+     "km_trips": 1,
+     "fuel": 25,
+     "fuel_times": 2,
+     "toll": 330,
+     "bottles_out": 376,
+     "bottles_back": 46,
+     "last": "2026-12-04"
+    },
+    {
+     "date": "2026-12-03",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 56,
+     "km_trips": 2,
+     "fuel": 0,
+     "fuel_times": 0,
+     "toll": 330,
+     "bottles_out": 233,
+     "bottles_back": 57,
+     "last": "2026-12-03"
+    },
+    {
+     "date": "2026-12-02",
+     "trips": 3,
+     "vehicles": 3,
+     "days": 1,
+     "km": 0,
+     "km_trips": 0,
+     "fuel": 20,
+     "fuel_times": 1,
+     "toll": 440,
+     "bottles_out": 324,
+     "bottles_back": 7,
+     "last": "2026-12-02"
+    },
+    {
+     "date": "2026-12-01",
+     "trips": 2,
+     "vehicles": 2,
+     "days": 1,
+     "km": 0,
+     "km_trips": 0,
+     "fuel": 65,
+     "fuel_times": 2,
+     "toll": 330,
+     "bottles_out": 318,
+     "bottles_back": 60,
+     "last": "2026-12-01"
+    }
+   ],
+   "latest": [
+    {
+     "id": "157",
+     "date": "2026-12-31",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "vehicle": "VEH-0002",
+     "vehicle_name": "SUZUKI PICKUP FDK-2231",
+     "driver": "IMRAN ALI",
+     "shift": "Morning",
+     "start_km": 86083,
+     "end_km": 86164,
+     "km": 81,
+     "fuel": 0,
+     "toll": 220,
+     "bottles_out": 86,
+     "bottles_back": 27,
+     "clients": 1,
+     "note": null,
+     "open": true
+    },
+    {
+     "id": "156",
+     "date": "2026-12-31",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "vehicle": "VEH-0003",
+     "vehicle_name": "SHEHZORE FDS-4410",
+     "driver": "MUHAMMAD AKRAM",
+     "shift": "Morning",
+     "start_km": 56558,
+     "end_km": 56587,
+     "km": 29,
+     "fuel": 0,
+     "toll": 220,
+     "bottles_out": 202,
+     "bottles_back": 6,
+     "clients": 2,
+     "note": null,
+     "open": false
+    },
+    {
+     "id": "155",
+     "date": "2026-12-30",
+     "site": "POS-0006",
+     "site_name": "PAANI 24-D",
+     "vehicle": "VEH-0010",
+     "vehicle_name": "MOTORBIKE FDB-981",
+     "driver": "SAJID MEHMOOD",
+     "shift": null,
+     "start_km": 19971,
+     "end_km": null,
+     "km": null,
+     "fuel": 0,
+     "toll": 0,
+     "bottles_out": null,
+     "bottles_back": null,
+     "clients": 0,
+     "note": null,
+     "open": false
+    },
+    {
+     "id": "154",
+     "date": "2026-12-30",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "vehicle": "VEH-0002",
+     "vehicle_name": "SUZUKI PICKUP FDK-2231",
+     "driver": "IMRAN ALI",
+     "shift": "Morning",
+     "start_km": 85957,
+     "end_km": 86083,
+     "km": 126,
+     "fuel": 0,
+     "toll": 220,
+     "bottles_out": 143,
+     "bottles_back": 26,
+     "clients": 2,
+     "note": null,
+     "open": false
+    },
+    {
+     "id": "153",
+     "date": "2026-12-30",
+     "site": "POS-0003",
+     "site_name": "PAANI 76",
+     "vehicle": "VEH-0003",
+     "vehicle_name": "SHEHZORE FDS-4410",
+     "driver": "MUHAMMAD AKRAM",
+     "shift": "Evening",
+     "start_km": 56483,
+     "end_km": 56558,
+     "km": 75,
+     "fuel": 0,
+     "toll": 220,
+     "bottles_out": 171,
+     "bottles_back": 40,
+     "clients": 1,
+     "note": null,
+     "open": false
+    }
+   ],
+   "sites": [
+    {
+     "id": "POS-0003",
+     "name": "PAANI 76"
+    },
+    {
+     "id": "POS-0006",
+     "name": "PAANI 24-D"
+    }
+   ]
+  },
+  "summary": {
+   "trips": 67,
+   "vehicles": 3,
+   "days": 27,
+   "km": 2796,
+   "km_trips": 42,
+   "fuel": 580,
+   "fuel_times": 22,
+   "toll": 10890,
+   "bottles_out": 8362,
+   "bottles_back": 1138
+  },
+  "month": "2026-12"
+ },
+ "sales_cc_rates.php?waiting": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 435,
+    "discount": 0,
+    "since": "2026-12-29",
+    "now": 420
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "rate": 98,
+    "discount": 0,
+    "since": "2026-12-28",
+    "now": null
+   }
+  ],
+  "changes": [],
+  "waiting": [],
+  "summary": {
+   "waiting": 2,
+   "clients": 2
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 2,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "sales_paani_rates.php?waiting": {
+  "error": 0,
+  "error_msg": "Rates retrieved successfully",
+  "data": [
+   {
+    "client_id": "CUS-2",
+    "client_name": "RABIA TRUST HOSPITAL",
+    "sku": "2",
+    "product": "CHICKEN BONELESS",
+    "rate": 435,
+    "discount": 0,
+    "since": "2026-12-29",
+    "now": 420
+   },
+   {
+    "client_id": "CUS-3",
+    "client_name": "UNIVERSITY",
+    "sku": "1",
+    "product": "COOKING OIL 5LTR",
+    "rate": 98,
+    "discount": 0,
+    "since": "2026-12-28",
+    "now": null
+   }
+  ],
+  "changes": [],
+  "waiting": [],
+  "summary": {
+   "waiting": 2,
+   "clients": 2
+  },
+  "meta": {
+   "current_page": 1,
+   "per_page": 25,
+   "total": 2,
+   "last_page": 1
+  },
+  "filters": {
+   "date_from": "2027-01-01",
+   "date_to": "2027-01-31",
+   "month": 1,
+   "year": 2027,
+   "client_id": null,
+   "q": null
+  }
+ },
+ "vehicles_trip.php?id": {
+  "error": 0,
+  "error_msg": "Trip retrieved successfully",
+  "data": {
+   "id": "152",
+   "date": "2026-12-29",
+   "site": "POS-0003",
+   "site_name": "PAANI 76",
+   "vehicle": "VEH-0002",
+   "vehicle_name": "SUZUKI PICKUP FDK-2231",
+   "driver": "IMRAN ALI",
+   "shift": "Morning",
+   "start_km": 85842,
+   "end_km": null,
+   "km": null,
+   "fuel": 45,
+   "toll": 110,
+   "bottles_out": 213,
+   "bottles_back": 29,
+   "clients": 4,
+   "note": null,
+   "open": false
+  },
+  "clients": [
+   {
+    "client_id": "CUS-93",
+    "client": "SERENA HOTEL",
+    "item": "COOKING OIL 5LTR",
+    "out": 20,
+    "back": null,
+    "note": null
+   },
+   {
+    "client_id": "CUS-94",
+    "client": "MASOOD TEXTILE",
+    "item": "COOKING OIL 5LTR",
+    "out": 20,
+    "back": null,
+    "note": null
+   },
+   {
+    "client_id": "CUS-91",
+    "client": "SITARA CHEMICALS",
+    "item": "COOKING OIL 5LTR",
+    "out": null,
+    "back": null,
+    "note": null
+   },
+   {
+    "client_id": "CUS-92",
+    "client": "ALLIED HOSPITAL",
+    "item": "COOKING OIL 5LTR",
+    "out": 20,
+    "back": null,
+    "note": null
+   }
+  ]
+ },
+ "vehicles_trips.php?date": {
+  "error": 0,
+  "error_msg": "Trips retrieved successfully",
+  "data": [
+   {
+    "id": "155",
+    "date": "2026-12-30",
+    "site": "POS-0006",
+    "site_name": "PAANI 24-D",
+    "vehicle": "VEH-0010",
+    "vehicle_name": "MOTORBIKE FDB-981",
+    "driver": "SAJID MEHMOOD",
+    "shift": null,
+    "start_km": 19971,
+    "end_km": null,
+    "km": null,
+    "fuel": 0,
+    "toll": 0,
+    "bottles_out": null,
+    "bottles_back": null,
+    "clients": 0,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "154",
+    "date": "2026-12-30",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0002",
+    "vehicle_name": "SUZUKI PICKUP FDK-2231",
+    "driver": "IMRAN ALI",
+    "shift": "Morning",
+    "start_km": 85957,
+    "end_km": 86083,
+    "km": 126,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 143,
+    "bottles_back": 26,
+    "clients": 2,
+    "note": null,
+    "open": false
+   },
+   {
+    "id": "153",
+    "date": "2026-12-30",
+    "site": "POS-0003",
+    "site_name": "PAANI 76",
+    "vehicle": "VEH-0003",
+    "vehicle_name": "SHEHZORE FDS-4410",
+    "driver": "MUHAMMAD AKRAM",
+    "shift": "Evening",
+    "start_km": 56483,
+    "end_km": 56558,
+    "km": 75,
+    "fuel": 0,
+    "toll": 220,
+    "bottles_out": 171,
+    "bottles_back": 40,
+    "clients": 1,
+    "note": null,
+    "open": false
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-12-30",
+    "trips": 3,
+    "vehicles": 3,
+    "days": 1,
+    "km": 201,
+    "km_trips": 2,
+    "fuel": 0,
+    "fuel_times": 0,
+    "toll": 440,
+    "bottles_out": 314,
+    "bottles_back": 66,
+    "last": "2026-12-30"
+   }
+  ],
+  "months": [],
+  "summary": {
+   "trips": 3,
+   "vehicles": 3,
+   "days": 1,
+   "km": 201,
+   "km_trips": 2,
+   "fuel": 0,
+   "fuel_times": 0,
+   "toll": 440,
+   "bottles_out": 314,
+   "bottles_back": 66
+  },
+  "month": "2026-12"
+ },
+ "purchasing_prices.php": {
+  "error": 0,
+  "error_msg": "Prices retrieved successfully",
+  "data": {
+   "up": [
+    {
+     "id": "46",
+     "name": "WATER BOTTLE 19L B",
+     "uom": "NOS",
+     "qty": 45,
+     "rate": 684.76,
+     "before": 650.6,
+     "before_month": "2026-11",
+     "percent": 5.3,
+     "extra": 1537.1,
+     "far": false
+    },
+    {
+     "id": "59",
+     "name": "LABEL ROLL B",
+     "uom": "BTL",
+     "qty": 30,
+     "rate": 555.39,
+     "before": 505.46,
+     "before_month": "2026-10",
+     "percent": 9.9,
+     "extra": 1497.86,
+     "far": false
+    },
+    {
+     "id": "6",
+     "name": "WATER BOTTLE 19L",
+     "uom": "KGS",
+     "qty": 30,
+     "rate": 342.27,
+     "before": 305.24,
+     "before_month": "2026-10",
+     "percent": 12.1,
+     "extra": 1111.03,
+     "far": false
+    },
+    {
+     "id": "52",
+     "name": "MILK PACK B",
+     "uom": "NOS",
+     "qty": 30,
+     "rate": 207.84,
+     "before": 171.27,
+     "before_month": "2026-06",
+     "percent": 21.3,
+     "extra": 1096.97,
+     "far": false
+    },
+    {
+     "id": "60",
+     "name": "RICE BASMATI 25KG C",
+     "uom": "KGS",
+     "qty": 45,
+     "rate": 554.4,
+     "before": 531.49,
+     "before_month": "2026-11",
+     "percent": 4.3,
+     "extra": 1030.9,
+     "far": false
+    },
+    {
+     "id": "56",
+     "name": "BLACK PEPPER B",
+     "uom": "BTL",
+     "qty": 55,
+     "rate": 409.07,
+     "before": 392.94,
+     "before_month": "2026-10",
+     "percent": 4.1,
+     "extra": 886.9,
+     "far": false
+    },
+    {
+     "id": "47",
+     "name": "PLASTIC CAPS B",
+     "uom": "BTL",
+     "qty": 15,
+     "rate": 741.59,
+     "before": 683.86,
+     "before_month": "2026-11",
+     "percent": 8.4,
+     "extra": 865.95,
+     "far": false
+    },
+    {
+     "id": "15",
+     "name": "LUNCH BOX",
+     "uom": "KGS",
+     "qty": 15,
+     "rate": 761.45,
+     "before": 713.55,
+     "before_month": "2026-11",
+     "percent": 6.7,
+     "extra": 718.45,
+     "far": false
+    },
+    {
+     "id": "11",
+     "name": "GREEN CHILLI",
+     "uom": "BTL",
+     "qty": 35,
+     "rate": 589.73,
+     "before": 573.49,
+     "before_month": "2026-11",
+     "percent": 2.8,
+     "extra": 568.4,
+     "far": false
+    },
+    {
+     "id": "28",
+     "name": "TOMATO A",
+     "uom": "NOS",
+     "qty": 25,
+     "rate": 612.38,
+     "before": 590.16,
+     "before_month": "2026-09",
+     "percent": 3.8,
+     "extra": 555.5,
+     "far": false
+    },
+    {
+     "id": "8",
+     "name": "TOMATO",
+     "uom": "BTL",
+     "qty": 15,
+     "rate": 418.51,
+     "before": 384.08,
+     "before_month": "2026-11",
+     "percent": 9,
+     "extra": 516.45,
+     "far": false
+    },
+    {
+     "id": "42",
+     "name": "CHICKEN BONELESS B",
+     "uom": "KGS",
+     "qty": 30,
+     "rate": 491.05,
+     "before": 474.07,
+     "before_month": "2026-09",
+     "percent": 3.6,
+     "extra": 509.44,
+     "far": false
+    },
+    {
+     "id": "22",
+     "name": "CHICKEN BONELESS A",
+     "uom": "NOS",
+     "qty": 15,
+     "rate": 329.11,
+     "before": 301.5,
+     "before_month": "2026-11",
+     "percent": 9.2,
+     "extra": 414.15,
+     "far": false
+    },
+    {
+     "id": "21",
+     "name": "COOKING OIL 5LTR A",
+     "uom": "KGS",
+     "qty": 25,
+     "rate": 263.13,
+     "before": 246.57,
+     "before_month": "2026-11",
+     "percent": 6.7,
+     "extra": 414,
+     "far": false
+    },
+    {
+     "id": "17",
+     "name": "EGGS",
+     "uom": "BTL",
+     "qty": 55,
+     "rate": 87.17,
+     "before": 79.66,
+     "before_month": "2026-10",
+     "percent": 9.4,
+     "extra": 413.15,
+     "far": false
+    },
+    {
+     "id": "24",
+     "name": "SUGAR A",
+     "uom": "KGS",
+     "qty": 30,
+     "rate": 400.35,
+     "before": 393.63,
+     "before_month": "2026-10",
+     "percent": 1.7,
+     "extra": 201.6,
+     "far": false
+    },
+    {
+     "id": "50",
+     "name": "FLOUR 20KG B",
+     "uom": "BTL",
+     "qty": 35,
+     "rate": 112.71,
+     "before": 107.26,
+     "before_month": "2026-11",
+     "percent": 5.1,
+     "extra": 190.65,
+     "far": false
+    },
+    {
+     "id": "40",
+     "name": "RICE BASMATI 25KG B",
+     "uom": "NOS",
+     "qty": 15,
+     "rate": 392.88,
+     "before": 380.33,
+     "before_month": "2026-11",
+     "percent": 3.3,
+     "extra": 188.25,
+     "far": false
+    },
+    {
+     "id": "49",
+     "name": "ONION B",
+     "uom": "NOS",
+     "qty": 55,
+     "rate": 62.82,
+     "before": 60.04,
+     "before_month": "2026-06",
+     "percent": 4.6,
+     "extra": 152.7,
+     "far": false
+    },
+    {
+     "id": "54",
+     "name": "RED LENTILS B",
+     "uom": "KGS",
+     "qty": 15,
+     "rate": 298.76,
+     "before": 289.63,
+     "before_month": "2026-11",
+     "percent": 3.2,
+     "extra": 137,
+     "far": false
+    },
+    {
+     "id": "33",
+     "name": "SHRINK WRAP A",
+     "uom": "KGS",
+     "qty": 15,
+     "rate": 77.73,
+     "before": 76.91,
+     "before_month": "2026-11",
+     "percent": 1.1,
+     "extra": 12.3,
+     "far": false
+    },
+    {
+     "id": "3",
+     "name": "PET BOTTLE 500ML",
+     "uom": "KGS",
+     "qty": 55,
+     "rate": 181.15,
+     "before": 180.94,
+     "before_month": "2026-10",
+     "percent": 0.1,
+     "extra": 11.5,
+     "far": false
+    }
+   ],
+   "down": [
+    {
+     "id": "14",
+     "name": "RED LENTILS",
+     "uom": "BTL",
+     "qty": 45,
+     "rate": 650.77,
+     "before": 714.39,
+     "before_month": "2026-11",
+     "percent": -8.9,
+     "extra": -2862.95,
+     "far": false
+    },
+    {
+     "id": "43",
+     "name": "PET BOTTLE 500ML B",
+     "uom": "NOS",
+     "qty": 35,
+     "rate": 510.89,
+     "before": 553.08,
+     "before_month": "2026-11",
+     "percent": -7.6,
+     "extra": -1476.65,
+     "far": false
+    },
+    {
+     "id": "39",
+     "name": "LABEL ROLL A",
+     "uom": "KGS",
+     "qty": 25,
+     "rate": 329.92,
+     "before": 360.14,
+     "before_month": "2026-11",
+     "percent": -8.4,
+     "extra": -755.5,
+     "far": false
+    },
+    {
+     "id": "29",
+     "name": "ONION A",
+     "uom": "BTL",
+     "qty": 15,
+     "rate": 598.54,
+     "before": 645.09,
+     "before_month": "2026-11",
+     "percent": -7.2,
+     "extra": -698.18,
+     "far": false
+    },
+    {
+     "id": "25",
+     "name": "TEA LEAVES A",
+     "uom": "NOS",
+     "qty": 20,
+     "rate": 441.89,
+     "before": 472.98,
+     "before_month": "2026-11",
+     "percent": -6.6,
+     "extra": -621.8,
+     "far": false
+    },
+    {
+     "id": "31",
+     "name": "GREEN CHILLI A",
+     "uom": "NOS",
+     "qty": 30,
+     "rate": 712.54,
+     "before": 730.79,
+     "before_month": "2026-10",
+     "percent": -2.5,
+     "extra": -547.5,
+     "far": false
+    },
+    {
+     "id": "32",
+     "name": "MILK PACK A",
+     "uom": "BTL",
+     "qty": 20,
+     "rate": 744.82,
+     "before": 768.2,
+     "before_month": "2026-11",
+     "percent": -3,
+     "extra": -467.55,
+     "far": false
+    },
+    {
+     "id": "36",
+     "name": "BLACK PEPPER A",
+     "uom": "KGS",
+     "qty": 20,
+     "rate": 214.75,
+     "before": 224.51,
+     "before_month": "2026-11",
+     "percent": -4.3,
+     "extra": -195.2,
+     "far": false
+    },
+    {
+     "id": "18",
+     "name": "PAPER CUPS",
+     "uom": "KGS",
+     "qty": 20,
+     "rate": 125.28,
+     "before": 132.45,
+     "before_month": "2026-11",
+     "percent": -5.4,
+     "extra": -143.31,
+     "far": false
+    },
+    {
+     "id": "53",
+     "name": "SHRINK WRAP B",
+     "uom": "BTL",
+     "qty": 45,
+     "rate": 244.64,
+     "before": 247.35,
+     "before_month": "2026-11",
+     "percent": -1.1,
+     "extra": -121.85,
+     "far": false
+    },
+    {
+     "id": "38",
+     "name": "PAPER CUPS A",
+     "uom": "BTL",
+     "qty": 30,
+     "rate": 310.11,
+     "before": 314.01,
+     "before_month": "2026-10",
+     "percent": -1.2,
+     "extra": -117,
+     "far": false
+    },
+    {
+     "id": "35",
+     "name": "LUNCH BOX A",
+     "uom": "BTL",
+     "qty": 25,
+     "rate": 166.6,
+     "before": 170.96,
+     "before_month": "2026-11",
+     "percent": -2.6,
+     "extra": -109,
+     "far": false
+    },
+    {
+     "id": "57",
+     "name": "EGGS B",
+     "uom": "KGS",
+     "qty": 35,
+     "rate": 442.76,
+     "before": 444.44,
+     "before_month": "2026-11",
+     "percent": -0.4,
+     "extra": -58.52,
+     "far": false
+    }
+   ],
+   "check": [
+    {
+     "id": "20",
+     "name": "RICE BASMATI 25KG",
+     "uom": "BTL",
+     "qty": 30,
+     "rate": 2064.69,
+     "before": 202.26,
+     "before_month": "2026-10",
+     "percent": 920.8,
+     "extra": 55872.77,
+     "far": true
+    }
+   ]
+  },
+  "summary": {
+   "up": 22,
+   "down": 13,
+   "check": 1,
+   "dearer": 13030.25,
+   "cheaper": 8175.01
+  },
+  "month": "2026-12"
+ },
+ "purchasing_suppliers.php?party": {
+  "error": 0,
+  "error_msg": "Supplier retrieved successfully",
+  "data": [
+   {
+    "id": "14",
+    "name": "RED LENTILS",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 97639,
+    "rate": 657.43,
+    "last": "2026-12-30",
+    "cheaper": {
+     "supplier": "FRESH MANDI SUPPLY",
+     "rate": 645.44,
+     "date": "2026-12-12"
+    }
+   },
+   {
+    "id": "32",
+    "name": "MILK PACK A",
+    "uom": "BTL",
+    "qty": 130,
+    "value": 91857.8,
+    "rate": 744.82,
+    "last": "2026-12-18",
+    "cheaper": null
+   },
+   {
+    "id": "20",
+    "name": "RICE BASMATI 25KG",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 85580.2,
+    "rate": 2064.69,
+    "last": "2026-12-30",
+    "cheaper": null
+   },
+   {
+    "id": "47",
+    "name": "PLASTIC CAPS B",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 80132.55,
+    "rate": 741.59,
+    "last": "2026-12-06",
+    "cheaper": {
+     "supplier": "FRESH MANDI SUPPLY",
+     "rate": 683.86,
+     "date": "2026-11-18"
+    }
+   },
+   {
+    "id": "44",
+    "name": "SUGAR B",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 76532.8,
+    "rate": 529.34,
+    "last": "2026-10-31",
+    "cheaper": null
+   },
+   {
+    "id": "26",
+    "name": "WATER BOTTLE 19L A",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 68527.1,
+    "rate": 508.44,
+    "last": "2026-11-12",
+    "cheaper": {
+     "supplier": "FRESH MANDI SUPPLY",
+     "rate": 492.97,
+     "date": "2026-11-30"
+    }
+   },
+   {
+    "id": "29",
+    "name": "ONION A",
+    "uom": "BTL",
+    "qty": 105,
+    "value": 62746.1,
+    "rate": 598.54,
+    "last": "2026-12-18",
+    "cheaper": null
+   },
+   {
+    "id": "11",
+    "name": "GREEN CHILLI",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 62275.8,
+    "rate": 592.33,
+    "last": "2026-12-30",
+    "cheaper": {
+     "supplier": "FRESH MANDI SUPPLY",
+     "rate": 587.78,
+     "date": "2026-12-12"
+    }
+   },
+   {
+    "id": "59",
+    "name": "LABEL ROLL B",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 56338.95,
+    "rate": 479.57,
+    "last": "2026-10-19",
+    "cheaper": null
+   },
+   {
+    "id": "8",
+    "name": "TOMATO",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 55673.4,
+    "rate": 384.08,
+    "last": "2026-11-24",
+    "cheaper": null
+   },
+   {
+    "id": "56",
+    "name": "BLACK PEPPER B",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 54007.3,
+    "rate": 406.77,
+    "last": "2026-12-06",
+    "cheaper": null
+   },
+   {
+    "id": "41",
+    "name": "COOKING OIL 5LTR B",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 47843.95,
+    "rate": 407.55,
+    "last": "2026-10-31",
+    "cheaper": null
+   },
+   {
+    "id": "23",
+    "name": "PET BOTTLE 500ML A",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 38737.45,
+    "rate": 352,
+    "last": "2026-11-12",
+    "cheaper": {
+     "supplier": "FRESH MANDI SUPPLY",
+     "rate": 335.6,
+     "date": "2026-10-25"
+    }
+   },
+   {
+    "id": "38",
+    "name": "PAPER CUPS A",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 34256.8,
+    "rate": 310.11,
+    "last": "2026-12-18",
+    "cheaper": null
+   },
+   {
+    "id": "5",
+    "name": "TEA LEAVES",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 30995.55,
+    "rate": 284.35,
+    "last": "2026-11-24",
+    "cheaper": null
+   },
+   {
+    "id": "53",
+    "name": "SHRINK WRAP B",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 26611.2,
+    "rate": 239.54,
+    "last": "2026-12-06",
+    "cheaper": null
+   },
+   {
+    "id": "2",
+    "name": "CHICKEN BONELESS",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 18438.4,
+    "rate": 132.77,
+    "last": "2026-10-19",
+    "cheaper": null
+   },
+   {
+    "id": "50",
+    "name": "FLOUR 20KG B",
+    "uom": "BTL",
+    "qty": 150,
+    "value": 15398.6,
+    "rate": 116.44,
+    "last": "2026-12-06",
+    "cheaper": {
+     "supplier": "FRESH MANDI SUPPLY",
+     "rate": 107.73,
+     "date": "2026-12-24"
+    }
+   },
+   {
+    "id": "35",
+    "name": "LUNCH BOX A",
+    "uom": "BTL",
+    "qty": 95,
+    "value": 14826.6,
+    "rate": 166.6,
+    "last": "2026-12-18",
+    "cheaper": null
+   },
+   {
+    "id": "17",
+    "name": "EGGS",
+    "uom": "BTL",
+    "qty": 120,
+    "value": 9049.25,
+    "rate": 84.27,
+    "last": "2026-12-30",
+    "cheaper": null
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-01",
+    "value": 79969.8,
+    "qty": 270,
+    "rate": 296.18
+   },
+   {
+    "month": "2026-02",
+    "value": 48927.6,
+    "qty": 180,
+    "rate": 271.82
+   },
+   {
+    "month": "2026-03",
+    "value": 122103.7,
+    "qty": 270,
+    "rate": 452.24
+   },
+   {
+    "month": "2026-04",
+    "value": 26765.8,
+    "qty": 90,
+    "rate": 297.4
+   },
+   {
+    "month": "2026-05",
+    "value": 87194,
+    "qty": 270,
+    "rate": 322.94
+   },
+   {
+    "month": "2026-06",
+    "value": 55472.95,
+    "qty": 180,
+    "rate": 308.18
+   },
+   {
+    "month": "2026-07",
+    "value": 127791.9,
+    "qty": 270,
+    "rate": 473.3
+   },
+   {
+    "month": "2026-08",
+    "value": 64699.85,
+    "qty": 180,
+    "rate": 359.44
+   },
+   {
+    "month": "2026-09",
+    "value": 62594.15,
+    "qty": 180,
+    "rate": 347.75
+   },
+   {
+    "month": "2026-10",
+    "value": 95075.55,
+    "qty": 270,
+    "rate": 352.13
+   },
+   {
+    "month": "2026-11",
+    "value": 101805.45,
+    "qty": 180,
+    "rate": 565.59
+   },
+   {
+    "month": "2026-12",
+    "value": 155068.05,
+    "qty": 270,
+    "rate": 574.33
+   }
+  ],
+  "receipts": [
+   {
+    "doc": "P|181|2026-12-30|2",
+    "no": "181",
+    "date": "2026-12-30",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 86081
+   },
+   {
+    "doc": "P|175|2026-12-18|2",
+    "no": "175",
+    "date": "2026-12-18",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 37342.8
+   },
+   {
+    "doc": "P|169|2026-12-06|2",
+    "no": "169",
+    "date": "2026-12-06",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 31644.25
+   },
+   {
+    "doc": "P|163|2026-11-24|2",
+    "no": "163",
+    "date": "2026-11-24",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 47715.8
+   },
+   {
+    "doc": "P|157|2026-11-12|2",
+    "no": "157",
+    "date": "2026-11-12",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 54089.65
+   },
+   {
+    "doc": "P|151|2026-10-31|2",
+    "no": "151",
+    "date": "2026-10-31",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 38423.5
+   },
+   {
+    "doc": "P|145|2026-10-19|2",
+    "no": "145",
+    "date": "2026-10-19",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 28490.55
+   },
+   {
+    "doc": "P|139|2026-10-07|2",
+    "no": "139",
+    "date": "2026-10-07",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 28161.5
+   },
+   {
+    "doc": "P|133|2026-09-25|2",
+    "no": "133",
+    "date": "2026-09-25",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 34710.05
+   },
+   {
+    "doc": "P|127|2026-09-13|2",
+    "no": "127",
+    "date": "2026-09-13",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 27884.1
+   },
+   {
+    "doc": "P|115|2026-08-20|2",
+    "no": "115",
+    "date": "2026-08-20",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 36119
+   },
+   {
+    "doc": "P|109|2026-08-08|2",
+    "no": "109",
+    "date": "2026-08-08",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 28580.85
+   },
+   {
+    "doc": "P|103|2026-07-27|2",
+    "no": "103",
+    "date": "2026-07-27",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 42874.2
+   },
+   {
+    "doc": "P|97|2026-07-15|2",
+    "no": "97",
+    "date": "2026-07-15",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 49030.2
+   },
+   {
+    "doc": "P|91|2026-07-03|2",
+    "no": "91",
+    "date": "2026-07-03",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 35887.5
+   },
+   {
+    "doc": "P|85|2026-06-21|2",
+    "no": "85",
+    "date": "2026-06-21",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 27840
+   },
+   {
+    "doc": "P|79|2026-06-09|2",
+    "no": "79",
+    "date": "2026-06-09",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 27632.95
+   },
+   {
+    "doc": "P|73|2026-05-28|2",
+    "no": "73",
+    "date": "2026-05-28",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 32134.4
+   },
+   {
+    "doc": "P|67|2026-05-16|2",
+    "no": "67",
+    "date": "2026-05-16",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 26264.9
+   },
+   {
+    "doc": "P|61|2026-05-04|2",
+    "no": "61",
+    "date": "2026-05-04",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 28794.7
+   },
+   {
+    "doc": "P|49|2026-04-10|2",
+    "no": "49",
+    "date": "2026-04-10",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 26765.8
+   },
+   {
+    "doc": "P|43|2026-03-29|2",
+    "no": "43",
+    "date": "2026-03-29",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 41460.25
+   },
+   {
+    "doc": "P|37|2026-03-17|2",
+    "no": "37",
+    "date": "2026-03-17",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 46779
+   },
+   {
+    "doc": "P|31|2026-03-05|2",
+    "no": "31",
+    "date": "2026-03-05",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 33864.45
+   },
+   {
+    "doc": "P|25|2026-02-21|2",
+    "no": "25",
+    "date": "2026-02-21",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 24599.35
+   },
+   {
+    "doc": "P|19|2026-02-09|2",
+    "no": "19",
+    "date": "2026-02-09",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 24328.25
+   },
+   {
+    "doc": "P|13|2026-01-28|2",
+    "no": "13",
+    "date": "2026-01-28",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 30721.9
+   },
+   {
+    "doc": "P|7|2026-01-16|2",
+    "no": "7",
+    "date": "2026-01-16",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 23164.25
+   },
+   {
+    "doc": "P|1|2026-01-04|2",
+    "no": "1",
+    "date": "2026-01-04",
+    "supplier": "MADINA POULTRY",
+    "party": "SUP-2",
+    "store": "CC STORE",
+    "items": 4,
+    "value": 26083.65
+   }
+  ],
+  "summary": {
+   "value": 155068.05,
+   "bills": 3,
+   "year": 1027468.8,
+   "items": 20,
+   "cheaper": 6
+  },
+  "month": "2026-12"
+ },
+ "purchasing_suppliers.php": {
+  "error": 0,
+  "error_msg": "Suppliers retrieved successfully",
+  "data": [
+   {
+    "id": "SUP-2",
+    "name": "MADINA POULTRY",
+    "value": 155068.05,
+    "bills": 3,
+    "items": 12,
+    "before": 101805.45,
+    "last": "2026-12-30",
+    "new": false
+   },
+   {
+    "id": "SUP-6",
+    "name": "PAK PLASTIC",
+    "value": 93314.9,
+    "bills": 3,
+    "items": 12,
+    "before": 75777.8,
+    "last": "2026-12-26",
+    "new": false
+   },
+   {
+    "id": "SUP-1",
+    "name": "AL FATAH TRADERS",
+    "value": 85992.25,
+    "bills": 2,
+    "items": 8,
+    "before": 37162.45,
+    "last": "2026-12-16",
+    "new": false
+   },
+   {
+    "id": "SUP-5",
+    "name": "FRESH MANDI SUPPLY",
+    "value": 70450.5,
+    "bills": 2,
+    "items": 8,
+    "before": 77792.3,
+    "last": "2026-12-24",
+    "new": false
+   },
+   {
+    "id": "SUP-3",
+    "name": "CITY PACKAGES",
+    "value": 32799.05,
+    "bills": 1,
+    "items": 4,
+    "before": 95834.8,
+    "last": "2026-12-08",
+    "new": false
+   },
+   {
+    "id": "SUP-4",
+    "name": "PUNJAB OIL MILLS",
+    "value": 28746.45,
+    "bills": 1,
+    "items": 4,
+    "before": 44538.4,
+    "last": "2026-12-22",
+    "new": false
+   }
+  ],
+  "summary": {
+   "value": 466371.2,
+   "suppliers": 6,
+   "new": 0
+  },
+  "month": "2026-12"
+ },
+ "purchasing_overview.php": {
+  "error": 0,
+  "error_msg": "Purchasing retrieved successfully",
+  "data": {
+   "suppliers": [
+    {
+     "id": "SUP-2",
+     "name": "MADINA POULTRY",
+     "value": 155068.05,
+     "bills": 3,
+     "items": 12,
+     "before": 101805.45,
+     "last": "2026-12-30",
+     "new": false
+    },
+    {
+     "id": "SUP-6",
+     "name": "PAK PLASTIC",
+     "value": 93314.9,
+     "bills": 3,
+     "items": 12,
+     "before": 75777.8,
+     "last": "2026-12-26",
+     "new": false
+    },
+    {
+     "id": "SUP-1",
+     "name": "AL FATAH TRADERS",
+     "value": 85992.25,
+     "bills": 2,
+     "items": 8,
+     "before": 37162.45,
+     "last": "2026-12-16",
+     "new": false
+    },
+    {
+     "id": "SUP-5",
+     "name": "FRESH MANDI SUPPLY",
+     "value": 70450.5,
+     "bills": 2,
+     "items": 8,
+     "before": 77792.3,
+     "last": "2026-12-24",
+     "new": false
+    },
+    {
+     "id": "SUP-3",
+     "name": "CITY PACKAGES",
+     "value": 32799.05,
+     "bills": 1,
+     "items": 4,
+     "before": 95834.8,
+     "last": "2026-12-08",
+     "new": false
+    }
+   ],
+   "dearer": [
+    {
+     "id": "46",
+     "name": "WATER BOTTLE 19L B",
+     "uom": "NOS",
+     "qty": 45,
+     "rate": 684.76,
+     "before": 650.6,
+     "before_month": "2026-11",
+     "percent": 5.3,
+     "extra": 1537.1,
+     "far": false
+    },
+    {
+     "id": "59",
+     "name": "LABEL ROLL B",
+     "uom": "BTL",
+     "qty": 30,
+     "rate": 555.39,
+     "before": 505.46,
+     "before_month": "2026-10",
+     "percent": 9.9,
+     "extra": 1497.86,
+     "far": false
+    },
+    {
+     "id": "6",
+     "name": "WATER BOTTLE 19L",
+     "uom": "KGS",
+     "qty": 30,
+     "rate": 342.27,
+     "before": 305.24,
+     "before_month": "2026-10",
+     "percent": 12.1,
+     "extra": 1111.03,
+     "far": false
+    },
+    {
+     "id": "52",
+     "name": "MILK PACK B",
+     "uom": "NOS",
+     "qty": 30,
+     "rate": 207.84,
+     "before": 171.27,
+     "before_month": "2026-06",
+     "percent": 21.3,
+     "extra": 1096.97,
+     "far": false
+    },
+    {
+     "id": "60",
+     "name": "RICE BASMATI 25KG C",
+     "uom": "KGS",
+     "qty": 45,
+     "rate": 554.4,
+     "before": 531.49,
+     "before_month": "2026-11",
+     "percent": 4.3,
+     "extra": 1030.9,
+     "far": false
+    }
+   ],
+   "months": [
+    {
+     "month": "2026-01",
+     "value": 353055.7,
+     "qty": 1080,
+     "rate": 326.9
+    },
+    {
+     "month": "2026-02",
+     "value": 311298,
+     "qty": 990,
+     "rate": 314.44
+    },
+    {
+     "month": "2026-03",
+     "value": 415734.9,
+     "qty": 1170,
+     "rate": 355.33
+    },
+    {
+     "month": "2026-04",
+     "value": 350880.6,
+     "qty": 1080,
+     "rate": 324.89
+    },
+    {
+     "month": "2026-05",
+     "value": 422307.95,
+     "qty": 1080,
+     "rate": 391.03
+    },
+    {
+     "month": "2026-06",
+     "value": 391068.25,
+     "qty": 1080,
+     "rate": 362.1
+    },
+    {
+     "month": "2026-07",
+     "value": 467320.8,
+     "qty": 1260,
+     "rate": 370.89
+    },
+    {
+     "month": "2026-08",
+     "value": 413619.25,
+     "qty": 1080,
+     "rate": 382.98
+    },
+    {
+     "month": "2026-09",
+     "value": 419570,
+     "qty": 990,
+     "rate": 423.81
+    },
+    {
+     "month": "2026-10",
+     "value": 514499.35,
+     "qty": 1260,
+     "rate": 408.33
+    },
+    {
+     "month": "2026-11",
+     "value": 432911.2,
+     "qty": 990,
+     "rate": 437.28
+    },
+    {
+     "month": "2026-12",
+     "value": 466371.2,
+     "qty": 1080,
+     "rate": 431.83
+    }
+   ],
+   "latest": [
+    {
+     "doc": "P|181|2026-12-30|2",
+     "no": "181",
+     "date": "2026-12-30",
+     "supplier": "MADINA POULTRY",
+     "party": "SUP-2",
+     "store": "CC STORE",
+     "items": 4,
+     "value": 86081
+    },
+    {
+     "doc": "P|179|2026-12-26|4",
+     "no": "179",
+     "date": "2026-12-26",
+     "supplier": "PAK PLASTIC",
+     "party": "SUP-6",
+     "store": "PAANI STORE (PROD)",
+     "items": 4,
+     "value": 32358.35
+    },
+    {
+     "doc": "P|178|2026-12-24|2",
+     "no": "178",
+     "date": "2026-12-24",
+     "supplier": "FRESH MANDI SUPPLY",
+     "party": "SUP-5",
+     "store": "CC STORE",
+     "items": 4,
+     "value": 33593.55
+    }
+   ],
+   "parts": [
+    {
+     "id": "POS-0002",
+     "name": "Corporate Canteen",
+     "value": 340257.25
+    },
+    {
+     "id": "POS-0003",
+     "name": "Paani",
+     "value": 126113.95
+    }
+   ],
+   "businesses": [
+    {
+     "id": "POS-0002",
+     "name": "Corporate Canteen"
+    },
+    {
+     "id": "POS-0003",
+     "name": "Paani"
+    }
+   ]
+  },
+  "summary": {
+   "value": 466371.2,
+   "bills": 12,
+   "suppliers": 6,
+   "items": 36,
+   "before": 432911.2,
+   "before_from": "2026-11-01",
+   "before_to": "2026-11-30",
+   "running": false,
+   "prices": {
+    "up": 22,
+    "down": 13,
+    "check": 1,
+    "dearer": 13030.25,
+    "cheaper": 8175.01
+   },
+   "orders": {
+    "count": 8,
+    "amount": 296208,
+    "cash": 116640,
+    "open": 1,
+    "open_amount": 32760,
+    "drafts": 0
+   },
+   "open_orders": 1,
+   "open_amount": 32760,
+   "demands": 2,
+   "quotes": {
+    "items": 32,
+    "one_price": 28,
+    "amount": 296208,
+    "one_price_amount": 256320,
+    "more": 852.1,
+    "waiting": 0
+   }
+  },
+  "month": "2026-12"
+ },
+ "purchasing_prices.php?id": {
+  "error": 0,
+  "error_msg": "Item retrieved successfully",
+  "data": {
+   "id": "2",
+   "name": "CHICKEN BONELESS",
+   "uom": "BTL",
+   "rate": 132.77,
+   "date": "2026-10-19",
+   "supplier": "MADINA POULTRY",
+   "change": null,
+   "suppliers": [
+    {
+     "party": "SUP-2",
+     "name": "MADINA POULTRY",
+     "rate": 132.77,
+     "last": "2026-10-19",
+     "average": 122.92,
+     "qty": 150,
+     "times": 6
+    },
+    {
+     "party": "SUP-5",
+     "name": "FRESH MANDI SUPPLY",
+     "rate": 142.7,
+     "last": "2026-10-01",
+     "average": 128.42,
+     "qty": 105,
+     "times": 5
+    }
+   ],
+   "months": [
+    {
+     "month": "2026-01",
+     "value": 3318,
+     "qty": 30,
+     "rate": 110.6
+    },
+    {
+     "month": "2026-02",
+     "value": 5231.2,
+     "qty": 45,
+     "rate": 116.25
+    },
+    {
+     "month": "2026-03",
+     "value": 1932.3,
+     "qty": 15,
+     "rate": 128.82
+    },
+    {
+     "month": "2026-04",
+     "value": 0,
+     "qty": 0,
+     "rate": null
+    },
+    {
+     "month": "2026-05",
+     "value": 3700.8,
+     "qty": 30,
+     "rate": 123.36
+    },
+    {
+     "month": "2026-06",
+     "value": 5413.85,
+     "qty": 45,
+     "rate": 120.31
+    },
+    {
+     "month": "2026-07",
+     "value": 2030.55,
+     "qty": 15,
+     "rate": 135.37
+    },
+    {
+     "month": "2026-08",
+     "value": 0,
+     "qty": 0,
+     "rate": null
+    },
+    {
+     "month": "2026-09",
+     "value": 4073.4,
+     "qty": 30,
+     "rate": 135.78
+    },
+    {
+     "month": "2026-10",
+     "value": 6222.9,
+     "qty": 45,
+     "rate": 138.29
+    },
+    {
+     "month": "2026-11",
+     "value": 0,
+     "qty": 0,
+     "rate": null
+    },
+    {
+     "month": "2026-12",
+     "value": 0,
+     "qty": 0,
+     "rate": null
+    }
+   ],
+   "purchases": [
+    {
+     "date": "2026-10-19",
+     "supplier": "MADINA POULTRY",
+     "qty": 20,
+     "rate": 132.77,
+     "value": 2655.4,
+     "doc": "P|145|2026-10-19|2",
+     "no": "145"
+    },
+    {
+     "date": "2026-10-01",
+     "supplier": "FRESH MANDI SUPPLY",
+     "qty": 25,
+     "rate": 142.7,
+     "value": 3567.5,
+     "doc": "P|136|2026-10-01|2",
+     "no": "136"
+    },
+    {
+     "date": "2026-09-13",
+     "supplier": "MADINA POULTRY",
+     "qty": 30,
+     "rate": 135.78,
+     "value": 4073.4,
+     "doc": "P|127|2026-09-13|2",
+     "no": "127"
+    },
+    {
+     "date": "2026-07-09",
+     "supplier": "FRESH MANDI SUPPLY",
+     "qty": 15,
+     "rate": 135.37,
+     "value": 2030.55,
+     "doc": "P|94|2026-07-09|2",
+     "no": "94"
+    },
+    {
+     "date": "2026-06-21",
+     "supplier": "MADINA POULTRY",
+     "qty": 20,
+     "rate": 121.83,
+     "value": 2436.6,
+     "doc": "P|85|2026-06-21|2",
+     "no": "85"
+    },
+    {
+     "date": "2026-06-03",
+     "supplier": "FRESH MANDI SUPPLY",
+     "qty": 25,
+     "rate": 119.09,
+     "value": 2977.25,
+     "doc": "P|76|2026-06-03|2",
+     "no": "76"
+    },
+    {
+     "date": "2026-05-16",
+     "supplier": "MADINA POULTRY",
+     "qty": 30,
+     "rate": 123.36,
+     "value": 3700.8,
+     "doc": "P|67|2026-05-16|2",
+     "no": "67"
+    },
+    {
+     "date": "2026-03-11",
+     "supplier": "FRESH MANDI SUPPLY",
+     "qty": 15,
+     "rate": 128.82,
+     "value": 1932.3,
+     "doc": "P|34|2026-03-11|2",
+     "no": "34"
+    },
+    {
+     "date": "2026-02-21",
+     "supplier": "MADINA POULTRY",
+     "qty": 20,
+     "rate": 112.71,
+     "value": 2254.2,
+     "doc": "P|25|2026-02-21|2",
+     "no": "25"
+    },
+    {
+     "date": "2026-02-03",
+     "supplier": "FRESH MANDI SUPPLY",
+     "qty": 25,
+     "rate": 119.08,
+     "value": 2977,
+     "doc": "P|16|2026-02-03|2",
+     "no": "16"
+    },
+    {
+     "date": "2026-01-16",
+     "supplier": "MADINA POULTRY",
+     "qty": 30,
+     "rate": 110.6,
+     "value": 3318,
+     "doc": "P|7|2026-01-16|2",
+     "no": "7"
+    }
+   ]
+  },
+  "summary": {
+   "value": 31923,
+   "qty": 255
+  },
+  "month": "2026-12"
+ },
+ "purchasing_orders.php": {
+  "error": 0,
+  "error_msg": "Orders retrieved successfully",
+  "data": [
+   {
+    "no": "PO/182",
+    "date": "2026-12-31",
+    "store": "CC STORE",
+    "who": "CITY PACKAGES",
+    "items": 4,
+    "amount": 32760,
+    "open": 4,
+    "open_amount": 32760,
+    "cash": false,
+    "days": 7,
+    "final": true
+   },
+   {
+    "no": "PO/180",
+    "date": "2026-12-27",
+    "store": "CC STORE",
+    "who": "AL FATAH TRADERS",
+    "items": 4,
+    "amount": 41616,
+    "open": 0,
+    "open_amount": 0,
+    "cash": false,
+    "days": 7,
+    "final": true
+   },
+   {
+    "no": "PO/178",
+    "date": "2026-12-23",
+    "store": "CC STORE",
+    "who": "FRESH MANDI SUPPLY",
+    "items": 4,
+    "amount": 31032,
+    "open": 0,
+    "open_amount": 0,
+    "cash": false,
+    "days": 7,
+    "final": true
+   },
+   {
+    "no": "PO/176",
+    "date": "2026-12-19",
+    "store": "CC STORE",
+    "who": "CITY PACKAGES",
+    "items": 4,
+    "amount": 39888,
+    "open": 0,
+    "open_amount": 0,
+    "cash": false,
+    "days": 7,
+    "final": true
+   },
+   {
+    "no": "PO/174",
+    "date": "2026-12-15",
+    "store": "CC STORE",
+    "who": "AL FATAH TRADERS",
+    "items": 4,
+    "amount": 48744,
+    "open": 0,
+    "open_amount": 0,
+    "cash": true,
+    "days": null,
+    "final": true
+   },
+   {
+    "no": "PO/172",
+    "date": "2026-12-11",
+    "store": "CC STORE",
+    "who": "FRESH MANDI SUPPLY",
+    "items": 4,
+    "amount": 36000,
+    "open": 0,
+    "open_amount": 0,
+    "cash": true,
+    "days": null,
+    "final": true
+   },
+   {
+    "no": "PO/170",
+    "date": "2026-12-07",
+    "store": "CC STORE",
+    "who": "CITY PACKAGES",
+    "items": 4,
+    "amount": 31896,
+    "open": 0,
+    "open_amount": 0,
+    "cash": true,
+    "days": null,
+    "final": true
+   },
+   {
+    "no": "PO/168",
+    "date": "2026-12-03",
+    "store": "CC STORE",
+    "who": "AL FATAH TRADERS",
+    "items": 4,
+    "amount": 34272,
+    "open": 0,
+    "open_amount": 0,
+    "cash": false,
+    "days": 7,
+    "final": true
+   }
+  ],
+  "waiting": [
+   {
+    "no": "PO/182",
+    "date": "2026-12-31",
+    "store": "CC STORE",
+    "who": "CITY PACKAGES",
+    "items": 4,
+    "amount": 32760,
+    "open": 4,
+    "open_amount": 32760,
+    "cash": false,
+    "days": 7,
+    "final": true
+   }
+  ],
+  "demands": [
+   {
+    "no": "DEM/1",
+    "date": "2026-12-22",
+    "store": "CC STORE",
+    "id": "3",
+    "name": "PET BOTTLE 500ML",
+    "uom": "KGS",
+    "qty": 5
+   },
+   {
+    "no": "DEM/1",
+    "date": "2026-12-22",
+    "store": "CC STORE",
+    "id": "4",
+    "name": "SUGAR",
+    "uom": "NOS",
+    "qty": 6
+   }
+  ],
+  "summary": {
+   "count": 8,
+   "amount": 296208,
+   "cash": 116640,
+   "open": 1,
+   "open_amount": 32760,
+   "drafts": 0,
+   "since": "2026-10-02",
+   "waiting": 1,
+   "waiting_amount": 32760,
+   "demands": 2
+  },
+  "month": "2026-12"
+ },
+ "purchasing_quotes.php": {
+  "error": 0,
+  "error_msg": "Quotations retrieved successfully",
+  "data": [
+   {
+    "id": "31",
+    "name": "GREEN CHILLI A",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 704.4,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-15",
+    "qty": 30,
+    "amount": 21132,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "13",
+    "name": "SHRINK WRAP",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 625.2,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-27",
+    "qty": 30,
+    "amount": 18756,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "45",
+    "name": "TEA LEAVES B",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "PAK PLASTIC",
+      "rate": 588.07,
+      "approved": false
+     },
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 606,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-19",
+    "qty": 30,
+    "amount": 18180,
+    "more": 537.9,
+    "approved": true
+   },
+   {
+    "id": "14",
+    "name": "RED LENTILS",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 669.6,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-11",
+    "qty": 25,
+    "amount": 16740,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "46",
+    "name": "WATER BOTTLE 19L B",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 650.4,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-03",
+    "qty": 25,
+    "amount": 16260,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "27",
+    "name": "PLASTIC CAPS A",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 526.8,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-31",
+    "qty": 30,
+    "amount": 15804,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "59",
+    "name": "LABEL ROLL B",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 507.6,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-23",
+    "qty": 30,
+    "amount": 15228,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "28",
+    "name": "TOMATO A",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 571.2,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-15",
+    "qty": 25,
+    "amount": 14280,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "60",
+    "name": "RICE BASMATI 25KG C",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 552,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-07",
+    "qty": 25,
+    "amount": 13800,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "10",
+    "name": "FLOUR 20KG",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 492,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-27",
+    "qty": 25,
+    "amount": 12300,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "42",
+    "name": "CHICKEN BONELESS B",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 472.8,
+      "approved": true
+     },
+     {
+      "supplier": "PAK PLASTIC",
+      "rate": 502.66,
+      "approved": false
+     }
+    ],
+    "date": "2026-12-19",
+    "qty": 25,
+    "amount": 11820,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "11",
+    "name": "GREEN CHILLI",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 536.4,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-11",
+    "qty": 20,
+    "amount": 10728,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "43",
+    "name": "PET BOTTLE 500ML B",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 517.2,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-03",
+    "qty": 20,
+    "amount": 10344,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "24",
+    "name": "SUGAR A",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 393.6,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-31",
+    "qty": 25,
+    "amount": 9840,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "56",
+    "name": "BLACK PEPPER B",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 374.4,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-23",
+    "qty": 25,
+    "amount": 9360,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "25",
+    "name": "TEA LEAVES A",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 438,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-15",
+    "qty": 20,
+    "amount": 8760,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "57",
+    "name": "EGGS B",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 418.8,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-07",
+    "qty": 20,
+    "amount": 8376,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "7",
+    "name": "PLASTIC CAPS",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 358.8,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-27",
+    "qty": 20,
+    "amount": 7176,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "39",
+    "name": "LABEL ROLL A",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "PAK PLASTIC",
+      "rate": 323.89,
+      "approved": false
+     },
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 339.6,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-19",
+    "qty": 20,
+    "amount": 6792,
+    "more": 314.2,
+    "approved": true
+   },
+   {
+    "id": "8",
+    "name": "TOMATO",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 403.2,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-11",
+    "qty": 15,
+    "amount": 6048,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "40",
+    "name": "RICE BASMATI 25KG B",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 384,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-03",
+    "qty": 15,
+    "amount": 5760,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "3",
+    "name": "PET BOTTLE 500ML",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 181.2,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-07",
+    "qty": 30,
+    "amount": 5436,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "21",
+    "name": "COOKING OIL 5LTR A",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 260.4,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-31",
+    "qty": 20,
+    "amount": 5208,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "53",
+    "name": "SHRINK WRAP B",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 241.2,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-23",
+    "qty": 20,
+    "amount": 4824,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "22",
+    "name": "CHICKEN BONELESS A",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 304.8,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-15",
+    "qty": 15,
+    "amount": 4572,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "54",
+    "name": "RED LENTILS B",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 285.6,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-07",
+    "qty": 15,
+    "amount": 4284,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "4",
+    "name": "SUGAR",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 225.6,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-27",
+    "qty": 15,
+    "amount": 3384,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "36",
+    "name": "BLACK PEPPER A",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 206.4,
+      "approved": true
+     },
+     {
+      "supplier": "PAK PLASTIC",
+      "rate": 225.65,
+      "approved": false
+     }
+    ],
+    "date": "2026-12-19",
+    "qty": 15,
+    "amount": 3096,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "17",
+    "name": "EGGS",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 82.8,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-11",
+    "qty": 30,
+    "amount": 2484,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "49",
+    "name": "ONION B",
+    "uom": "NOS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "AL FATAH TRADERS",
+      "rate": 63.6,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-03",
+    "qty": 30,
+    "amount": 1908,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "18",
+    "name": "PAPER CUPS",
+    "uom": "KGS",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "CITY PACKAGES",
+      "rate": 127.2,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-31",
+    "qty": 15,
+    "amount": 1908,
+    "more": 0,
+    "approved": true
+   },
+   {
+    "id": "50",
+    "name": "FLOUR 20KG B",
+    "uom": "BTL",
+    "store": "CC STORE",
+    "offers": [
+     {
+      "supplier": "FRESH MANDI SUPPLY",
+      "rate": 108,
+      "approved": true
+     }
+    ],
+    "date": "2026-12-23",
+    "qty": 15,
+    "amount": 1620,
+    "more": 0,
+    "approved": true
+   }
+  ],
+  "summary": {
+   "items": 32,
+   "one_price": 28,
+   "amount": 296208,
+   "one_price_amount": 256320,
+   "more": 852.1,
+   "waiting": 0
+  },
+  "month": "2026-12"
  }
 }

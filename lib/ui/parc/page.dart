@@ -62,7 +62,7 @@ class ApiPage extends StatelessWidget {
   /// Under the loading indicator; "Loading visits…" is made from the title.
   final String? loading;
 
-  static const _names = ['FieldFlo', 'Al Azeem', 'CorpGuard', 'SKUs'];
+  static const _names = ['FieldFlo', 'Al Azeem', 'WhatsApp', 'SKUs'];
 
   String get _loading {
     if (loading != null) return loading!;

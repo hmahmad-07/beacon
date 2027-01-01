@@ -95,6 +95,44 @@ class FinanceScope extends HrScope {
   FinanceScope at(DateTime month) => FinanceScope(month: month, site: site)..sites = sites;
 }
 
+/// The month and the site the Vehicles pages show.
+class VehicleScope extends HrScope {
+  VehicleScope({super.month, super.site});
+
+  @override
+  String get module => 'Vehicles';
+  @override
+  String get files => 'vehicles_';
+
+  @override
+  String nameOf(String id, [String? name]) {
+    final known = sites.where((s) => s.$1 == id).firstOrNull?.$2 ?? name;
+    final short = super.nameOf(id, name);
+    // "Paani 24-D", not "Paani 24-d".
+    return known != null && short.toUpperCase() == known.toUpperCase() ? plainName(known) : short;
+  }
+
+  @override
+  VehicleScope at(DateTime month) => VehicleScope(month: month, site: site)..sites = sites;
+}
+
+/// The month and the business the Purchasing pages show.
+class PurchaseScope extends HrScope {
+  PurchaseScope({super.month, super.site});
+
+  @override
+  String get module => 'Purchasing';
+  @override
+  String get files => 'purchasing_';
+  @override
+  String get filter => 'business';
+  @override
+  String get everywhere => 'All businesses';
+
+  @override
+  PurchaseScope at(DateTime month) => PurchaseScope(month: month, site: site)..sites = sites;
+}
+
 /// "CC TUCK SHOP STORE" and "RICE BASMATI 25KG" as people write them. Short
 /// forms and sizes stay as they are.
 String plainName(String? text) {

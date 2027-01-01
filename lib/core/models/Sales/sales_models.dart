@@ -31,16 +31,16 @@ class SalesTotals {
   final double unclassifiedAmount;
 
   factory SalesTotals.fromJson(Map<String, dynamic> map) => SalesTotals(
-        salesAmount: salesDouble(map['sales_amount']),
-        salesQuantity: salesDouble(map['sales_quantity']),
-        grossSalesAmount: salesDouble(map['gross_sales_amount']),
-        discountAmount: salesDouble(map['discount_amount']),
-        taxAmount: salesDouble(map['tax_amount']),
-        saleAmount: salesDouble(map['sale_amount']),
-        returnAmount: salesDouble(map['return_amount']),
-        orderCount: salesInt(map['order_count']),
-        unclassifiedAmount: salesDouble(map['unclassified_amount']),
-      );
+    salesAmount: salesDouble(map['sales_amount']),
+    salesQuantity: salesDouble(map['sales_quantity']),
+    grossSalesAmount: salesDouble(map['gross_sales_amount']),
+    discountAmount: salesDouble(map['discount_amount']),
+    taxAmount: salesDouble(map['tax_amount']),
+    saleAmount: salesDouble(map['sale_amount']),
+    returnAmount: salesDouble(map['return_amount']),
+    orderCount: salesInt(map['order_count']),
+    unclassifiedAmount: salesDouble(map['unclassified_amount']),
+  );
 }
 
 class InternalClientSales {
@@ -137,10 +137,7 @@ class OrderBookerSummary {
 /// Full external-client report: the paged client list, plus the complete
 /// order-booker group summary (not paged).
 class ExternalBookersReport {
-  const ExternalBookersReport({
-    required this.page,
-    required this.orderBookers,
-  });
+  const ExternalBookersReport({required this.page, required this.orderBookers});
 
   final SalesPage<ExternalClientSales> page;
   final List<OrderBookerSummary> orderBookers;
@@ -166,14 +163,14 @@ class ClientSkuSales {
   final SalesComparison comparison;
 
   factory ClientSkuSales.fromJson(Map<String, dynamic> map) => ClientSkuSales(
-        sku: salesString(map['sku']) ?? '-',
-        productName: salesString(map['product_name']) ?? 'Unnamed product',
-        itemType: salesString(map['item_type']),
-        totals: SalesTotals.fromJson(map),
-        previousSalesAmount: salesDouble(map['previous_sales_amount']),
-        previousSalesQuantity: salesDouble(map['previous_sales_quantity']),
-        comparison: SalesComparison.fromJson(map['comparison']),
-      );
+    sku: salesString(map['sku']) ?? '-',
+    productName: salesString(map['product_name']) ?? 'Unnamed product',
+    itemType: salesString(map['item_type']),
+    totals: SalesTotals.fromJson(map),
+    previousSalesAmount: salesDouble(map['previous_sales_amount']),
+    previousSalesQuantity: salesDouble(map['previous_sales_quantity']),
+    comparison: SalesComparison.fromJson(map['comparison']),
+  );
 }
 
 class SalesClientInfo {
@@ -188,10 +185,10 @@ class SalesClientInfo {
   final String? clientType;
 
   factory SalesClientInfo.fromJson(Map<String, dynamic> map) => SalesClientInfo(
-        clientId: salesString(map['client_id']) ?? '-',
-        clientName: salesString(map['client_name']) ?? 'Unnamed client',
-        clientType: salesString(map['client_type']),
-      );
+    clientId: salesString(map['client_id']) ?? '-',
+    clientName: salesString(map['client_name']) ?? 'Unnamed client',
+    clientType: salesString(map['client_type']),
+  );
 }
 
 class SalespersonPerformance {
@@ -259,12 +256,22 @@ class RankedSalesRow {
   final double salesQuantity;
 
   factory RankedSalesRow.fromJson(Map<String, dynamic> map) => RankedSalesRow(
-        id: salesString(map['id'] ?? map['salesperson_id'] ?? map['client_id'] ?? map['sku']) ?? '-',
-        name: salesString(map['name'] ?? map['salesperson_name'] ?? map['client_name'] ?? map['product_name']) ??
-            'Unnamed',
-        salesAmount: salesDouble(map['sales_amount']),
-        salesQuantity: salesDouble(map['sales_quantity']),
-      );
+    id:
+        salesString(
+          map['id'] ?? map['salesperson_id'] ?? map['client_id'] ?? map['sku'],
+        ) ??
+        '-',
+    name:
+        salesString(
+          map['name'] ??
+              map['salesperson_name'] ??
+              map['client_name'] ??
+              map['product_name'],
+        ) ??
+        'Unnamed',
+    salesAmount: salesDouble(map['sales_amount']),
+    salesQuantity: salesDouble(map['sales_quantity']),
+  );
 }
 
 class SalesDayPoint {
@@ -279,10 +286,10 @@ class SalesDayPoint {
   final double salesQuantity;
 
   factory SalesDayPoint.fromJson(Map<String, dynamic> map) => SalesDayPoint(
-        label: salesString(map['date'] ?? map['month']) ?? '-',
-        salesAmount: salesDouble(map['sales_amount']),
-        salesQuantity: salesDouble(map['sales_quantity']),
-      );
+    label: salesString(map['date'] ?? map['month']) ?? '-',
+    salesAmount: salesDouble(map['sales_amount']),
+    salesQuantity: salesDouble(map['sales_quantity']),
+  );
 }
 
 class SalesDashboard {
@@ -302,6 +309,7 @@ class SalesDashboard {
     required this.topSkus,
     required this.dailyTrend,
     required this.monthlyTrend,
+    this.clientRates = 0,
   });
 
   final SalesTotals kpis;
@@ -320,21 +328,24 @@ class SalesDashboard {
   final List<SalesDayPoint> dailyTrend;
   final List<SalesDayPoint> monthlyTrend;
 
+  /// Agreed rates of the client that the page is about.
+  final int clientRates;
+
   int get activeTotal => activeInternal + activeExternal;
   int get noSalesTotal => noSalesInternal + noSalesExternal;
 
   static List<RankedSalesRow> _ranked(dynamic value) => value is List
       ? value
-          .whereType<Map>()
-          .map((e) => RankedSalesRow.fromJson(Map<String, dynamic>.from(e)))
-          .toList()
+            .whereType<Map>()
+            .map((e) => RankedSalesRow.fromJson(Map<String, dynamic>.from(e)))
+            .toList()
       : const [];
 
   static List<SalesDayPoint> _points(dynamic value) => value is List
       ? value
-          .whereType<Map>()
-          .map((e) => SalesDayPoint.fromJson(Map<String, dynamic>.from(e)))
-          .toList()
+            .whereType<Map>()
+            .map((e) => SalesDayPoint.fromJson(Map<String, dynamic>.from(e)))
+            .toList()
       : const [];
 
   factory SalesDashboard.fromJson(Map<String, dynamic> data) {
@@ -360,6 +371,7 @@ class SalesDashboard {
       topSkus: _ranked(data['top_skus']),
       dailyTrend: _points(data['daily_trend']),
       monthlyTrend: _points(data['monthly_trend']),
+      clientRates: salesInt(data['client_rates']),
     );
   }
 }

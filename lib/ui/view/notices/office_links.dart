@@ -9,8 +9,10 @@ import '../dashboard/finance_module/finance_vouchers_view.dart';
 import '../dashboard/hr_module/hr_attendance_view.dart';
 import '../dashboard/hr_module/hr_person_view.dart';
 import '../dashboard/sales/sales_activity_view.dart';
+import '../dashboard/purchase_module/purchase_lists.dart';
 import '../dashboard/stock_module/stock_item_view.dart';
 import '../dashboard/stock_module/stock_moves_view.dart';
+import '../dashboard/vehicle_module/vehicles_view.dart';
 
 /// The last screen a Sales, Inventory, HR or Finance notification is about, without
 /// asking for a site first. Its "target" says which one (the server's
@@ -23,6 +25,8 @@ Widget? officePage(BuildContext context, J notice) {
     'inventory' => _stock(target, day),
     'hr' => _attendance(target, day),
     'finance' => _books(target, day),
+    'vehicles' => _trips(target, day),
+    'purchasing' => _orders(target, day),
     _ => null,
   };
 }
@@ -74,6 +78,27 @@ Widget _books(J target, DateTime? day) {
   final voucher = target.s('voucher');
   if (voucher != null) return financeVoucherPage(scope, voucher);
   return day == null ? financeVouchersPage(scope) : financeDayPage(scope, day);
+}
+
+/// One order opens that order; more open the orders of the month.
+Widget _orders(J target, DateTime? day) {
+  final no = target.s('order');
+  if (no == null) return purchaseOrdersPage(PurchaseScope(month: day, site: target.s('business')));
+  return stockRecordPage(
+    StoreScope(month: day),
+    'purchase_orders',
+    J({'no': no, 'date': target.s('date'), 'amount': target.n('amount')}),
+    title: plainName(target.s('supplier') ?? 'Purchase order'),
+    note: 'ordered',
+  );
+}
+
+/// One trip opens that trip; more open the day of their site.
+Widget? _trips(J target, DateTime? day) {
+  final scope = VehicleScope(month: day, site: target.s('site'));
+  final trip = target.s('trip');
+  if (trip != null) return vehicleTripPage(scope, trip);
+  return day == null ? null : vehicleDayPage(scope, day);
 }
 
 /// One person opens the person; more open the day of their site, or of all

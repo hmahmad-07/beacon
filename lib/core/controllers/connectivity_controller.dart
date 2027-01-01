@@ -32,6 +32,26 @@ class ConnectivityController extends ChangeNotifier {
     );
   }
 
+  bool _checking = false;
+  bool get checking => _checking;
+
+  /// "Try again" on the page without internet.
+  Future<void> check() async {
+    if (_checking) return;
+    _checking = true;
+    notifyListeners();
+    // Long enough to be seen; the phone answers at once.
+    final wait = Future<void>.delayed(const Duration(milliseconds: 600));
+    try {
+      _applyResults(await _connectivity.checkConnectivity(), notify: false);
+    } catch (_) {
+      _isOnline = true;
+    }
+    await wait;
+    _checking = false;
+    notifyListeners();
+  }
+
   void _applyResults(List<ConnectivityResult> results, {bool notify = true}) {
     final next = _resultsIndicateConnection(results);
     if (next == _isOnline) {

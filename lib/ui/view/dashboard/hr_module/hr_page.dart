@@ -22,8 +22,18 @@ const hrGreen = Color(0xFF047857);
 /// The colour of Finance for all businesses together.
 const financeViolet = Color(0xFF5B21B6);
 
+/// The colour of Vehicles.
+const vehicleTeal = Color(0xFF0E7490);
+
+/// The colour of Purchasing.
+const purchasePlum = Color(0xFF9D174D);
+
 Color hrAccent(HrScope scope) => scope is StoreScope
     ? AppColor.inventory
+    : scope is PurchaseScope
+    ? purchasePlum
+    : scope is VehicleScope
+    ? vehicleTeal
     : scope.site == null
     ? (scope is FinanceScope ? financeViolet : hrGreen)
     : siteAccentForShop(scope.site);
@@ -198,6 +208,8 @@ class _HrPageState extends State<HrPage> {
           label: switch (_scope) {
             StoreScope() => 'Loading stock…',
             FinanceScope() => 'Loading finance…',
+            PurchaseScope() => 'Loading purchases…',
+            VehicleScope() => 'Loading trips…',
             _ => 'Loading HR…',
           },
           onRefresh: _load,

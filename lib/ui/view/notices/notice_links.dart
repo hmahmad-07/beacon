@@ -14,7 +14,6 @@ import '../../parc/motion.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 import '../alazeem/sheet_view.dart';
-import '../corpguard/device_view.dart';
 import '../costing/costing_views.dart';
 import '../costing/dish_views.dart';
 import '../costing/quote_view.dart';
@@ -22,6 +21,7 @@ import '../costing/rate_views.dart';
 import '../fieldflo/visit_view.dart';
 import '../people/day_view.dart';
 import '../shell/business_modules.dart';
+import '../whatsapp/chat_view.dart';
 import 'notifications_view.dart';
 import 'office_links.dart';
 
@@ -34,12 +34,13 @@ import 'office_links.dart';
   'aa_complete' => (CupertinoIcons.checkmark_circle, Section.alazeem),
   'aa_tick' => (CupertinoIcons.checkmark_rectangle, Section.alazeem),
   'admin' => (CupertinoIcons.pencil, Section.admin),
-  'cg_alert' => (CupertinoIcons.exclamationmark_shield_fill, Section.corpguard),
-  'cg_change' => (CupertinoIcons.device_phone_portrait, Section.corpguard),
+  'wa_chat' => (CupertinoIcons.chat_bubble_2_fill, Section.whatsapp),
   'erp_sales' => (CupertinoIcons.chart_bar_fill, Section.admin),
   'erp_stock' => (CupertinoIcons.cube_box_fill, Section.admin),
   'erp_attendance' => (CupertinoIcons.person_3_fill, Section.admin),
   'erp_finance' => (CupertinoIcons.money_dollar_circle_fill, Section.admin),
+  'erp_orders' => (CupertinoIcons.cart_fill, Section.admin),
+  'erp_vehicles' => (CupertinoIcons.bus, Section.admin),
   'cc_quote' => (CupertinoIcons.doc_text_fill, Section.costing),
   'cc_order' => (CupertinoIcons.gift_fill, Section.costing),
   'cc_alert' => (CupertinoIcons.arrow_down_right, Section.costing),
@@ -77,22 +78,21 @@ void openNotice(J notice) {
     'inventory' => AppModule.inventory,
     'hr' => AppModule.hr,
     'finance' => AppModule.finance,
+    'vehicles' => AppModule.vehicles,
+    'purchasing' => AppModule.purchasing,
     _ => null,
   };
   if (module != null) {
-    if (!session.canOpen(module.id)) return;
+    if (!session.canOpen(module.access)) return;
     final page = officePage(context, notice);
     page == null ? openBusinessModule(context, module) : AppRoutes.push(page);
     return;
   }
   final Widget? page = switch (notice.s('link')) {
     'visit' when link > 0 => VisitView(id: link),
-    'day' when link > 0 && notice.s('link_date') != null => DayView(
-      userId: link,
-      date: notice.s('link_date')!,
-    ),
+    'day' when link > 0 && notice.s('link_date') != null => DayView(userId: link, date: notice.s('link_date')!),
     'sheet' when link > 0 => SheetView(id: link),
-    'device' when link > 0 => DeviceView(id: link),
+    'wa_chat' when link > 0 => ChatView(id: link),
     'quote' when link > 0 => QuoteView(id: link),
     'rates' => const RatesView(show: 'check'),
     'dishes' => const DishRequestsView(),
@@ -146,8 +146,7 @@ class _Banner extends StatelessWidget {
           tween: Tween(begin: -1, end: 0),
           duration: const Duration(milliseconds: 320),
           curve: Curves.easeOutCubic,
-          builder: (context, y, child) =>
-              FractionalTranslation(translation: Offset(0, y), child: child),
+          builder: (context, y, child) => FractionalTranslation(translation: Offset(0, y), child: child),
           child: Dismissible(
             key: const ValueKey('notice-banner'),
             direction: DismissDirection.up,
@@ -156,10 +155,7 @@ class _Banner extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 560),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 3.85.w,
-                    vertical: 1.18.h,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 3.85.w, vertical: 1.18.h),
                   child: ParcCard(
                     margin: EdgeInsets.zero,
                     edge: P.gold,
@@ -175,19 +171,9 @@ class _Banner extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                title,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: P.title,
-                              ),
+                              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: P.title),
                               if (body.isNotEmpty)
-                                Text(
-                                  body,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: P.small,
-                                ),
+                                Text(body, maxLines: 2, overflow: TextOverflow.ellipsis, style: P.small),
                             ],
                           ),
                         ),
@@ -245,12 +231,7 @@ class NoticeBell extends StatelessWidget {
                     child: Text(
                       unread > 99 ? '99+' : '$unread',
                       textScaler: TextScaler.noScaling,
-                      style: TextStyle(
-                        fontSize: 2.4.sp,
-                        height: 1,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
+                      style: TextStyle(fontSize: 2.4.sp, height: 1, fontWeight: FontWeight.w800, color: Colors.white),
                     ),
                   ),
                 ),

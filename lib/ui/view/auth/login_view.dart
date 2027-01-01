@@ -8,6 +8,7 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/controllers/auth_controller.dart';
 import '../../../core/utils/utils.dart';
 import '../../parc/motion.dart';
+import '../../components/ask_exit.dart';
 import '../../parc/theme.dart';
 import '../../parc/widgets.dart';
 
@@ -31,71 +32,73 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
     final height = MediaQuery.sizeOf(context).height;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
-      child: Scaffold(
-        backgroundColor: P.cream,
-        body: CreamBackdrop(
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              ClipPath(
-                clipper: const _CurveClipper(),
-                child: SizedBox(height: (height * .4).clamp(280, 380), child: const _NightTop()),
-              ),
-              Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: 147.44.r),
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(7.05.w, 0.59.h, 7.05.w, 4.15.h),
-                    child: AutofillGroup(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: entering([
-                          Text('Welcome back', style: P.h1.copyWith(fontSize: 8.97.sp)),
-                          SizedBox(height: 0.59.h),
-                          Text('Sign in to see every PARC unit in one place.', style: P.body),
-                          SizedBox(height: 3.26.h),
-                          LoginField(
-                            controller: auth.employeeCodeController,
-                            label: 'Employee code or email',
-                            icon: CupertinoIcons.person_crop_rectangle,
-                          ),
-                          SizedBox(height: 2.07.h),
-                          LoginField(
-                            controller: auth.passwordController,
-                            label: 'Password',
-                            icon: CupertinoIcons.lock,
-                            secret: true,
-                            onDone: () => _signIn(context),
-                          ),
-                          SizedBox(height: 3.26.h),
-                          PillButton(
-                            auth.isLoading ? 'Signing in…' : 'Sign in',
-                            wide: true,
-                            busy: auth.isLoading,
-                            trailing: auth.isLoading ? null : CupertinoIcons.arrow_right,
-                            onTap: () => _signIn(context),
-                          ),
-                          SizedBox(height: 3.85.h),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              for (final key in ['cc', 'paani', 'aa', 'rth'])
-                                Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 1.6.w),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(3.53.r),
-                                    child: Image.asset('assets/units/$key.png', width: 11.54.r, height: 11.54.r),
+      child: AskExit(
+        child: Scaffold(
+          backgroundColor: P.cream,
+          body: CreamBackdrop(
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                ClipPath(
+                  clipper: const _CurveClipper(),
+                  child: SizedBox(height: (height * .4).clamp(280, 380), child: const _NightTop()),
+                ),
+                Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: 147.44.r),
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(7.05.w, 0.59.h, 7.05.w, 4.15.h),
+                      child: AutofillGroup(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: entering([
+                            Text('Welcome back', style: P.h1.copyWith(fontSize: 8.97.sp)),
+                            SizedBox(height: 0.59.h),
+                            Text('Sign in to see every PARC unit in one place.', style: P.body),
+                            SizedBox(height: 3.26.h),
+                            LoginField(
+                              controller: auth.employeeCodeController,
+                              label: 'Employee code or email',
+                              icon: CupertinoIcons.person_crop_rectangle,
+                            ),
+                            SizedBox(height: 2.07.h),
+                            LoginField(
+                              controller: auth.passwordController,
+                              label: 'Password',
+                              icon: CupertinoIcons.lock,
+                              secret: true,
+                              onDone: () => _signIn(context),
+                            ),
+                            SizedBox(height: 3.26.h),
+                            PillButton(
+                              auth.isLoading ? 'Signing in…' : 'Sign in',
+                              wide: true,
+                              busy: auth.isLoading,
+                              trailing: auth.isLoading ? null : CupertinoIcons.arrow_right,
+                              onTap: () => _signIn(context),
+                            ),
+                            SizedBox(height: 3.85.h),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                for (final key in ['cc', 'paani', 'aa', 'rth'])
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(horizontal: 1.6.w),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(3.53.r),
+                                      child: Image.asset('assets/units/$key.png', width: 11.54.r, height: 11.54.r),
+                                    ),
                                   ),
-                                ),
-                            ],
-                          ),
-                        ]),
+                              ],
+                            ),
+                          ]),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

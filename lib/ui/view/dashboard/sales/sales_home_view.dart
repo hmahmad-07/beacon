@@ -11,6 +11,7 @@ import '../../../../core/resources/app_colors.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../components/custom_appbar.dart';
 import '../../../components/site_design.dart' hide AppTile;
+import '../../../parc/charts.dart';
 import '../../../parc/widgets.dart';
 import 'sales_activity_view.dart' show SalesDayBadge;
 import 'sales_frame.dart';
@@ -166,6 +167,35 @@ class _SalesHomeViewState extends State<SalesHomeView> {
           salesMoney(sum((c) => c.dashboard!.kpis.returnAmount.abs())),
         ),
       ]),
+      if (sales > 0) ...[
+        const Heading('Who sold it'),
+        ParcCard(
+          child: RingChart(
+            center: salesMoney(bills.toDouble()),
+            note: bills == 1 ? 'bill' : 'bills',
+            parts: [
+              for (final p in ranked)
+                if (_salesOf(p) > 0)
+                  (
+                    name: p.shortName,
+                    value: _salesOf(p),
+                    text: salesMoney(_salesOf(p)),
+                    color: _colorOf(p),
+                  ),
+            ],
+          ),
+        ),
+      ],
+      const Heading('Last 12 months'),
+      ParcCard(
+        child: BarChart(
+          color: _colorOf(_projects[0]),
+          secondColor: _colorOf(_projects[1]),
+          names: (_projects[0].shortName, _projects[1].shortName),
+          text: salesMoney,
+          bars: _months(),
+        ),
+      ),
       const Heading('Businesses'),
       SalesList([
         for (final (i, p) in ranked.indexed)
@@ -193,7 +223,8 @@ class _SalesHomeViewState extends State<SalesHomeView> {
         SalesChartCard.of(salesBlue, [
           for (final d in dates.reversed)
             SalesBar(
-              label: salesDayKeyLabel(d),
+              label: dayText(d, 'd'),
+              full: dayText(d, 'EEEE, d MMMM'),
               value: ofDay(d),
               highlight: d == today,
             ),
@@ -212,6 +243,37 @@ class _SalesHomeViewState extends State<SalesHomeView> {
             value: salesMoney(ofDay(d)),
           ),
       ], empty: 'No bills in this period.'),
+    ];
+  }
+
+  static Color _colorOf(AppProject p) =>
+      salesAccentFor(SalesHubView.salesBusinessFor(p));
+
+  /// Each month of both businesses, side by side.
+  List<ChartBar> _months() {
+    final each = [
+      for (final p in _projects)
+        {
+          for (final m
+              in _all[SalesHubView.salesBusinessFor(p)]!
+                  .dashboard!
+                  .monthlyTrend)
+            m.label: m.salesAmount,
+        },
+    ];
+    final period = context.read<SalesPeriodController>().filters;
+    final shown = isoMonth(salesPeriodDays(period).$2);
+    final months = {...each[0].keys, ...each[1].keys}.toList()..sort();
+    return [
+      for (final m in months)
+        ChartBar(
+          salesMonthKeyLabel(m),
+          each[0][m] ?? 0,
+          second: each[1][m] ?? 0,
+          full: salesMonthKeyFull(m),
+          note: 'Together ${salesMoney((each[0][m] ?? 0) + (each[1][m] ?? 0))}',
+          highlight: m == shown,
+        ),
     ];
   }
 
