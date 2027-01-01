@@ -5,12 +5,13 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/controllers/sales_controller.dart';
 import '../../../../core/controllers/sales_period_controller.dart';
+import '../../../../core/controllers/sales_report_controller.dart';
 import '../../../../core/extensions/routes.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../../core/utils/sales_pdf.dart';
-import '../../../components/site_design.dart' hide AppTile;
+import '../../../components/site_design.dart';
 import '../../../parc/cupertino.dart';
 import '../../../parc/pdf_page.dart';
 import '../../../parc/widgets.dart';
@@ -18,6 +19,7 @@ import 'sales_activity_view.dart';
 import 'sales_frame.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// "Paani", without the dot of the logo.
 String salesBusinessName(SalesBusiness b) => b.label.replaceAll('.', '');
@@ -55,9 +57,9 @@ Future<SalesPdf> salesReportPdf(
   final everything =
       f.shopId == null && f.salespersonId == null && f.clientId == null;
   final answers = await Future.wait([
-    c.fetch('activity', own.toQuery(page: 1, perPage: 1)),
-    if (f.salespersonId == null) c.fetchAll('products', own.toQuery()),
-    if (everything) c.fetchAll('salespersons', own.toQuery()),
+    c.fetch(Report.activity, own.toQuery(page: 1, perPage: 1)),
+    if (f.salespersonId == null) c.fetchAll(Report.products, own.toQuery()),
+    if (everything) c.fetchAll(Report.salespersons, own.toQuery()),
   ]);
   final a = J.of(answers[0]), s = a.j('summary');
   return SalesPdf(
@@ -147,7 +149,9 @@ Future<SalesPdf> salesReportPdf(
 /// The bills of one day with their products.
 Future<SalesPdf> salesBillsPdf(SalesBusiness business, SalesFilters f) async {
   final a = J.of(
-    await SalesController(business: business).fetchAll('activity', f.toQuery()),
+    await SalesController(
+      business: business,
+    ).fetchAll(Report.activity, f.toQuery()),
   );
   final s = a.j('summary');
   return SalesPdf(
@@ -312,116 +316,58 @@ class SalesReportPage extends StatefulWidget {
 }
 
 class _SalesReportPageState extends State<SalesReportPage> {
-  late final _api = SalesController(business: widget.business);
-  late final _period = context.read<SalesPeriodController>();
-  final _text = TextEditingController();
-  Timer? _typing;
-  J? _body;
-  String? _error;
-  bool _loading = true;
-  int _page = 1, _asked = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _period.addListener(_again);
-    _load();
-  }
+  late final _report = SalesReportController(
+    business: widget.business,
+    report: widget.report,
+    period: context.read<SalesPeriodController>(),
+    query: widget.query,
+  );
 
   @override
   void dispose() {
-    _period.removeListener(_again);
-    _typing?.cancel();
-    _text.dispose();
-    _api.dispose();
+    _report.dispose();
     super.dispose();
   }
 
-  void _again() {
-    _page = 1;
-    _load();
-  }
-
-  Map<String, dynamic> _query() => {
-    ..._period.filters.toQuery(),
-    ...widget.query,
-    if (_text.text.trim().isNotEmpty) 'q': _text.text.trim(),
-  };
-
-  Future<void> _load() async {
-    final asked = ++_asked;
-    setState(() => _loading = true);
-    J? body;
-    String? error;
-    try {
-      body = J.of(
-        await _api.fetch(widget.report, {
-          ..._query(),
-          'page': _page,
-          'per_page': 50,
-        }),
-      );
-    } catch (e) {
-      error = '$e';
-    }
-    if (!mounted || asked != _asked) return;
-    setState(() {
-      _loading = false;
-      _body = body;
-      _error = error;
-    });
-  }
-
   @override
-  Widget build(BuildContext context) {
-    final body = _body;
-    final label = widget.period ? salesPeriodLabel(_period.filters) : '';
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: _report, builder: (context, _) => _page());
+
+  Widget _page() {
+    final body = _report.body;
+    final label = widget.period ? salesPeriodLabel(_report.filters) : '';
     return SalesFrame(
       title: widget.title,
       business: widget.business,
-      loading: _loading,
+      loading: _report.loading,
       ready: body != null,
-      error: _error,
-      onRefresh: _load,
-      filters: widget.period ? _period.filters : null,
-      onPeriod: _period.setPeriod,
+      error: _report.error,
+      onRefresh: _report.load,
+      filters: widget.period ? _report.filters : null,
+      onPeriod: _report.period.setPeriod,
       actions: [
         salesPdfButton(
           widget.title,
           '${salesBusinessName(widget.business)} ${widget.title} $label',
-          () async => widget.pdf(
-            J.of(
-              await _api.fetchAll(widget.report, {
-                ..._query(),
-                ...widget.pdfQuery,
-              }),
-            ),
-            label,
-          ),
+          () async => widget.pdf(await _report.all(widget.pdfQuery), label),
         ),
       ],
       children: () => [
-        for (final w in widget.children(body!, _period.filters))
+        for (final w in widget.children(body!, _report.filters))
           if (w is SalesSearchPlace)
             SalesBlock(
               ParcSearchField(
-                controller: _text,
+                controller: _report.search,
                 hint: widget.search!,
-                onChanged: (_) {
-                  _typing?.cancel();
-                  _typing = Timer(const Duration(milliseconds: 450), _again);
-                },
-                onClear: _again,
+                onChanged: (_) => _report.typed(),
+                onClear: _report.restart,
               ),
             )
           else
             w,
         SalesPaginationBar(
           meta: SalesPageMeta.fromJson(body.raw['meta']),
-          onPage: (p) {
-            _page = p;
-            _load();
-          },
+          onPage: _report.openPage,
         ),
       ],
     );
@@ -442,7 +388,7 @@ Widget salesProductsPage(SalesBusiness b) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'products',
+    report: Report.products,
     title: 'Products',
     search: 'Search a product',
     children: (body, _) {
@@ -496,7 +442,7 @@ Widget salesInvoicesPage(SalesBusiness b) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'invoices',
+    report: Report.invoices,
     title: 'Invoices',
     children: (body, _) {
       final s = body.j('summary');
@@ -579,7 +525,7 @@ Widget _invoicePage(SalesBusiness b, J invoice) {
   ];
   return SalesReportPage(
     business: b,
-    report: 'invoices',
+    report: Report.invoices,
     title: 'Invoice $no',
     query: {'invoice_no': no},
     period: false,
@@ -674,7 +620,7 @@ Widget salesBalancesPage(SalesBusiness b) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'balances',
+    report: Report.balances,
     title: 'Client balances',
     search: 'Search a client',
     children: (body, _) {
@@ -784,7 +730,7 @@ Widget salesLedgerPage(SalesBusiness b, String clientId, String name) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'balances',
+    report: Report.balances,
     title: name,
     query: {'client_id': clientId},
     children: (body, _) {
@@ -938,7 +884,7 @@ Widget salesRatesPage(SalesBusiness b) {
   );
   return SalesReportPage(
     business: b,
-    report: 'rates',
+    report: Report.rates,
     title: 'Client rates',
     search: 'Search a client',
     period: false,
@@ -1044,7 +990,7 @@ Widget salesWaitingRatesPage(SalesBusiness b) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'rates',
+    report: Report.rates,
     title: 'Waiting for approval',
     query: const {'view': 'waiting'},
     search: 'Search a client or product',
@@ -1109,7 +1055,7 @@ Widget salesRateChangesPage(SalesBusiness b) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'rates',
+    report: Report.rates,
     title: 'Changed rates',
     query: const {'view': 'changes'},
     search: 'Search a client or product',
@@ -1165,7 +1111,7 @@ Widget salesClientRatesPage(SalesBusiness b, String clientId, String name) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'rates',
+    report: Report.rates,
     title: name,
     query: {'client_id': clientId},
     period: false,
@@ -1251,7 +1197,7 @@ Widget salesOrdersPage(SalesBusiness b) {
   final accent = salesAccentFor(b);
   return SalesReportPage(
     business: b,
-    report: 'orders',
+    report: Report.orders,
     title: 'Sale orders',
     period: false,
     children: (body, _) {

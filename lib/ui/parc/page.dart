@@ -3,18 +3,19 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../core/extensions/sizer.dart';
 import '../../core/controllers/api_query.dart';
-import '../../core/network/parc_api.dart';
+import '../../core/controllers/download_controller.dart';
+import '../../core/services/file_service.dart';
 import '../../core/utils/json_x.dart';
 import '../../core/utils/utils.dart';
 import '../components/custom_appbar.dart';
 import 'motion.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 import 'widgets.dart';
 import 'loading.dart';
+import '../../core/network/api_paths.dart';
 
 /// A screen filled by one address of the unified backend: header, filters,
 /// blocks made from the data, then (for lists) its rows, page after page.
@@ -80,7 +81,7 @@ class ApiPage extends StatelessWidget {
           child: SafeArea(child: _body(context, q)),
         );
         return Scaffold(
-          backgroundColor: Colors.transparent,
+          backgroundColor: AppColor.transparent,
           appBar: CustomAppBar(
             title: title,
             actions: [
@@ -89,7 +90,7 @@ class ApiPage extends StatelessWidget {
                 DownloadButton(
                   icon: CupertinoIcons.arrow_down_to_line,
                   tooltip: 'Download Excel',
-                  path: '/export/$export',
+                  path: ApiPath.export(export!),
                   query: () => q.params,
                   name: '$export-${isoDay(pkToday())}.xlsx',
                 ),
@@ -256,46 +257,30 @@ class DownloadButton extends StatefulWidget {
 }
 
 class _DownloadButtonState extends State<DownloadButton> {
-  final ValueNotifier<bool> _busy = ValueNotifier(false);
+  final _download = DownloadController();
 
   @override
   void dispose() {
-    _busy.dispose();
+    _download.dispose();
     super.dispose();
   }
 
   Future<void> _get() async {
-    _busy.value = true;
-    try {
-      final data = await ParcApi.file(widget.path, widget.query?.call() ?? const {});
-      {
-        await SharePlus.instance.share(
-          ShareParams(
-            files: [
-              XFile.fromData(
-                data,
-                name: widget.name,
-                mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-              ),
-            ],
-            fileNameOverrides: [widget.name],
-          ),
-        );
-      }
-    } on ParcError catch (e) {
-      if (mounted) Utils.showSnackBar(context, e.message);
-    } catch (_) {
-      if (mounted) Utils.showSnackBar(context, 'The file could not be opened.');
-    }
-    if (mounted) _busy.value = false;
+    final problem = await _download.share(
+      widget.path,
+      name: widget.name,
+      type: FileService.excel,
+      query: widget.query?.call() ?? const {},
+    );
+    if (problem != null && mounted) Utils.showSnackBar(context, problem);
   }
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: _busy,
-    builder: (context, busy, _) => widget.label == null
-        ? RoundIcon(widget.icon, tooltip: widget.tooltip, busy: busy, onTap: _get)
-        : PillButton(widget.label!, icon: widget.icon, busy: busy, onTap: _get),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _download,
+    builder: (context, _) => widget.label == null
+        ? RoundIcon(widget.icon, tooltip: widget.tooltip, busy: _download.busy, onTap: _get)
+        : PillButton(widget.label!, icon: widget.icon, busy: _download.busy, onTap: _get),
   );
 }
 
@@ -319,7 +304,11 @@ class PercentRing extends StatelessWidget {
         child: Center(
           child: Text(
             '${v.round()}%',
-            style: TextStyle(fontSize: size * .23, fontWeight: FontWeight.w800, color: dark ? Colors.white : P.ink),
+            style: TextStyle(
+              fontSize: size * .23,
+              fontWeight: FontWeight.w800,
+              color: dark ? AppColor.white : AppColor.ink,
+            ),
           ),
         ),
       ),
@@ -342,12 +331,12 @@ class _RingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = width
       ..strokeCap = StrokeCap.round
-      ..color = dark ? const Color(0x33FFFFFF) : const Color(0xFFEDEAE2);
+      ..color = dark ? AppColor.white20 : AppColor.track;
     canvas.drawArc(arc, 0, 2 * math.pi, false, line);
     if (value <= 0) return;
     line
-      ..color = P.gold
-      ..shader = P.goldFill.createShader(rect);
+      ..color = AppColor.gold
+      ..shader = AppGradient.gold.createShader(rect);
     canvas.drawArc(arc, -math.pi / 2, 2 * math.pi * value.clamp(0, 1), false, line);
   }
 

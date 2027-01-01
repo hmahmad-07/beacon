@@ -8,13 +8,14 @@ import '../../parc/filters.dart';
 import '../../parc/page.dart';
 import '../../parc/motion.dart';
 import '../../parc/charts.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../people/person_widgets.dart';
 import 'costing_widgets.dart';
 import '../notices/day_activity.dart';
 import 'dish_views.dart';
 import 'rate_views.dart';
+import '../../../core/network/api_paths.dart';
 
 /// Corporate Canteen's costing site for the CEO: this month in numbers and
 /// the way to every quotation, dish and rate. Only for reading.
@@ -23,7 +24,7 @@ class CostingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/overview',
+    path: ApiPath.costing,
     title: 'Costing',
     blocks: (context, q, d) {
       final c = d.j('counts');
@@ -153,7 +154,7 @@ class ComingEventsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/overview',
+    path: ApiPath.costing,
     title: 'Coming events',
     blocks: (context, q, d) => [
       if (d.l('coming').isEmpty)
@@ -169,7 +170,7 @@ class CostingReportsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/overview',
+    path: ApiPath.costing,
     title: 'Reports',
     blocks: (context, q, d) => [
       const Heading('Last 6 months'),
@@ -192,7 +193,7 @@ class CostingReportsView extends StatelessWidget {
           child: Column(
             children: [
               for (final (i, h) in d.l('movers').indexed) ...[
-                if (i > 0) Divider(height: 5.13.r, color: P.line),
+                if (i > 0) Divider(height: 5.13.r, color: AppColor.line),
                 RateChange(h),
               ],
             ],
@@ -211,12 +212,15 @@ class CostingHero extends StatelessWidget implements Flush {
 
   @override
   Widget build(BuildContext context) {
-    final soft = Colors.white.withValues(alpha: .72);
+    final soft = AppColor.white.withValues(alpha: .72);
     return NightHero(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Confirmed orders, ${dayText('${d.s('month')}-01', 'MMMM yyyy')}', style: P.small.copyWith(color: soft)),
+          Text(
+            'Confirmed orders, ${dayText('${d.s('month')}-01', 'MMMM yyyy')}',
+            style: AppText.small.copyWith(color: soft),
+          ),
           SizedBox(height: 0.3.h),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -224,11 +228,11 @@ class CostingHero extends StatelessWidget implements Flush {
               'PKR ${money(d.n('won'))}',
               builder: (context, value) => Text(
                 value,
-                style: P.h1.copyWith(color: P.goldLight, fontSize: 8.97.sp),
+                style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 8.97.sp),
               ),
             ),
           ),
-          Text('of PKR ${money(d.n('quoted'))} quoted', style: P.body.copyWith(color: soft)),
+          Text('of PKR ${money(d.n('quoted'))} quoted', style: AppText.body.copyWith(color: soft)),
           SizedBox(height: 2.07.h),
           MiniStats(dark: true, [
             ('${d.i('quotations')}', 'Quotations'),
@@ -251,7 +255,7 @@ class QuotesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/quotations',
+    path: ApiPath.quotations,
     params: {if (status.isNotEmpty) 'status': status, if (low) 'show': 'low'},
     title: low ? 'Margin watch' : 'Quotations',
     filters: (context, q) {
@@ -279,7 +283,7 @@ class PricingRulesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/policy',
+    path: ApiPath.pricingRules,
     title: 'Pricing rules',
     blocks: (context, q, d) => [
       const Heading('Margin and price'),

@@ -10,11 +10,12 @@ import '../sales/sales_ui.dart';
 import 'hr_page.dart';
 import 'hr_parts.dart';
 import 'hr_person_view.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// A month of attendance, day by day.
 Widget hrAttendancePage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'attendance',
+  report: Report.attendance,
   title: 'Attendance',
   children: (v) {
     final s = v.summary, days = v.body.l('data');
@@ -153,7 +154,7 @@ Widget _monthTile(HrScope scope, J p) => HrPersonTile(
 /// Everybody's month, the most absent first.
 Widget _eachPersonPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'attendance',
+  report: Report.attendance,
   title: 'Every person',
   children: (v) {
     final people = [...v.body.l('people')]..sort((a, b) => b.i('absent').compareTo(a.i('absent')));
@@ -174,7 +175,7 @@ Widget _eachPersonPage(HrScope scope) => HrPage(
 /// One day with everybody: who came, who did not and why.
 Widget hrDayPage(HrScope scope, DateTime day) => HrPage(
   scope: scope,
-  report: 'attendance',
+  report: Report.attendance,
   title: 'Attendance of a day',
   day: day,
   children: (v) {

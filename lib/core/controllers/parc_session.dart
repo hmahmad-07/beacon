@@ -10,28 +10,24 @@ import '../constants/constants.dart';
 import '../network/parc_api.dart';
 import '../services/push_service.dart';
 import '../utils/json_x.dart';
-import '../utils/session_guard.dart';
+import '../network/api_paths.dart';
 
 /// Sign-in to the unified backend, which decides who may use this app (the
 /// Super Admin, and people with the "PARC app" tick on the dashboard), who the
 /// person is and what they may open.
 class ParcSession extends ChangeNotifier {
-  ParcSession() {
-    ParcApi.onLoginEnded = SessionGuard.handleExpired;
-  }
-
   static const _storage = FlutterSecureStorage();
   static const _tokenKey = 'parc_token', _meKey = 'parc_me';
 
   J _me = const J({});
 
+  /// Called when the server no longer accepts the login.
+  set onEnded(VoidCallback? call) => ParcApi.onLoginEnded = call;
+
   bool get isSignedIn => ParcApi.token.isNotEmpty;
   J get user => _me.j('user');
   bool get isAdmin => user.b('is_admin');
   bool canOpen(String app) => user.j('apps').b(app);
-
-  /// HR, Sales or Inventory: the modules answered by the old admin server.
-  bool get hasModules => const ['hr', 'sales', 'inventory'].any(canOpen);
 
   /// Choices for the filters.
   List<J> get sites => _me.l('sites');
@@ -40,7 +36,7 @@ class ParcSession extends ChangeNotifier {
   /// Null when it worked, otherwise what went wrong.
   Future<ParcError?> signIn(String login, String password) async {
     try {
-      final data = await ParcApi.post('/auth/login', {'login': login, 'password': password});
+      final data = await ParcApi.post(ApiPath.login, {'login': login, 'password': password});
       ParcApi.token = data.s('token') ?? '';
       _show(J({'user': data.j('user').raw}));
       await _storage.write(key: _tokenKey, value: ParcApi.token);
@@ -70,7 +66,7 @@ class ParcSession extends ChangeNotifier {
   /// Latest access rights and filter choices. Keeps the saved ones offline.
   Future<void> refresh() async {
     try {
-      _show(await ParcApi.get('/me'));
+      _show(await ParcApi.get(ApiPath.me));
       await _save();
       notifyListeners();
     } on ParcError catch (e) {
@@ -82,7 +78,7 @@ class ParcSession extends ChangeNotifier {
   /// when the server does not accept something.
   Future<void> updateProfile(Map<String, String> values, {Uint8List? photo, bool removePhoto = false}) async {
     final data = await ParcApi.postForm(
-      '/profile',
+      ApiPath.profile,
       FormData.fromMap({
         ...values,
         if (photo != null) 'photo': MultipartFile.fromBytes(photo, filename: 'photo.jpg'),
@@ -98,7 +94,7 @@ class ParcSession extends ChangeNotifier {
     if (isSignedIn) {
       unawaited(PushService.stop());
       try {
-        await ParcApi.post('/auth/logout').timeout(const Duration(seconds: 4));
+        await ParcApi.post(ApiPath.logout).timeout(const Duration(seconds: 4));
       } catch (_) {
         // Offline: the login is still removed from this phone.
       }

@@ -6,6 +6,7 @@ import '../models/Sales/sales_ledger_directory.dart';
 import '../models/Sales/sales_models.dart';
 import '../network/office_api.dart';
 import 'sales_period_controller.dart';
+import '../network/api_paths.dart';
 
 /// Which client list the clients screen shows (moved here from the view so
 /// the screen's state lives in the controller).
@@ -90,18 +91,6 @@ class SalesController extends ChangeNotifier {
     clientPickId = null;
     clientPickName = null;
     clientPage = 1;
-    notifyListeners();
-  }
-
-  void selectClientPicker(String? id, String? name) {
-    clientPickId = id;
-    clientPickName = name;
-    clientPage = 1;
-    notifyListeners();
-  }
-
-  void setClientPage(int page) {
-    clientPage = page;
     notifyListeners();
   }
 
@@ -204,7 +193,7 @@ class SalesController extends ChangeNotifier {
   // ----------------------------------------------------------- reports
 
   Future<void> loadInternalClients({int page = 1, int perPage = 25}) async {
-    const report = 'internal_clients';
+    const report = Report.internalClients;
     final query = filters.toQuery(page: page, perPage: perPage);
     final seq = _begin(report, query, () {
       internalClients = null;
@@ -230,7 +219,7 @@ class SalesController extends ChangeNotifier {
   }
 
   Future<void> loadExternalBookers({int page = 1, int perPage = 25}) async {
-    const report = 'external_bookers';
+    const report = Report.externalBookers;
     final query = filters.toQuery(page: page, perPage: perPage);
     final seq = _begin(report, query, () {
       externalBookers = null;
@@ -268,43 +257,8 @@ class SalesController extends ChangeNotifier {
     }
   }
 
-  /// `clientId` is required by the API for the SKU breakdown.
-  Future<void> loadClientSkus({
-    required String clientId,
-    int page = 1,
-    int perPage = 25,
-  }) async {
-    const report = 'client_skus';
-    final query = filters
-        .copyWith(clientId: clientId)
-        .toQuery(page: page, perPage: perPage);
-    final seq = _begin(report, query, () {
-      skuClient = null;
-      clientSkus = null;
-    });
-    skuLoading = true;
-    skuError = null;
-    notifyListeners();
-    try {
-      final body = await _get(report, query);
-      if (!_isCurrent(report, seq)) return;
-      skuClient = SalesClientInfo.fromJson(salesMap(body['client']));
-      clientSkus = _page(body, ClientSkuSales.fromJson);
-      _commit(report, query);
-    } catch (e) {
-      if (!_isCurrent(report, seq)) return;
-      _clear[report]?.call();
-      skuError = _message(e);
-    } finally {
-      if (_isCurrent(report, seq)) {
-        skuLoading = false;
-        notifyListeners();
-      }
-    }
-  }
-
   Future<void> loadSalespersons({int page = 1, int perPage = 25}) async {
-    const report = 'salespersons';
+    const report = Report.salespersons;
     final query = filters.toQuery(page: page, perPage: perPage);
     final seq = _begin(report, query, () {
       salespersons = null;
@@ -330,7 +284,7 @@ class SalesController extends ChangeNotifier {
   }
 
   Future<void> loadDashboard() async {
-    const report = 'dashboard';
+    const report = Report.dashboard;
     final query = filters.toQuery();
     final seq = _begin(report, query, () {
       dashboard = null;
@@ -358,7 +312,7 @@ class SalesController extends ChangeNotifier {
   /// The sales of every day of the period, and a page of its bills. Pages that
   /// show only the days ask for a single bill.
   Future<void> loadActivity({int page = 1, int perPage = 1}) async {
-    const report = 'activity';
+    const report = Report.activity;
     final query = filters.toQuery(page: page, perPage: perPage);
     final seq = _begin(report, query, () {
       activity = null;
@@ -387,7 +341,7 @@ class SalesController extends ChangeNotifier {
   /// sales (dashboard scoped by `client_id`), the monthly ledger (Paani and CC)
   /// and the products sold to that client.
   Future<void> loadClientDetail({required String clientId}) async {
-    const report = 'client_detail';
+    const report = Report.clientDetail;
     final scoped = filters.copyWith(clientId: clientId);
     final query = scoped.toQuery();
     final seq = _begin(report, query, () {
@@ -401,8 +355,8 @@ class SalesController extends ChangeNotifier {
     notifyListeners();
     try {
       final responses = await Future.wait([
-        _get('dashboard', query),
-        _get('client_skus', scoped.toQuery(page: 1, perPage: 100)),
+        _get(Report.dashboard, query),
+        _get(Report.clientSkus, scoped.toQuery(page: 1, perPage: 100)),
       ]);
 
       ClientLedger? ledger;
@@ -451,7 +405,7 @@ class SalesController extends ChangeNotifier {
     final orderbookerId = filters.orderbookerId?.trim() ?? '';
     if (orderbookerId.isNotEmpty) query['orderbooker_id'] = orderbookerId;
 
-    final body = await _get('client_ledger', query);
+    final body = await _get(Report.clientLedger, query);
     final raw = body['data'];
     if (raw is! List || raw.isEmpty) return null;
     return ClientLedger.fromJson(Map<String, dynamic>.from(raw.first as Map));
@@ -464,75 +418,12 @@ class SalesController extends ChangeNotifier {
   String? bookerTrendId;
   SalesDashboard? bookerDashboard;
 
-  Future<void> loadOrderBookerTrend({required String orderbookerId}) async {
-    const report = 'booker_trend';
-    final query = filters.copyWith(orderbookerId: orderbookerId).toQuery();
-    final seq = _begin(report, query, () {
-      bookerDashboard = null;
-    });
-    bookerLoading = true;
-    bookerError = null;
-    bookerTrendId = orderbookerId;
-    notifyListeners();
-    try {
-      final body = await _get('dashboard', query);
-      if (!_isCurrent(report, seq)) return;
-      bookerDashboard = SalesDashboard.fromJson(salesMap(body['data']));
-      _commit(report, query);
-    } catch (e) {
-      if (!_isCurrent(report, seq)) return;
-      _clear[report]?.call();
-      bookerError = _message(e);
-    } finally {
-      if (_isCurrent(report, seq)) {
-        bookerLoading = false;
-        notifyListeners();
-      }
-    }
-  }
-
   /// Picker lists from the directory endpoint. It is not narrowed by any
   /// salesperson, booker, client or SKU filter, so choosing one person never
   /// hides the others. Only the period applies.
   bool pickerLoading = false;
   String? pickerError;
   SalesDirectory? directory;
-
-  Future<void> loadPickerOptions() async {
-    const report = 'directory';
-    final seq = _nextSequence(report);
-    pickerLoading = true;
-    pickerError = null;
-    notifyListeners();
-    try {
-      final query = filters
-          .copyWith(
-            salespersonId: '',
-            orderbookerId: '',
-            clientId: '',
-            sku: '',
-            clientType: '',
-          )
-          .toQuery();
-      if (query.containsKey('date')) {
-        final day = query.remove('date');
-        query['date_from'] = day;
-        query['date_to'] = day;
-      }
-      final body = await _get(report, query);
-      if (!_isCurrent(report, seq)) return;
-      directory = SalesDirectory.fromJson(salesMap(body['data']));
-    } catch (e) {
-      if (!_isCurrent(report, seq)) return;
-      _clear[report]?.call();
-      pickerError = _message(e);
-    } finally {
-      if (_isCurrent(report, seq)) {
-        pickerLoading = false;
-        notifyListeners();
-      }
-    }
-  }
 
   // ----------------------------------------------------------- transport
 
@@ -571,7 +462,8 @@ class SalesController extends ChangeNotifier {
   }
 
   /// Endpoint: `sales_<cc|paani>_<report>.php`.
-  String _endpoint(String report) => 'sales_${business.code}_$report.php';
+  String _endpoint(String report) =>
+      Report.file('sales_${business.code}_', report);
 
   Future<Map<String, dynamic>> _get(
     String report,

@@ -4,22 +4,14 @@ import 'package:flutter/material.dart';
 
 import '../../core/extensions/sizer.dart';
 import 'motion.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 
 /// The charts of every module's first page: bars that say their number when
 /// they are touched, and a ring with its parts.
 
 /// Colours of the parts of a ring, apart from each other also for eyes that
 /// do not see red and green well.
-const chartColors = [
-  Color(0xFFD4A843),
-  Color(0xFF1C91B5),
-  Color(0xFF0F766E),
-  Color(0xFFD9541E),
-  Color(0xFF6D5BD0),
-  Color(0xFFB83280),
-];
-const chartRest = Color(0xFFB9BEC9);
+const chartColors = [AppColor.gold, AppColor.paani, AppColor.teal, AppColor.cc, AppColor.violet, AppColor.plum];
 
 /// One place on a bar chart.
 class ChartBar {
@@ -48,7 +40,7 @@ class BarChart extends StatefulWidget {
     required this.bars,
     required this.color,
     required this.text,
-    this.secondColor = P.gold,
+    this.secondColor = AppColor.gold,
     this.names,
     this.height,
   });
@@ -90,7 +82,7 @@ class _BarChartState extends State<BarChart> {
     final bars = widget.bars;
     final top = bars.fold<double>(0, (m, b) => math.max(m, math.max(b.value, b.second ?? 0)));
     final at = _at, one = bars[at];
-    final strong = P.title.copyWith(fontSize: 4.2.sp, fontFeatures: const [FontFeature.tabularFigures()]);
+    final strong = AppText.title.copyWith(fontSize: 4.2.sp, fontFeatures: const [FontFeature.tabularFigures()]);
     Widget key(Color color, String name, double value) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -100,7 +92,7 @@ class _BarChartState extends State<BarChart> {
           decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(.8.r)),
         ),
         SizedBox(width: 1.4.w),
-        Text('$name ', style: P.small),
+        Text('$name ', style: AppText.small),
         Text(widget.text(value), style: strong.copyWith(fontSize: 3.61.sp)),
       ],
     );
@@ -114,7 +106,7 @@ class _BarChartState extends State<BarChart> {
                 one.full ?? one.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: P.small.copyWith(fontWeight: FontWeight.w600, color: P.ink2),
+                style: AppText.small.copyWith(fontWeight: FontWeight.w600, color: AppColor.ink2),
               ),
             ),
             SizedBox(width: 2.w),
@@ -123,7 +115,7 @@ class _BarChartState extends State<BarChart> {
             else if (one.note != null)
               Text(
                 one.note!,
-                style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.ink),
+                style: AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.ink),
               ),
           ],
         ),
@@ -135,7 +127,7 @@ class _BarChartState extends State<BarChart> {
             children: [key(widget.color, a, one.value), key(widget.secondColor, b, one.second ?? 0)],
           ),
         ] else if (one.note != null)
-          Text(one.note!, style: P.small.copyWith(fontSize: 3.03.sp)),
+          Text(one.note!, style: AppText.small.copyWith(fontSize: 3.03.sp)),
         SizedBox(height: 1.4.h),
         LayoutBuilder(
           builder: (context, box) {
@@ -182,7 +174,7 @@ class _BarChartState extends State<BarChart> {
                   left: 0,
                   right: 0,
                   bottom: part * (height - 1),
-                  child: Container(height: 1, color: part == 0 ? P.line : P.line.withValues(alpha: .6)),
+                  child: Container(height: 1, color: part == 0 ? AppColor.line : AppColor.line.withValues(alpha: .6)),
                 ),
               Grow(
                 1,
@@ -232,7 +224,7 @@ class _BarChartState extends State<BarChart> {
                               style: TextStyle(
                                 fontSize: 2.74.sp,
                                 fontWeight: i == at ? FontWeight.w800 : FontWeight.w500,
-                                color: i == at ? P.ink : P.muted,
+                                color: i == at ? AppColor.ink : AppColor.muted,
                               ),
                             ),
                           ),
@@ -279,8 +271,8 @@ List<RingPart> ringParts(
   final left = math.max(sum, total ?? 0) - first.fold<double>(0, (s, p) => s + p.$2);
   return [
     for (final (i, p) in first.indexed)
-      (name: p.$1, value: p.$2, text: text(p.$2), color: i < chartColors.length ? chartColors[i] : chartRest),
-    if (left > .5) (name: rest, value: left, text: text(left), color: chartRest),
+      (name: p.$1, value: p.$2, text: text(p.$2), color: i < chartColors.length ? chartColors[i] : AppColor.rest),
+    if (left > .5) (name: rest, value: left, text: text(left), color: AppColor.rest),
   ];
 }
 
@@ -318,12 +310,12 @@ class RingChart extends StatelessWidget {
                     child: Text(
                       center,
                       maxLines: 1,
-                      style: P.h2.copyWith(fontSize: 5.2.sp, fontFeatures: const [FontFeature.tabularFigures()]),
+                      style: AppText.h2.copyWith(fontSize: 5.2.sp, fontFeatures: const [FontFeature.tabularFigures()]),
                     ),
                   ),
                   FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(note, maxLines: 1, style: P.small.copyWith(fontSize: 2.9.sp)),
+                    child: Text(note, maxLines: 1, style: AppText.small.copyWith(fontSize: 2.9.sp)),
                   ),
                 ],
               ),
@@ -351,13 +343,13 @@ class RingChart extends StatelessWidget {
                     p.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: P.small.copyWith(color: P.ink2),
+                    style: AppText.small.copyWith(color: AppColor.ink2),
                   ),
                 ),
                 SizedBox(width: 1.6.w),
                 Text(
                   shares && sum > 0 ? '${(100 * p.value / sum).toStringAsFixed(0)}%' : p.text,
-                  style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.ink),
+                  style: AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.ink),
                 ),
               ],
             ),
@@ -391,7 +383,7 @@ class _RingPainter extends CustomPainter {
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = width
-      ..color = const Color(0xFFEDEAE2);
+      ..color = AppColor.track;
     final sum = parts.fold<double>(0, (s, p) => s + p.value);
     if (sum <= 0) {
       canvas.drawArc(arc, 0, 2 * math.pi, false, line);

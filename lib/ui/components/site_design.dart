@@ -1,15 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import '../../core/extensions/routes.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/models/project_model.dart';
-import '../../core/resources/app_colors.dart';
-import '../parc/theme.dart';
-import '../parc/widgets.dart' show NightHero;
-import 'site_widgets.dart';
+import '../../core/resources/resources.dart';
+import '../parc/motion.dart';
 
 export 'site_widgets.dart';
 
@@ -39,11 +35,11 @@ Color siteNight(Color accent) => siteShade(accent, -0.26);
 /// fall back to the app's navy.
 Color siteAccentForShop(String? shopId) {
   final id = (shopId ?? '').trim().toLowerCase();
-  if (id.isEmpty) return AppColor.appColor1;
+  if (id.isEmpty) return AppColor.night;
   for (final project in AppProject.all) {
     if (project.id.toLowerCase() == id) return project.accent;
   }
-  return AppColor.appColor1;
+  return AppColor.night;
 }
 
 /// Logo asset for a shop ID, when the site is a known project.
@@ -63,7 +59,7 @@ ThemeData siteThemeData(ThemeData base, Color accent) {
   return base.copyWith(
     colorScheme: base.colorScheme.copyWith(
       primary: accent,
-      onPrimary: Colors.white,
+      onPrimary: AppColor.white,
       secondary: accent,
       primaryContainer: soft,
       onPrimaryContainer: accent,
@@ -79,7 +75,7 @@ ThemeData siteThemeData(ThemeData base, Color accent) {
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: accent,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColor.white,
         elevation: 0,
         shape: const StadiumBorder(),
       ),
@@ -87,7 +83,7 @@ ThemeData siteThemeData(ThemeData base, Color accent) {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: accent,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColor.white,
         shape: const StadiumBorder(),
       ),
     ),
@@ -103,22 +99,22 @@ ThemeData siteThemeData(ThemeData base, Color accent) {
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: accent,
-      foregroundColor: Colors.white,
+      foregroundColor: AppColor.white,
     ),
     inputDecorationTheme: base.inputDecorationTheme.copyWith(
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: accent, width: 1.5),
+        borderRadius: BorderRadius.circular(4.49.r),
+        borderSide: BorderSide(color: accent, width: AppSize.stroke),
       ),
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? accent : AppColor.grey,
+        (s) => s.contains(WidgetState.selected) ? accent : AppColor.muted,
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected)
             ? accent.withValues(alpha: 0.35)
-            : AppColor.appLightColor,
+            : AppColor.line,
       ),
     ),
     checkboxTheme: CheckboxThemeData(
@@ -128,12 +124,12 @@ ThemeData siteThemeData(ThemeData base, Color accent) {
     ),
     radioTheme: RadioThemeData(
       fillColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? accent : AppColor.grey,
+        (s) => s.contains(WidgetState.selected) ? accent : AppColor.muted,
       ),
     ),
     chipTheme: base.chipTheme.copyWith(
       selectedColor: accent,
-      checkmarkColor: Colors.white,
+      checkmarkColor: AppColor.white,
     ),
     tabBarTheme: base.tabBarTheme.copyWith(
       labelColor: accent,
@@ -141,7 +137,7 @@ ThemeData siteThemeData(ThemeData base, Color accent) {
     ),
     datePickerTheme: base.datePickerTheme.copyWith(
       headerBackgroundColor: accent,
-      headerForegroundColor: Colors.white,
+      headerForegroundColor: AppColor.white,
       todayBorder: BorderSide(color: accent),
     ),
   );
@@ -156,7 +152,7 @@ class SiteScope extends InheritedWidget {
   /// The site colour, or the app navy outside a site.
   static Color of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<SiteScope>()?.accent ??
-      AppColor.appColor1;
+      AppColor.night;
 
   static Color? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<SiteScope>()?.accent;
@@ -176,22 +172,10 @@ class SiteScope extends InheritedWidget {
   bool updateShouldNotify(SiteScope oldWidget) => oldWidget.accent != accent;
 }
 
-extension SiteContext on BuildContext {
-  /// The colour of the site this screen belongs to.
-  Color get siteAccent => SiteScope.of(this);
-
-  /// Opens [page] in the same site colour as this screen.
-  Future<dynamic>? pushSite(Widget page) {
-    final accent = SiteScope.maybeOf(this);
-    if (accent == null) return AppRoutes.push(page);
-    return AppRoutes.push(SiteScope.wrap(accent: accent, child: page));
-  }
-}
-
 // ───────────────────────────── Surfaces ─────────────────────────────
 
 /// Shadow used by every white card.
-List<BoxShadow> get siteCardShadow => P.shadow;
+List<BoxShadow> get siteCardShadow => AppShadow.card;
 
 /// Press-to-shrink tap wrapper.
 class SitePressable extends StatefulWidget {
@@ -228,7 +212,7 @@ class _SitePressableState extends State<SitePressable> {
       onTap: widget.onTap,
       child: AnimatedScale(
         scale: _down ? widget.scale : 1,
-        duration: const Duration(milliseconds: 120),
+        duration: Motion.press,
         curve: Curves.easeOut,
         child: widget.child,
       ),
@@ -291,7 +275,7 @@ class SitePill extends StatelessWidget {
 
   /// Solid pill in [color] with white text.
   factory SitePill.solid(String text, Color color, {IconData? icon}) =>
-      SitePill(text, bg: color, fg: Colors.white, icon: icon);
+      SitePill(text, bg: color, fg: AppColor.white, icon: icon);
 
   final String text;
   final Color bg, fg;
@@ -303,7 +287,7 @@ class SitePill extends StatelessWidget {
     padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.6.h),
     decoration: BoxDecoration(
       color: bg,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(6.41.r),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -327,46 +311,6 @@ class SitePill extends StatelessWidget {
       ],
     ),
   );
-}
-
-/// Section heading: accent bar, bold title, optional count pill or trailing.
-class SiteSectionTitle extends StatelessWidget {
-  const SiteSectionTitle(
-    this.title, {
-    super.key,
-    this.count,
-    this.trailing,
-    this.padding,
-  });
-
-  final String title;
-  final int? count;
-  final Widget? trailing;
-  final EdgeInsetsGeometry? padding;
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = context.siteAccent;
-    return Padding(
-      padding: padding ?? EdgeInsets.only(top: 1.48.h, bottom: 1.48.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: P.h2,
-            ),
-          ),
-          if (trailing != null)
-            trailing!
-          else if (count != null)
-            SitePill.tint("$count", accent),
-        ],
-      ),
-    );
-  }
 }
 
 /// Square icon tile with the site gradient and glow.
@@ -398,343 +342,14 @@ class SiteIconBadge extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: base.withValues(alpha: 0.32),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: AppShadow.glow(base, alpha: 0.32, drop: 4),
       ),
-      child: Icon(icon, color: Colors.white, size: box * 0.5),
-    );
-  }
-}
-
-/// Small round tinted icon (used inside rows and stat cards).
-class SiteIconDot extends StatelessWidget {
-  const SiteIconDot(this.icon, {super.key, this.color, this.size});
-
-  final IconData icon;
-  final Color? color;
-  final double? size;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = color ?? context.siteAccent;
-    final s = size ?? 4.6.w;
-    return Container(
-      padding: EdgeInsets.all(s * 0.45),
-      decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.12),
-        shape: BoxShape.circle,
-      ),
-      child: Icon(icon, size: s, color: c),
-    );
-  }
-}
-
-/// Round arrow used at the end of tappable rows.
-class SiteArrow extends StatelessWidget {
-  const SiteArrow({super.key, this.color});
-
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = color ?? context.siteAccent;
-    return Container(
-      width: 34,
-      height: 34,
-      decoration: const BoxDecoration(
-        color: P.goldSoft,
-        shape: BoxShape.circle,
-      ),
-      child: Icon(
-        CupertinoIcons.arrow_right,
-        size: 17,
-        color: color == null ? P.goldText : c,
-      ),
+      child: Icon(icon, color: AppColor.white, size: box * 0.5),
     );
   }
 }
 
 // ───────────────────────────── Headers ─────────────────────────────
-
-/// Tinted header card (as on the department screen): logo or icon, title,
-/// site line in the site colour, optional description and a solid badge.
-class SiteHeaderCard extends StatelessWidget {
-  const SiteHeaderCard({
-    super.key,
-    required this.title,
-    this.subtitle,
-    this.description,
-    this.logoAsset,
-    this.icon,
-    this.badge,
-    this.trailing,
-    this.margin,
-    this.heroTag,
-  });
-
-  final String title;
-  final String? subtitle;
-  final String? description;
-  final String? logoAsset;
-  final IconData? icon;
-  final String? badge;
-  final Widget? trailing;
-  final EdgeInsetsGeometry? margin;
-  final String? heroTag;
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = context.siteAccent;
-
-    Widget? lead;
-    if (logoAsset != null) {
-      lead = SiteLogo(asset: logoAsset, accent: accent, size: 15.w);
-      if (heroTag != null) lead = Hero(tag: heroTag!, child: lead);
-    } else if (icon != null) {
-      lead = SiteIconBadge(icon!, size: 13.w);
-    }
-
-    return Padding(
-      padding: margin ?? EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 0),
-      child: NightHero(
-        colors: (accent, siteNight(accent)),
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            if (lead != null) ...[lead, SizedBox(width: 3.5.w)],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 4.6.sp,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
-                      height: 1.15,
-                    ),
-                  ),
-                  if (subtitle != null && subtitle!.isNotEmpty) ...[
-                    SizedBox(height: 0.3.h),
-                    Text(
-                      subtitle!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 3.3.sp,
-                        fontWeight: FontWeight.w700,
-                        color: P.goldLight,
-                      ),
-                    ),
-                  ],
-                  if (description != null && description!.isNotEmpty) ...[
-                    SizedBox(height: 0.3.h),
-                    Text(
-                      description!,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 3.sp,
-                        color: Colors.white.withValues(alpha: .7),
-                        height: 1.25,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            if (trailing != null) ...[
-              SizedBox(width: 2.w),
-              trailing!,
-            ] else if (badge != null) ...[
-              SizedBox(width: 2.w),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.8.h),
-                decoration: BoxDecoration(
-                  gradient: P.goldFill,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-                child: Text(
-                  badge!,
-                  style: TextStyle(
-                    fontSize: 3.sp,
-                    fontWeight: FontWeight.w800,
-                    color: const Color(0xFF1A1205),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Gradient banner in the site colour (as on the site screen). Use it for a
-/// screen's headline: an eyebrow line, a big title, optional pills and any
-/// extra content (figures, chips) under it.
-class SiteBanner extends StatelessWidget {
-  const SiteBanner({
-    super.key,
-    this.eyebrow,
-    required this.title,
-    this.subtitle,
-    this.leading,
-    this.trailing,
-    this.pills = const [],
-    this.child,
-    this.onTap,
-    this.titleSize,
-  });
-
-  final String? eyebrow;
-  final String title;
-  final String? subtitle;
-  final Widget? leading;
-  final Widget? trailing;
-  final List<Widget> pills;
-  final Widget? child;
-  final VoidCallback? onTap;
-  final double? titleSize;
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = context.siteAccent;
-
-    final banner = NightHero(
-      colors: (accent, siteNight(accent)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              if (leading != null) ...[leading!, SizedBox(width: 4.w)],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (eyebrow != null) ...[
-                      Text(
-                        eyebrow!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 3.sp,
-                          color: Colors.white.withValues(alpha: 0.82),
-                        ),
-                      ),
-                      0.3.height,
-                    ],
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: titleSize ?? 5.2.sp,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                        height: 1.15,
-                      ),
-                    ),
-                    if (subtitle != null) ...[
-                      0.4.height,
-                      Text(
-                        subtitle!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 3.1.sp,
-                          color: Colors.white.withValues(alpha: 0.88),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (trailing != null) ...[SizedBox(width: 2.w), trailing!],
-            ],
-          ),
-          if (pills.isNotEmpty) ...[
-            1.4.height,
-            Wrap(spacing: 2.w, runSpacing: 1.h, children: pills),
-          ],
-          if (child != null) ...[1.8.height, child!],
-        ],
-      ),
-    );
-
-    return onTap == null ? banner : SitePressable(onTap: onTap, child: banner);
-  }
-}
-
-/// White pill for use on a [SiteBanner].
-class SiteBannerPill extends StatelessWidget {
-  const SiteBannerPill(this.text, {super.key, this.icon});
-
-  final String text;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) => SitePill(
-    text,
-    bg: Colors.white.withValues(alpha: 0.2),
-    fg: Colors.white,
-    icon: icon,
-  );
-}
-
-/// A figure on a [SiteBanner]: small label over a big white value.
-class SiteBannerStat extends StatelessWidget {
-  const SiteBannerStat({super.key, required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(
-        label.toUpperCase(),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 2.5.sp,
-          letterSpacing: 0.8,
-          fontWeight: FontWeight.w600,
-          color: Colors.white.withValues(alpha: 0.78),
-        ),
-      ),
-      0.4.height,
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Text(
-          value,
-          maxLines: 1,
-          style: TextStyle(
-            fontSize: 5.4.sp,
-            fontWeight: FontWeight.w800,
-            color: Colors.white,
-          ),
-        ),
-      ),
-    ],
-  );
-}
 
 // ───────────────────────────── Content ─────────────────────────────
 
@@ -775,7 +390,12 @@ class SiteStatTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          SiteIconBadge(icon, color: c, size: dense ? 32 : 38, radius: 12),
+          SiteIconBadge(
+            icon,
+            color: c,
+            size: dense ? 10.26.r : 12.18.r,
+            radius: 3.85.r,
+          ),
           (dense ? 1.1 : 1.4).height,
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -786,7 +406,7 @@ class SiteStatTile extends StatelessWidget {
               style: TextStyle(
                 fontSize: dense ? 4.4.sp : 5.4.sp,
                 fontWeight: FontWeight.w800,
-                color: AppColor.appDarkColor,
+                color: AppColor.ink,
               ),
             ),
           ),
@@ -797,7 +417,7 @@ class SiteStatTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: dense ? 2.7.sp : 3.sp,
-              color: AppColor.grey,
+              color: AppColor.muted,
               fontWeight: FontWeight.w600,
               height: 1.2,
             ),
@@ -835,7 +455,7 @@ class SiteStatTile extends StatelessWidget {
                 child: Text(
                   value,
                   maxLines: 1,
-                  style: P.title.copyWith(
+                  style: AppText.title.copyWith(
                     fontSize: 5.6.sp,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -.4,
@@ -846,14 +466,14 @@ class SiteStatTile extends StatelessWidget {
                 label,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: P.small.copyWith(fontSize: 3.03.sp, height: 1.25),
+                style: AppText.small.copyWith(fontSize: 3.03.sp, height: 1.25),
               ),
               if (caption != null)
                 Text(
                   caption!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: P.small.copyWith(
+                  style: AppText.small.copyWith(
                     fontSize: 2.7.sp,
                     color: c,
                     fontWeight: FontWeight.w600,
@@ -865,231 +485,6 @@ class SiteStatTile extends StatelessWidget {
       ],
     ),
   );
-}
-
-/// Grid of [SiteStatTile]s (two per row).
-class SiteStatGrid extends StatelessWidget {
-  const SiteStatGrid({super.key, required this.children, this.columns = 2});
-
-  final List<Widget> children;
-  final int columns;
-
-  @override
-  Widget build(BuildContext context) {
-    final rows = <Widget>[];
-    for (var i = 0; i < children.length; i += columns) {
-      final slice = children.sublist(
-        i,
-        (i + columns).clamp(0, children.length),
-      );
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var j = 0; j < columns; j++) ...[
-                if (j > 0) SizedBox(width: 3.w),
-                Expanded(child: j < slice.length ? slice[j] : const SizedBox()),
-              ],
-            ],
-          ),
-        ),
-      );
-    }
-    return Column(
-      children: [
-        for (var i = 0; i < rows.length; i++) ...[
-          if (i > 0) SizedBox(height: 3.w),
-          rows[i],
-        ],
-      ],
-    );
-  }
-}
-
-/// Full-width tappable row in the module-card style: gradient icon, title,
-/// subtitle and the round arrow.
-class SiteActionTile extends StatelessWidget {
-  const SiteActionTile({
-    super.key,
-    required this.icon,
-    required this.title,
-    this.subtitle,
-    this.onTap,
-    this.trailing,
-    this.color,
-    this.margin,
-  });
-
-  final IconData icon;
-  final String title;
-  final String? subtitle;
-  final VoidCallback? onTap;
-  final Widget? trailing;
-  final Color? color;
-  final EdgeInsetsGeometry? margin;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = color ?? context.siteAccent;
-    return Padding(
-      padding: margin ?? EdgeInsets.only(bottom: 1.6.h),
-      child: SiteCard(
-        onTap: onTap,
-        padding: EdgeInsets.all(3.6.w),
-        child: Row(
-          children: [
-            SiteIconBadge(icon, size: 12.w, color: c),
-            SizedBox(width: 4.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 4.sp,
-                      fontWeight: FontWeight.w700,
-                      color: AppColor.appDarkColor,
-                    ),
-                  ),
-                  if (subtitle != null) ...[
-                    SizedBox(height: 0.4.h),
-                    Text(
-                      subtitle!,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 3.1.sp,
-                        color: AppColor.grey,
-                        height: 1.25,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            SizedBox(width: 2.w),
-            trailing ??
-                (onTap == null ? const SizedBox() : SiteArrow(color: c)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Selectable chip in the site colour (filters, tabs, day pickers).
-class SiteChoiceChip extends StatelessWidget {
-  const SiteChoiceChip({
-    super.key,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    this.icon,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return SitePressable(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.symmetric(horizontal: 3.6.w, vertical: 1.h),
-        decoration: BoxDecoration(
-          gradient: selected ? Section.parc.fill : null,
-          color: selected ? null : AppColor.white,
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(
-            color: selected ? P.gold.withValues(alpha: .6) : P.line,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(
-                icon,
-                size: 3.8.w,
-                color: selected ? Colors.white : AppColor.grey,
-              ),
-              SizedBox(width: 1.5.w),
-            ],
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 3.2.sp,
-                fontWeight: FontWeight.w700,
-                color: selected ? Colors.white : AppColor.appDarkColor,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Label–value row with a small tinted icon.
-class SiteInfoRow extends StatelessWidget {
-  const SiteInfoRow({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.value,
-    this.color,
-    this.valueColor,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-  final Color? color;
-  final Color? valueColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 0.8.h),
-      child: Row(
-        children: [
-          SiteIconDot(icon, color: color, size: 3.8.w),
-          SizedBox(width: 3.w),
-          Expanded(
-            child: Text(
-              label,
-              style: TextStyle(fontSize: 3.3.sp, color: AppColor.grey),
-            ),
-          ),
-          SizedBox(width: 2.w),
-          Flexible(
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: Text(
-                value,
-                textAlign: TextAlign.end,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 3.4.sp,
-                  fontWeight: FontWeight.w700,
-                  color: valueColor ?? AppColor.appDarkColor,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// Round avatar with a site-coloured ring; shows initials when there is no
@@ -1133,7 +528,7 @@ class SiteAvatar extends StatelessWidget {
       child: Text(
         _initials,
         style: TextStyle(
-          color: Colors.white,
+          color: AppColor.white,
           fontWeight: FontWeight.w800,
           fontSize: s * 0.34,
         ),
@@ -1146,7 +541,10 @@ class SiteAvatar extends StatelessWidget {
       padding: EdgeInsets.all(s * 0.05),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: c.withValues(alpha: 0.35), width: 1.5),
+        border: Border.all(
+          color: c.withValues(alpha: 0.35),
+          width: AppSize.stroke,
+        ),
       ),
       child: ClipOval(
         child: url.isEmpty
@@ -1162,309 +560,12 @@ class SiteAvatar extends StatelessWidget {
   }
 }
 
-/// Empty or error state in the site style, with an optional retry.
-class SiteEmptyState extends StatelessWidget {
-  const SiteEmptyState({
-    super.key,
-    required this.message,
-    this.title,
-    this.icon = CupertinoIcons.tray_fill,
-    this.onRetry,
-  });
-
-  final String message;
-  final String? title;
-  final IconData icon;
-  final VoidCallback? onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: EdgeInsets.all(5.w),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: P.goldSoft,
-              ),
-              child: Icon(icon, size: 11.w, color: P.goldDeep),
-            ),
-            2.height,
-            if (title != null) ...[
-              Text(
-                title!,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 4.2.sp,
-                  fontWeight: FontWeight.w800,
-                  color: AppColor.appDarkColor,
-                ),
-              ),
-              0.8.height,
-            ],
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 3.4.sp,
-                color: AppColor.grey,
-                height: 1.35,
-              ),
-            ),
-            if (onRetry != null) ...[
-              2.height,
-              OutlinedButton.icon(
-                onPressed: onRetry,
-                icon: const Icon(CupertinoIcons.arrow_clockwise),
-                label: const Text("Try again"),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The app's loading state, on a site's screens.
-class SiteLoading extends StatelessWidget {
-  const SiteLoading({super.key, required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => AppLoadingView(label: label);
-}
-
-/// Small spinner (inline use).
-class SiteSpinner extends StatelessWidget {
-  const SiteSpinner({super.key, this.radius = 10});
-
-  final double radius;
-
-  @override
-  Widget build(BuildContext context) => AppSpinner(radius: radius);
-}
-
 // ───────────────────────────── Motion ─────────────────────────────
-
-/// Staggered slide-and-fade used by every list (wrap the list in
-/// `AnimationLimiter`).
-Widget siteStagger(int index, Widget child) =>
-    AnimationConfiguration.staggeredList(
-      position: index,
-      duration: const Duration(milliseconds: 420),
-      child: SlideAnimation(
-        verticalOffset: 28,
-        child: FadeInAnimation(child: child),
-      ),
-    );
-
-/// Staggered scale-in used by grids.
-Widget siteStaggerGrid(int index, int columns, Widget child) =>
-    AnimationConfiguration.staggeredGrid(
-      position: index,
-      columnCount: columns,
-      duration: const Duration(milliseconds: 400),
-      child: ScaleAnimation(scale: 0.92, child: FadeInAnimation(child: child)),
-    );
 
 /// Opens [page] in [accent]'s site colour (for code that has the colour but
 /// not a context inside the site).
 Future<dynamic>? pushInSite(Color accent, Widget page) =>
     AppRoutes.push(SiteScope.wrap(accent: accent, child: page));
-
-/// Horizontal day picker in the site colour (white bar under the app bar).
-class SiteDateStrip extends StatelessWidget {
-  const SiteDateStrip({
-    super.key,
-    required this.dates,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final List<DateTime> dates;
-  final DateTime selected;
-  final ValueChanged<DateTime> onSelected;
-
-  static bool _sameDay(DateTime a, DateTime b) =>
-      a.year == b.year && a.month == b.month && a.day == b.day;
-
-  static const _days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 12.5.h,
-      padding: EdgeInsets.symmetric(vertical: 1.6.h),
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 5.w),
-        itemCount: dates.length,
-        itemBuilder: (context, index) {
-          final date = dates[index];
-          final isSelected = _sameDay(date, selected);
-          return SitePressable(
-            onTap: () => onSelected(date),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              width: 13.w,
-              margin: EdgeInsets.only(right: 2.6.w),
-              decoration: BoxDecoration(
-                gradient: isSelected ? Section.parc.fill : null,
-                color: isSelected ? null : AppColor.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: isSelected ? P.gold.withValues(alpha: .6) : P.line,
-                ),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    _days[date.weekday - 1],
-                    style: TextStyle(
-                      fontSize: 2.2.sp,
-                      color: isSelected ? P.goldLight : AppColor.grey,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                  0.5.height,
-                  Text(
-                    date.day.toString().padLeft(2, '0'),
-                    style: TextStyle(
-                      fontSize: 4.4.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isSelected ? Colors.white : AppColor.appDarkColor,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// Report screen header: the site banner with the site logo, the department
-/// and a period row with a "Change" button.
-class SiteReportHeader extends StatelessWidget {
-  const SiteReportHeader({
-    super.key,
-    required this.title,
-    this.subtitle,
-    this.logoAsset,
-    this.icon = CupertinoIcons.graph_square_fill,
-    required this.periodLabel,
-    this.onChangePeriod,
-    this.pills = const [],
-    this.margin,
-    this.eyebrow,
-    this.leading,
-  });
-
-  /// Replaces the logo (for example an employee avatar).
-  final Widget? leading;
-  final String title;
-  final String? subtitle;
-  final String? logoAsset;
-  final IconData icon;
-  final String periodLabel;
-  final VoidCallback? onChangePeriod;
-  final List<Widget> pills;
-  final EdgeInsetsGeometry? margin;
-  final String? eyebrow;
-
-  @override
-  Widget build(BuildContext context) {
-    final accent = context.siteAccent;
-    final logo = logoAsset != null && logoAsset!.isNotEmpty
-        ? Container(
-            padding: EdgeInsets.all(1.w),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: SiteLogo(asset: logoAsset, accent: accent, size: 13.w),
-          )
-        : Container(
-            padding: EdgeInsets.all(3.w),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Icon(icon, color: Colors.white, size: 7.w),
-          );
-
-    return Padding(
-      padding: margin ?? EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 1.48.h),
-      child: SiteBanner(
-        leading: leading ?? logo,
-        eyebrow: eyebrow,
-        title: title,
-        subtitle: subtitle,
-        titleSize: 4.8.sp,
-        pills: pills,
-        child: SitePressable(
-          onTap: onChangePeriod,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 3.5.w, vertical: 1.1.h),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.09),
-              borderRadius: BorderRadius.circular(99),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-            ),
-            child: Row(
-              children: [
-                Icon(CupertinoIcons.calendar, color: P.goldLight, size: 4.6.w),
-                2.5.width,
-                Expanded(
-                  child: Text(
-                    periodLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 3.4.sp,
-                    ),
-                  ),
-                ),
-                if (onChangePeriod != null)
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 3.w,
-                      vertical: 0.5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      gradient: P.goldFill,
-                      borderRadius: BorderRadius.circular(99),
-                    ),
-                    child: Text(
-                      "Change",
-                      style: TextStyle(
-                        color: const Color(0xFF1A1205),
-                        fontWeight: FontWeight.w800,
-                        fontSize: 2.8.sp,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// Two-option (or more) segmented switch in the site colour.
 class SiteSegmented extends StatelessWidget {
@@ -1487,7 +588,7 @@ class SiteSegmented extends StatelessWidget {
       padding: EdgeInsets.all(1.w),
       decoration: BoxDecoration(
         color: AppColor.white,
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(AppSize.pill),
         boxShadow: siteCardShadow,
       ),
       child: Row(
@@ -1498,11 +599,11 @@ class SiteSegmented extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 onTap: () => onChanged(i),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
+                  duration: Motion.change,
                   padding: EdgeInsets.symmetric(vertical: 1.1.h),
                   decoration: BoxDecoration(
                     gradient: i == selected ? Section.parc.fill : null,
-                    borderRadius: BorderRadius.circular(99),
+                    borderRadius: BorderRadius.circular(AppSize.pill),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -1511,7 +612,9 @@ class SiteSegmented extends StatelessWidget {
                         Icon(
                           icons![i],
                           size: 4.w,
-                          color: i == selected ? Colors.white : AppColor.grey,
+                          color: i == selected
+                              ? AppColor.white
+                              : AppColor.muted,
                         ),
                         1.5.width,
                       ],
@@ -1524,8 +627,8 @@ class SiteSegmented extends StatelessWidget {
                             fontSize: 3.1.sp,
                             fontWeight: FontWeight.w700,
                             color: i == selected
-                                ? Colors.white
-                                : AppColor.darkGrey,
+                                ? AppColor.white
+                                : AppColor.ink2,
                           ),
                         ),
                       ),
@@ -1537,5 +640,17 @@ class SiteSegmented extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+extension SiteContext on BuildContext {
+  /// The colour of the site this screen belongs to.
+  Color get siteAccent => SiteScope.of(this);
+
+  /// Opens [page] in the same site colour as this screen.
+  Future<dynamic>? pushSite(Widget page) {
+    final accent = SiteScope.maybeOf(this);
+    if (accent == null) return AppRoutes.push(page);
+    return AppRoutes.push(SiteScope.wrap(accent: accent, child: page));
   }
 }

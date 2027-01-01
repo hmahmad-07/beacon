@@ -8,7 +8,7 @@ import '../../core/controllers/api_query.dart';
 import '../../core/controllers/parc_session.dart';
 import '../../core/utils/json_x.dart';
 import 'cupertino.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 import 'widgets.dart';
 import '../../core/extensions/routes.dart';
 
@@ -41,7 +41,7 @@ class SearchFilterBar extends StatefulWidget {
       builder: (context) => Badge(
         isLabelVisible: count > 0,
         label: Text('$count'),
-        backgroundColor: P.goldDeep,
+        backgroundColor: AppColor.goldDeep,
         child: RoundIcon(
           CupertinoIcons.slider_horizontal_3,
           tooltip: 'Filters',
@@ -96,7 +96,7 @@ Future<T?> showParcSheet<T>(BuildContext context, {required String title, requir
     showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: P.cream,
+      backgroundColor: AppColor.cream,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(8.97.r))),
       builder: (context) => SafeArea(
         child: ConstrainedBox(
@@ -110,12 +110,12 @@ Future<T?> showParcSheet<T>(BuildContext context, {required String title, requir
                   width: 13.46.r,
                   height: 1.44.r,
                   margin: EdgeInsets.only(top: 1.48.h, bottom: 1.18.h),
-                  decoration: BoxDecoration(color: P.line, borderRadius: BorderRadius.circular(2.88.r)),
+                  decoration: BoxDecoration(color: AppColor.line, borderRadius: BorderRadius.circular(2.88.r)),
                 ),
               ),
               Padding(
                 padding: EdgeInsets.fromLTRB(6.41.w, 0.89.h, 6.41.w, 1.48.h),
-                child: Text(title, style: P.h2.copyWith(fontSize: 6.41.sp)),
+                child: Text(title, style: AppText.h2.copyWith(fontSize: 6.41.sp)),
               ),
               Flexible(child: child),
             ],
@@ -136,7 +136,7 @@ class _FilterSheet extends StatelessWidget {
     final app = bar.app ?? '';
     Widget label(String text) => Padding(
       padding: EdgeInsets.only(top: 2.07.h, bottom: 1.18.h),
-      child: Text(text, style: P.title),
+      child: Text(text, style: AppText.title),
     );
     Widget pick(String key, String value, String text, {String? logo}) => Padding(
       padding: EdgeInsets.only(bottom: 1.18.h),
@@ -155,10 +155,10 @@ class _FilterSheet extends StatelessWidget {
             onTap: () => pickRange(context, q),
             child: Row(
               children: [
-                const Icon(CupertinoIcons.calendar, color: P.goldDeep),
+                const Icon(CupertinoIcons.calendar, color: AppColor.goldDeep),
                 SizedBox(width: 3.85.w),
-                Expanded(child: Text(rangeText(q), style: P.title)),
-                const Icon(CupertinoIcons.chevron_right, color: P.muted),
+                Expanded(child: Text(rangeText(q), style: AppText.title)),
+                const Icon(CupertinoIcons.chevron_right, color: AppColor.muted),
               ],
             ),
           ),
@@ -180,10 +180,10 @@ class _FilterSheet extends StatelessWidget {
             onTap: () => _pickPerson(context, q, session.people(app)),
             child: Row(
               children: [
-                const Icon(CupertinoIcons.person_crop_circle, color: P.goldDeep),
+                const Icon(CupertinoIcons.person_crop_circle, color: AppColor.goldDeep),
                 SizedBox(width: 3.85.w),
-                Expanded(child: Text(titleCase(chosen?.s('name') ?? 'Everyone'), style: P.title)),
-                const Icon(CupertinoIcons.chevron_right, color: P.muted),
+                Expanded(child: Text(titleCase(chosen?.s('name') ?? 'Everyone'), style: AppText.title)),
+                const Icon(CupertinoIcons.chevron_right, color: AppColor.muted),
               ],
             ),
           ),
@@ -245,13 +245,13 @@ class _FilterSheet extends StatelessWidget {
                     children: [
                       if (text.isEmpty)
                         CupertinoListTile(
-                          title: Text('Everyone', style: P.title),
+                          title: Text('Everyone', style: AppText.title),
                           onTap: () => choose(''),
                         ),
                       for (final p in found)
                         CupertinoListTile(
-                          title: Text(titleCase(p.s('name') ?? ''), style: P.title),
-                          subtitle: Text(p.s('code') ?? '', style: P.small),
+                          title: Text(titleCase(p.s('name') ?? ''), style: AppText.title),
+                          subtitle: Text(p.s('code') ?? '', style: AppText.small),
                           onTap: () => choose('${p.i('id')}'),
                         ),
                       if (found.isEmpty) const Message('No one matches.'),
@@ -417,7 +417,7 @@ class _Switch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = light ? Colors.white : P.ink;
+    final fg = light ? AppColor.white : AppColor.ink;
     Widget arrow(IconData icon, String tip, VoidCallback? go) => IconButton(
       tooltip: tip,
       onPressed: go,
@@ -426,9 +426,9 @@ class _Switch extends StatelessWidget {
     return Container(
       height: 14.74.r,
       decoration: BoxDecoration(
-        color: light ? Colors.white.withValues(alpha: .09) : Colors.white,
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: light ? Colors.white.withValues(alpha: .18) : P.line),
+        color: light ? AppColor.white.withValues(alpha: .09) : AppColor.white,
+        borderRadius: BorderRadius.circular(AppSize.pill),
+        border: Border.all(color: light ? AppColor.white.withValues(alpha: .18) : AppColor.line),
       ),
       child: Row(
         children: [
@@ -440,7 +440,7 @@ class _Switch extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (tap != null) ...[
-                    Icon(CupertinoIcons.calendar, size: 5.13.r, color: light ? P.goldLight : P.goldDeep),
+                    Icon(CupertinoIcons.calendar, size: 5.13.r, color: light ? AppColor.goldLight : AppColor.goldDeep),
                     SizedBox(width: 2.24.w),
                   ],
                   Flexible(

@@ -1,63 +1,49 @@
-// ignore_for_file: use_build_context_synchronously
-
-import 'dart:async';
 import 'dart:developer';
-import 'package:flutter/material.dart';
-import 'package:flutter_phoenix/flutter_phoenix.dart';
-import 'package:provider/provider.dart';
-import '../../ui/view/dashboard/home_view.dart';
-import '../../ui/view/splash_view.dart';
-import '../extensions/routes.dart';
-import '../utils/utils.dart';
+
+import 'package:flutter/widgets.dart';
+
 import 'parc_session.dart';
 
+/// The sign-in form and signing out. What comes after it is the screen's part.
 class AuthController extends ChangeNotifier {
-  var isLoading = false;
-
-  bool isObscured = true;
-  void setObscure(bool value) {
-    isObscured = value;
-    notifyListeners();
-  }
-
-  bool isAcceptedTerms = false;
-  void acceptTerms(bool value) {
-    isAcceptedTerms = value;
-    notifyListeners();
-  }
-
-  // ================================================================= Login =================================================================
+  bool isLoading = false;
 
   final employeeCodeController = TextEditingController();
   final passwordController = TextEditingController();
 
   /// One login for the whole app: the dashboard account decides who gets in and
-  /// what they may open, HR, Sales and Inventory included.
-  Future<bool> login(BuildContext context) async {
-    final code = employeeCodeController.text.trim();
-    final password = passwordController.text.trim();
-    final session = context.read<ParcSession>();
-    isLoading = true;
-    notifyListeners();
+  /// what they may open, HR, Sales and Inventory included. Null when it worked,
+  /// otherwise a sentence for the person.
+  Future<String?> login(ParcSession session) async {
+    final code = employeeCodeController.text.trim(), password = passwordController.text.trim();
+    if (code.isEmpty || password.isEmpty) return 'Enter your code and password.';
+    _busy(true);
     try {
       final problem = await session.signIn(code, password);
-      if (problem != null) {
-        if (context.mounted) Utils.showSnackBar(context, problem.message);
-        return false;
-      }
-
+      if (problem != null) return problem.message;
       employeeCodeController.clear();
       passwordController.clear();
-      AppRoutes.pushAndRemoveAll(const HomeView());
-      return true;
+      return null;
     } catch (e) {
       log('Unexpected error: $e');
-      if (context.mounted) Utils.showSnackBar(context, 'Something went wrong');
-      return false;
+      return 'Something went wrong';
     } finally {
-      isLoading = false;
-      notifyListeners();
+      _busy(false);
     }
+  }
+
+  Future<void> logout(ParcSession session) async {
+    _busy(true);
+    try {
+      await session.signOut();
+    } finally {
+      _busy(false);
+    }
+  }
+
+  void _busy(bool busy) {
+    isLoading = busy;
+    notifyListeners();
   }
 
   @override
@@ -65,29 +51,5 @@ class AuthController extends ChangeNotifier {
     employeeCodeController.dispose();
     passwordController.dispose();
     super.dispose();
-  }
-
-  // =========================================================== Logout ===========================================================
-
-  Future<void> logout(BuildContext context) async {
-    try {
-      isLoading = true;
-      notifyListeners();
-
-      await context.read<ParcSession>().signOut();
-      await Phoenix.rebirth(context);
-
-      if (!context.mounted) return;
-      AppRoutes.pushAndRemoveAll(const SplashView());
-    } catch (e) {
-      log('Logout error: $e');
-
-      if (context.mounted) {
-        Utils.showSnackBar(context, "Logout failed");
-      }
-    } finally {
-      isLoading = false;
-      notifyListeners();
-    }
   }
 }

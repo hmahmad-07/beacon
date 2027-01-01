@@ -10,6 +10,7 @@ import '../sales/sales_activity_view.dart' show SalesDayBadge;
 import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
 import '../stock_module/stock_parts.dart' show StockRows;
+import '../../../../core/network/api_paths.dart';
 
 /// First page of Vehicles: the month's trips, kilometres, fuel, toll and
 /// bottles, then each vehicle, driver and day.
@@ -32,7 +33,7 @@ class _VehiclesHubViewState extends State<VehiclesHubView> {
   @override
   Widget build(BuildContext context) => HrPage(
     scope: _scope,
-    report: 'overview',
+    report: Report.overview,
     title: 'Vehicles',
     onBody: (body) => _scope.sites = [for (final s in body.j('data').l('sites')) (s.s('id') ?? '', s.s('name') ?? '')],
     children: (v) {
@@ -246,7 +247,7 @@ Widget _dayTile(HrScope scope, HrView v, J x) => AppTile(
 /// Every trip of the month.
 Widget vehicleTripsPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'trips',
+  report: Report.trips,
   title: 'Trips',
   search: 'Search a vehicle or driver',
   children: (v) => [
@@ -280,7 +281,7 @@ Widget vehicleTripsPage(HrScope scope) => HrPage(
 /// The trips of one day.
 Widget vehicleDayPage(HrScope scope, DateTime day) => HrPage(
   scope: scope,
-  report: 'trips',
+  report: Report.trips,
   title: 'Trips of a day',
   day: day,
   children: (v) => [
@@ -302,7 +303,7 @@ Widget _groupPage(HrScope scope, String title, Map<String, String> query) {
   final ofVehicle = query.containsKey('vehicle');
   return HrPage(
     scope: scope,
-    report: 'trips',
+    report: Report.trips,
     query: query,
     title: title,
     children: (v) {
@@ -361,7 +362,7 @@ Widget _groupPage(HrScope scope, String title, Map<String, String> query) {
 /// One trip and the clients it went to.
 Widget vehicleTripPage(HrScope scope, String id) => HrPage(
   scope: scope,
-  report: 'trip',
+  report: Report.trip,
   query: {'id': id},
   title: 'Trip',
   byMonth: false,

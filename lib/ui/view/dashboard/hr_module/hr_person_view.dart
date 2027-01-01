@@ -4,18 +4,19 @@ import '../../../../core/controllers/hr_scope.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../../core/utils/sales_pdf.dart';
-import '../../../components/site_design.dart' hide AppTile;
+import '../../../components/site_design.dart';
 import '../../../parc/widgets.dart';
 import '../sales/sales_activity_view.dart' show SalesDayBadge;
 import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
 import 'hr_page.dart';
 import 'hr_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// One person: salary, attendance of the month, leave and record.
 Widget hrPersonPage(HrScope scope, String code) => HrPage(
   scope: scope,
-  report: 'person',
+  report: Report.person,
   title: 'Person',
   bySite: false,
   query: {'code': code},
@@ -195,7 +196,7 @@ Widget _dayTile(HrView v, J x) => AppTile(
 /// hours, and every time in and out in between.
 Widget hrPersonDaysPage(HrScope scope, String code) => HrPage(
   scope: scope,
-  report: 'person',
+  report: Report.person,
   title: 'Daily attendance',
   bySite: false,
   query: {'code': code},

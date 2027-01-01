@@ -5,7 +5,8 @@ import 'package:beacon/core/controllers/connectivity_controller.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/extensions/sizer.dart';
-import 'package:beacon/core/network/internet_connectivity.dart';
+import 'package:beacon/ui/parc/cupertino.dart';
+import 'package:beacon/ui/view/offline/no_internet_view.dart';
 import 'package:beacon/core/services/update_service.dart';
 import 'package:beacon/ui/view/dashboard/home_view.dart';
 import 'package:beacon/ui/view/shell/app_drawer.dart';
@@ -108,6 +109,7 @@ void main() {
     final store = FakeStore();
     return (
       UpdateService(
+        ask: askOverApp,
         platform: platform,
         kit: AppUpdateKit(platform: store, targetPlatform: platform),
       ),

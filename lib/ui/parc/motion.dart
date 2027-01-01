@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/extensions/sizer.dart';
 import 'widgets.dart';
+import '../../core/resources/resources.dart';
 
 /// The app's movements. Every one of them runs once and stops, and none of
 /// them runs when the phone is set to "remove animations".
@@ -11,6 +12,18 @@ abstract final class Motion {
   static const grow = Duration(milliseconds: 900);
   static const press = Duration(milliseconds: 130);
   static const change = Duration(milliseconds: 260);
+
+  /// The first screen: at most this long for its picture, then its run.
+  static const splashWait = Duration(milliseconds: 600), splash = Duration(milliseconds: 1900);
+
+  /// How long a banner stays, and a chat waits before it looks for new messages.
+  static const banner = Duration(seconds: 5), poll = Duration(seconds: 20);
+
+  /// After Home opens, before the app asks about a new version.
+  static const calm = Duration(seconds: 6);
+
+  /// A light over a button, and a bell that rings.
+  static const sheen = Duration(milliseconds: 1500), swing = Duration(milliseconds: 900);
   static const curve = Curves.easeOutCubic;
 
   static bool off(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -204,7 +217,7 @@ class Sheen extends StatefulWidget {
 }
 
 class _SheenState extends State<Sheen> with SingleTickerProviderStateMixin {
-  late final AnimationController _run = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
+  late final AnimationController _run = AnimationController(vsync: this, duration: Motion.sheen);
   bool _started = false;
 
   @override
@@ -233,7 +246,7 @@ class _SheenState extends State<Sheen> with SingleTickerProviderStateMixin {
             gradient: LinearGradient(
               begin: Alignment(x - .8, -.6),
               end: Alignment(x + .8, .6),
-              colors: const [Color(0x00F0CC6C), Color(0x33F0CC6C), Color(0x00F0CC6C)],
+              colors: const [AppColor.goldLight0, AppColor.goldLight20, AppColor.goldLight0],
             ),
           ),
           child: const SizedBox.expand(),
@@ -255,7 +268,7 @@ class Swing extends StatefulWidget {
 }
 
 class _SwingState extends State<Swing> with SingleTickerProviderStateMixin {
-  late final AnimationController _run = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  late final AnimationController _run = AnimationController(vsync: this, duration: Motion.swing);
   late final Animation<double> _turn = TweenSequence<double>([
     for (final (a, b) in const [(0.0, .05), (.05, -.045), (-.045, .03), (.03, -.015), (-.015, 0.0)])
       TweenSequenceItem(

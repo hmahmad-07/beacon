@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 
 import '../../core/extensions/sizer.dart';
 import '../../core/extensions/routes.dart';
-import '../../core/network/parc_api.dart';
+import '../../core/services/file_service.dart';
 import '../../core/utils/json_x.dart';
 import '../components/custom_appbar.dart';
 import 'loading.dart';
 import 'motion.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 
 export 'tiles.dart';
 
@@ -22,7 +22,7 @@ class CreamBackdrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColoredBox(
-    color: P.cream,
+    color: AppColor.cream,
     child: CustomPaint(painter: const _CurvesPainter(), child: child),
   );
 }
@@ -41,13 +41,13 @@ class _CurvesPainter extends CustomPainter {
       ..cubicTo(w * .55, 70, w * .86, 40, w, 190)
       ..lineTo(w, 0)
       ..close();
-    canvas.drawPath(top, fill(const Color(0x59F0CC6C), const Color(0x0DF0CC6C), top.getBounds()));
+    canvas.drawPath(top, fill(AppColor.goldLight35, AppColor.goldLight5, top.getBounds()));
     final inner = Path()
       ..moveTo(w * .66, 0)
       ..cubicTo(w * .72, 44, w * .93, 30, w, 112)
       ..lineTo(w, 0)
       ..close();
-    canvas.drawPath(inner, fill(const Color(0x4DE8A98A), const Color(0x0DE8A98A), inner.getBounds()));
+    canvas.drawPath(inner, fill(AppColor.peach30, AppColor.peach5, inner.getBounds()));
     canvas.drawPath(
       Path()
         ..moveTo(w * .36, 0)
@@ -55,14 +55,14 @@ class _CurvesPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
-        ..color = const Color(0x66D4A843),
+        ..color = AppColor.gold40,
     );
     final left = Path()
       ..moveTo(0, size.height * .52)
       ..cubicTo(34, size.height * .6, 8, size.height * .72, 40, size.height * .84)
       ..cubicTo(60, size.height * .92, 20, size.height, 0, size.height)
       ..close();
-    canvas.drawPath(left, fill(const Color(0x241C91B5), const Color(0x0A1C91B5), left.getBounds()));
+    canvas.drawPath(left, fill(AppColor.paani14, AppColor.paani4, left.getBounds()));
   }
 
   @override
@@ -88,9 +88,9 @@ class ParcCard extends StatelessWidget {
       child: PressScale(
         on: onTap != null,
         child: DecoratedBox(
-          decoration: BoxDecoration(borderRadius: radius, boxShadow: P.shadow),
+          decoration: BoxDecoration(borderRadius: radius, boxShadow: AppShadow.card),
           child: Material(
-            color: P.card,
+            color: AppColor.white,
             borderRadius: radius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
@@ -146,19 +146,21 @@ class NightHero extends StatelessWidget implements Flush {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(7.69.r),
-        border: Border.all(color: P.gold.withValues(alpha: .28)),
+        border: Border.all(color: AppColor.gold.withValues(alpha: .28)),
         gradient: LinearGradient(
-          colors: c == null ? [P.night, P.night2] : [Color.lerp(c.$2, P.night, .35)!, P.night2],
+          colors: c == null
+              ? [AppColor.night, AppColor.night2]
+              : [Color.lerp(c.$2, AppColor.night, .35)!, AppColor.night2],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        boxShadow: const [BoxShadow(color: Color(0x33070A12), blurRadius: 24, offset: Offset(0, 12))],
+        boxShadow: AppShadow.night,
       ),
       child: Stack(
         children: [
-          glow(c?.$1 ?? const Color(0xFFE5B952), .34, const Alignment(1.1, -1.2), 1.1),
-          glow(const Color(0xFF1C91B5), .24, const Alignment(-1.1, 1.3), 1),
-          if (c == null) glow(const Color(0xFFE0115F), .15, const Alignment(.7, 1.5), .9),
+          glow(c?.$1 ?? AppColor.goldGlow, .34, const Alignment(1.1, -1.2), 1.1),
+          glow(AppColor.paani, .24, const Alignment(-1.1, 1.3), 1),
+          if (c == null) glow(AppColor.rth, .15, const Alignment(.7, 1.5), .9),
           const Positioned.fill(child: Sheen()),
           Padding(padding: padding ?? EdgeInsets.all(5.77.r), child: child),
         ],
@@ -177,15 +179,15 @@ class HeroPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.symmetric(horizontal: 3.53.w, vertical: 0.74.h),
     decoration: BoxDecoration(
-      color: P.goldLight.withValues(alpha: .14),
-      borderRadius: BorderRadius.circular(99),
-      border: Border.all(color: P.goldLight.withValues(alpha: .35)),
+      color: AppColor.goldLight.withValues(alpha: .14),
+      borderRadius: BorderRadius.circular(AppSize.pill),
+      border: Border.all(color: AppColor.goldLight.withValues(alpha: .35)),
     ),
     child: Text(
       text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(color: P.goldLight, fontSize: 3.03.sp, fontWeight: FontWeight.w700),
+      style: TextStyle(color: AppColor.goldLight, fontSize: 3.03.sp, fontWeight: FontWeight.w700),
     ),
   );
 }
@@ -214,10 +216,10 @@ class PillButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = switch (look) {
-      ButtonLook.gold => const Color(0xFF1A1205),
-      ButtonLook.dark => Colors.white,
-      ButtonLook.outline => Colors.white,
-      ButtonLook.light => P.ink,
+      ButtonLook.gold => AppColor.onGold,
+      ButtonLook.dark => AppColor.white,
+      ButtonLook.outline => AppColor.white,
+      ButtonLook.light => AppColor.ink,
     };
     return PressScale(
       on: onTap != null && !busy,
@@ -226,28 +228,28 @@ class PillButton extends StatelessWidget {
         opacity: onTap == null && !busy ? .55 : 1,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: BorderRadius.circular(AppSize.pill),
             gradient: switch (look) {
-              ButtonLook.gold => P.goldFill,
+              ButtonLook.gold => AppGradient.gold,
               ButtonLook.dark => Section.parc.fill,
               _ => null,
             },
             color: switch (look) {
-              ButtonLook.outline => Colors.white.withValues(alpha: .08),
-              ButtonLook.light => Colors.white,
+              ButtonLook.outline => AppColor.white.withValues(alpha: .08),
+              ButtonLook.light => AppColor.white,
               _ => null,
             },
             border: switch (look) {
-              ButtonLook.dark => Border.all(color: P.gold.withValues(alpha: .5)),
-              ButtonLook.outline => Border.all(color: Colors.white.withValues(alpha: .24)),
-              ButtonLook.light => Border.all(color: P.line),
+              ButtonLook.dark => Border.all(color: AppColor.gold.withValues(alpha: .5)),
+              ButtonLook.outline => Border.all(color: AppColor.white.withValues(alpha: .24)),
+              ButtonLook.light => Border.all(color: AppColor.line),
               _ => null,
             },
           ),
           child: Material(
             type: MaterialType.transparency,
             child: InkWell(
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: BorderRadius.circular(AppSize.pill),
               onTap: busy ? null : onTap,
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: wide ? 16.67.r : 14.1.r),
@@ -309,10 +311,10 @@ class RoundIcon extends StatelessWidget {
         on: onTap != null && !busy,
         scale: .9,
         child: DecoratedBox(
-          decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: bar ? null : P.shadow),
+          decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: bar ? null : AppShadow.card),
           child: Material(
-            color: Colors.white,
-            shape: const CircleBorder(side: BorderSide(color: P.line)),
+            color: AppColor.white,
+            shape: const CircleBorder(side: BorderSide(color: AppColor.line)),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: busy ? null : onTap,
@@ -321,7 +323,7 @@ class RoundIcon extends StatelessWidget {
                 height: size,
                 child: busy
                     ? const Center(child: AppSpinner())
-                    : Icon(icon, size: 6.1.r, color: onTap == null ? P.line : P.ink),
+                    : Icon(icon, size: 6.1.r, color: onTap == null ? AppColor.line : AppColor.ink),
               ),
             ),
           ),
@@ -353,20 +355,14 @@ class ParcChip extends StatelessWidget {
           duration: Motion.of(context, Motion.change),
           curve: Motion.curve,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
-            gradient: on
-                ? Section.parc.fill
-                : const LinearGradient(
-                    colors: [Colors.white, Colors.white],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-            border: Border.all(color: on ? P.gold.withValues(alpha: .6) : P.line),
+            borderRadius: BorderRadius.circular(AppSize.pill),
+            gradient: on ? Section.parc.fill : AppGradient.slant(AppColor.white, AppColor.white),
+            border: Border.all(color: on ? AppColor.gold.withValues(alpha: .6) : AppColor.line),
           ),
           child: Material(
             type: MaterialType.transparency,
             child: InkWell(
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: BorderRadius.circular(AppSize.pill),
               onTap: onTap,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 1.33.h),
@@ -385,7 +381,7 @@ class ParcChip extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 3.61.sp,
                         fontWeight: FontWeight.w700,
-                        color: on ? Colors.white : P.ink2,
+                        color: on ? AppColor.white : AppColor.ink2,
                       ),
                     ),
                     if (count != null) ...[
@@ -395,7 +391,7 @@ class ParcChip extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 3.61.sp,
                           fontWeight: FontWeight.w800,
-                          color: on ? P.goldLight : P.goldText,
+                          color: on ? AppColor.goldLight : AppColor.goldText,
                         ),
                       ),
                     ],
@@ -443,7 +439,7 @@ class ToneTag extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 2.88.w, vertical: 0.59.h),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(AppSize.pill),
         border: Border.all(color: fg.withValues(alpha: .16)),
       ),
       child: Text(
@@ -468,7 +464,10 @@ class SiteTag extends StatelessWidget {
     final brand = unitBrand(site.s('key'));
     return Container(
       padding: EdgeInsets.fromLTRB(1.28.w, 0.44.h, 2.88.w, 0.44.h),
-      decoration: BoxDecoration(color: brand.main.withValues(alpha: .09), borderRadius: BorderRadius.circular(99)),
+      decoration: BoxDecoration(
+        color: brand.main.withValues(alpha: .09),
+        borderRadius: BorderRadius.circular(AppSize.pill),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -479,7 +478,11 @@ class SiteTag extends StatelessWidget {
           SizedBox(width: 1.6.w),
           Text(
             site.s('label') ?? '',
-            style: TextStyle(fontSize: 2.74.sp, fontWeight: FontWeight.w700, color: Color.lerp(brand.main, P.ink, .35)),
+            style: TextStyle(
+              fontSize: 2.74.sp,
+              fontWeight: FontWeight.w700,
+              color: Color.lerp(brand.main, AppColor.ink, .35),
+            ),
           ),
         ],
       ),
@@ -503,14 +506,14 @@ class NetPhoto extends StatelessWidget {
     final empty =
         fallback ??
         ColoredBox(
-          color: const Color(0xFFEDEAE2),
-          child: Icon(CupertinoIcons.photo, color: P.muted, size: 5.77.r),
+          color: AppColor.track,
+          child: Icon(CupertinoIcons.photo, color: AppColor.muted, size: 5.77.r),
         );
     if (kIsWeb) {
       return Image.network(
         url,
         fit: fit,
-        headers: needsLogin ? ParcApi.authHeaders : null,
+        headers: needsLogin ? FileService.headers : null,
         webHtmlElementStrategy: needsLogin ? WebHtmlElementStrategy.never : WebHtmlElementStrategy.fallback,
         errorBuilder: (_, _, _) => empty,
       );
@@ -518,9 +521,9 @@ class NetPhoto extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: url,
       fit: fit,
-      httpHeaders: needsLogin ? ParcApi.authHeaders : null,
+      httpHeaders: needsLogin ? FileService.headers : null,
       memCacheWidth: 900,
-      placeholder: (_, _) => const ColoredBox(color: Color(0xFFEDEAE2)),
+      placeholder: (_, _) => const ColoredBox(color: AppColor.track),
       errorWidget: (_, _, _) => empty,
     );
   }
@@ -540,17 +543,11 @@ class Avatar extends StatelessWidget {
     final brand = unitBrand(person.j('site').s('key'));
     final name = person.s('name') ?? '?';
     final letter = DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [brand.main, brand.dark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
+      decoration: BoxDecoration(gradient: AppGradient.slant(brand.main, brand.dark)),
       child: Center(
         child: Text(
           name[0].toUpperCase(),
-          style: TextStyle(color: Colors.white, fontSize: size * .4, fontWeight: FontWeight.w800),
+          style: TextStyle(color: AppColor.white, fontSize: size * .4, fontWeight: FontWeight.w800),
         ),
       ),
     );
@@ -559,7 +556,7 @@ class Avatar extends StatelessWidget {
       width: size,
       height: size,
       padding: ring ? EdgeInsets.all(0.8.r) : EdgeInsets.zero,
-      decoration: BoxDecoration(shape: BoxShape.circle, gradient: ring ? P.goldFill : null),
+      decoration: BoxDecoration(shape: BoxShape.circle, gradient: ring ? AppGradient.gold : null),
       child: ClipOval(
         child: SizedBox.expand(child: url == null ? letter : NetPhoto(url, fallback: letter)),
       ),
@@ -635,7 +632,7 @@ class _PhotoViewState extends State<PhotoView> {
   Widget build(BuildContext context) => ValueListenableBuilder<int>(
     valueListenable: _at,
     builder: (context, at, pages) => Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColor.pureBlack,
       appBar: CustomAppBar(title: widget.photos.length == 1 ? 'Photo' : 'Photo ${at + 1} of ${widget.photos.length}'),
       body: pages,
     ),
@@ -675,16 +672,16 @@ class StatGrid extends StatelessWidget implements Flush {
   final List<Stat> stats;
 
   static const _pairs = [
-    (Color(0xFFE5B952), Color(0xFFA5741D)),
-    (Color(0xFF38BDF8), Color(0xFF1D4ED8)),
-    (Color(0xFF34D399), Color(0xFF047857)),
-    (Color(0xFFFB7185), Color(0xFFBE123C)),
+    (AppColor.goldGlow, AppColor.goldDark),
+    (AppColor.salesLight, AppColor.sales),
+    (AppColor.hrLight, AppColor.ok),
+    (AppColor.rose, AppColor.bad),
   ];
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final columns = box.maxWidth > 560 ? 3 : 2;
+      final columns = box.maxWidth > AppSize.wide ? 3 : 2;
       final width = (box.maxWidth - 3.21.r * (columns - 1)) / columns - .1;
       return Wrap(
         spacing: 3.21.r,
@@ -714,13 +711,9 @@ class StatGrid extends StatelessWidget implements Flush {
               height: 10.9.r,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(3.53.r),
-                gradient: LinearGradient(
-                  colors: [pair.$1, pair.$2],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                gradient: AppGradient.slant(pair.$1, pair.$2),
               ),
-              child: Icon(s.icon, size: 5.77.r, color: Colors.white),
+              child: Icon(s.icon, size: 5.77.r, color: AppColor.white),
             ),
             SizedBox(width: 3.21.w),
           ],
@@ -740,7 +733,7 @@ class StatGrid extends StatelessWidget implements Flush {
                           if (s.small != null)
                             TextSpan(
                               text: s.small,
-                              style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w600, color: P.muted),
+                              style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w600, color: AppColor.muted),
                             ),
                         ],
                       ),
@@ -750,7 +743,7 @@ class StatGrid extends StatelessWidget implements Flush {
                         fontWeight: FontWeight.w800,
                         letterSpacing: -.4,
                         fontFeatures: const [FontFeature.tabularFigures()],
-                        color: s.tone == null ? P.ink : toneColors(s.tone).$1,
+                        color: s.tone == null ? AppColor.ink : toneColors(s.tone).$1,
                       ),
                     ),
                   ),
@@ -759,7 +752,7 @@ class StatGrid extends StatelessWidget implements Flush {
                   s.label,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: P.small.copyWith(fontSize: 3.03.sp, height: 1.25),
+                  style: AppText.small.copyWith(fontSize: 3.03.sp, height: 1.25),
                 ),
               ],
             ),
@@ -799,25 +792,25 @@ class Heading extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(text, style: P.h2),
-              if (note != null) Text(note!, style: P.small),
+              Text(text, style: AppText.h2),
+              if (note != null) Text(note!, style: AppText.small),
             ],
           ),
         ),
         if (onMore != null)
           InkWell(
             onTap: onMore,
-            borderRadius: BorderRadius.circular(99),
+            borderRadius: BorderRadius.circular(AppSize.pill),
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 1.92.w, vertical: 1.48.h),
               child: Row(
                 children: [
                   Text(
                     more,
-                    style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w700, color: P.goldText),
+                    style: TextStyle(fontSize: 3.61.sp, fontWeight: FontWeight.w700, color: AppColor.goldText),
                   ),
                   SizedBox(width: 0.96.w),
-                  Icon(CupertinoIcons.arrow_right, size: 4.81.r, color: P.goldText),
+                  Icon(CupertinoIcons.arrow_right, size: 4.81.r, color: AppColor.goldText),
                 ],
               ),
             ),
@@ -846,14 +839,14 @@ class GradientIcon extends StatelessWidget {
       gradient: accent == null
           ? section.fill
           : LinearGradient(
-              colors: [Color.lerp(accent, Colors.white, .22)!, accent!],
+              colors: [Color.lerp(accent, AppColor.white, .22)!, accent!],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
       borderRadius: BorderRadius.circular(size * .32),
-      boxShadow: [BoxShadow(color: section.dark.withValues(alpha: .28), blurRadius: 10, offset: const Offset(0, 5))],
+      boxShadow: AppShadow.glow(section.dark),
     ),
-    child: Icon(icon, size: size * .5, color: section == Section.admin ? const Color(0xFF1A1205) : Colors.white),
+    child: Icon(icon, size: size * .5, color: section == Section.admin ? AppColor.onGold : AppColor.white),
   );
 }
 
@@ -878,7 +871,7 @@ class MenuGrid extends StatelessWidget implements Flush {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final columns = box.maxWidth > 560 ? 3 : 2;
+      final columns = box.maxWidth > AppSize.wide ? 3 : 2;
       final width = (box.maxWidth - 3.21.r * (columns - 1)) / columns - .1;
       return Wrap(
         spacing: 3.21.r,
@@ -900,11 +893,11 @@ class MenuGrid extends StatelessWidget implements Flush {
                         children: [
                           GradientIcon(t.icon, section: section, accent: accent, size: 12.82.r),
                           const Spacer(),
-                          Icon(CupertinoIcons.arrow_up_right, size: 5.77.r, color: P.goldDeep),
+                          Icon(CupertinoIcons.arrow_up_right, size: 5.77.r, color: AppColor.goldDeep),
                         ],
                       ),
                       SizedBox(height: 1.78.h),
-                      Text(t.title, style: P.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Text(t.title, style: AppText.title, maxLines: 1, overflow: TextOverflow.ellipsis),
                       SizedBox(height: 0.3.h),
                       SizedBox(
                         height: 10.26.r,
@@ -912,7 +905,7 @@ class MenuGrid extends StatelessWidget implements Flush {
                           t.note,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: P.small.copyWith(fontSize: 3.03.sp, height: 1.35),
+                          style: AppText.small.copyWith(fontSize: 3.03.sp, height: 1.35),
                         ),
                       ),
                     ],
@@ -954,10 +947,10 @@ class Bars extends StatelessWidget {
                         r.$1,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: P.body.copyWith(fontSize: 3.61.sp),
+                        style: AppText.body.copyWith(fontSize: 3.61.sp),
                       ),
                     ),
-                    Text(r.$3, style: P.title.copyWith(fontSize: 3.61.sp)),
+                    Text(r.$3, style: AppText.title.copyWith(fontSize: 3.61.sp)),
                   ],
                 ),
                 SizedBox(height: 0.74.h),
@@ -982,15 +975,15 @@ class ProgressLine extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     height: height,
     alignment: Alignment.centerLeft,
-    decoration: BoxDecoration(color: const Color(0xFFEDEAE2), borderRadius: BorderRadius.circular(99)),
+    decoration: BoxDecoration(color: AppColor.track, borderRadius: BorderRadius.circular(AppSize.pill)),
     child: Grow(
       value.clamp(0, 1).toDouble(),
       builder: (context, v) => FractionallySizedBox(
         widthFactor: v,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(99),
-            gradient: LinearGradient(colors: colors ?? [P.goldLight, P.goldDeep]),
+            borderRadius: BorderRadius.circular(AppSize.pill),
+            gradient: LinearGradient(colors: colors ?? [AppColor.goldLight, AppColor.goldDeep]),
           ),
           child: const SizedBox.expand(),
         ),
@@ -1019,10 +1012,10 @@ class Notes extends StatelessWidget {
                 width: 1.92.r,
                 height: 1.92.r,
                 margin: EdgeInsets.only(top: 1.04.h, right: 3.21.w),
-                decoration: const BoxDecoration(shape: BoxShape.circle, color: P.gold),
+                decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColor.gold),
               ),
               Expanded(
-                child: Text(line, style: P.body.copyWith(fontSize: 3.9.sp)),
+                child: Text(line, style: AppText.body.copyWith(fontSize: 3.9.sp)),
               ),
             ],
           ),
@@ -1049,11 +1042,11 @@ class Message extends StatelessWidget {
           Container(
             width: 23.08.r,
             height: 23.08.r,
-            decoration: const BoxDecoration(shape: BoxShape.circle, color: P.goldSoft),
-            child: Icon(icon, size: 10.26.r, color: P.goldDeep),
+            decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColor.goldSoft),
+            child: Icon(icon, size: 10.26.r, color: AppColor.goldDeep),
           ),
           SizedBox(height: 2.07.h),
-          Text(text, textAlign: TextAlign.center, style: P.body),
+          Text(text, textAlign: TextAlign.center, style: AppText.body),
           if (action != null) ...[
             SizedBox(height: 2.37.h),
             PillButton(action!, onTap: onAction, look: ButtonLook.dark, icon: CupertinoIcons.arrow_clockwise),

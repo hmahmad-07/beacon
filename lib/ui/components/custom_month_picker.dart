@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import '../../core/extensions/sizer.dart';
-import '../../core/resources/app_colors.dart';
+import '../../core/resources/resources.dart';
 import '../parc/cupertino.dart' as pickers;
 
 class CustomMonthPicker extends StatelessWidget {
@@ -54,7 +54,7 @@ class CustomMonthPicker extends StatelessWidget {
         : hint;
 
     final textStyle = TextStyle(
-      color: hasMonth ? AppColor.appDarkColor : AppColor.grey,
+      color: hasMonth ? AppColor.ink : AppColor.muted,
       fontSize: 4.sp,
       fontWeight: hasMonth ? FontWeight.bold : FontWeight.w500,
     );
@@ -67,7 +67,7 @@ class CustomMonthPicker extends StatelessWidget {
             padding: EdgeInsets.only(bottom: 0.5.h),
             child: Text(
               fieldTitle!,
-              style: TextStyle(color: AppColor.grey, fontSize: 3.8.sp),
+              style: TextStyle(color: AppColor.muted, fontSize: 3.8.sp),
             ),
           ),
         GestureDetector(
@@ -78,7 +78,7 @@ class CustomMonthPicker extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColor.white,
               borderRadius: BorderRadius.circular(2.w),
-              border: Border.all(color: AppColor.appLightColor, width: 1.5),
+              border: Border.all(color: AppColor.line, width: AppSize.stroke),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -86,7 +86,7 @@ class CustomMonthPicker extends StatelessWidget {
                 Text(displayText, style: textStyle),
                 Icon(
                   Iconsax.calendar_2_outline,
-                  color: AppColor.appColor1,
+                  color: AppColor.night,
                   size: 5.w,
                 ),
               ],

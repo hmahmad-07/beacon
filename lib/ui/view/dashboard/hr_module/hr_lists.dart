@@ -9,11 +9,12 @@ import '../sales/sales_frame.dart';
 import 'hr_page.dart';
 import 'hr_parts.dart';
 import 'hr_person_view.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// Everybody who works here now, or in one [department].
 Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
   scope: scope,
-  report: 'people',
+  report: Report.people,
   title: department == null ? 'People' : hrName(department),
   byMonth: false,
   children: (v) {
@@ -85,7 +86,7 @@ Widget hrPeoplePage(HrScope scope, {String? department}) => HrPage(
 /// Who joined and who left.
 Widget hrMovesPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'moves',
+  report: Report.moves,
   title: 'Joined and left',
   children: (v) {
     final joined = v.body.j('data').l('joined'), left = v.body.j('data').l('left');
@@ -166,7 +167,7 @@ Widget hrMovesPage(HrScope scope) => HrPage(
 /// Leave taken in the month and leave still left.
 Widget hrLeavesPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'leaves',
+  report: Report.leaves,
   title: 'Leave',
   children: (v) {
     final s = v.summary, left = s.j('left');
@@ -273,7 +274,7 @@ Widget hrRecordsPage(HrScope scope, String kind) {
   final money = kind != 'chargesheets', advances = kind == 'advances';
   return HrPage(
     scope: scope,
-    report: 'records',
+    report: Report.records,
     title: title,
     query: {'kind': kind},
     byMonth: false,

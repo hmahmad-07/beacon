@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import '../../core/extensions/sizer.dart';
-import '../../core/resources/app_colors.dart';
+import '../../core/resources/resources.dart';
 import '../parc/cupertino.dart';
 
 class CustomDateRangePicker extends StatelessWidget {
@@ -74,7 +74,7 @@ class CustomDateRangePicker extends StatelessWidget {
         : hint;
 
     final textStyle = TextStyle(
-      color: hasRange ? AppColor.appDarkColor : AppColor.grey,
+      color: hasRange ? AppColor.ink : AppColor.muted,
       fontSize: 4.sp,
       fontWeight: hasRange ? FontWeight.bold : FontWeight.w500,
     );
@@ -90,7 +90,7 @@ class CustomDateRangePicker extends StatelessWidget {
               children: [
                 Text(
                   fieldTitle!,
-                  style: TextStyle(color: AppColor.grey, fontSize: 3.8.sp),
+                  style: TextStyle(color: AppColor.muted, fontSize: 3.8.sp),
                 ),
                 if (hasRange && onClear != null)
                   GestureDetector(
@@ -98,7 +98,7 @@ class CustomDateRangePicker extends StatelessWidget {
                     child: Text(
                       "Clear",
                       style: TextStyle(
-                        color: AppColor.appColor1,
+                        color: AppColor.night,
                         fontSize: 3.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -115,7 +115,7 @@ class CustomDateRangePicker extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColor.white,
               borderRadius: BorderRadius.circular(2.w),
-              border: Border.all(color: AppColor.appLightColor, width: 1.5),
+              border: Border.all(color: AppColor.line, width: AppSize.stroke),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -123,7 +123,7 @@ class CustomDateRangePicker extends StatelessWidget {
                 Text(displayText, style: textStyle),
                 Icon(
                   Iconsax.calendar_2_outline,
-                  color: AppColor.appColor1,
+                  color: AppColor.night,
                   size: 5.w,
                 ),
               ],

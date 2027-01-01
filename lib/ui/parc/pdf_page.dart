@@ -5,12 +5,12 @@ import 'package:printing/printing.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../core/extensions/sizer.dart';
-import '../../core/network/parc_api.dart';
+import '../../core/services/file_service.dart';
 import '../../core/utils/utils.dart';
 import '../components/custom_appbar.dart';
 import 'loading.dart';
 import 'motion.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 import 'widgets.dart';
 
 /// Every PDF of the app opens here first; Share and Print are under it.
@@ -58,7 +58,7 @@ class _PdfPageState extends State<PdfPage> {
       final done = snap.connectionState == ConnectionState.done;
       final data = done ? snap.data : null;
       return Scaffold(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColor.transparent,
         appBar: CustomAppBar(
           title: widget.title,
           actions: [if (data != null) RoundIcon(CupertinoIcons.share, tooltip: 'Share', onTap: () => _share(data))],
@@ -69,7 +69,7 @@ class _PdfPageState extends State<PdfPage> {
             ? Center(
                 child: SingleChildScrollView(
                   child: Message(
-                    snap.error is ParcError ? '${snap.error}' : 'The PDF could not be opened.',
+                    FileService.problem(snap.error) ?? 'The PDF could not be opened.',
                     icon: CupertinoIcons.exclamationmark_circle,
                     action: 'Try again',
                     onAction: () => setState(() => _file = widget.load()),
@@ -83,8 +83,8 @@ class _PdfPageState extends State<PdfPage> {
                     from: const Offset(0, 60),
                     child: DecoratedBox(
                       decoration: const BoxDecoration(
-                        color: Colors.white,
-                        border: Border(top: BorderSide(color: P.line)),
+                        color: AppColor.white,
+                        border: Border(top: BorderSide(color: AppColor.line)),
                       ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 5.77.w, vertical: 1.48.h),

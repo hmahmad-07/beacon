@@ -27,7 +27,7 @@ import 'package:beacon/core/network/parc_api.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/models/Sales/sales_common.dart';
 import 'package:beacon/core/models/project_model.dart';
-import 'package:beacon/core/resources/app_colors.dart';
+import 'package:beacon/core/resources/resources.dart';
 import 'package:beacon/ui/components/site_design.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_activity_view.dart';
 import 'package:beacon/ui/view/dashboard/sales/sales_client_detail_view.dart';

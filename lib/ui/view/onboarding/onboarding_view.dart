@@ -8,9 +8,8 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/onboarding_store.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
-import '../splash_view.dart';
 import '../startup_flow.dart';
 
 typedef _Page = ({String title, String text, Widget picture});
@@ -67,12 +66,12 @@ class _OnboardingViewState extends State<OnboardingView> {
     child: Consumer<OnboardingController>(
       builder: (context, ob, _) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light.copyWith(
-          statusBarColor: Colors.transparent,
-          systemNavigationBarColor: SplashView.night,
+          statusBarColor: AppColor.transparent,
+          systemNavigationBarColor: AppColor.launch,
           systemNavigationBarIconBrightness: Brightness.light,
         ),
         child: Scaffold(
-          backgroundColor: SplashView.night,
+          backgroundColor: AppColor.launch,
           body: Stack(
             children: [
               Positioned.fill(child: _Glow(_pages)),
@@ -98,7 +97,7 @@ class _OnboardingViewState extends State<OnboardingView> {
     padding: EdgeInsets.fromLTRB(6.41.w, 1.18.h, 3.85.w, 0),
     child: Row(
       children: [
-        Image.asset('assets/units/parc-mark.png', height: 8.33.r, semanticLabel: 'PARC'),
+        Image.asset(AppImage.mark, height: 8.33.r, semanticLabel: 'PARC'),
         SizedBox(width: 5.w),
         for (var i = 0; i < ob.pageCount; i++)
           Expanded(
@@ -107,28 +106,31 @@ class _OnboardingViewState extends State<OnboardingView> {
               margin: EdgeInsets.only(right: 1.6.w),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: .16),
-                borderRadius: BorderRadius.circular(99),
+                color: AppColor.white.withValues(alpha: .16),
+                borderRadius: BorderRadius.circular(AppSize.pill),
               ),
               child: AnimatedFractionallySizedBox(
-                duration: Motion.of(context, const Duration(milliseconds: 420)),
+                duration: Motion.of(context, Motion.enter),
                 curve: Motion.curve,
                 widthFactor: i <= ob.page ? 1 : 0,
                 heightFactor: 1,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(gradient: P.goldFill, borderRadius: BorderRadius.circular(99)),
+                  decoration: BoxDecoration(
+                    gradient: AppGradient.gold,
+                    borderRadius: BorderRadius.circular(AppSize.pill),
+                  ),
                 ),
               ),
             ),
           ),
         AnimatedOpacity(
           opacity: ob.isLast ? 0 : 1,
-          duration: const Duration(milliseconds: 250),
+          duration: Motion.change,
           child: TextButton(
             onPressed: ob.isLast ? null : _finish,
             child: Text(
               'Skip',
-              style: P.body.copyWith(color: Colors.white.withValues(alpha: .8), fontWeight: FontWeight.w700),
+              style: AppText.body.copyWith(color: AppColor.white.withValues(alpha: .8), fontWeight: FontWeight.w700),
             ),
           ),
         ),
@@ -148,7 +150,7 @@ class _OnboardingViewState extends State<OnboardingView> {
         return Opacity(
           opacity: (1 - off.abs() * .8).clamp(0, 1),
           child: Transform.translate(
-            offset: Offset(off * -60, 0),
+            offset: Offset(off * -19.23.r, 0),
             child: Transform.scale(scale: 1 - off.abs().clamp(0, 1) * .16, child: picture),
           ),
         );
@@ -157,12 +159,12 @@ class _OnboardingViewState extends State<OnboardingView> {
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: EdgeInsets.all(6.41.r),
             // A fixed drawing that is only scaled, never laid out again.
             child: MediaQuery.withNoTextScaling(
               child: SizedBox(
-                width: 320,
-                height: 300,
+                width: 102.56.r,
+                height: 96.15.r,
                 child: Enter(key: ValueKey('$i-${ob.page == i}'), scale: .9, child: _content[i].picture),
               ),
             ),
@@ -182,7 +184,7 @@ class _OnboardingViewState extends State<OnboardingView> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 7.69.w),
       child: AnimatedSwitcher(
-        duration: Motion.of(context, const Duration(milliseconds: 320)),
+        duration: Motion.of(context, Motion.page),
         child: SingleChildScrollView(
           key: ValueKey(ob.page),
           child: Column(
@@ -190,13 +192,13 @@ class _OnboardingViewState extends State<OnboardingView> {
               Text(
                 page.title,
                 textAlign: TextAlign.center,
-                style: P.h1.copyWith(fontSize: 7.7.sp, color: Colors.white),
+                style: AppText.h1.copyWith(fontSize: 7.7.sp, color: AppColor.white),
               ),
               SizedBox(height: 1.48.h),
               Text(
                 page.text,
                 textAlign: TextAlign.center,
-                style: P.body.copyWith(fontSize: 4.2.sp, color: Colors.white.withValues(alpha: .74)),
+                style: AppText.body.copyWith(fontSize: 4.2.sp, color: AppColor.white.withValues(alpha: .74)),
               ),
             ],
           ),
@@ -208,16 +210,14 @@ class _OnboardingViewState extends State<OnboardingView> {
   Widget _button(OnboardingController ob) => Padding(
     padding: EdgeInsets.fromLTRB(7.69.w, 1.2.h, 7.69.w, 2.6.h),
     child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 460),
+      constraints: const BoxConstraints(maxWidth: AppSize.buttonMax),
       child: SizedBox(
         width: double.infinity,
         child: PillButton(
           ob.isLast ? 'Get started' : 'Next',
           look: ButtonLook.gold,
           trailing: CupertinoIcons.arrow_right,
-          onTap: ob.isLast
-              ? _finish
-              : () => _pages.nextPage(duration: const Duration(milliseconds: 480), curve: Curves.easeOutCubic),
+          onTap: ob.isLast ? _finish : () => _pages.nextPage(duration: Motion.enter, curve: Motion.curve),
         ),
       ),
     ),
@@ -243,8 +243,8 @@ class _Glow extends StatelessWidget {
       );
       return Stack(
         children: [
-          light(Alignment(1.1 - at * .7, -1 + at * .12), const Color(0x40E5B952), 1.15),
-          light(Alignment(-1.1 + at * .7, .25), const Color(0x331C91B5), 1),
+          light(Alignment(1.1 - at * .7, -1 + at * .12), AppColor.goldGlow25, 1.15),
+          light(Alignment(-1.1 + at * .7, .25), AppColor.paani20, 1),
         ],
       );
     },
@@ -259,14 +259,14 @@ class _UnitsPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget logo(String key) => Container(
-      width: 92,
-      height: 92,
+    Widget logo(String unit) => Container(
+      width: 29.49.r,
+      height: 29.49.r,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
-        border: Border.all(color: Colors.white.withValues(alpha: .22), width: 1.5),
-        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 22, offset: Offset(0, 12))],
-        image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
+        borderRadius: BorderRadius.circular(8.33.r),
+        border: Border.all(color: AppColor.white.withValues(alpha: .22), width: AppSize.stroke),
+        boxShadow: AppShadow.deep,
+        image: DecorationImage(image: AssetImage(unit), fit: BoxFit.cover),
       ),
     );
     Widget ring(double size) => Center(
@@ -275,31 +275,31 @@ class _UnitsPicture extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: P.gold.withValues(alpha: .16)),
+          border: Border.all(color: AppColor.gold.withValues(alpha: .16)),
         ),
       ),
     );
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        ring(292),
-        ring(204),
-        Positioned(left: 22, top: 12, child: logo('cc')),
-        Positioned(right: 22, top: 12, child: logo('paani')),
-        Positioned(left: 22, bottom: 12, child: logo('aa')),
-        Positioned(right: 22, bottom: 12, child: logo('rth')),
+        ring(93.59.r),
+        ring(65.38.r),
+        Positioned(left: 7.05.r, top: 3.85.r, child: logo(AppImage.cc)),
+        Positioned(right: 7.05.r, top: 3.85.r, child: logo(AppImage.paani)),
+        Positioned(left: 7.05.r, bottom: 3.85.r, child: logo(AppImage.aa)),
+        Positioned(right: 7.05.r, bottom: 3.85.r, child: logo(AppImage.rth)),
         Center(
           child: Container(
-            width: 104,
-            height: 104,
+            width: 33.33.r,
+            height: 33.33.r,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: const Color(0xFF111111),
-              border: Border.all(color: P.gold, width: 1.5),
-              boxShadow: [BoxShadow(color: P.gold.withValues(alpha: .35), blurRadius: 34)],
+              color: AppColor.black,
+              border: Border.all(color: AppColor.gold, width: AppSize.stroke),
+              boxShadow: AppShadow.glow(AppColor.gold, alpha: .35, blur: 34, drop: 0),
             ),
-            child: Image.asset('assets/units/parc-mark.png', height: 54),
+            child: Image.asset(AppImage.mark, height: 17.31.r),
           ),
         ),
       ],
@@ -309,27 +309,27 @@ class _UnitsPicture extends StatelessWidget {
 
 /// White card used in the pictures.
 class _Card extends StatelessWidget {
-  const _Card({required this.child, this.padding = const EdgeInsets.all(14)});
+  const _Card({required this.child, this.padding});
 
   final Widget child;
-  final EdgeInsets padding;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: padding,
+    padding: padding ?? EdgeInsets.all(4.49.r),
     decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(20),
-      boxShadow: const [BoxShadow(color: Color(0x59000000), blurRadius: 24, offset: Offset(0, 12))],
+      color: AppColor.white,
+      borderRadius: BorderRadius.circular(6.41.r),
+      boxShadow: AppShadow.onNight,
     ),
     child: child,
   );
 }
 
 class _Badge extends StatelessWidget {
-  const _Badge(this.icon, this.light, this.dark, {this.size = 46});
+  const _Badge(this.icon, this.light, this.dark, {required this.size});
 
-  _Badge.of(Section s, {this.size = 46}) : icon = s.icon, light = s.light, dark = s.dark;
+  _Badge.of(Section s, {required this.size}) : icon = s.icon, light = s.light, dark = s.dark;
 
   final IconData icon;
   final Color light, dark;
@@ -341,14 +341,14 @@ class _Badge extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(size * .32),
-      gradient: LinearGradient(colors: [light, dark], begin: Alignment.topLeft, end: Alignment.bottomRight),
+      gradient: AppGradient.slant(light, dark),
     ),
-    child: Icon(icon, size: size * .52, color: Colors.white),
+    child: Icon(icon, size: size * .52, color: AppColor.white),
   );
 }
 
-const _title = TextStyle(fontSize: 13.5, height: 1.25, fontWeight: FontWeight.w700, color: P.ink);
-const _note = TextStyle(fontSize: 11.5, height: 1.35, color: P.muted);
+TextStyle get _title => TextStyle(fontSize: 4.2.sp, height: 1.25, fontWeight: FontWeight.w700, color: AppColor.ink);
+TextStyle get _note => TextStyle(fontSize: 3.03.sp, height: 1.35, color: AppColor.muted);
 
 /// A module's first page in small: the figure, the days and how it is divided.
 class _FiguresPicture extends StatelessWidget {
@@ -361,18 +361,18 @@ class _FiguresPicture extends StatelessWidget {
     clipBehavior: Clip.none,
     children: [
       Positioned(
-        left: 14,
-        right: 14,
-        top: 8,
+        left: 4.49.r,
+        right: 4.49.r,
+        top: 2.56.r,
         child: _Card(
-          padding: const EdgeInsets.all(18),
+          padding: EdgeInsets.all(5.77.r),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Row(
+              Row(
                 children: [
-                  _Badge(CupertinoIcons.chart_bar_fill, P.goldLight, P.goldDeep, size: 40),
-                  SizedBox(width: 12),
+                  _Badge(CupertinoIcons.chart_bar_fill, AppColor.goldLight, AppColor.goldDeep, size: 12.82.r),
+                  SizedBox(width: 3.85.r),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -382,12 +382,12 @@ class _FiguresPicture extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(CupertinoIcons.arrow_up_right, size: 20, color: P.ok),
+                  Icon(CupertinoIcons.arrow_up_right, size: 6.41.r, color: AppColor.ok),
                 ],
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 5.77.r),
               SizedBox(
-                height: 104,
+                height: 33.33.r,
                 child: Grow(
                   1,
                   builder: (context, v) => Row(
@@ -396,12 +396,12 @@ class _FiguresPicture extends StatelessWidget {
                       for (final (i, d) in _days.indexed)
                         Expanded(
                           child: Container(
-                            height: 104 * d * v,
-                            margin: const EdgeInsets.symmetric(horizontal: 5),
+                            height: 33.33.r * d * v,
+                            margin: EdgeInsets.symmetric(horizontal: 1.6.r),
                             decoration: BoxDecoration(
-                              gradient: i == _days.length - 1 ? P.goldFill : null,
-                              color: i == _days.length - 1 ? null : const Color(0xFFF0E2BD),
-                              borderRadius: const BorderRadius.vertical(top: Radius.circular(7)),
+                              gradient: i == _days.length - 1 ? AppGradient.gold : null,
+                              color: i == _days.length - 1 ? null : AppColor.goldBar,
+                              borderRadius: BorderRadius.vertical(top: Radius.circular(2.24.r)),
                             ),
                           ),
                         ),
@@ -416,17 +416,17 @@ class _FiguresPicture extends StatelessWidget {
       Positioned(
         left: 0,
         bottom: 0,
-        width: 176,
+        width: 53.r,
         child: _Card(
           child: Row(
             children: [
               SizedBox(
-                width: 54,
-                height: 54,
+                width: 17.31.r,
+                height: 17.31.r,
                 child: Grow(1, builder: (context, v) => CustomPaint(painter: _SmallRing(v))),
               ),
-              const SizedBox(width: 12),
-              const Expanded(
+              SizedBox(width: 3.85.r),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -441,14 +441,14 @@ class _FiguresPicture extends StatelessWidget {
       ),
       Positioned(
         right: 0,
-        bottom: 14,
-        width: 132,
+        bottom: 4.49.r,
+        width: 46.8.r,
         child: _Card(
           child: Row(
             children: [
-              _Badge.of(Section.whatsapp, size: 36),
-              const SizedBox(width: 10),
-              const Expanded(child: Text('WhatsApp', style: _title, maxLines: 1)),
+              _Badge.of(Section.whatsapp, size: 11.54.r),
+              SizedBox(width: 3.21.r),
+              Expanded(child: Text('WhatsApp', style: _title, maxLines: 1)),
             ],
           ),
         ),
@@ -464,9 +464,9 @@ class _SmallRing extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final arc = (Offset.zero & size).deflate(5);
+    final arc = (Offset.zero & size).deflate(1.6.r);
     var at = -1.57;
-    for (final (part, color) in const [(.5, P.gold), (.3, Color(0xFF1C91B5)), (.2, Color(0xFF0F766E))]) {
+    for (final (part, color) in const [(.5, AppColor.gold), (.3, AppColor.paani), (.2, AppColor.teal)]) {
       final sweep = 6.283 * part * grown;
       canvas.drawArc(
         arc,
@@ -475,7 +475,7 @@ class _SmallRing extends CustomPainter {
         false,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 10
+          ..strokeWidth = 3.21.r
           ..color = color,
       );
       at += sweep;
@@ -500,12 +500,16 @@ class _NoticesPicture extends StatelessWidget {
         (Section.alazeem, CupertinoIcons.checkmark_rectangle_fill, 'Checklist complete', 'Al Azeem, every task done'),
       ].indexed)
         Padding(
-          padding: EdgeInsets.only(left: i.isOdd ? 28 : 0, right: i.isOdd ? 0 : 28, bottom: i == 2 ? 0 : 14),
+          padding: EdgeInsets.only(
+            left: i.isOdd ? 8.97.r : 0,
+            right: i.isOdd ? 0 : 8.97.r,
+            bottom: i == 2 ? 0 : 4.49.r,
+          ),
           child: _Card(
             child: Row(
               children: [
-                _Badge(icon, section.light, section.dark, size: 42),
-                const SizedBox(width: 12),
+                _Badge(icon, section.light, section.dark, size: 13.46.r),
+                SizedBox(width: 3.85.r),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -516,9 +520,9 @@ class _NoticesPicture extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(shape: BoxShape.circle, color: P.goldDeep),
+                  width: 2.56.r,
+                  height: 2.56.r,
+                  decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColor.goldDeep),
                 ),
               ],
             ),
@@ -535,24 +539,24 @@ class _LoginPicture extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget line(String text, {bool open = true}) => Padding(
-      padding: const EdgeInsets.only(top: 12),
+      padding: EdgeInsets.only(top: 3.85.r),
       child: Row(
         children: [
           Icon(
             open ? CupertinoIcons.checkmark_circle_fill : CupertinoIcons.lock_fill,
-            size: 20,
-            color: open ? P.ok : const Color(0xFFB6BCC7),
+            size: 6.41.r,
+            color: open ? AppColor.ok : AppColor.locked,
           ),
-          const SizedBox(width: 10),
-          Text(text, style: _title.copyWith(color: open ? P.ink : const Color(0xFF9AA2B1))),
+          SizedBox(width: 3.21.r),
+          Text(text, style: _title.copyWith(color: open ? AppColor.ink : AppColor.lockedText)),
         ],
       ),
     );
     return Center(
       child: SizedBox(
-        width: 250,
+        width: 80.13.r,
         child: _Card(
-          padding: const EdgeInsets.all(22),
+          padding: EdgeInsets.all(7.05.r),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -560,17 +564,17 @@ class _LoginPicture extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 50,
-                    height: 50,
+                    width: 16.03.r,
+                    height: 16.03.r,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: P.goldFill,
-                      boxShadow: [BoxShadow(color: P.gold.withValues(alpha: .4), blurRadius: 16)],
+                      gradient: AppGradient.gold,
+                      boxShadow: AppShadow.glow(AppColor.gold, alpha: .4, blur: 16, drop: 0),
                     ),
-                    child: const Icon(CupertinoIcons.person_fill, color: P.night, size: 28),
+                    child: Icon(CupertinoIcons.person_fill, color: AppColor.night, size: 8.97.r),
                   ),
-                  const SizedBox(width: 14),
-                  const Expanded(
+                  SizedBox(width: 4.49.r),
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -581,8 +585,8 @@ class _LoginPicture extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              const Divider(color: P.line),
+              SizedBox(height: 2.56.r),
+              Divider(color: AppColor.line),
               line('FieldFlo'),
               line('Costing'),
               line('HR', open: false),

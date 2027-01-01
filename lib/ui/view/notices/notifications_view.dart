@@ -13,11 +13,12 @@ import '../../components/site_design.dart' show siteAssetForShop;
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
 import '../../parc/swipe_delete.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import 'notice_links.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show InkWell;
+import '../../../core/network/api_paths.dart';
 
 const _apps = [
   ('fieldflo', 'FieldFlo'),
@@ -49,7 +50,7 @@ class NotificationsView extends StatelessWidget {
         if (session.canOpen(key)) (key, label, null),
     ];
     return ApiPage(
-      path: '/notifications',
+      path: ApiPath.notifications,
       params: {if (app.isNotEmpty) 'app': app},
       title: 'Notifications',
       filters: (context, q) => [
@@ -122,19 +123,19 @@ class _AllowCard extends StatelessWidget {
     final notices = context.watch<NoticesController>();
     if (notices.phone == PushState.on) return const SizedBox.shrink();
     return ParcCard(
-      edge: P.gold,
+      edge: AppColor.gold,
       padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 1.48.h),
       onTap: notices.allow,
       child: Row(
         children: [
-          Icon(CupertinoIcons.bell_slash_fill, size: 7.05.r, color: P.muted),
+          Icon(CupertinoIcons.bell_slash_fill, size: 7.05.r, color: AppColor.muted),
           SizedBox(width: 3.85.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Notifications are not allowed', style: P.title.copyWith(fontSize: 4.36.sp)),
-                Text('Tap Allow to get them on this phone', style: P.small),
+                Text('Notifications are not allowed', style: AppText.title.copyWith(fontSize: 4.36.sp)),
+                Text('Tap Allow to get them on this phone', style: AppText.small),
               ],
             ),
           ),
@@ -163,24 +164,24 @@ class _ReadAll extends StatelessWidget {
           Expanded(
             child: Text(
               '$unread unread',
-              style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.ink2),
+              style: AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.ink2),
             ),
           ),
           Semantics(
             button: true,
             child: InkWell(
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: BorderRadius.circular(AppSize.pill),
               onTap: () => _all(context),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 1.6.w, vertical: .7.h),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(CupertinoIcons.checkmark_alt, size: 4.17.r, color: P.goldText),
+                    Icon(CupertinoIcons.checkmark_alt, size: 4.17.r, color: AppColor.goldText),
                     SizedBox(width: 1.w),
                     Text(
                       'Mark all read',
-                      style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.goldText),
+                      style: AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.goldText),
                     ),
                   ],
                 ),
@@ -212,7 +213,7 @@ class NoticePlace extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, section) = noticeLook(notice.s('kind'));
     final site = notice.j('site'), key = site.s('key');
-    final logo = key == 'parc' ? 'assets/units/parc.png' : unitBrand(key).logo ?? siteAssetForShop(site.s('id'));
+    final logo = key == 'parc' ? AppImage.parc : unitBrand(key).logo ?? siteAssetForShop(site.s('id'));
     if (logo == null) return GradientIcon(icon, section: section, size: size);
     return SizedBox(
       width: size + 1.28.r,
@@ -223,9 +224,9 @@ class NoticePlace extends StatelessWidget {
             width: size,
             height: size,
             decoration: BoxDecoration(
-              color: P.card,
+              color: AppColor.white,
               borderRadius: BorderRadius.circular(size * .3),
-              border: Border.all(color: P.line),
+              border: Border.all(color: AppColor.line),
               image: DecorationImage(image: AssetImage(logo), fit: BoxFit.cover),
             ),
           ),
@@ -234,7 +235,7 @@ class NoticePlace extends StatelessWidget {
             bottom: 0,
             child: Container(
               padding: EdgeInsets.all(.5.r),
-              decoration: BoxDecoration(color: P.card, borderRadius: BorderRadius.circular(2.4.r)),
+              decoration: BoxDecoration(color: AppColor.white, borderRadius: BorderRadius.circular(2.4.r)),
               child: GradientIcon(icon, section: section, size: size * .42),
             ),
           ),
@@ -278,7 +279,7 @@ class _NoticeRowState extends State<_NoticeRow> {
       gap: 1.78.h,
       onDelete: () => _remove(context, q, id),
       child: ParcCard(
-        edge: unread ? P.gold : null,
+        edge: unread ? AppColor.gold : null,
         padding: EdgeInsets.fromLTRB(4.17.w, 1.78.h, 4.17.w, 1.78.h),
         onTap: () {
           q.change(id, {'read': true});
@@ -301,29 +302,29 @@ class _NoticeRowState extends State<_NoticeRow> {
                           from,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: P.small.copyWith(
+                          style: AppText.small.copyWith(
                             fontSize: 3.03.sp,
                             fontWeight: FontWeight.w700,
-                            color: unread ? P.goldText : P.muted,
+                            color: unread ? AppColor.goldText : AppColor.muted,
                           ),
                         ),
                       Text(
                         // The place stands above it already.
                         (notice.s('title') ?? '').replaceFirst(RegExp('^${RegExp.escape(place ?? '-')}: '), ''),
-                        style: P.title.copyWith(
+                        style: AppText.title.copyWith(
                           fontSize: 4.36.sp,
                           fontWeight: unread ? FontWeight.w700 : FontWeight.w600,
-                          color: unread ? P.ink : P.ink2,
+                          color: unread ? AppColor.ink : AppColor.ink2,
                         ),
                       ),
                       // The list below says the same with every record.
                       if (details.isEmpty && notice.s('body') != null)
                         Padding(
                           padding: EdgeInsets.only(top: .2.h),
-                          child: Text(notice.s('body')!, style: P.small),
+                          child: Text(notice.s('body')!, style: AppText.small),
                         ),
                       SizedBox(height: .45.h),
-                      Text(_ago(notice.s('at')), style: P.small.copyWith(fontSize: 3.03.sp)),
+                      Text(_ago(notice.s('at')), style: AppText.small.copyWith(fontSize: 3.03.sp)),
                     ],
                   ),
                 ),
@@ -332,7 +333,7 @@ class _NoticeRowState extends State<_NoticeRow> {
                     width: 2.24.r,
                     height: 2.24.r,
                     margin: EdgeInsets.only(left: 2.w, top: .6.h),
-                    decoration: const BoxDecoration(shape: BoxShape.circle, gradient: P.goldFill),
+                    decoration: const BoxDecoration(shape: BoxShape.circle, gradient: AppGradient.gold),
                   ),
               ],
             ),
@@ -348,7 +349,7 @@ class _NoticeRowState extends State<_NoticeRow> {
                       [person.s('name') ?? '', ?person.s('designation')].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: P.small.copyWith(fontWeight: FontWeight.w600, color: P.ink2),
+                      style: AppText.small.copyWith(fontWeight: FontWeight.w600, color: AppColor.ink2),
                     ),
                   ),
                 ],
@@ -368,11 +369,11 @@ class _NoticeRowState extends State<_NoticeRow> {
   Widget _list(J notice, List<J> details) {
     final shown = _whole ? details : details.take(_few).toList();
     final hidden = details.length - shown.length, more = notice.i('more');
-    final strong = P.small.copyWith(fontWeight: FontWeight.w700, color: P.ink);
+    final strong = AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.ink);
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 3.2.r, vertical: .5.h),
-      decoration: BoxDecoration(color: P.cream, borderRadius: BorderRadius.circular(3.85.r)),
+      decoration: BoxDecoration(color: AppColor.cream, borderRadius: BorderRadius.circular(3.85.r)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -381,7 +382,7 @@ class _NoticeRowState extends State<_NoticeRow> {
               const SizedBox(
                 height: 1,
                 width: double.infinity,
-                child: ColoredBox(color: P.line),
+                child: ColoredBox(color: AppColor.line),
               ),
             Padding(
               padding: EdgeInsets.symmetric(vertical: .8.h),
@@ -395,7 +396,7 @@ class _NoticeRowState extends State<_NoticeRow> {
                         if (d.s('note') != null)
                           Text(
                             d.s('note')!.split(' · ').map(_plain).join(' · '),
-                            style: P.small.copyWith(fontSize: 3.03.sp),
+                            style: AppText.small.copyWith(fontSize: 3.03.sp),
                           ),
                       ],
                     ),
@@ -408,22 +409,22 @@ class _NoticeRowState extends State<_NoticeRow> {
           if (_whole && more > 0)
             Padding(
               padding: EdgeInsets.symmetric(vertical: .8.h),
-              child: Text('and $more more', style: P.small),
+              child: Text('and $more more', style: AppText.small),
             ),
           if (notice.s('total') != null) ...[
             const SizedBox(
               height: 1,
               width: double.infinity,
-              child: ColoredBox(color: P.line),
+              child: ColoredBox(color: AppColor.line),
             ),
             Padding(
               padding: EdgeInsets.symmetric(vertical: .8.h),
               child: Row(
                 children: [
                   Expanded(
-                    child: Text('Total', style: strong.copyWith(color: P.goldText)),
+                    child: Text('Total', style: strong.copyWith(color: AppColor.goldText)),
                   ),
-                  Text(notice.s('total')!, style: strong.copyWith(color: P.goldText)),
+                  Text(notice.s('total')!, style: strong.copyWith(color: AppColor.goldText)),
                 ],
               ),
             ),
@@ -437,13 +438,13 @@ class _NoticeRowState extends State<_NoticeRow> {
                   children: [
                     Text(
                       _whole ? 'Show less' : 'Show all ${details.length + more}',
-                      style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.goldText),
+                      style: AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.goldText),
                     ),
                     SizedBox(width: 1.w),
                     Icon(
                       _whole ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
                       size: 3.2.r,
-                      color: P.goldText,
+                      color: AppColor.goldText,
                     ),
                   ],
                 ),

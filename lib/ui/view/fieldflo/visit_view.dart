@@ -1,16 +1,16 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/utils/json_x.dart';
 import '../../../core/utils/utils.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../people/day_view.dart';
 import '../people/person_widgets.dart';
 import 'order_lines.dart';
+import '../../../core/network/api_paths.dart';
 
 /// One visit with all its orders and photos.
 class VisitView extends StatelessWidget {
@@ -20,7 +20,7 @@ class VisitView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/visits/$id',
+    path: ApiPath.visit(id),
     title: 'Visit',
     loading: 'Loading the visit…',
     blocks: (context, q, v) {
@@ -40,17 +40,17 @@ class VisitView extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 1.78.h),
-              Text(v.s('place') ?? '', style: P.h1.copyWith(color: Colors.white)),
+              Text(v.s('place') ?? '', style: AppText.h1.copyWith(color: AppColor.white)),
               SizedBox(height: 0.59.h),
               Text(
                 when(v.s('at'), 'EEEE, d MMM yyyy · hh:mm a'),
-                style: P.body.copyWith(color: Colors.white.withValues(alpha: .72)),
+                style: AppText.body.copyWith(color: AppColor.white.withValues(alpha: .72)),
               ),
               if (v.i('value') > 0) ...[
                 SizedBox(height: 1.78.h),
                 Text(
                   'PKR ${money(v.n('value'))}',
-                  style: P.h1.copyWith(color: P.goldLight, fontSize: 7.05.sp),
+                  style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 7.05.sp),
                 ),
               ],
             ],
@@ -59,7 +59,7 @@ class VisitView extends StatelessWidget {
         SizedBox(height: 2.07.h),
         ParcCard(
           onTap: () => AppRoutes.push(DayView(userId: person.i('id'), date: v.s('at')!.substring(0, 10))),
-          child: PersonHead(person, end: const Icon(CupertinoIcons.chevron_right, color: P.muted)),
+          child: PersonHead(person, end: const Icon(CupertinoIcons.chevron_right, color: AppColor.muted)),
         ),
         ParcCard(
           child: Column(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:intl/intl.dart';
 import '../../core/extensions/sizer.dart';
-import '../../core/resources/app_colors.dart';
+import '../../core/resources/resources.dart';
 import '../parc/cupertino.dart';
 
 class CustomDatePicker extends StatelessWidget {
@@ -56,7 +56,7 @@ class CustomDatePicker extends StatelessWidget {
         : hint;
 
     final textStyle = TextStyle(
-      color: hasDate ? AppColor.appDarkColor : AppColor.grey,
+      color: hasDate ? AppColor.ink : AppColor.muted,
       fontSize: compact ? 3.2.sp : 4.sp,
       fontWeight: hasDate ? FontWeight.bold : FontWeight.w500,
     );
@@ -70,7 +70,7 @@ class CustomDatePicker extends StatelessWidget {
             child: Text(
               fieldTitle!,
               style: TextStyle(
-                color: AppColor.grey,
+                color: AppColor.muted,
                 fontSize: compact ? 3.sp : 3.8.sp,
               ),
             ),
@@ -86,7 +86,7 @@ class CustomDatePicker extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColor.white,
               borderRadius: BorderRadius.circular(2.w),
-              border: Border.all(color: AppColor.appLightColor, width: 1.5),
+              border: Border.all(color: AppColor.line, width: AppSize.stroke),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -94,7 +94,7 @@ class CustomDatePicker extends StatelessWidget {
                 Text(displayText, style: textStyle),
                 Icon(
                   Iconsax.calendar_1_outline,
-                  color: AppColor.appColor1,
+                  color: AppColor.night,
                   size: compact ? 4.5.w : 5.w,
                 ),
               ],

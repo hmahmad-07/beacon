@@ -3,8 +3,8 @@ import 'package:flutter/cupertino.dart';
 import '../../../../core/controllers/hr_scope.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/utils/json_x.dart';
-import '../../../components/site_design.dart' hide AppTile;
-import '../../../parc/theme.dart';
+import '../../../components/site_design.dart';
+import '../../../../core/resources/resources.dart';
 import '../../../parc/widgets.dart';
 import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
@@ -38,16 +38,6 @@ String hrName(String? text) {
   'rest' => ('Weekly rest', 'info'),
   'absent' => ('Absent', 'bad'),
   _ => ('No record', 'warn'),
-};
-
-IconData hrKindIcon(String? kind) => switch (kind) {
-  'present' => CupertinoIcons.checkmark_circle_fill,
-  'late' || 'short' || 'half' => CupertinoIcons.clock_fill,
-  'outdoor' => CupertinoIcons.location_fill,
-  'leave' => CupertinoIcons.airplane,
-  'holiday' || 'rest' => CupertinoIcons.moon_fill,
-  'absent' => CupertinoIcons.xmark_circle_fill,
-  _ => CupertinoIcons.question_circle_fill,
 };
 
 const hrCame = {'present', 'late', 'short', 'half', 'outdoor'};
@@ -90,7 +80,7 @@ Widget? hrVisits(HrScope scope, J day, {required String? date}) {
     padding: EdgeInsets.only(top: .89.h),
     child: Container(
       padding: EdgeInsets.symmetric(horizontal: 3.21.w, vertical: .59.h),
-      decoration: BoxDecoration(color: P.cream, borderRadius: BorderRadius.circular(3.21.r)),
+      decoration: BoxDecoration(color: AppColor.cream, borderRadius: BorderRadius.circular(3.21.r)),
       child: Column(
         children: [
           for (final (i, x) in visits.indexed)
@@ -103,7 +93,7 @@ Widget? hrVisits(HrScope scope, J day, {required String? date}) {
                       hrPlace(scope, x).isEmpty ? '${i + 1}' : hrPlace(scope, x),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: P.small.copyWith(fontWeight: FontWeight.w600),
+                      style: AppText.small.copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
                   SizedBox(width: 2.56.w),
@@ -112,7 +102,10 @@ Widget? hrVisits(HrScope scope, J day, {required String? date}) {
                       hrTimes(x) ?? '',
                       if (x.s('out') == null && (i < visits.length - 1 || date != isoDay(pkToday()))) 'no check-out',
                     ].join(' · '),
-                    style: P.small.copyWith(color: P.ink, fontFeatures: const [FontFeature.tabularFigures()]),
+                    style: AppText.small.copyWith(
+                      color: AppColor.ink,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
                 ],
               ),

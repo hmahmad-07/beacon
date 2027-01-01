@@ -5,7 +5,7 @@ import '../../../../core/controllers/sales_controller.dart';
 import '../../../../core/controllers/sales_period_controller.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/Sales/sales_ledger_directory.dart';
-import '../../../components/site_design.dart' hide AppTile;
+import '../../../components/site_design.dart';
 import '../../../parc/widgets.dart';
 import 'sales_activity_view.dart';
 import 'sales_frame.dart';

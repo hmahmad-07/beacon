@@ -5,8 +5,9 @@ import 'package:app_update_kit/app_update_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../ui/parc/cupertino.dart';
-import '../extensions/routes.dart';
+/// Asks the person; true for yes.
+typedef AskPerson =
+    Future<bool> Function({required String title, required String message, required String yes, required String no});
 
 /// Brings a new version of the app to the phone by itself.
 ///
@@ -15,7 +16,7 @@ import '../extensions/routes.dart';
 /// iPhone: Apple lets no app update itself, so its page in the App Store opens
 /// over the app, one tap from the update.
 class UpdateService {
-  UpdateService({AppUpdateKit? kit, TargetPlatform? platform})
+  UpdateService({required this.ask, AppUpdateKit? kit, TargetPlatform? platform})
     : _platform = platform ?? defaultTargetPlatform,
       kit =
           kit ??
@@ -26,6 +27,7 @@ class UpdateService {
           );
 
   final AppUpdateKit kit;
+  final AskPerson ask;
   final TargetPlatform _platform;
 
   /// Switched off in tests and on the web.
@@ -66,12 +68,9 @@ class UpdateService {
   }
 
   Future<void> _start(UpdateCheckResult found) async {
-    final context = AppRoutes.navigatorKey.currentContext;
-    if (context == null || !context.mounted) return;
     // Google Play asks with its own sheet; on an iPhone the app has to ask.
     if (_platform == TargetPlatform.iOS) {
-      final yes = await askYes(
-        context,
+      final yes = await ask(
         title: 'A new version is ready',
         message: 'Update PARC to get the latest features and fixes.',
         yes: 'Update',
@@ -98,10 +97,8 @@ class UpdateService {
 
   Future<void> _finish({required bool must}) async {
     _ready = true;
-    final context = AppRoutes.navigatorKey.currentContext;
-    if (must || context == null || !context.mounted) return _install();
-    final yes = await askYes(
-      context,
+    if (must) return _install();
+    final yes = await ask(
       title: 'The update is ready',
       message: 'PARC restarts for a moment. With "Later" it is done when you leave the app.',
       yes: 'Restart',

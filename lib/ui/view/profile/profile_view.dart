@@ -9,7 +9,7 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../components/custom_appbar.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../shell/home_tab.dart';
 import 'edit_profile_view.dart';
@@ -26,7 +26,7 @@ class ProfileView extends StatelessWidget {
     final name = signedInName(session);
     final site = user.j('site');
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColor.transparent,
       appBar: const CustomAppBar(title: 'My profile'),
       body: ListView(
         padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
@@ -41,7 +41,7 @@ class ProfileView extends StatelessWidget {
                   Text(
                     name.isEmpty ? 'Signed in' : name,
                     textAlign: TextAlign.center,
-                    style: P.h1.copyWith(color: Colors.white),
+                    style: AppText.h1.copyWith(color: AppColor.white),
                   ),
                   if (user.has('role_label')) ...[SizedBox(height: 1.18.h), HeroPill(user.s('role_label')!)],
                 ],

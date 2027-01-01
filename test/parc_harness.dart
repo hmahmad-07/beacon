@@ -3,16 +3,14 @@ import 'dart:io';
 
 import 'package:beacon/core/constants/constants.dart';
 import 'package:beacon/core/controllers/auth_controller.dart';
-import 'package:beacon/core/controllers/employes_controller.dart';
 import 'package:beacon/core/controllers/notices_controller.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/core/controllers/sales_period_controller.dart';
-import 'package:beacon/core/controllers/ui_controller.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/core/network/api_client.dart';
 import 'package:beacon/core/network/parc_api.dart';
-import 'package:beacon/core/resources/app_colors.dart';
+import 'package:beacon/core/resources/app_theme.dart';
 import 'package:beacon/core/services/push_service.dart';
 import 'package:beacon/core/services/update_service.dart';
 import 'package:beacon/ui/view/people/day_view.dart';
@@ -212,9 +210,7 @@ Future<void> pumpApp(WidgetTester tester, Widget home, ParcSession session, {dou
         ChangeNotifierProvider.value(value: session),
         ChangeNotifierProvider(create: (_) => AuthController()),
         ChangeNotifierProvider(create: (_) => NoticesController()),
-        ChangeNotifierProvider(create: (_) => EmployesController()),
         ChangeNotifierProvider(create: (_) => SalesPeriodController()),
-        ChangeNotifierProvider(create: (_) => UiController()),
       ],
       child: MaterialApp(
         navigatorKey: AppRoutes.navigatorKey,

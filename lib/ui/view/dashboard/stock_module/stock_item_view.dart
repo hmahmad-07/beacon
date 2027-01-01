@@ -11,12 +11,13 @@ import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
 import 'stock_moves_view.dart';
 import 'stock_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// One item: how much there is and where, what was paid for it, and what
 /// came and went.
 Widget stockItemPage(HrScope scope, J item) => HrPage(
   scope: scope,
-  report: 'item_card',
+  report: Report.itemCard,
   query: {'id': item.s('id') ?? ''},
   title: plainName(item.s('name') ?? 'Item'),
   byMonth: false,

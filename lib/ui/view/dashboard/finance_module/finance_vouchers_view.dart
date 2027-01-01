@@ -11,11 +11,12 @@ import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
 import '../stock_module/stock_parts.dart' show StockRows;
 import 'finance_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// Every day of a month with its vouchers.
 Widget financeVouchersPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'vouchers',
+  report: Report.vouchers,
   title: 'Vouchers',
   children: (v) {
     final days = v.body.l('data'), s = v.summary, today = isoDay(pkToday());
@@ -94,7 +95,7 @@ Widget financeDayPage(HrScope scope, DateTime day) {
   });
   return HrPage(
     scope: scope,
-    report: 'vouchers',
+    report: Report.vouchers,
     title: 'Vouchers of a day',
     day: day,
     children: (v) {
@@ -154,7 +155,7 @@ Widget financeDayPage(HrScope scope, DateTime day) {
 /// One voucher with its lines.
 Widget financeVoucherPage(HrScope scope, String id) => HrPage(
   scope: scope,
-  report: 'vouchers',
+  report: Report.vouchers,
   query: {'id': id},
   title: 'Voucher',
   byMonth: false,

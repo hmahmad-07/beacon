@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
 import '../../../core/extensions/routes.dart';
@@ -7,12 +6,13 @@ import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
 import '../../parc/charts.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../notices/day_activity.dart';
 import '../people/people_view.dart';
 import '../people/person_widgets.dart';
 import 'sheet_view.dart';
+import '../../../core/network/api_paths.dart';
 
 /// Al Azeem: how far today's checklists are, and every report.
 class AlAzeemView extends StatelessWidget {
@@ -20,7 +20,7 @@ class AlAzeemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/alazeem/daily',
+    path: ApiPath.alazeemDaily,
     params: const {'range': 'today', 'trend': '1'},
     fresh: true,
     title: 'Al Azeem',
@@ -32,7 +32,7 @@ class AlAzeemView extends StatelessWidget {
       final range = q.param('range');
       return [
         NightHero(
-          colors: (Section.alazeem.light, const Color(0xFF4F6B5A)),
+          colors: (Section.alazeem.light, AppColor.aaDark),
           child: Column(
             children: [
               Row(
@@ -41,18 +41,21 @@ class AlAzeemView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Average progress', style: P.small.copyWith(color: Colors.white.withValues(alpha: .7))),
+                        Text(
+                          'Average progress',
+                          style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .7)),
+                        ),
                         SizedBox(height: 0.3.h),
                         Text(
                           '${c.i('complete')} of ${d.i('total')} finished',
-                          style: P.h1.copyWith(color: Colors.white, fontSize: 7.05.sp),
+                          style: AppText.h1.copyWith(color: AppColor.white, fontSize: 7.05.sp),
                         ),
                         SizedBox(height: 0.59.h),
                         Text(
                           c.i('none') == 0
                               ? 'Everyone has started.'
                               : '${c.i('none')} ${c.i('none') == 1 ? 'person has' : 'people have'} not started yet.',
-                          style: P.body.copyWith(color: Colors.white.withValues(alpha: .85)),
+                          style: AppText.body.copyWith(color: AppColor.white.withValues(alpha: .85)),
                         ),
                       ],
                     ),
@@ -173,12 +176,12 @@ class ProgressRow extends StatelessWidget {
         SizedBox(height: 1.04.h),
         Row(
           children: [
-            Expanded(child: Text('${r.i('done')} of ${r.i('total')} tasks · ${r.i('percent')}%', style: P.small)),
+            Expanded(child: Text('${r.i('done')} of ${r.i('total')} tasks · ${r.i('percent')}%', style: AppText.small)),
             if (r.i('photos') > 0) ...[
-              Icon(CupertinoIcons.camera_fill, size: 4.49.r, color: P.muted),
-              Text(' ${r.i('photos')}   ', style: P.small),
+              Icon(CupertinoIcons.camera_fill, size: 4.49.r, color: AppColor.muted),
+              Text(' ${r.i('photos')}   ', style: AppText.small),
             ],
-            if (r.has('last_tick')) Text('last ${when(r.s('last_tick'), 'hh:mm a')}', style: P.small),
+            if (r.has('last_tick')) Text('last ${when(r.s('last_tick'), 'hh:mm a')}', style: AppText.small),
           ],
         ),
       ],
@@ -193,7 +196,7 @@ class ProgressView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/alazeem/daily',
+    path: ApiPath.alazeemDaily,
     params: {'range': range},
     title: 'Daily progress',
     export: 'alazeem-daily',
@@ -221,7 +224,7 @@ class ProgressView extends StatelessWidget {
     blocks: (context, q, d) => [
       Padding(
         padding: EdgeInsets.only(bottom: 1.48.h),
-        child: Text('Average daily progress ${d.i('average')}%', style: P.title),
+        child: Text('Average daily progress ${d.i('average')}%', style: AppText.title),
       ),
     ],
     row: (context, r) => ProgressRow(r, showDate: true),
@@ -236,7 +239,7 @@ class TasksView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/alazeem/tasks',
+    path: ApiPath.tasks,
     params: {'range': range},
     title: 'Task log',
     export: 'alazeem-tasks',
@@ -279,12 +282,13 @@ class TasksView extends StatelessWidget {
             r.j('person'),
             size: 11.54.r,
             line: '${r.s('role') ?? ''} · ${when(r.s('at'))}',
-            end: Icon(CupertinoIcons.checkmark_circle_fill, color: P.ok, size: 6.73.r),
+            end: Icon(CupertinoIcons.checkmark_circle_fill, color: AppColor.ok, size: 6.73.r),
           ),
           SizedBox(height: 1.48.h),
-          Text(r.s('task') ?? '', style: P.body.copyWith(color: P.ink)),
-          Text([r.s('section'), r.s('time'), r.s('frequency')].whereType<String>().join(' · '), style: P.small),
-          if (r.s('note') != null) Text('Note: ${r.s('note')}', style: P.small.copyWith(color: P.goldText)),
+          Text(r.s('task') ?? '', style: AppText.body.copyWith(color: AppColor.ink)),
+          Text([r.s('section'), r.s('time'), r.s('frequency')].whereType<String>().join(' · '), style: AppText.small),
+          if (r.s('note') != null)
+            Text('Note: ${r.s('note')}', style: AppText.small.copyWith(color: AppColor.goldText)),
           if (r.strings('photos').isNotEmpty) ...[
             SizedBox(height: 1.48.h),
             PhotoStrip(r.strings('photos'), size: 24.36.r),
@@ -300,7 +304,7 @@ class ChecklistsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/alazeem/checklists',
+    path: ApiPath.checklists,
     title: 'Role checklists',
     filters: (context, q) => [
       if (q.data != null)
@@ -322,7 +326,7 @@ class ChecklistsView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(d.s('name')!, style: P.h2),
+                  Text(d.s('name')!, style: AppText.h2),
                   SizedBox(height: 0.59.h),
                   Facts([
                     ('Reports to', d.s('reports_to')),
@@ -343,18 +347,18 @@ class ChecklistsView extends StatelessWidget {
                         width: double.infinity,
                         padding: EdgeInsets.symmetric(vertical: 1.63.h),
                         decoration: BoxDecoration(
-                          border: n == 0 ? null : const Border(top: BorderSide(color: P.line)),
+                          border: n == 0 ? null : const Border(top: BorderSide(color: AppColor.line)),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               i.s('task') ?? '',
-                              style: P.body.copyWith(color: P.ink, fontSize: 3.9.sp),
+                              style: AppText.body.copyWith(color: AppColor.ink, fontSize: 3.9.sp),
                             ),
                             Text(
                               '${i.s('time') ?? ''} · ${i.s('frequency') ?? ''}',
-                              style: P.small.copyWith(fontSize: 3.03.sp),
+                              style: AppText.small.copyWith(fontSize: 3.03.sp),
                             ),
                           ],
                         ),

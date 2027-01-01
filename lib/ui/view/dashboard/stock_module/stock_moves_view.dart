@@ -10,6 +10,7 @@ import '../sales/sales_activity_view.dart' show SalesDayBadge;
 import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
 import 'stock_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 double _sum(J row, List<String> groups) => groups.fold(0, (s, g) => s + (row.n(g) ?? 0));
 
@@ -24,7 +25,7 @@ const _in = ['bought', 'made', 'returned', 'other_in'], _out = ['used', 'sold', 
 /// A month of movements, day by day.
 Widget stockDaysPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'days',
+  report: Report.days,
   title: 'Daily movement',
   children: (v) {
     final (came, went) = _inOut(scope, v.summary);
@@ -127,7 +128,7 @@ Widget stockDayPage(HrScope scope, DateTime day) {
   ];
   return HrPage(
     scope: scope,
-    report: 'days',
+    report: Report.days,
     title: 'Movement of a day',
     day: day,
     children: (v) {
@@ -184,7 +185,7 @@ Widget stockDayPage(HrScope scope, DateTime day) {
 /// The lines of one document of the stock.
 Widget stockDocumentPage(HrScope scope, J document) => HrPage(
   scope: scope,
-  report: 'document',
+  report: Report.document,
   query: {'doc': document.s('doc') ?? ''},
   title: 'Document ${document.s('no') ?? ''}'.trim(),
   byMonth: false,
@@ -218,7 +219,7 @@ String hrRate(num? v) => (v ?? 0) == (v ?? 0).round() ? hrMoney(v) : (v ?? 0).to
 /// The lines of another document: an order, a demand, a count.
 Widget stockRecordPage(HrScope scope, String kind, J record, {required String title, required String note}) => HrPage(
   scope: scope,
-  report: 'document',
+  report: Report.document,
   query: {'kind': kind, 'no': record.s('no') ?? ''},
   title: record.s('no') ?? 'Document',
   byMonth: false,
@@ -259,7 +260,7 @@ Widget stockFlowPage(HrScope scope, String flow) {
   final who = bought ? 'Suppliers' : 'Used by';
   return HrPage(
     scope: scope,
-    report: 'flow',
+    report: Report.flow,
     query: {'flow': flow},
     title: bought ? 'Purchases' : 'Used and sold',
     search: 'Search an item',

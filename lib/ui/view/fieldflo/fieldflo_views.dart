@@ -10,7 +10,7 @@ import '../../parc/filters.dart';
 import '../../parc/motion.dart';
 import '../../parc/page.dart';
 import '../../parc/charts.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../people/day_view.dart';
 import '../notices/day_activity.dart';
@@ -18,6 +18,7 @@ import '../people/people_view.dart';
 import '../people/person_widgets.dart';
 import 'order_lines.dart';
 import 'visit_view.dart';
+import '../../../core/network/api_paths.dart';
 
 /// FieldFlo: the day's totals and every report.
 class FieldFloView extends StatelessWidget {
@@ -25,7 +26,7 @@ class FieldFloView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/daily',
+    path: ApiPath.fieldfloDaily,
     params: const {'trend': '1'},
     fresh: true,
     title: 'FieldFlo',
@@ -82,7 +83,7 @@ class FieldFloView extends StatelessWidget {
                   name: 'No order',
                   value: (t.i('visits') - t.i('productive')).clamp(0, 1 << 30).toDouble(),
                   text: '${(t.i('visits') - t.i('productive')).clamp(0, 1 << 30)}',
-                  color: chartRest,
+                  color: AppColor.rest,
                 ),
               ],
             ),
@@ -98,7 +99,7 @@ class FieldFloView extends StatelessWidget {
           ),
         ],
         DayActivity(
-          '/fieldflo/activity',
+          ApiPath.fieldfloActivity,
           params: {'date': d.s('date') ?? ''},
           day: d.s('date'),
           tick: d.raw,
@@ -164,18 +165,18 @@ class TeamHero extends StatelessWidget implements Flush {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Booked value', style: P.small.copyWith(color: Colors.white.withValues(alpha: .7))),
+                    Text('Booked value', style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .7))),
                     SizedBox(height: 0.3.h),
                     FittedBox(
                       child: Text(
                         'PKR ${money(t.n('value'))}',
-                        style: P.h1.copyWith(color: P.goldLight, fontSize: 8.97.sp),
+                        style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 8.97.sp),
                       ),
                     ),
                     SizedBox(height: 0.59.h),
                     Text(
                       '$present of $people people active',
-                      style: P.body.copyWith(color: Colors.white.withValues(alpha: .85)),
+                      style: AppText.body.copyWith(color: AppColor.white.withValues(alpha: .85)),
                     ),
                   ],
                 ),
@@ -244,7 +245,7 @@ class DailyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/daily',
+    path: ApiPath.fieldfloDaily,
     params: {'date': date ?? isoDay(pkToday())},
     title: 'Daily activity',
     filters: (context, q) => [
@@ -270,7 +271,7 @@ class AttendanceView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/attendance',
+    path: ApiPath.attendance,
     params: const {'range': 'today'},
     title: 'Attendance',
     export: 'fieldflo-attendance',
@@ -326,13 +327,13 @@ class AttendanceView extends StatelessWidget {
                               child: Text.rich(
                                 TextSpan(
                                   text: '$label  ${m.s('time') ?? '–'}',
-                                  style: P.title.copyWith(fontSize: 3.9.sp),
+                                  style: AppText.title.copyWith(fontSize: 3.9.sp),
                                   children: [
-                                    TextSpan(text: '\n${m.s('address') ?? 'No address'}', style: P.small),
+                                    TextSpan(text: '\n${m.s('address') ?? 'No address'}', style: AppText.small),
                                     if (m.s('reason') != null)
                                       TextSpan(
                                         text: '\nReason: ${m.s('reason')}',
-                                        style: P.small.copyWith(color: P.warn),
+                                        style: AppText.small.copyWith(color: AppColor.warn),
                                       ),
                                   ],
                                 ),
@@ -357,7 +358,7 @@ class VisitsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/visits',
+    path: ApiPath.visits,
     params: const {'range': 'today'},
     title: 'Visits',
     export: 'fieldflo-visits',
@@ -398,14 +399,14 @@ class VisitsView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(v.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
+                    Text(v.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.title),
                     SizedBox(height: 0.59.h),
                     ToneTag.of(v.j('result')),
                   ],
                 ),
               ),
               SizedBox(width: 1.92.w),
-              Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: P.muted),
+              Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: AppColor.muted),
             ],
           ),
           SizedBox(height: 1.48.h),
@@ -413,7 +414,7 @@ class VisitsView extends StatelessWidget {
             InfoChip(CupertinoIcons.clock, when(v.s('at'))),
             if (v.s('channel') != null) InfoChip(CupertinoIcons.tag, titleCase(v.s('channel')!)),
           ]),
-          Divider(height: 7.05.r, color: P.line),
+          Divider(height: 7.05.r, color: AppColor.line),
           Row(
             children: [
               Avatar(v.j('person'), size: 8.33.r),
@@ -423,10 +424,11 @@ class VisitsView extends StatelessWidget {
                   titleCase(v.j('person').s('name') ?? ''),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: P.body.copyWith(fontSize: 3.61.sp),
+                  style: AppText.body.copyWith(fontSize: 3.61.sp),
                 ),
               ),
-              if (v.i('value') > 0) Text('PKR ${money(v.n('value'))}', style: P.title.copyWith(color: P.goldText)),
+              if (v.i('value') > 0)
+                Text('PKR ${money(v.n('value'))}', style: AppText.title.copyWith(color: AppColor.goldText)),
             ],
           ),
         ],
@@ -440,7 +442,7 @@ class OrdersView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/orders',
+    path: ApiPath.orders,
     params: const {'range': 'today'},
     title: 'Orders and sales',
     export: 'fieldflo-orders',
@@ -461,11 +463,14 @@ class OrdersView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Sales · ${rangeText(q)}', style: P.small.copyWith(color: Colors.white.withValues(alpha: .7))),
+              Text(
+                'Sales · ${rangeText(q)}',
+                style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .7)),
+              ),
               FittedBox(
                 child: Text(
                   'PKR ${money(t.n('amount'))}',
-                  style: P.h1.copyWith(color: P.goldLight, fontSize: 8.97.sp),
+                  style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 8.97.sp),
                 ),
               ),
               SizedBox(height: 2.07.h),
@@ -511,8 +516,8 @@ class OrdersView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(o.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
-                    Text('Entry #${o.i('id')}', style: P.small),
+                    Text(o.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.title),
+                    Text('Entry #${o.i('id')}', style: AppText.small),
                   ],
                 ),
               ),
@@ -543,10 +548,10 @@ class SkusView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/skus',
+    path: ApiPath.skus,
     title: 'SKUs and rates',
     blocks: (context, q, d) => [
-      Text('${d.l('rows').length} products, ${d.i('in_app')} shown in the FieldFlo app.', style: P.body),
+      Text('${d.l('rows').length} products, ${d.i('in_app')} shown in the FieldFlo app.', style: AppText.body),
       SizedBox(height: 1.78.h),
       LayoutBuilder(
         builder: (context, box) => Wrap(
@@ -567,11 +572,11 @@ class _Sku extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final empty = DecoratedBox(
-      decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFFE8F6FA), Color(0xFFFBF3DF)])),
+      decoration: const BoxDecoration(gradient: LinearGradient(colors: [AppColor.infoSoft, AppColor.goldSoft])),
       child: Center(
         child: Text(
           (s.s('name') ?? '?')[0],
-          style: TextStyle(fontSize: 10.9.sp, fontWeight: FontWeight.w800, color: P.info),
+          style: TextStyle(fontSize: 10.9.sp, fontWeight: FontWeight.w800, color: AppColor.info),
         ),
       ),
     );
@@ -593,18 +598,18 @@ class _Sku extends StatelessWidget {
               ),
             ),
             SizedBox(height: 1.48.h),
-            Text(s.s('name') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: P.title),
+            Text(s.s('name') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.title),
             Text(
               s.s('subtitle') ?? '${s.i('pcs_per_unit')} pcs per unit',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: P.small,
+              style: AppText.small,
             ),
             SizedBox(height: 0.89.h),
             FittedBox(
               child: Text(
                 low == high ? 'Rs ${rate(low)}' : 'Rs ${rate(low)} – ${rate(high)}',
-                style: P.title.copyWith(color: P.goldText),
+                style: AppText.title.copyWith(color: AppColor.goldText),
               ),
             ),
             SizedBox(height: 1.18.h),
@@ -628,13 +633,13 @@ class ShopsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/fieldflo/shops',
+    path: ApiPath.shops,
     title: 'Shops',
     filters: (context, q) => [SearchFilterBar(query: q, hint: 'Name, code, address or phone')],
     blocks: (context, q, d) => [
       Padding(
         padding: EdgeInsets.only(bottom: 1.48.h),
-        child: Text('${d.i('total')} shops', style: P.small),
+        child: Text('${d.i('total')} shops', style: AppText.small),
       ),
     ],
     empty: 'No shops found.',
@@ -650,8 +655,8 @@ class ShopsView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(s.s('name') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
-                    if (s.s('code') != null) Text(s.s('code')!, style: P.small),
+                    Text(s.s('name') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.title),
+                    if (s.s('code') != null) Text(s.s('code')!, style: AppText.small),
                   ],
                 ),
               ),

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/extensions/routes.dart';
 import '../../core/extensions/sizer.dart';
-import '../parc/theme.dart';
+import '../../core/resources/resources.dart';
 import '../parc/widgets.dart';
 
 /// The one app bar of the whole app: one title in the middle, as on an iPhone,
@@ -38,9 +38,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   /// [IconButton]s look like [RoundIcon].
   static ButtonStyle get _round => IconButton.styleFrom(
-    foregroundColor: P.ink,
-    backgroundColor: Colors.white,
-    side: const BorderSide(color: P.line),
+    foregroundColor: AppColor.ink,
+    backgroundColor: AppColor.white,
+    side: const BorderSide(color: AppColor.line),
     fixedSize: Size.square(13.5.r),
     minimumSize: Size.square(13.5.r),
     iconSize: 6.1.r,
@@ -60,17 +60,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         toolbarHeight: height,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        foregroundColor: P.ink,
+        backgroundColor: AppColor.transparent,
+        surfaceTintColor: AppColor.transparent,
+        foregroundColor: AppColor.ink,
         centerTitle: true,
         titleSpacing: 2.56.w,
         leadingWidth: hasLeading ? 13.5.r + 5.13.w + 3.21.w : 5.77.w,
         systemOverlayStyle: const SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
+          statusBarColor: AppColor.transparent,
           statusBarIconBrightness: Brightness.dark,
           statusBarBrightness: Brightness.light,
-          systemNavigationBarColor: P.cream,
+          systemNavigationBarColor: AppColor.cream,
           systemNavigationBarIconBrightness: Brightness.dark,
         ),
         leading: hasLeading
@@ -98,7 +98,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             height: 1.25,
             letterSpacing: -.2,
             fontWeight: FontWeight.w800,
-            color: P.ink,
+            color: AppColor.ink,
           ),
         ),
         actions: [

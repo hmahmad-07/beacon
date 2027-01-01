@@ -35,6 +35,9 @@ class AppRoutes {
     );
   }
 
+  /// Goes back as the phone's own gesture does: a page may ask first.
+  static void back() => navigatorKey.currentState?.maybePop();
+
   /// Closes the top page, sheet or dialog, handing [result] to its opener.
   static void pop<T extends Object?>([T? result]) {
     return navigatorKey.currentState?.pop<T>(result);

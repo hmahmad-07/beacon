@@ -11,6 +11,7 @@ import '../sales/sales_frame.dart';
 import 'stock_item_view.dart';
 import 'stock_moves_view.dart';
 import 'stock_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// Every item with its stock, or those of one [type].
 Widget stockBalancePage(HrScope scope, {String? type}) {
@@ -21,7 +22,7 @@ Widget stockBalancePage(HrScope scope, {String? type}) {
   double value(List<J> rows) => rows.fold(0, (s, r) => s + (r.n('value') ?? 0));
   return HrPage(
     scope: scope,
-    report: 'balance',
+    report: Report.balance,
     title: type == null ? 'Stock' : plainName(type),
     search: 'Search an item',
     children: (v) {
@@ -100,7 +101,7 @@ Widget stockBalancePage(HrScope scope, {String? type}) {
 /// Stock below zero.
 Widget stockCheckPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'balance',
+  report: Report.balance,
   title: 'To check',
   children: (v) {
     final check = v.body.j('check'), below = check.l('below');
@@ -138,7 +139,7 @@ Widget stockCheckPage(HrScope scope) => HrPage(
 /// Batches with an expiry date that is near or past.
 Widget stockExpiryPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'expiring',
+  report: Report.expiring,
   title: 'Expiry dates',
   byMonth: false,
   children: (v) {
@@ -234,7 +235,7 @@ Widget stockRecordsPage(HrScope scope, String kind) {
   ].join(' · ');
   return HrPage(
     scope: scope,
-    report: 'records',
+    report: Report.records,
     query: {'kind': kind},
     title: title,
     byMonth: !counts,

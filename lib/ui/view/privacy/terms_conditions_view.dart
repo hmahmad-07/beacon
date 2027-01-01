@@ -1,6 +1,6 @@
 import 'package:beacon/core/extensions/sizer.dart';
 import 'package:beacon/ui/components/custom_appbar.dart';
-import 'package:beacon/core/resources/app_colors.dart';
+import '../../../core/resources/resources.dart';
 import 'package:flutter/material.dart';
 import '../../parc/motion.dart';
 
@@ -61,15 +61,13 @@ class TermsConditionsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColor.transparent,
-      appBar: const CustomAppBar(
-        title: "Terms & conditions",
-      ),
+      appBar: const CustomAppBar(title: "Terms & conditions"),
       body: ListView(
         padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
         children: entering([
           Text(
             "Last updated: 4 November 2026",
-            style: TextStyle(fontSize: 3.1.sp, color: AppColor.grey),
+            style: TextStyle(fontSize: 3.1.sp, color: AppColor.muted),
           ),
           2.height,
           for (final section in _sections) ...[
@@ -78,7 +76,7 @@ class TermsConditionsView extends StatelessWidget {
               style: TextStyle(
                 fontSize: 4.0.sp,
                 fontWeight: FontWeight.w700,
-                color: AppColor.appDarkColor,
+                color: AppColor.ink,
               ),
             ),
             0.8.height,
@@ -87,7 +85,7 @@ class TermsConditionsView extends StatelessWidget {
               style: TextStyle(
                 fontSize: 3.4.sp,
                 height: 1.5,
-                color: AppColor.darkGrey,
+                color: AppColor.ink2,
               ),
             ),
             2.4.height,

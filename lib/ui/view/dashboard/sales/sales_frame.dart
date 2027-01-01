@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
-import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/resources.dart';
 import '../../../components/custom_appbar.dart';
-import '../../../components/site_design.dart' hide AppTile;
+import '../../../components/site_design.dart';
 import '../../../parc/motion.dart';
-import '../../../parc/theme.dart';
 import '../../../parc/widgets.dart';
 import 'sales_ui.dart';
 import 'sales_widgets.dart';
@@ -323,7 +322,7 @@ class SalesShareTile extends StatelessWidget {
         ),
         child: Text(
           '$place',
-          style: P.title.copyWith(fontSize: 4.4.sp, color: accent),
+          style: AppText.title.copyWith(fontSize: 4.4.sp, color: accent),
         ),
       ),
       title: name,
@@ -336,7 +335,7 @@ class SalesShareTile extends StatelessWidget {
       below: Padding(
         padding: EdgeInsets.only(top: 1.04.h),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(99),
+          borderRadius: BorderRadius.circular(AppSize.pill),
           child: LinearProgressIndicator(
             value: share.isFinite ? share.clamp(0.0, 1.0) : 0,
             minHeight: .59.h,

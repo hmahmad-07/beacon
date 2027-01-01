@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../resources/app_colors.dart';
-import 'Employees/employes_model.dart';
+import '../resources/resources.dart';
 
 class AppProject {
   final String id;
@@ -22,7 +21,7 @@ class AppProject {
     id: "POS-0001",
     name: "Snack Shack",
     shortName: "Snack Shack",
-    asset: "assets/Snack-Shak.png",
+    asset: AppImage.snackShack,
     accent: AppColor.ss,
   );
 
@@ -30,7 +29,7 @@ class AppProject {
     id: "POS-0002",
     name: "Corporate Canteen",
     shortName: "Corporate Canteen",
-    asset: "assets/corporate-canteen.jpg",
+    asset: AppImage.corporateCanteen,
     accent: AppColor.cc,
   );
 
@@ -38,7 +37,7 @@ class AppProject {
     id: "POS-0003",
     name: "Paani.",
     shortName: "Paani.",
-    asset: "assets/paani.png",
+    asset: AppImage.paaniPlace,
     accent: AppColor.paani,
   );
 
@@ -46,7 +45,7 @@ class AppProject {
     id: "POS-0010",
     name: "Rabia Trust Hospital",
     shortName: "Rabia Trust Hospital",
-    asset: "assets/Rabia-Trust.png",
+    asset: AppImage.rabiaTrust,
     accent: AppColor.rth,
   );
 
@@ -54,7 +53,7 @@ class AppProject {
     id: "POS-0011",
     name: "Al Azeem Foundation",
     shortName: "Al Azeem Foundation",
-    asset: "assets/Al-Azeem.jpeg",
+    asset: AppImage.alAzeem,
     accent: AppColor.aa,
   );
 
@@ -62,7 +61,7 @@ class AppProject {
     id: "POS-0012",
     name: "OPD",
     shortName: "OPD",
-    asset: "assets/Rth-OPD.png",
+    asset: AppImage.opd,
     accent: AppColor.opd,
   );
 
@@ -70,8 +69,8 @@ class AppProject {
     id: "POS-0009",
     name: "AMTEX",
     shortName: "AMTEX",
-    asset: "assets/amtex.png",
-    accent: AppColor.amtax,
+    asset: AppImage.amtex,
+    accent: AppColor.amtex,
   );
 
   static final List<AppProject> all = [
@@ -84,9 +83,6 @@ class AppProject {
     amtax,
   ];
 
-  /// Businesses that have a dedicated Sales section (Sales API scope).
-  static final List<AppProject> salesBusinesses = [paani, corporateCanteen];
-
   /// The four sites the PARC central system shows, in display order.
   static final List<AppProject> central = [
     paani,
@@ -94,39 +90,4 @@ class AppProject {
     rabiaTrust,
     corporateCanteen,
   ];
-
-  static String _normalize(String value) =>
-      value.toLowerCase().replaceAll(" ", "").replaceAll(".", "");
-
-  /// Matches a shop to its project. The shop ID is authoritative and is
-  /// checked first. Name matching is a fallback, and it ignores empty names
-  /// so a blank shop name can never match an arbitrary project.
-  static AppProject? matchShop(Shop shop) {
-    final shopId = (shop.shopId ?? "").trim().toLowerCase();
-    if (shopId.isNotEmpty) {
-      for (final project in all) {
-        if (project.id.toLowerCase() == shopId) return project;
-      }
-    }
-
-    final name = _normalize(shop.shopName ?? "");
-    if (name.isEmpty) return null;
-
-    for (final project in all) {
-      final pName = _normalize(project.name);
-      final pShort = _normalize(project.shortName);
-      if (name == pName || name == pShort) return project;
-    }
-    for (final project in all) {
-      final pName = _normalize(project.name);
-      final pShort = _normalize(project.shortName);
-      if (name.contains(pName) ||
-          pName.contains(name) ||
-          name.contains(pShort) ||
-          pShort.contains(name)) {
-        return project;
-      }
-    }
-    return null;
-  }
 }

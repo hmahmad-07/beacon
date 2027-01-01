@@ -9,7 +9,7 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/utils/day_phase.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../profile/profile_view.dart';
 import '../notices/notice_links.dart';
@@ -103,7 +103,7 @@ class _Welcome extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = signedInName(context.watch<ParcSession>());
     final phase = DayPhase.of(DateTime.now());
-    final soft = Colors.white.withValues(alpha: .75);
+    final soft = AppColor.white.withValues(alpha: .75);
     return NightHero(
       child: Column(
         children: [
@@ -117,14 +117,14 @@ class _Welcome extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Icon(phase.icon, size: 4.49.r, color: P.goldLight),
+                        Icon(phase.icon, size: 4.49.r, color: AppColor.goldLight),
                         SizedBox(width: 1.6.w),
                         Flexible(
                           child: Text(
                             phase.greeting,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: P.body.copyWith(color: soft),
+                            style: AppText.body.copyWith(color: soft),
                           ),
                         ),
                       ],
@@ -134,7 +134,7 @@ class _Welcome extends StatelessWidget {
                       name.isEmpty ? 'Welcome' : name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: P.h1.copyWith(color: P.goldLight, height: 1.15),
+                      style: AppText.h1.copyWith(color: AppColor.goldLight, height: 1.15),
                     ),
                   ],
                 ),
@@ -143,18 +143,18 @@ class _Welcome extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(vertical: 1.78.h),
-            child: Container(height: 1, color: Colors.white.withValues(alpha: .12)),
+            child: Container(height: 1, color: AppColor.white.withValues(alpha: .12)),
           ),
           Row(
             children: [
-              Icon(CupertinoIcons.calendar, size: 4.49.r, color: P.goldLight),
+              Icon(CupertinoIcons.calendar, size: 4.49.r, color: AppColor.goldLight),
               SizedBox(width: 1.6.w),
               Expanded(
                 child: Text(
                   dayText(isoDay(pkToday()), 'EEEE, d MMMM'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: P.small.copyWith(color: soft),
+                  style: AppText.small.copyWith(color: soft),
                 ),
               ),
               const _Logos(),
@@ -174,15 +174,15 @@ class _Logos extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      for (final key in ['cc', 'paani', 'aa', 'rth'])
+      for (final unit in AppImage.units)
         Container(
           width: 8.33.r,
           height: 8.33.r,
           margin: EdgeInsets.only(left: 1.6.r),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(2.56.r),
-            border: Border.all(color: Colors.white.withValues(alpha: .25)),
-            image: DecorationImage(image: AssetImage('assets/units/$key.png'), fit: BoxFit.cover),
+            border: Border.all(color: AppColor.white.withValues(alpha: .25)),
+            image: DecorationImage(image: AssetImage(unit), fit: BoxFit.cover),
           ),
         ),
     ],
@@ -200,8 +200,8 @@ class _Title extends StatelessWidget {
     padding: EdgeInsets.fromLTRB(5.77.w, 3.3.h, 5.77.w, 1.6.h),
     child: Row(
       children: [
-        Expanded(child: Text(text, style: P.h2)),
-        Text(note, style: P.small),
+        Expanded(child: Text(text, style: AppText.h2)),
+        Text(note, style: AppText.small),
       ],
     ),
   );

@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../people/person_widgets.dart';
+import '../../../core/network/api_paths.dart';
 
 /// One person's checklist on one day: every task, when it was ticked, photos.
 class SheetView extends StatelessWidget {
@@ -16,7 +16,7 @@ class SheetView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/alazeem/sheet/$id',
+    path: ApiPath.sheet(id),
     title: 'Checklist',
     loading: 'Loading the checklist…',
     blocks: (context, q, d) {
@@ -33,11 +33,11 @@ class SheetView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${d.i('done')} of $total daily tasks', style: P.h2.copyWith(color: Colors.white)),
+                    Text('${d.i('done')} of $total daily tasks', style: AppText.h2.copyWith(color: AppColor.white)),
                     Text(
                       '${dayText(d.s('date'))}\n${d.i('ticked')} ticked in all'
                       '${d.s('reports_to') == null ? '' : ' · reports to ${d.s('reports_to')}'}',
-                      style: P.small.copyWith(color: Colors.white.withValues(alpha: .72)),
+                      style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .72)),
                     ),
                   ],
                 ),
@@ -70,14 +70,14 @@ class _Task extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = i.s('state');
     final (icon, color) = switch (state) {
-      'done' => (CupertinoIcons.checkmark_circle_fill, P.ok),
-      'carried' => (CupertinoIcons.checkmark_circle, P.info),
-      _ => (CupertinoIcons.circle, const Color(0xFFC9C4B8)),
+      'done' => (CupertinoIcons.checkmark_circle_fill, AppColor.ok),
+      'carried' => (CupertinoIcons.checkmark_circle, AppColor.info),
+      _ => (CupertinoIcons.circle, AppColor.notDone),
     };
     return Container(
       padding: EdgeInsets.symmetric(vertical: 1.63.h),
       decoration: BoxDecoration(
-        border: line ? const Border(top: BorderSide(color: P.line)) : null,
+        border: line ? const Border(top: BorderSide(color: AppColor.line)) : null,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +90,7 @@ class _Task extends StatelessWidget {
               children: [
                 Text(
                   i.s('task') ?? '',
-                  style: P.body.copyWith(color: P.ink, fontSize: 3.9.sp),
+                  style: AppText.body.copyWith(color: AppColor.ink, fontSize: 3.9.sp),
                 ),
                 SizedBox(height: 0.3.h),
                 Text(
@@ -100,9 +100,10 @@ class _Task extends StatelessWidget {
                     if (state == 'done') 'ticked ${when(i.s('at'), 'hh:mm a')}',
                     if (state == 'carried') 'done ${when(i.s('at'), 'd MMM')}',
                   ].whereType<String>().join(' · '),
-                  style: P.small.copyWith(fontSize: 3.03.sp),
+                  style: AppText.small.copyWith(fontSize: 3.03.sp),
                 ),
-                if (i.s('note') != null) Text('Note: ${i.s('note')}', style: P.small.copyWith(color: P.goldText)),
+                if (i.s('note') != null)
+                  Text('Note: ${i.s('note')}', style: AppText.small.copyWith(color: AppColor.goldText)),
                 if (i.strings('photos').isNotEmpty) ...[
                   SizedBox(height: 1.18.h),
                   PhotoStrip(i.strings('photos'), size: 17.31.r),

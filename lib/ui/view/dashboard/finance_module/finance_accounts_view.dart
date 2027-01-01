@@ -13,11 +13,12 @@ import '../stock_module/stock_parts.dart' show StockRows, stockWhen;
 import 'finance_aging_view.dart';
 import 'finance_parts.dart';
 import 'finance_vouchers_view.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// Cash and every bank, the days, and what the money was for.
 Widget financeMoneyPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'money',
+  report: Report.money,
   title: 'Cash and banks',
   children: (v) {
     final s = v.summary, days = v.body.l('days'), use = v.body.j('use'), today = isoDay(pkToday());
@@ -183,7 +184,7 @@ Widget financePartiesPage(HrScope scope, String kind) {
   final (title, label, ahead, more, less) = _kinds[kind]!;
   return HrPage(
     scope: scope,
-    report: 'parties',
+    report: Report.parties,
     query: {'kind': kind},
     title: title,
     search: 'Search a name',
@@ -325,7 +326,7 @@ Widget _linesPage(
   Widget Function(HrScope scope)? whole,
 }) => HrPage(
   scope: scope,
-  report: 'lines',
+  report: Report.lines,
   query: {...query, if (asked && span != _Span.month) 'span': span.name},
   title: title,
   search: 'Search in the text',
@@ -451,7 +452,7 @@ Widget _linesPage(
 /// All that is there and all that is due: the ERP's balances put in order.
 Widget financePositionPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'position',
+  report: Report.position,
   title: 'Balance sheet',
   children: (v) {
     final d = v.body.j('data'), s = v.summary;
@@ -513,7 +514,7 @@ Widget financePositionPage(HrScope scope) => HrPage(
 /// The accounts of one head of [financePositionPage].
 Widget _headBalancePage(HrScope scope, String key, J head) => HrPage(
   scope: scope,
-  report: 'position',
+  report: Report.position,
   title: bookName(head.s('name')),
   children: (v) {
     final now = v.body.j('data').l(key).where((h) => h.s('code') == head.s('code')).firstOrNull ?? const J({});
@@ -547,7 +548,7 @@ List<J> _accountsFound(HrView v) => [
 /// and its balance. A tap opens the account's ledger.
 Widget financeTrialPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'position',
+  report: Report.position,
   title: 'Trial balance',
   search: 'Search an account or code',
   children: (v) {
@@ -623,7 +624,7 @@ Widget financeTrialPage(HrScope scope) => HrPage(
 /// and each account.
 Widget financeLedgersPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'position',
+  report: Report.position,
   title: 'Ledgers',
   search: 'Search an account or code',
   children: (v) {

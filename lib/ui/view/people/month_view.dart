@@ -3,16 +3,17 @@ import 'package:flutter/material.dart';
 
 import '../../../core/extensions/sizer.dart';
 import '../../../core/extensions/routes.dart';
-import '../../../core/network/parc_api.dart';
+import '../../../core/services/file_service.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
 import '../../parc/pdf_page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../alazeem/sheet_view.dart';
 import 'day_view.dart';
 import 'person_widgets.dart';
+import '../../../core/network/api_paths.dart';
 
 /// One person's month: totals, every day, summary and the monthly PDF.
 class MonthView extends StatelessWidget {
@@ -24,7 +25,7 @@ class MonthView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/people/$userId',
+    path: ApiPath.person(userId),
     params: {'app': app, 'month': month ?? isoMonth(pkToday())},
     title: 'Month',
     loading: 'Loading the month…',
@@ -53,7 +54,7 @@ class MonthView extends StatelessWidget {
                       PdfPage(
                         title: 'Monthly PDF',
                         name: '${d.s('app')}-${person.s('code')}-${d.s('month')}.pdf',
-                        load: () => ParcApi.file('/people/$userId/report.pdf', params),
+                        load: () => FileService.personMonth(userId, params),
                       ),
                     );
                   },
@@ -143,7 +144,7 @@ class MonthView extends StatelessWidget {
                 children: [
                   Text(
                     present ? '${d.s('check_in') ?? '–'}  →  ${d.s('check_out') ?? '–'}' : dayText(d.s('date'), 'EEEE'),
-                    style: P.title.copyWith(fontSize: 4.2.sp),
+                    style: AppText.title.copyWith(fontSize: 4.2.sp),
                   ),
                   if (present && !onlyAttendance)
                     Text(
@@ -151,10 +152,10 @@ class MonthView extends StatelessWidget {
                       '${sales ? ' · ${d.i('productive')} productive · PKR ${money(d.n('value'))}' : ''}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: P.small,
+                      style: AppText.small,
                     )
                   else if (present)
-                    Text('On duty ${duration(d.n('on_duty'))}', style: P.small),
+                    Text('On duty ${duration(d.n('on_duty'))}', style: AppText.small),
                 ],
               ),
             ),
@@ -186,7 +187,7 @@ class MonthView extends StatelessWidget {
                       Expanded(
                         child: Text(
                           '${d.i('done')} of ${d.i('total')} daily tasks',
-                          style: P.title.copyWith(fontSize: 3.9.sp),
+                          style: AppText.title.copyWith(fontSize: 3.9.sp),
                         ),
                       ),
                       ToneTag.of(d.j('status')),
@@ -200,7 +201,7 @@ class MonthView extends StatelessWidget {
                       '${d.s('first_tick') ?? '–'} to ${d.s('last_tick') ?? '–'}'
                       '${d.i('photos') > 0 ? ' · ${d.i('photos')} photos' : ''}'
                       '${d.i('other') > 0 ? ' · ${d.i('other')} other tasks' : ''}',
-                      style: P.small,
+                      style: AppText.small,
                     ),
                   ],
                 ],
@@ -226,7 +227,7 @@ class DateBadge extends StatelessWidget {
     height: 15.38.r,
     decoration: BoxDecoration(
       gradient: dim ? null : Section.parc.fill,
-      color: dim ? const Color(0xFFEDEAE2) : null,
+      color: dim ? AppColor.track : null,
       borderRadius: BorderRadius.circular(4.49.r),
     ),
     child: Column(
@@ -238,12 +239,16 @@ class DateBadge extends StatelessWidget {
             fontSize: 5.13.sp,
             height: 1.1,
             fontWeight: FontWeight.w800,
-            color: dim ? P.ink2 : Colors.white,
+            color: dim ? AppColor.ink2 : AppColor.white,
           ),
         ),
         Text(
           dayText(date, 'EEE'),
-          style: TextStyle(fontSize: 2.45.sp, fontWeight: FontWeight.w700, color: dim ? P.muted : P.goldLight),
+          style: TextStyle(
+            fontSize: 2.45.sp,
+            fontWeight: FontWeight.w700,
+            color: dim ? AppColor.muted : AppColor.goldLight,
+          ),
         ),
       ],
     ),

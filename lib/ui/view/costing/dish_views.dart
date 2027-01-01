@@ -6,11 +6,12 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../people/person_widgets.dart';
 import 'costing_widgets.dart';
 import 'quote_view.dart';
+import '../../../core/network/api_paths.dart';
 
 /// Every dish on the menu with its cost, its rate and what is left of it.
 class DishesView extends StatelessWidget {
@@ -20,7 +21,7 @@ class DishesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/dishes',
+    path: ApiPath.dishes,
     params: {if (show.isNotEmpty) 'show': show},
     title: 'Dishes and costs',
     filters: (context, q) {
@@ -41,7 +42,7 @@ class DishesView extends StatelessWidget {
     },
     empty: 'No dishes match.',
     row: (context, r) => ParcCard(
-      edge: r.b('low') ? P.bad : (r.b('check') ? P.gold : null),
+      edge: r.b('low') ? AppColor.bad : (r.b('check') ? AppColor.gold : null),
       onTap: () => AppRoutes.push(DishView(id: r.i('id'))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,12 +55,12 @@ class DishesView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(r.s('name') ?? '', style: P.title),
-                    Text([r.s('code'), r.s('category')].whereType<String>().join(' · '), style: P.small),
+                    Text(r.s('name') ?? '', style: AppText.title),
+                    Text([r.s('code'), r.s('category')].whereType<String>().join(' · '), style: AppText.small),
                   ],
                 ),
               ),
-              Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: P.muted),
+              Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: AppColor.muted),
             ],
           ),
           SizedBox(height: 1.48.h),
@@ -83,7 +84,7 @@ class DishView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/dishes/$id',
+    path: ApiPath.dish(id),
     title: 'Dish',
     loading: 'Loading the dish…',
     blocks: (context, q, d) {
@@ -96,18 +97,18 @@ class DishView extends StatelessWidget {
             children: [
               HeroPill([d.s('code'), d.s('category')].whereType<String>().join(' · ')),
               SizedBox(height: 1.48.h),
-              Text(d.s('name') ?? '', style: P.h1.copyWith(color: Colors.white)),
+              Text(d.s('name') ?? '', style: AppText.h1.copyWith(color: AppColor.white)),
               SizedBox(height: 0.89.h),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
                   'PKR ${rate(d.n('rate'))}',
-                  style: P.h1.copyWith(color: P.goldLight, fontSize: 8.97.sp),
+                  style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 8.97.sp),
                 ),
               ),
               Text(
                 'Rate on quotations, per $unit${d.has('grams') ? ' of ${d.i('grams')} g' : ''}',
-                style: P.small.copyWith(color: Colors.white.withValues(alpha: .72)),
+                style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .72)),
               ),
               SizedBox(height: 2.07.h),
               MiniStats(dark: true, [
@@ -173,7 +174,7 @@ class DishView extends StatelessWidget {
         ],
         if (d.has('description')) ...[
           const Heading('Notes'),
-          ParcCard(child: Text(d.s('description')!, style: P.body)),
+          ParcCard(child: Text(d.s('description')!, style: AppText.body)),
         ],
       ];
     },
@@ -186,7 +187,7 @@ class DishRequestsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/requests',
+    path: ApiPath.dishRequests,
     title: 'Dish requests',
     filters: (context, q) {
       final c = q.data?.j('counts');
@@ -216,8 +217,8 @@ class DishRequestsView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(r.s('dish') ?? '', style: P.title),
-                    Text([r.s('number'), r.s('quote')].whereType<String>().join(' · '), style: P.small),
+                    Text(r.s('dish') ?? '', style: AppText.title),
+                    Text([r.s('number'), r.s('quote')].whereType<String>().join(' · '), style: AppText.small),
                   ],
                 ),
               ),

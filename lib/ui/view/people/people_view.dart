@@ -8,10 +8,11 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import 'month_view.dart';
 import 'person_widgets.dart';
+import '../../../core/network/api_paths.dart';
 
 /// Everyone on FieldFlo or Al Azeem with the month's numbers.
 class PeopleView extends StatelessWidget {
@@ -28,7 +29,7 @@ class PeopleView extends StatelessWidget {
     ];
     final first = app ?? apps.firstOrNull ?? 'fieldflo';
     return ApiPage(
-      path: '/people',
+      path: ApiPath.people,
       params: {'app': first, 'month': isoMonth(pkToday())},
       title: 'People and months',
       filters: (context, q) => [

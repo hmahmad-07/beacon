@@ -7,7 +7,7 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import 'quote_view.dart';
 
@@ -52,13 +52,13 @@ class QuoteCard extends StatelessWidget {
                       r.s('customer') ?? 'No customer yet',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: P.title,
+                      style: AppText.title,
                     ),
                     Text(
                       [r.s('number'), r.s('event')].whereType<String>().join(' · '),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: P.small,
+                      style: AppText.small,
                     ),
                   ],
                 ),
@@ -77,7 +77,7 @@ class QuoteCard extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     r.has('total') ? 'PKR ${money(r.n('total'))}' : 'Not priced yet',
-                    style: P.h2.copyWith(color: r.has('total') ? P.ink : P.muted),
+                    style: AppText.h2.copyWith(color: r.has('total') ? AppColor.ink : AppColor.muted),
                   ),
                 ),
               ),
@@ -85,7 +85,10 @@ class QuoteCard extends StatelessWidget {
                 SizedBox(width: 2.56.w),
                 Text(
                   '${percent(r.n('margin_pct'))} margin',
-                  style: P.small.copyWith(color: r.b('low') ? P.bad : P.ok, fontWeight: FontWeight.w700),
+                  style: AppText.small.copyWith(
+                    color: r.b('low') ? AppColor.bad : AppColor.ok,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ],
@@ -146,9 +149,9 @@ class NoteBox extends StatelessWidget {
                 if (title != null)
                   Text(
                     title!,
-                    style: P.title.copyWith(color: color, fontSize: 3.9.sp),
+                    style: AppText.title.copyWith(color: color, fontSize: 3.9.sp),
                   ),
-                Text(text, style: P.small.copyWith(color: color)),
+                Text(text, style: AppText.small.copyWith(color: color)),
               ],
             ),
           ),
@@ -164,9 +167,6 @@ class MonthBars extends StatelessWidget {
 
   final List<J> months;
 
-  static const _quoted = Color(0xFFF1D9B5);
-  static const _won = Color(0xFFC2541D);
-
   @override
   Widget build(BuildContext context) {
     final top = months.fold<num>(1, (m, x) => math.max(m, math.max(x.n('quoted') ?? 0, x.n('won') ?? 0)));
@@ -177,7 +177,7 @@ class MonthBars extends StatelessWidget {
         width: 4.49.w,
         height: tall,
         decoration: BoxDecoration(
-          color: value <= 0 ? P.line : color,
+          color: value <= 0 ? AppColor.line : color,
           borderRadius: BorderRadius.vertical(top: Radius.circular(1.6.r)),
         ),
       ),
@@ -191,13 +191,13 @@ class MonthBars extends StatelessWidget {
           decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(1.r)),
         ),
         SizedBox(width: 1.6.w),
-        Text(text, style: P.small),
+        Text(text, style: AppText.small),
       ],
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(spacing: 5.13.w, children: [key(_quoted, 'Quoted'), key(_won, 'Confirmed orders')]),
+        Wrap(spacing: 5.13.w, children: [key(AppColor.quoted, 'Quoted'), key(AppColor.won, 'Confirmed orders')]),
         SizedBox(height: 1.78.h),
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -215,7 +215,11 @@ class MonthBars extends StatelessWidget {
                         fit: BoxFit.scaleDown,
                         child: Text(
                           m.i('quoted') == 0 ? '–' : shortMoney(m.n('quoted')),
-                          style: P.small.copyWith(fontSize: 2.88.sp, fontWeight: FontWeight.w700, color: P.ink2),
+                          style: AppText.small.copyWith(
+                            fontSize: 2.88.sp,
+                            fontWeight: FontWeight.w700,
+                            color: AppColor.ink2,
+                          ),
                         ),
                       ),
                       SizedBox(height: 0.44.h),
@@ -225,17 +229,20 @@ class MonthBars extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            bar(m.n('quoted') ?? 0, _quoted),
+                            bar(m.n('quoted') ?? 0, AppColor.quoted),
                             SizedBox(width: .64.w),
-                            bar(m.n('won') ?? 0, _won),
+                            bar(m.n('won') ?? 0, AppColor.won),
                           ],
                         ),
                       ),
-                      Container(height: 1, color: P.line),
+                      Container(height: 1, color: AppColor.line),
                       SizedBox(height: 0.74.h),
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(dayText('${m.s('month')}-01', 'MMM'), style: P.small.copyWith(fontSize: 3.03.sp)),
+                        child: Text(
+                          dayText('${m.s('month')}-01', 'MMM'),
+                          style: AppText.small.copyWith(fontSize: 3.03.sp),
+                        ),
                       ),
                     ],
                   ),
@@ -255,14 +262,14 @@ class BillParts extends StatelessWidget {
   final J cost;
   final num total;
 
-  static const _colors = [Color(0xFFC2541D), Color(0xFFD4A843), Color(0xFF38B6DB), Color(0xFF94A3B8)];
+  static const _colors = [AppColor.won, AppColor.gold, AppColor.fieldfloLight, AppColor.slate];
 
   @override
   Widget build(BuildContext context) {
     final parts = cost.l('parts');
     final margin = cost.n('margin') ?? 0;
     final low = cost.b('low');
-    final marginColor = low ? P.bad : P.ok;
+    final marginColor = low ? AppColor.bad : AppColor.ok;
     final rows = [
       for (final (i, p) in parts.indexed) (p.s('label') ?? '', p.n('amount') ?? 0, _colors[i % _colors.length]),
       ('Margin', margin, marginColor),
@@ -271,7 +278,7 @@ class BillParts extends StatelessWidget {
     return Column(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(99),
+          borderRadius: BorderRadius.circular(AppSize.pill),
           child: Grow(
             1,
             builder: (context, part) => Align(
@@ -286,7 +293,10 @@ class BillParts extends StatelessWidget {
                         if (r.$2 > 0 && total > 0)
                           Expanded(
                             flex: math.max(1, (r.$2 * 1000 / total).round()),
-                            child: Container(margin: const EdgeInsets.only(right: 1), color: r.$3),
+                            child: Container(
+                              margin: const EdgeInsets.only(right: AppSize.hairline),
+                              color: r.$3,
+                            ),
                           ),
                     ],
                   ),
@@ -300,7 +310,7 @@ class BillParts extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(vertical: 1.18.h),
             decoration: BoxDecoration(
-              border: i == rows.length - 1 ? null : const Border(bottom: BorderSide(color: P.line)),
+              border: i == rows.length - 1 ? null : const Border(bottom: BorderSide(color: AppColor.line)),
             ),
             child: Row(
               children: [
@@ -310,16 +320,19 @@ class BillParts extends StatelessWidget {
                   decoration: BoxDecoration(color: r.$3, borderRadius: BorderRadius.circular(1.r)),
                 ),
                 SizedBox(width: 2.56.w),
-                Expanded(child: Text(r.$1, style: i == rows.length - 1 ? P.title : P.body)),
+                Expanded(child: Text(r.$1, style: i == rows.length - 1 ? AppText.title : AppText.body)),
                 SizedBox(width: 2.56.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
                       money(r.$2),
-                      style: P.title.copyWith(fontSize: 4.2.sp, color: i == rows.length - 1 ? marginColor : P.ink),
+                      style: AppText.title.copyWith(
+                        fontSize: 4.2.sp,
+                        color: i == rows.length - 1 ? marginColor : AppColor.ink,
+                      ),
                     ),
-                    Text(share(r.$2), style: P.small.copyWith(fontSize: 3.03.sp)),
+                    Text(share(r.$2), style: AppText.small.copyWith(fontSize: 3.03.sp)),
                   ],
                 ),
               ],
@@ -353,15 +366,15 @@ class AmountRows extends StatelessWidget {
             onTap: r.onTap,
           ),
       ]),
-      if (total != null) const Divider(height: 1, color: P.line),
+      if (total != null) const Divider(height: 1, color: AppColor.line),
       if (total != null)
         Padding(
           padding: EdgeInsets.only(top: 1.48.h),
           child: Row(
             children: [
-              Expanded(child: Text(total!.$1, style: P.title)),
+              Expanded(child: Text(total!.$1, style: AppText.title)),
               SizedBox(width: 3.21.w),
-              Text(total!.$2, style: P.title.copyWith(color: P.goldText)),
+              Text(total!.$2, style: AppText.title.copyWith(color: AppColor.goldText)),
             ],
           ),
         ),

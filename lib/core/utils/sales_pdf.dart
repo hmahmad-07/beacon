@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import '../resources/resources.dart';
 
 /// One column of a [SalesTable].
 class SalesColumn {
@@ -53,22 +54,21 @@ class SalesPdf {
   String get fileName =>
       '${'$business $title $period'.replaceAll(RegExp('[^A-Za-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '')}.pdf';
 
-  static const _ink = PdfColor.fromInt(0xFF14213D);
-  static const _muted = PdfColor.fromInt(0xFF6B7280);
-  static const _line = PdfColor.fromInt(0xFFE4DFD2);
-  static const _zebra = PdfColor.fromInt(0xFFFBF8F1);
+  static final _ink = PdfColor.fromInt(AppColor.pdfInk.toARGB32());
+  static final _muted = PdfColor.fromInt(AppColor.pdfMuted.toARGB32());
+  static final _line = PdfColor.fromInt(AppColor.pdfLine.toARGB32());
+  static final _zebra = PdfColor.fromInt(AppColor.pdfZebra.toARGB32());
 
   /// Old records may hold signs that the font does not have.
   static String clean(String text) => text.replaceAll(RegExp('[^\\x20-\\x7E\\u00A0-\\u017F–—·×−’]'), '?');
 
   Future<Uint8List> build() async {
-    Future<pw.Font> font(String weight) async =>
-        pw.Font.ttf(await rootBundle.load('assets/fonts/PlusJakartaSans-$weight.ttf'));
+    Future<pw.Font> font(String weight) async => pw.Font.ttf(await rootBundle.load(AppImage.fontFile(weight)));
     final theme = pw.ThemeData.withFont(base: await font('400'), bold: await font('700'));
     final brand = PdfColor.fromInt(color);
     final made = DateFormat('dd MMM yyyy, h:mm a').format(DateTime.now());
-    pw.TextStyle style(double size, {PdfColor color = _ink, bool bold = false}) =>
-        pw.TextStyle(fontSize: size, color: color, fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal);
+    pw.TextStyle style(double size, {PdfColor? color, bool bold = false}) =>
+        pw.TextStyle(fontSize: size, color: color ?? _ink, fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal);
 
     final pdf = pw.Document(title: '$business: $title', author: 'PARC', theme: theme);
     pdf.addPage(
@@ -172,7 +172,7 @@ class SalesPdf {
     );
     return pw.Table(
       columnWidths: {for (final (i, c) in t.columns.indexed) i: pw.FlexColumnWidth(c.flex)},
-      border: const pw.TableBorder(
+      border: pw.TableBorder(
         horizontalInside: pw.BorderSide(color: _line, width: .5),
         bottom: pw.BorderSide(color: _line, width: .8),
       ),

@@ -1,41 +1,29 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/controllers/hr_scope.dart';
+import '../../../../core/controllers/module_report_controller.dart';
 import '../../../../core/extensions/routes.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
-import '../../../../core/network/office_api.dart';
-import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/resources.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../../core/utils/sales_pdf.dart';
 import '../../../components/custom_appbar.dart';
-import '../../../components/site_design.dart' hide AppTile;
+import '../../../components/site_design.dart';
 import '../../../parc/cupertino.dart';
 import '../../../parc/widgets.dart';
 import '../sales/sales_frame.dart';
 import '../sales/sales_reports.dart' show salesPdfButton;
 import '../sales/sales_ui.dart';
 
-/// The colour of HR for all sites together; one site has its own.
-const hrGreen = Color(0xFF047857);
-
-/// The colour of Finance for all businesses together.
-const financeViolet = Color(0xFF5B21B6);
-
-/// The colour of Vehicles.
-const vehicleTeal = Color(0xFF0E7490);
-
-/// The colour of Purchasing.
-const purchasePlum = Color(0xFF9D174D);
-
 Color hrAccent(HrScope scope) => scope is StoreScope
     ? AppColor.inventory
     : scope is PurchaseScope
-    ? purchasePlum
+    ? AppColor.purchasing
     : scope is VehicleScope
-    ? vehicleTeal
+    ? AppColor.vehicles
     : scope.site == null
-    ? (scope is FinanceScope ? financeViolet : hrGreen)
+    ? (scope is FinanceScope ? AppColor.finance : AppColor.ok)
     : siteAccentForShop(scope.site);
 
 /// What a page is made of, given to its builder at each change.
@@ -120,59 +108,31 @@ class HrSearchPlace extends StatelessWidget {
 }
 
 class _HrPageState extends State<HrPage> {
-  late DateTime? _day = widget.day;
-  final _text = TextEditingController();
-  J? _body;
-  String? _error;
-  bool _loading = true;
-  int _asked = 0;
+  late final _report = ModuleReportController(
+    scope: widget.scope,
+    report: widget.report,
+    query: widget.query,
+    byMonth: widget.byMonth,
+    bySite: widget.bySite,
+    day: widget.day,
+    onBody: widget.onBody,
+  );
 
   HrScope get _scope => widget.scope;
 
   @override
-  void initState() {
-    super.initState();
-    _scope.addListener(_load);
-    _load();
-  }
-
-  @override
   void dispose() {
-    _scope.removeListener(_load);
-    _text.dispose();
+    _report.dispose();
     super.dispose();
   }
 
-  Future<void> _load() async {
-    final asked = ++_asked;
-    setState(() => _loading = true);
-    J? body;
-    String? error;
-    try {
-      body = J.of(
-        await officeGet('${_scope.files}${widget.report}.php', {
-          if (_day != null) 'date': isoDay(_day!) else if (widget.byMonth) 'month': _scope.monthKey,
-          if (widget.bySite && _scope.site != null) _scope.filter: _scope.site,
-          ...widget.query,
-        }),
-      );
-    } catch (e) {
-      error = '$e';
-    }
-    if (!mounted || asked != _asked) return;
-    if (body != null) widget.onBody?.call(body);
-    setState(() {
-      _loading = false;
-      _body = body;
-      _error = error;
-    });
-  }
-
   @override
-  Widget build(BuildContext context) {
-    final body = _body, day = _day;
+  Widget build(BuildContext context) => ListenableBuilder(listenable: _report, builder: (context, _) => _page());
+
+  Widget _page() {
+    final body = _report.body, day = _report.day;
     final accent = hrAccent(_scope);
-    final view = HrView(body ?? const J({}), _scope, accent, _text.text.trim().toLowerCase(), day);
+    final view = HrView(body ?? const J({}), _scope, accent, _report.searched, day);
     final filters = day != null
         ? SalesFilters(date: day)
         : widget.byMonth
@@ -202,9 +162,9 @@ class _HrPageState extends State<HrPage> {
           ],
         ),
         body: SalesPageBody(
-          loading: _loading,
+          loading: _report.loading,
           ready: body != null,
-          error: _error,
+          error: _report.error,
           label: switch (_scope) {
             StoreScope() => 'Loading stock…',
             FinanceScope() => 'Loading finance…',
@@ -212,14 +172,13 @@ class _HrPageState extends State<HrPage> {
             VehicleScope() => 'Loading trips…',
             _ => 'Loading HR…',
           },
-          onRefresh: _load,
+          onRefresh: _report.load,
           filters: filters,
           dayOnly: day != null,
           monthOnly: day == null,
           onPeriod: (f) {
             if (day != null) {
-              _day = f.date;
-              _load();
+              _report.day = f.date;
             } else {
               _scope.month = salesPeriodDays(f).$1;
             }
@@ -230,10 +189,9 @@ class _HrPageState extends State<HrPage> {
               if (w is HrSearchPlace)
                 SalesBlock(
                   ParcSearchField(
-                    controller: _text,
+                    controller: _report.search,
                     hint: widget.search ?? 'Search a person',
-                    onChanged: (_) => setState(() {}),
-                    onClear: () => setState(() {}),
+                    onClear: _report.search.clear,
                   ),
                 )
               else

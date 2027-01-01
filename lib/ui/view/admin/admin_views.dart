@@ -5,11 +5,12 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../people/people_view.dart';
 import '../notices/day_activity.dart';
 import '../people/person_widgets.dart';
+import '../../../core/network/api_paths.dart';
 
 /// The Super Admin's lists: people, sites, departments, designations and the
 /// activity log.
@@ -18,7 +19,7 @@ class AdminView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/home',
+    path: ApiPath.home,
     title: 'Admin',
     blocks: (context, q, d) {
       final counts = d.j('counts');
@@ -38,7 +39,7 @@ class AdminView extends StatelessWidget {
             ),
         ]),
         DayActivity(
-          '/admin/activity',
+          ApiPath.adminActivity,
           make: (r) => !(r.s('at') ?? '').startsWith(isoDay(pkToday()))
               ? null
               : J({
@@ -87,7 +88,7 @@ class UsersView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/admin/users',
+    path: ApiPath.users,
     params: {'access': access},
     title: 'Users',
     filters: (context, q) => [
@@ -102,7 +103,7 @@ class UsersView extends StatelessWidget {
     blocks: (context, q, d) => [
       Padding(
         padding: EdgeInsets.only(bottom: 1.48.h),
-        child: Text('${d.i('total')} users', style: P.small),
+        child: Text('${d.i('total')} users', style: AppText.small),
       ),
     ],
     empty: 'No users match.',
@@ -166,7 +167,7 @@ class ListsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/admin/lists/$kind',
+    path: ApiPath.adminList(kind),
     title: title,
     empty: 'Nothing here yet.',
     row: (context, r) => ParcCard(
@@ -197,7 +198,7 @@ class ActivityView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/admin/activity',
+    path: ApiPath.adminActivity,
     title: 'Activity log',
     empty: 'Nothing yet.',
     row: (context, r) => ParcCard(
@@ -230,10 +231,10 @@ class ActivityLine extends StatelessWidget {
           children: [
             Text(
               r.s('text') ?? '',
-              style: P.title.copyWith(fontSize: 3.9.sp, fontWeight: FontWeight.w600),
+              style: AppText.title.copyWith(fontSize: 3.9.sp, fontWeight: FontWeight.w600),
             ),
             if (r.strings('changed').isNotEmpty)
-              Text('Changed: ${r.strings('changed').join(', ').replaceAll('_', ' ')}', style: P.small),
+              Text('Changed: ${r.strings('changed').join(', ').replaceAll('_', ' ')}', style: AppText.small),
             SizedBox(height: 0.74.h),
             ChipWrap([
               InfoChip(CupertinoIcons.clock, when(r.s('at'))),

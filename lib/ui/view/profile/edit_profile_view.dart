@@ -1,19 +1,18 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/controllers/parc_session.dart';
+import '../../../core/controllers/profile_controller.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
-import '../../../core/network/parc_api.dart';
 import '../../../core/utils/json_x.dart';
 import '../../../core/utils/utils.dart';
 import '../../components/custom_appbar.dart';
 import '../../parc/cupertino.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../shell/home_tab.dart';
 
@@ -21,52 +20,21 @@ import '../shell/home_tab.dart';
 class EditProfileView extends StatefulWidget {
   const EditProfileView({super.key});
 
-  /// Gets a picture; replaced in tests.
-  static Future<Uint8List?> Function(ImageSource source) pick = _pick;
-
-  static Future<Uint8List?> _pick(ImageSource source) async {
-    final file = await ImagePicker().pickImage(
-      source: source,
-      maxWidth: 1200,
-      maxHeight: 1200,
-      imageQuality: 88,
-      requestFullMetadata: false,
-    );
-    return file?.readAsBytes();
-  }
-
   @override
   State<EditProfileView> createState() => _EditProfileViewState();
 }
 
 class _EditProfileViewState extends State<EditProfileView> {
-  static const _names = ['phone', 'email', 'address'];
-
-  late final J _user = context.read<ParcSession>().user;
-  late final Map<String, TextEditingController> _text = {
-    for (final n in _names) n: TextEditingController(text: _user.s(n) ?? ''),
-  };
-  Uint8List? _photo;
-  bool _removed = false, _busy = false;
-  Map<String, String> _errors = const {};
+  late final _form = ProfileController(context.read<ParcSession>());
+  bool _done = false;
 
   @override
   void dispose() {
-    for (final c in _text.values) {
-      c.dispose();
-    }
+    _form.dispose();
     super.dispose();
   }
 
-  Map<String, String> get _changes => {
-    for (final n in _names)
-      if (_text[n]!.text.trim() != (_user.s(n) ?? '')) n: _text[n]!.text.trim(),
-  };
-
-  bool get _changed => _changes.isNotEmpty || _photo != null || _removed;
-
   Future<void> _choosePhoto() async {
-    final has = _photo != null || (_user.has('photo') && !_removed);
     final choice = await showCupertinoModalPopup<String>(
       context: context,
       builder: (_) => CupertinoActionSheet(
@@ -74,7 +42,7 @@ class _EditProfileViewState extends State<EditProfileView> {
         actions: [
           CupertinoActionSheetAction(onPressed: () => AppRoutes.pop('camera'), child: const Text('Take a photo')),
           CupertinoActionSheetAction(onPressed: () => AppRoutes.pop('photos'), child: const Text('Choose from photos')),
-          if (has)
+          if (_form.hasPhoto)
             CupertinoActionSheetAction(
               isDestructiveAction: true,
               onPressed: () => AppRoutes.pop('remove'),
@@ -85,61 +53,23 @@ class _EditProfileViewState extends State<EditProfileView> {
       ),
     );
     if (choice == null || !mounted) return;
-    if (choice == 'remove') {
-      setState(() {
-        _photo = null;
-        _removed = _user.has('photo');
-      });
-      return;
-    }
-    try {
-      final picture = await EditProfileView.pick(choice == 'camera' ? ImageSource.camera : ImageSource.gallery);
-      if (picture == null || !mounted) return;
-      setState(() {
-        _photo = picture;
-        _removed = false;
-        _errors = {..._errors}..remove('photo');
-      });
-    } on PlatformException {
-      if (mounted) {
-        Utils.showSnackBar(
-          context,
-          choice == 'camera'
-              ? 'The camera could not be opened. Allow it for PARC in the phone’s settings.'
-              : 'Your photos could not be opened. Allow them for PARC in the phone’s settings.',
-        );
-      }
-    }
+    if (choice == 'remove') return _form.removePhoto();
+    final problem = await _form.choosePhoto(camera: choice == 'camera');
+    if (problem != null && mounted) Utils.showSnackBar(context, problem);
   }
 
   Future<void> _save() async {
     FocusScope.of(context).unfocus();
-    setState(() {
-      _busy = true;
-      _errors = const {};
-    });
-    try {
-      await context.read<ParcSession>().updateProfile(_changes, photo: _photo, removePhoto: _removed);
-      if (!mounted) return;
+    final (saved, problem) = await _form.save();
+    if (!mounted) return;
+    if (saved) {
       Utils.showSnackBar(context, 'Your profile is saved.');
-      setState(() {
-        _busy = false;
-        _photo = null;
-        _removed = false;
-      });
       _done = true;
       AppRoutes.pop();
-    } on ParcError catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _errors = e.fields;
-      });
-      if (e.fields.isEmpty && !e.loginEnded) Utils.showSnackBar(context, e.message);
+    } else if (problem != null) {
+      Utils.showSnackBar(context, problem);
     }
   }
-
-  bool _done = false;
 
   Future<void> _leave() async {
     final leave = await askYes(
@@ -156,25 +86,27 @@ class _EditProfileViewState extends State<EditProfileView> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(listenable: _form, builder: (context, _) => _page());
+
+  Widget _page() {
     final name = signedInName(context.read<ParcSession>());
     return PopScope(
-      canPop: _done || (!_changed && !_busy),
+      canPop: _done || (!_form.changed && !_form.busy),
       onPopInvokedWithResult: (popped, _) {
-        if (!popped && !_busy) _leave();
+        if (!popped && !_form.busy) _leave();
       },
       child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: CustomAppBar(title: 'Edit profile', onTap: () => Navigator.maybePop(context)),
+        backgroundColor: AppColor.transparent,
+        appBar: CustomAppBar(title: 'Edit profile', onTap: () => AppRoutes.back()),
         body: ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: EdgeInsets.fromLTRB(5.77.w, 1.93.h, 5.77.w, 4.15.h),
           children: entering([
             _Photo(
-              user: _removed ? J({..._user.raw, 'photo': null}) : _user,
-              picture: _photo,
-              error: _errors['photo'],
-              onTap: _busy ? null : _choosePhoto,
+              user: _form.shown,
+              picture: _form.photo,
+              error: _form.errors['photo'],
+              onTap: _form.busy ? null : _choosePhoto,
             ),
             SizedBox(height: 2.37.h),
             ParcCard(
@@ -184,52 +116,49 @@ class _EditProfileViewState extends State<EditProfileView> {
                   _Field(
                     label: 'Phone',
                     icon: CupertinoIcons.phone_fill,
-                    controller: _text['phone']!,
+                    controller: _form.text['phone']!,
                     keyboard: TextInputType.phone,
                     hints: const [AutofillHints.telephoneNumber],
                     max: 30,
-                    error: _errors['phone'],
-                    onChanged: () => setState(() {}),
+                    error: _form.errors['phone'],
                   ),
                   _Field(
                     label: 'Email',
                     icon: CupertinoIcons.mail_solid,
-                    controller: _text['email']!,
+                    controller: _form.text['email']!,
                     keyboard: TextInputType.emailAddress,
                     hints: const [AutofillHints.email],
                     max: 254,
                     note: 'You can also sign in with this email.',
-                    error: _errors['email'],
-                    onChanged: () => setState(() {}),
+                    error: _form.errors['email'],
                   ),
                   _Field(
                     label: 'Address',
                     icon: CupertinoIcons.house_fill,
-                    controller: _text['address']!,
+                    controller: _form.text['address']!,
                     keyboard: TextInputType.multiline,
                     hints: const [AutofillHints.fullStreetAddress],
                     max: 500,
                     lines: 3,
-                    error: _errors['address'],
-                    onChanged: () => setState(() {}),
+                    error: _form.errors['address'],
                     last: true,
                   ),
                 ],
               ),
             ),
             PillButton(
-              _busy ? 'Saving…' : 'Save changes',
-              icon: _busy ? null : CupertinoIcons.checkmark_alt,
+              _form.busy ? 'Saving…' : 'Save changes',
+              icon: _form.busy ? null : CupertinoIcons.checkmark_alt,
               wide: true,
-              busy: _busy,
-              onTap: _changed && !_busy ? _save : null,
+              busy: _form.busy,
+              onTap: _form.changed && !_form.busy ? _save : null,
             ),
             SizedBox(height: 2.07.h),
             Text(
               '${name.isEmpty ? 'Your name' : 'Your name ($name)'}, employee code, site, department and password are '
               'changed by the admin.',
               textAlign: TextAlign.center,
-              style: P.small,
+              style: AppText.small,
             ),
           ]),
         ),
@@ -271,7 +200,7 @@ class _Photo extends StatelessWidget {
                       height: size,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(color: P.gold, width: 2),
+                        border: Border.all(color: AppColor.gold, width: AppSize.border),
                         image: DecorationImage(image: MemoryImage(picture!), fit: BoxFit.cover),
                       ),
                     ),
@@ -283,10 +212,10 @@ class _Photo extends StatelessWidget {
                       height: 9.62.r,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: P.goldFill,
-                        border: Border.all(color: Colors.white, width: 2),
+                        gradient: AppGradient.gold,
+                        border: Border.all(color: AppColor.white, width: AppSize.border),
                       ),
-                      child: Icon(CupertinoIcons.camera_fill, size: 4.81.r, color: P.night),
+                      child: Icon(CupertinoIcons.camera_fill, size: 4.81.r, color: AppColor.night),
                     ),
                   ),
                 ],
@@ -298,14 +227,14 @@ class _Photo extends StatelessWidget {
           onPressed: onTap,
           child: Text(
             'Change photo',
-            style: P.title.copyWith(fontSize: 4.05.sp, color: P.goldText),
+            style: AppText.title.copyWith(fontSize: 4.05.sp, color: AppColor.goldText),
           ),
         ),
         if (error != null)
           Text(
             error!,
             textAlign: TextAlign.center,
-            style: P.small.copyWith(color: P.bad),
+            style: AppText.small.copyWith(color: AppColor.bad),
           ),
       ],
     );
@@ -320,7 +249,6 @@ class _Field extends StatelessWidget {
     required this.keyboard,
     required this.hints,
     required this.max,
-    required this.onChanged,
     this.lines = 1,
     this.note,
     this.error,
@@ -333,7 +261,6 @@ class _Field extends StatelessWidget {
   final TextInputType keyboard;
   final List<String> hints;
   final int max, lines;
-  final VoidCallback onChanged;
   final String? note, error;
   final bool last;
 
@@ -345,7 +272,7 @@ class _Field extends StatelessWidget {
       children: [
         Text(
           label,
-          style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.ink2),
+          style: AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.ink2),
         ),
         SizedBox(height: .74.h),
         Semantics(
@@ -360,27 +287,29 @@ class _Field extends StatelessWidget {
             maxLines: lines,
             inputFormatters: [LengthLimitingTextInputFormatter(max)],
             textInputAction: lines > 1 ? TextInputAction.newline : TextInputAction.next,
-            onChanged: (_) => onChanged(),
-            cursorColor: P.goldDeep,
+            cursorColor: AppColor.goldDeep,
             crossAxisAlignment: lines > 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-            style: P.body.copyWith(color: P.ink, fontWeight: FontWeight.w600),
-            placeholderStyle: P.body.copyWith(color: P.muted),
+            style: AppText.body.copyWith(color: AppColor.ink, fontWeight: FontWeight.w600),
+            placeholderStyle: AppText.body.copyWith(color: AppColor.muted),
             padding: EdgeInsets.symmetric(horizontal: 2.56.w, vertical: 1.48.h),
             decoration: BoxDecoration(
-              color: const Color(0xFFFBFAF7),
+              color: AppColor.field,
               borderRadius: BorderRadius.circular(4.17.r),
-              border: Border.all(color: error == null ? P.line : P.bad),
+              border: Border.all(color: error == null ? AppColor.line : AppColor.bad),
             ),
             prefix: Padding(
               padding: EdgeInsets.only(left: 3.53.w, top: lines > 1 ? 1.63.h : 0),
-              child: Icon(icon, color: P.goldDeep, size: 5.13.r),
+              child: Icon(icon, color: AppColor.goldDeep, size: 5.13.r),
             ),
           ),
         ),
         if (error != null || note != null)
           Padding(
             padding: EdgeInsets.only(top: .59.h),
-            child: Text(error ?? note!, style: P.small.copyWith(color: error == null ? P.muted : P.bad)),
+            child: Text(
+              error ?? note!,
+              style: AppText.small.copyWith(color: error == null ? AppColor.muted : AppColor.bad),
+            ),
           ),
       ],
     ),

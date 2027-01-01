@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/extensions/sizer.dart';
 import 'motion.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 
 /// A row that slides to the left, as in the iPhone's Mail, and shows a Delete
 /// button behind it. Only a tap on the button deletes. One row is open at a
@@ -25,14 +25,10 @@ class SwipeDelete extends StatefulWidget {
 class _SwipeDeleteState extends State<SwipeDelete> with TickerProviderStateMixin {
   static _SwipeDeleteState? _openRow;
 
-  late final AnimationController _slide = AnimationController(vsync: this, duration: const Duration(milliseconds: 240));
+  late final AnimationController _slide = AnimationController(vsync: this, duration: Motion.change);
 
   /// Folds the row away after Delete.
-  late final AnimationController _fold = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 240),
-    value: 1,
-  );
+  late final AnimationController _fold = AnimationController(vsync: this, duration: Motion.change, value: 1);
 
   double get _room => 24.r;
 
@@ -98,12 +94,12 @@ class _SwipeDeleteState extends State<SwipeDelete> with TickerProviderStateMixin
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(CupertinoIcons.trash, color: CupertinoColors.white, size: 6.41.r),
+                          Icon(CupertinoIcons.trash, color: AppColor.white, size: 6.41.r),
                           SizedBox(height: 0.44.h),
                           Text(
                             'Delete',
                             maxLines: 1,
-                            style: P.small.copyWith(color: CupertinoColors.white, fontWeight: FontWeight.w700),
+                            style: AppText.small.copyWith(color: AppColor.white, fontWeight: FontWeight.w700),
                           ),
                         ],
                       ),

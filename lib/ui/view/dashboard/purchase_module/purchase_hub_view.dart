@@ -9,6 +9,7 @@ import '../hr_module/hr_parts.dart';
 import '../sales/sales_frame.dart';
 import 'purchase_lists.dart';
 import 'purchase_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// First page of Purchasing: what was bought, whether prices rose, from whom,
 /// and where to look further.
@@ -31,7 +32,7 @@ class _PurchaseHubViewState extends State<PurchaseHubView> {
   @override
   Widget build(BuildContext context) => HrPage(
     scope: _scope,
-    report: 'overview',
+    report: Report.overview,
     title: 'Purchasing',
     onBody: (body) =>
         _scope.sites = [for (final s in body.j('data').l('businesses')) (s.s('id') ?? '', s.s('name') ?? '')],

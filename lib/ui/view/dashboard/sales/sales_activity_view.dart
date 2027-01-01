@@ -8,8 +8,8 @@ import '../../../../core/models/Sales/sales_activity.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/Sales/sales_models.dart';
 import '../../../../core/utils/json_x.dart';
-import '../../../components/site_design.dart' hide AppTile;
-import '../../../parc/theme.dart';
+import '../../../components/site_design.dart';
+import '../../../../core/resources/resources.dart';
 import '../../../parc/widgets.dart';
 import 'sales_client_detail_view.dart';
 import 'sales_frame.dart';
@@ -388,7 +388,7 @@ class SalesDayBadge extends StatelessWidget {
         children: [
           Text(
             salesDayKeyLabel(date),
-            style: P.title.copyWith(
+            style: AppText.title.copyWith(
               fontSize: 4.2.sp,
               height: 1.1,
               color: accent,
@@ -396,7 +396,7 @@ class SalesDayBadge extends StatelessWidget {
           ),
           Text(
             salesMonthKeyLabel(date.substring(0, 7)).toUpperCase(),
-            style: P.small.copyWith(
+            style: AppText.small.copyWith(
               fontSize: 2.4.sp,
               height: 1.2,
               fontWeight: FontWeight.w700,

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:beacon/core/controllers/parc_session.dart';
+import 'package:beacon/core/controllers/profile_controller.dart';
 import 'package:beacon/core/extensions/routes.dart';
 import 'package:beacon/ui/parc/widgets.dart';
 import 'package:beacon/ui/view/admin/admin_views.dart';
@@ -221,7 +222,7 @@ void main() {
     await settle(tester);
 
     await tester.enterText(field('Email'), 'new@example.com');
-    EditProfileView.pick = (_) async => Uint8List.fromList(base64Decode(_dot));
+    ProfileController.pick = (_) async => Uint8List.fromList(base64Decode(_dot));
     await tester.tap(find.text('Change photo'));
     await settle(tester);
     await tester.tap(find.text('Choose from photos'));

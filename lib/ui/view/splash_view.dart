@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/extensions/routes.dart';
+import '../../core/extensions/sizer.dart';
 import '../../core/utils/onboarding_store.dart';
-import '../parc/theme.dart';
+import '../../core/resources/resources.dart';
+import '../parc/motion.dart';
 import 'onboarding/onboarding_view.dart';
 import 'startup_flow.dart';
 
@@ -14,15 +16,12 @@ import 'startup_flow.dart';
 class SplashView extends StatefulWidget implements EdgeToEdge {
   const SplashView({super.key});
 
-  /// Colour of the phone's launch screen (launch_colors.xml, LaunchScreen).
-  static const night = Color(0xFF0B0E17);
-
   @override
   State<SplashView> createState() => _SplashViewState();
 }
 
 class _SplashViewState extends State<SplashView> with SingleTickerProviderStateMixin {
-  late final AnimationController _run = AnimationController(vsync: this, duration: const Duration(milliseconds: 1900));
+  late final AnimationController _run = AnimationController(vsync: this, duration: Motion.splash);
 
   Animation<double> _part(double from, double to) => CurvedAnimation(
     parent: _run,
@@ -47,15 +46,15 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
     if (_started) return;
     _started = true;
     Future.any([
-      precacheImage(const AssetImage('assets/units/parc-mark.png'), context),
-      Future<void>.delayed(const Duration(milliseconds: 600)),
+      precacheImage(const AssetImage(AppImage.mark), context),
+      Future<void>.delayed(Motion.splashWait),
     ]).whenComplete(() {
       WidgetsBinding.instance.allowFirstFrame();
       if (!mounted) return;
       _run.forward().whenComplete(_open);
       // Ready for the introduction.
-      for (final unit in ['cc', 'paani', 'aa', 'rth']) {
-        unawaited(precacheImage(AssetImage('assets/units/$unit.png'), context));
+      for (final unit in AppImage.units) {
+        unawaited(precacheImage(AssetImage(unit), context));
       }
     });
   }
@@ -79,12 +78,12 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
     value: SystemUiOverlayStyle.light.copyWith(
-      statusBarColor: Colors.transparent,
-      systemNavigationBarColor: SplashView.night,
+      statusBarColor: AppColor.transparent,
+      systemNavigationBarColor: AppColor.launch,
       systemNavigationBarIconBrightness: Brightness.light,
     ),
     child: Scaffold(
-      backgroundColor: SplashView.night,
+      backgroundColor: AppColor.launch,
       body: AnimatedBuilder(
         animation: _run,
         builder: (context, _) => Stack(
@@ -94,42 +93,42 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
               opacity: _glow.value,
               child: const DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: RadialGradient(radius: .8, colors: [Color(0x2EE5B952), Color(0x00E5B952)]),
+                  gradient: RadialGradient(radius: .8, colors: [AppColor.goldGlow18, AppColor.goldGlow0]),
                 ),
               ),
             ),
             Center(
               child: Transform.translate(
-                offset: Offset(0, -46 * _name.value),
-                child: Image.asset('assets/units/parc-mark.png', height: 118, semanticLabel: 'PARC'),
+                offset: Offset(0, -14.74.r * _name.value),
+                child: Image.asset(AppImage.mark, height: AppSize.launchMark, semanticLabel: 'PARC'),
               ),
             ),
             Center(
               child: Transform.translate(
-                offset: Offset(0, 62 + 14 * (1 - _name.value)),
+                offset: Offset(0, 19.87.r + 4.49.r * (1 - _name.value)),
                 child: Opacity(
                   opacity: _name.value,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
+                      Text(
                         'PARC',
                         textScaler: TextScaler.noScaling,
                         style: TextStyle(
-                          fontSize: 34,
+                          fontSize: 10.9.sp,
                           height: 1.1,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 9,
-                          color: Colors.white,
+                          letterSpacing: 2.88.r,
+                          color: AppColor.white,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 1.92.r),
                       ShaderMask(
-                        shaderCallback: P.goldFill.createShader,
-                        child: const Text(
+                        shaderCallback: AppGradient.gold.createShader,
+                        child: Text(
                           'Enterprise in service of life',
                           textScaler: TextScaler.noScaling,
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white),
+                          style: TextStyle(fontSize: 4.49.sp, fontWeight: FontWeight.w600, color: AppColor.white),
                         ),
                       ),
                     ],
@@ -142,17 +141,20 @@ class _SplashViewState extends State<SplashView> with SingleTickerProviderStateM
               child: Semantics(
                 label: 'Loading',
                 child: Container(
-                  width: 120,
-                  height: 3,
+                  width: 38.46.r,
+                  height: 0.96.r,
                   alignment: Alignment.centerLeft,
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: .1 * _name.value),
-                    borderRadius: BorderRadius.circular(99),
+                    color: AppColor.white.withValues(alpha: .1 * _name.value),
+                    borderRadius: BorderRadius.circular(AppSize.pill),
                   ),
                   child: FractionallySizedBox(
                     widthFactor: _line.value,
                     child: DecoratedBox(
-                      decoration: BoxDecoration(gradient: P.goldFill, borderRadius: BorderRadius.circular(99)),
+                      decoration: BoxDecoration(
+                        gradient: AppGradient.gold,
+                        borderRadius: BorderRadius.circular(AppSize.pill),
+                      ),
                       child: const SizedBox.expand(),
                     ),
                   ),

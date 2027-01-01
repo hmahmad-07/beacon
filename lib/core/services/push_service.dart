@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../network/parc_api.dart';
+import '../network/api_paths.dart';
 
 /// Whether this phone may ring for the app.
 enum PushState { on, notAllowed }
@@ -122,7 +123,7 @@ class PushService {
   static Future<void> _register(String token) async {
     if (ParcApi.token.isEmpty) return;
     try {
-      await ParcApi.post('/notifications/phone', {'token': token, 'platform': _isIPhone ? 'ios' : 'android'});
+      await ParcApi.post(ApiPath.phone, {'token': token, 'platform': _isIPhone ? 'ios' : 'android'});
     } on ParcError catch (e) {
       log('Phone notifications: $e');
     }

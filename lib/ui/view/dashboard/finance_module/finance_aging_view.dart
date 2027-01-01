@@ -11,6 +11,7 @@ import '../sales/sales_frame.dart';
 import '../stock_module/stock_parts.dart' show StockRows, stockWhen;
 import 'finance_accounts_view.dart';
 import 'finance_vouchers_view.dart';
+import '../../../../core/network/api_paths.dart';
 
 const _groups = [
   ('d30', 'Up to 30 days'),
@@ -51,7 +52,7 @@ Widget financeAgingPage(HrScope scope, String kind, {(String, String)? group}) {
   final key = group?.$1 ?? 'open';
   return HrPage(
     scope: scope,
-    report: 'aging',
+    report: Report.aging,
     query: {'kind': kind},
     title: group?.$2 ?? '$title, by age',
     search: 'Search a name',
@@ -144,7 +145,7 @@ Widget _agePartyPage(HrScope scope, String kind, J party) {
   final id = party.s('party') ?? '';
   return HrPage(
     scope: scope,
-    report: 'aging',
+    report: Report.aging,
     query: {'kind': kind, 'party': id.isEmpty ? '-' : id},
     title: plainName(party.s('name')),
     children: (v) {

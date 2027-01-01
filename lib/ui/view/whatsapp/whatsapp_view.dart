@@ -8,10 +8,11 @@ import '../../parc/charts.dart';
 import '../../parc/filters.dart';
 import '../../parc/motion.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../people/person_widgets.dart';
 import 'whatsapp_parts.dart';
+import '../../../core/network/api_paths.dart';
 
 /// The chips of the company's numbers, when there is more than one.
 Widget waNumbers(ApiQuery q, List<J> numbers) => OptionChips(q, 'number', [
@@ -26,7 +27,7 @@ class WhatsAppView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/whatsapp',
+    path: ApiPath.whatsapp,
     params: const {'days': '7'},
     fresh: true,
     title: 'WhatsApp',
@@ -63,7 +64,7 @@ class WhatsAppView extends StatelessWidget {
           const Heading('Messages day by day'),
           ParcCard(
             child: BarChart(
-              color: waGreen,
+              color: AppColor.whatsapp,
               names: const ('Received', 'Sent'),
               text: money,
               bars: [
@@ -82,7 +83,7 @@ class WhatsAppView extends StatelessWidget {
           const Heading('When customers write'),
           ParcCard(
             child: BarChart(
-              color: waGreen,
+              color: AppColor.whatsapp,
               text: (n) => '${money(n)} messages',
               bars: [
                 for (final (h, n) in hours.indexed)
@@ -118,28 +119,28 @@ class _Hero extends StatelessWidget implements Flush {
 
   @override
   Widget build(BuildContext context) {
-    final soft = CupertinoColors.white.withValues(alpha: .72);
+    final soft = AppColor.white.withValues(alpha: .72);
     final waiting = d.i('waiting');
     return PressScale(
       child: GestureDetector(
         onTap: onTap,
         child: NightHero(
-          colors: (const Color(0xFF34C46B), const Color(0xFF0B3D22)),
+          colors: (AppColor.whatsappLight, AppColor.whatsappNight),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Waiting for an answer', style: P.small.copyWith(color: soft)),
+              Text('Waiting for an answer', style: AppText.small.copyWith(color: soft)),
               SizedBox(height: .3.h),
               CountUp(
                 '$waiting',
                 builder: (context, text) => Text(
                   waiting == 0 ? 'Nobody' : '$text ${waiting == 1 ? 'customer' : 'customers'}',
-                  style: P.h1.copyWith(color: P.goldLight, fontSize: 8.33.sp),
+                  style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 8.33.sp),
                 ),
               ),
               Text(
                 d.has('reply') ? 'Customers are usually answered in ${d.s('reply')}' : 'No answers in this period yet',
-                style: P.body.copyWith(color: CupertinoColors.white.withValues(alpha: .85)),
+                style: AppText.body.copyWith(color: AppColor.white.withValues(alpha: .85)),
               ),
             ],
           ),
@@ -177,12 +178,12 @@ class _NumberCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(n.s('title') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: P.title),
+                    Text(n.s('title') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.title),
                     Text(
                       [?n.s('phone'), ?holder.s('name')].join(' · '),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: P.small,
+                      style: AppText.small,
                     ),
                   ],
                 ),
@@ -214,7 +215,7 @@ class ChatsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/whatsapp/chats',
+    path: ApiPath.chats,
     params: {if (show.isNotEmpty) 'show': show, if (number.isNotEmpty) 'number': number},
     fresh: true,
     title: 'Chats',

@@ -10,6 +10,8 @@ import 'hr_lists.dart';
 import 'hr_page.dart';
 import 'hr_parts.dart';
 import 'hr_salary_view.dart';
+import '../../../../core/resources/resources.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// First page of HR: how many work here, who is at work today and in the last
 /// two weeks, where they work and what they are paid; below it, where to look
@@ -36,7 +38,7 @@ class _HrHubViewState extends State<HrHubView> {
   @override
   Widget build(BuildContext context) => HrPage(
     scope: _scope,
-    report: 'overview',
+    report: Report.overview,
     title: 'HR',
     onBody: (body) =>
         _scope.sites = [for (final s in body.j('data').l('sites')) (s.s('site') ?? '', s.s('name') ?? '')],
@@ -80,11 +82,11 @@ class _HrHubViewState extends State<HrHubView> {
           shares: false,
           parts: [
             for (final (name, n, color) in [
-              ('On time', today.i('came') - today.i('late'), const Color(0xFF0F766E)),
-              ('Late', today.i('late'), const Color(0xFFD4A843)),
-              ('On leave or rest', today.i('leave') + today.i('rest') + today.i('holiday'), const Color(0xFF1C91B5)),
-              ('Absent', today.i('absent'), const Color(0xFFBE123C)),
-              ('Not in yet', today.i('unmarked'), chartRest),
+              ('On time', today.i('came') - today.i('late'), AppColor.teal),
+              ('Late', today.i('late'), AppColor.gold),
+              ('On leave or rest', today.i('leave') + today.i('rest') + today.i('holiday'), AppColor.paani),
+              ('Absent', today.i('absent'), AppColor.bad),
+              ('Not in yet', today.i('unmarked'), AppColor.rest),
             ])
               if (n > 0) (name: name, value: n.toDouble(), text: '$n', color: color),
           ],

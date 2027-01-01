@@ -5,10 +5,11 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/loading.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import 'notice_links.dart';
 import 'notifications_view.dart';
+import '../../../core/network/api_paths.dart';
 
 /// What was done today, on top of a module's first screen: the latest few,
 /// newest first. A tap opens the thing itself, "See all" the whole list.
@@ -25,7 +26,7 @@ class DayActivity extends StatefulWidget {
 
   /// Sales, Inventory, HR and Costing: what was announced today.
   DayActivity.office(String app, {super.key, String? business, String? shop, this.tick})
-    : path = '/activity',
+    : path = ApiPath.activity,
       rows = null,
       make = null,
       day = null,
@@ -126,9 +127,9 @@ class _Nothing extends StatelessWidget {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (loading) AppSpinner(radius: 2.6.r) else Icon(CupertinoIcons.moon_zzz, size: 5.13.r, color: P.muted),
+        if (loading) AppSpinner(radius: 2.6.r) else Icon(CupertinoIcons.moon_zzz, size: 5.13.r, color: AppColor.muted),
         SizedBox(width: 2.56.w),
-        Flexible(child: Text(loading ? 'Loading activity…' : text, style: P.small)),
+        Flexible(child: Text(loading ? 'Loading activity…' : text, style: AppText.small)),
       ],
     ),
   );
@@ -149,7 +150,7 @@ class _ActivityTile extends StatelessWidget {
       noteLines: 1,
       trailing: Text(
         when(r.s('at'), 'hh:mm a'),
-        style: P.small.copyWith(fontSize: 3.03.sp, fontWeight: FontWeight.w700, color: P.goldText),
+        style: AppText.small.copyWith(fontSize: 3.03.sp, fontWeight: FontWeight.w700, color: AppColor.goldText),
       ),
       onTap: r.has('link') ? () => openNotice(r) : null,
     );

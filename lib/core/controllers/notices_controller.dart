@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../network/parc_api.dart';
 import '../services/push_service.dart';
+import '../network/api_paths.dart';
 
 /// How many notifications are unread (the bell), and whether this phone
 /// rings. The list itself is loaded by the notifications page.
@@ -19,7 +20,7 @@ class NoticesController extends ChangeNotifier {
     phone = await PushService.state();
     if (ask && phone == PushState.notAllowed) phone = await PushService.ask();
     try {
-      unread = (await ParcApi.get('/notifications/count')).i('unread');
+      unread = (await ParcApi.get(ApiPath.unread)).i('unread');
       _onIcon();
     } on ParcError {
       // Keep the last number.
@@ -46,7 +47,7 @@ class NoticesController extends ChangeNotifier {
   Future<void> read(int id) async {
     unawaited(PushService.clear(id));
     try {
-      setUnread((await ParcApi.post('/notifications/read', {'id': id})).i('unread'));
+      setUnread((await ParcApi.post(ApiPath.markRead, {'id': id})).i('unread'));
     } on ParcError {
       // It stays unread until the next time.
     }
@@ -55,7 +56,7 @@ class NoticesController extends ChangeNotifier {
   /// Every notification of this person, not only those on screen.
   Future<ParcError?> readAll() async {
     try {
-      setUnread((await ParcApi.post('/notifications/read', {})).i('unread'));
+      setUnread((await ParcApi.post(ApiPath.markRead, {})).i('unread'));
       return null;
     } on ParcError catch (e) {
       return e;
@@ -66,7 +67,7 @@ class NoticesController extends ChangeNotifier {
   Future<ParcError?> remove(int id) async {
     unawaited(PushService.clear(id));
     try {
-      setUnread((await ParcApi.delete('/notifications/$id')).i('unread'));
+      setUnread((await ParcApi.delete(ApiPath.notification(id))).i('unread'));
       return null;
     } on ParcError catch (e) {
       return e;

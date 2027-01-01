@@ -5,11 +5,10 @@ import 'package:intl/intl.dart';
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/Sales/sales_models.dart';
-import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/resources.dart';
 import '../../../../core/utils/json_x.dart';
 import '../../../components/site_design.dart';
 import '../../../parc/charts.dart';
-import 'package:beacon/ui/parc/theme.dart';
 import 'package:beacon/ui/parc/widgets.dart' show NightHero;
 import '../../../components/custom_date_picker.dart';
 import '../../../components/custom_date_range_picker.dart';
@@ -40,10 +39,6 @@ String salesPeriodLabel(SalesFilters filters) {
     DateTime(filters.year ?? now.year, filters.month ?? now.month),
   );
 }
-
-/// "Updated 11:52 AM", or empty before the first successful load.
-String salesUpdatedLabel(DateTime? at) =>
-    at == null ? "" : "Updated ${_clockFormat.format(at)}";
 
 /// "2026-10" becomes "Oct". Falls back to the raw key if it cannot be parsed.
 String salesMonthKeyLabel(String key) {
@@ -199,12 +194,14 @@ class SalesPeriodBar extends StatelessWidget {
       label: label,
       child: CupertinoButton(
         padding: EdgeInsets.zero,
-        minimumSize: const Size.square(44),
+        minimumSize: const Size.square(AppSize.tap),
         onPressed: to == null ? null : () => onChanged(to),
         child: Icon(
           icon,
           size: 4.65.r,
-          color: to == null ? P.muted.withValues(alpha: .4) : P.goldDeep,
+          color: to == null
+              ? AppColor.muted.withValues(alpha: .4)
+              : AppColor.goldDeep,
         ),
       ),
     );
@@ -212,7 +209,7 @@ class SalesPeriodBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColor.white,
         borderRadius: BorderRadius.circular(5.13.r),
-        border: Border.all(color: P.line),
+        border: Border.all(color: AppColor.line),
       ),
       child: Row(
         children: [
@@ -224,7 +221,7 @@ class SalesPeriodBar extends StatelessWidget {
           Expanded(
             child: CupertinoButton(
               padding: EdgeInsets.zero,
-              minimumSize: const Size.square(44),
+              minimumSize: const Size.square(AppSize.tap),
               onPressed: () => _choose(context),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -232,7 +229,7 @@ class SalesPeriodBar extends StatelessWidget {
                   Icon(
                     CupertinoIcons.calendar,
                     size: 4.65.r,
-                    color: P.goldDeep,
+                    color: AppColor.goldDeep,
                   ),
                   SizedBox(width: 1.92.w),
                   Flexible(
@@ -240,7 +237,7 @@ class SalesPeriodBar extends StatelessWidget {
                       salesPeriodLabel(filters),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: P.title.copyWith(fontSize: 3.77.sp),
+                      style: AppText.title.copyWith(fontSize: 3.77.sp),
                     ),
                   ),
                 ],
@@ -334,10 +331,10 @@ class SalesHero extends StatelessWidget {
             value,
             maxLines: 1,
             style: TextStyle(
-              fontSize: 28,
+              fontSize: 8.97.sp,
               letterSpacing: -.5,
               fontWeight: FontWeight.w800,
-              color: P.goldLight,
+              color: AppColor.goldLight,
             ),
           ),
         ),
@@ -465,66 +462,6 @@ class SalesSegmentedControl<T extends Object> extends StatelessWidget {
   }
 }
 
-/// Compact button that shows the current filter and opens a sheet.
-class SalesPillButton extends StatelessWidget {
-  const SalesPillButton({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.accent,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color accent;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColor.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10.r),
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 1.1.h),
-          decoration: BoxDecoration(
-            color: AppColor.white,
-            borderRadius: BorderRadius.circular(10.r),
-            border: Border.all(color: P.line),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 4.w, color: P.goldDeep),
-              2.width,
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 3.2.sp,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.appDarkColor,
-                  ),
-                ),
-              ),
-              1.width,
-              Icon(
-                CupertinoIcons.chevron_down,
-                size: 5.w,
-                color: AppColor.grey,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 // ============================================================ Charts
 
 class SalesBar {
@@ -627,23 +564,23 @@ class SalesOptionTile extends StatelessWidget {
         padding: EdgeInsets.all(2.2.w),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: AppColor.appColor1.withValues(alpha: 0.1),
+          color: AppColor.night.withValues(alpha: 0.1),
         ),
-        child: Icon(icon, size: 5.w, color: AppColor.appColor1),
+        child: Icon(icon, size: 5.w, color: AppColor.night),
       ),
       title: Text(
         title,
         style: TextStyle(
           fontSize: 3.6.sp,
           fontWeight: FontWeight.w600,
-          color: AppColor.appDarkColor,
+          color: AppColor.ink,
         ),
       ),
       subtitle: Text(
         subtitle,
-        style: TextStyle(fontSize: 2.9.sp, color: AppColor.grey),
+        style: TextStyle(fontSize: 2.9.sp, color: AppColor.muted),
       ),
-      trailing: Icon(CupertinoIcons.chevron_right, color: AppColor.grey),
+      trailing: Icon(CupertinoIcons.chevron_right, color: AppColor.muted),
       onTap: onTap,
     );
   }
@@ -769,72 +706,4 @@ class SalesPickerOption {
   final String id;
   final String name;
   final String subtitle;
-}
-
-class SalesPickerChoice {
-  const SalesPickerChoice(this.option);
-
-  /// Null means "All".
-  final SalesPickerOption? option;
-}
-
-/// Lets the user pick one salesperson, or "All". Returns null if dismissed.
-Future<SalesPickerChoice?> showSalesPickerSheet(
-  BuildContext context, {
-  required String title,
-  required String allLabel,
-  required List<SalesPickerOption> options,
-  String? selectedId,
-}) {
-  final selected = selectedId == null || selectedId.isEmpty ? null : selectedId;
-  final accent = AppColor.appColor1;
-
-  return showSalesSheet<SalesPickerChoice>(
-    context,
-    title: title,
-    builder: (sheetContext) {
-      return ListView(
-        shrinkWrap: true,
-        children: [
-          CupertinoListTile(
-            leading: Icon(CupertinoIcons.person_3_fill, color: accent),
-            title: Text(
-              allLabel,
-              style: TextStyle(
-                fontSize: 3.6.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColor.appDarkColor,
-              ),
-            ),
-            trailing: selected == null
-                ? Icon(CupertinoIcons.checkmark_alt, color: accent)
-                : null,
-            onTap: () => AppRoutes.pop(const SalesPickerChoice(null)),
-          ),
-          for (final option in options)
-            CupertinoListTile(
-              leading: Icon(CupertinoIcons.person_fill, color: AppColor.grey),
-              title: Text(
-                option.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 3.6.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.appDarkColor,
-                ),
-              ),
-              subtitle: Text(
-                option.subtitle,
-                style: TextStyle(fontSize: 2.9.sp, color: AppColor.grey),
-              ),
-              trailing: selected == option.id
-                  ? Icon(CupertinoIcons.checkmark_alt, color: accent)
-                  : null,
-              onTap: () => AppRoutes.pop(SalesPickerChoice(option)),
-            ),
-        ],
-      );
-    },
-  );
 }

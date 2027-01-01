@@ -10,11 +10,12 @@ import '../sales/sales_ui.dart';
 import 'hr_page.dart';
 import 'hr_parts.dart';
 import 'hr_person_view.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// The salary of a month: basic + allowances – deductions = to pay.
 Widget hrSalaryPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'salary',
+  report: Report.salary,
   title: 'Salary',
   children: (v) {
     final s = v.summary, people = v.body.l('data');

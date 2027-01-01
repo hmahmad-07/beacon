@@ -3,11 +3,9 @@ import 'package:flutter/cupertino.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import 'chat_view.dart';
-
-const waGreen = Color(0xFF0F6B3A);
 
 /// "Today 09:21 AM", "Yesterday", "12 Dec".
 String waTime(String? iso) {
@@ -32,20 +30,16 @@ class WaFace extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: LinearGradient(
-          colors: [Color(0xFF34C46B), waGreen],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppGradient.slant(AppColor.whatsappLight, AppColor.whatsapp),
       ),
       child: letters.isEmpty
-          ? Icon(CupertinoIcons.person_fill, size: size * .5, color: CupertinoColors.white)
+          ? Icon(CupertinoIcons.person_fill, size: size * .5, color: AppColor.white)
           : Text(
               letters[0].toUpperCase(),
               textScaler: TextScaler.noScaling,
-              style: TextStyle(fontSize: size * .4, fontWeight: FontWeight.w800, color: CupertinoColors.white),
+              style: TextStyle(fontSize: size * .4, fontWeight: FontWeight.w800, color: AppColor.white),
             ),
     );
   }
@@ -81,15 +75,15 @@ class WaChatTile extends StatelessWidget {
                         chat.s('name') ?? '',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: P.title.copyWith(fontSize: 4.36.sp),
+                        style: AppText.title.copyWith(fontSize: 4.36.sp),
                       ),
                     ),
                     SizedBox(width: 2.w),
                     Text(
                       waTime(chat.s('at')),
-                      style: P.small.copyWith(
+                      style: AppText.small.copyWith(
                         fontSize: 3.03.sp,
-                        color: waiting ? waGreen : P.muted,
+                        color: waiting ? AppColor.whatsapp : AppColor.muted,
                         fontWeight: waiting ? FontWeight.w700 : FontWeight.w500,
                       ),
                     ),
@@ -100,7 +94,7 @@ class WaChatTile extends StatelessWidget {
                   '${chat.b('mine') ? 'We: ' : ''}${chat.s('text') ?? ''}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: P.small.copyWith(color: P.ink2),
+                  style: AppText.small.copyWith(color: AppColor.ink2),
                 ),
                 SizedBox(height: .8.h),
                 Row(
@@ -117,7 +111,7 @@ class WaChatTile extends StatelessWidget {
                         chat.s('number') ?? '',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: P.small.copyWith(fontSize: 3.03.sp),
+                        style: AppText.small.copyWith(fontSize: 3.03.sp),
                       ),
                     ),
                     if (waiting) ToneTag('Waiting ${chat.s('waited') ?? ''}', tone: 'warn'),

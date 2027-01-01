@@ -12,8 +12,11 @@ import '../../../core/services/update_service.dart';
 import '../../../core/utils/json_x.dart';
 import '../notices/notice_links.dart';
 import '../../components/ask_exit.dart';
+import '../../components/session_guard.dart';
+import '../../parc/cupertino.dart';
+import '../../parc/motion.dart';
 import '../../components/custom_appbar.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../shell/app_drawer.dart';
 import '../shell/home_tab.dart';
 
@@ -27,16 +30,17 @@ class HomeView extends StatefulWidget implements EdgeToEdge {
 
 class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
   final _scaffold = GlobalKey<ScaffoldState>();
-  final _updates = UpdateService();
+  final _updates = UpdateService(ask: askOverApp);
   Timer? _update;
 
   @override
   void initState() {
     super.initState();
+    context.read<ParcSession>().onEnded = SessionGuard.handleExpired;
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _startNotices());
     // After the phone's questions of the first seconds.
-    _update = Timer(const Duration(seconds: 6), _updates.check);
+    _update = Timer(Motion.calm, _updates.check);
   }
 
   /// The bell, and notifications on the phone. Asks for permission right after
@@ -82,20 +86,20 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     final login = context.select<ParcSession, int>((s) => s.user.i('id'));
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
+        statusBarColor: AppColor.transparent,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: P.cream,
+        systemNavigationBarColor: AppColor.cream,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: AskExit(
         onBack: _closeDrawer,
         child: Scaffold(
           key: _scaffold,
-          backgroundColor: Colors.transparent,
+          backgroundColor: AppColor.transparent,
           appBar: const CustomAppBar(title: 'PARC', menu: true, actions: homeActions),
           drawer: const AppDrawer(),
-          drawerScrimColor: P.night2.withValues(alpha: .55),
+          drawerScrimColor: AppColor.night2.withValues(alpha: .55),
           body: HomeTab(key: ValueKey(login)),
         ),
       ),

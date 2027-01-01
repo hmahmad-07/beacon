@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/utils/json_x.dart';
 import 'motion.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 
 /// The pieces every list of the app is made of: a soft icon square, a tile
 /// with title, note and value, small chips with an icon, action pills, and
@@ -75,12 +75,12 @@ class AppTile extends StatelessWidget {
                 maxLines: titleLines,
                 overflow: TextOverflow.ellipsis,
                 style: quiet
-                    ? P.body.copyWith(fontSize: 3.9.sp, height: 1.3)
-                    : P.title.copyWith(fontSize: 4.2.sp, height: 1.3),
+                    ? AppText.body.copyWith(fontSize: 3.9.sp, height: 1.3)
+                    : AppText.title.copyWith(fontSize: 4.2.sp, height: 1.3),
               ),
               if (note != null && note!.isNotEmpty) ...[
                 SizedBox(height: 0.2.h),
-                Text(note!, maxLines: noteLines, overflow: TextOverflow.ellipsis, style: P.small),
+                Text(note!, maxLines: noteLines, overflow: TextOverflow.ellipsis, style: AppText.small),
               ],
             ],
           ),
@@ -97,13 +97,13 @@ class AppTile extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.right,
-                  style: P.title.copyWith(
+                  style: AppText.title.copyWith(
                     fontSize: 4.05.sp,
                     height: 1.3,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-                if (valueNote != null) Text(valueNote!, style: P.small.copyWith(fontSize: 3.03.sp)),
+                if (valueNote != null) Text(valueNote!, style: AppText.small.copyWith(fontSize: 3.03.sp)),
               ],
             ),
           ),
@@ -111,7 +111,7 @@ class AppTile extends StatelessWidget {
         if (trailing != null) ...[SizedBox(width: 2.56.w), trailing!],
         if (onTap != null && trailing == null) ...[
           SizedBox(width: 1.6.w),
-          Icon(CupertinoIcons.chevron_right, size: 4.17.r, color: P.muted),
+          Icon(CupertinoIcons.chevron_right, size: 4.17.r, color: AppColor.muted),
         ],
       ],
     );
@@ -141,7 +141,7 @@ class TileGroup extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       for (final (i, c) in children.indexed) ...[
-        if (i > 0) Divider(height: 1, thickness: 1, color: P.line, indent: inset ? 11.2.r + 3.53.w : 0),
+        if (i > 0) Divider(height: 1, thickness: 1, color: AppColor.line, indent: inset ? 11.2.r + 3.53.w : 0),
         c,
       ],
     ],
@@ -158,21 +158,21 @@ class InfoChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (fg, bg) = tone == null ? (P.ink2, const Color(0xFFF6F4EE)) : toneColors(tone);
+    final (fg, bg) = tone == null ? (AppColor.ink2, AppColor.chip) : toneColors(tone);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 2.56.w, vertical: 0.67.h),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(3.21.r)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 4.01.r, color: tone == null ? P.goldDeep : fg),
+          Icon(icon, size: 4.01.r, color: tone == null ? AppColor.goldDeep : fg),
           SizedBox(width: 1.6.w),
           Flexible(
             child: Text(
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: P.small.copyWith(fontSize: 3.03.sp, height: 1.25, fontWeight: FontWeight.w600, color: fg),
+              style: AppText.small.copyWith(fontSize: 3.03.sp, height: 1.25, fontWeight: FontWeight.w600, color: fg),
             ),
           ),
         ],
@@ -220,7 +220,7 @@ class ActionPill extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: P.small.copyWith(fontSize: 3.53.sp, fontWeight: FontWeight.w700, color: fg),
+              style: AppText.small.copyWith(fontSize: 3.53.sp, fontWeight: FontWeight.w700, color: fg),
             ),
           ),
         ],
@@ -240,17 +240,20 @@ class RemarkBox extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: EdgeInsets.symmetric(horizontal: 3.53.w, vertical: 1.18.h),
-    decoration: BoxDecoration(color: const Color(0xFFF6F4EE), borderRadius: BorderRadius.circular(3.85.r)),
+    decoration: BoxDecoration(color: AppColor.chip, borderRadius: BorderRadius.circular(3.85.r)),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: EdgeInsets.only(top: 0.2.h),
-          child: Icon(CupertinoIcons.text_bubble_fill, size: 4.17.r, color: P.goldDeep),
+          child: Icon(CupertinoIcons.text_bubble_fill, size: 4.17.r, color: AppColor.goldDeep),
         ),
         SizedBox(width: 2.24.w),
         Expanded(
-          child: Text(label == null ? text : '$label: $text', style: P.body.copyWith(fontSize: 3.61.sp, height: 1.35)),
+          child: Text(
+            label == null ? text : '$label: $text',
+            style: AppText.body.copyWith(fontSize: 3.61.sp, height: 1.35),
+          ),
         ),
       ],
     ),
@@ -283,7 +286,10 @@ class _FoldTileState extends State<FoldTile> {
 
   @override
   Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(color: P.goldSoft.withValues(alpha: .55), borderRadius: BorderRadius.circular(4.49.r)),
+    decoration: BoxDecoration(
+      color: AppColor.goldSoft.withValues(alpha: .55),
+      borderRadius: BorderRadius.circular(4.49.r),
+    ),
     child: Column(
       children: [
         Semantics(
@@ -296,28 +302,28 @@ class _FoldTileState extends State<FoldTile> {
               padding: EdgeInsets.symmetric(horizontal: 3.53.w, vertical: 1.33.h),
               child: Row(
                 children: [
-                  Icon(widget.icon, size: 5.13.r, color: P.goldDeep),
+                  Icon(widget.icon, size: 5.13.r, color: AppColor.goldDeep),
                   SizedBox(width: 2.56.w),
                   Expanded(
                     child: Text(
                       widget.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: P.title.copyWith(fontSize: 3.77.sp),
+                      style: AppText.title.copyWith(fontSize: 3.77.sp),
                     ),
                   ),
                   if (widget.value != null) ...[
                     SizedBox(width: 1.92.w),
                     Text(
                       widget.value!,
-                      style: P.title.copyWith(fontSize: 4.05.sp, color: P.goldText),
+                      style: AppText.title.copyWith(fontSize: 4.05.sp, color: AppColor.goldText),
                     ),
                   ],
                   SizedBox(width: 1.92.w),
                   AnimatedRotation(
                     turns: _open ? .5 : 0,
                     duration: Motion.of(context, Motion.change),
-                    child: Icon(CupertinoIcons.chevron_down, size: 4.17.r, color: P.goldText),
+                    child: Icon(CupertinoIcons.chevron_down, size: 4.17.r, color: AppColor.goldText),
                   ),
                 ],
               ),
@@ -429,9 +435,9 @@ class Facts extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label, style: P.small),
+                    Text(label, style: AppText.small),
                     SizedBox(height: 0.2.h),
-                    Text(text, style: P.title.copyWith(fontSize: 4.05.sp, height: 1.35)),
+                    Text(text, style: AppText.title.copyWith(fontSize: 4.05.sp, height: 1.35)),
                   ],
                 ),
               ),

@@ -6,10 +6,12 @@ import 'package:provider/provider.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/controllers/auth_controller.dart';
+import '../../../core/controllers/parc_session.dart';
+import '../dashboard/home_view.dart';
 import '../../../core/utils/utils.dart';
 import '../../parc/motion.dart';
 import '../../components/ask_exit.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 
 /// Sign-in: the PARC night header, then the form on cream.
@@ -17,13 +19,13 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
   const LoginView({super.key});
 
   Future<void> _signIn(BuildContext context) async {
-    final auth = context.read<AuthController>();
-    if (auth.employeeCodeController.text.trim().isEmpty || auth.passwordController.text.trim().isEmpty) {
-      Utils.showSnackBar(context, 'Enter your code and password.');
-      return;
-    }
     FocusScope.of(context).unfocus();
-    await auth.login(context);
+    final problem = await context.read<AuthController>().login(context.read<ParcSession>());
+    if (problem == null) {
+      AppRoutes.pushAndRemoveAll(const HomeView());
+    } else if (context.mounted) {
+      Utils.showSnackBar(context, problem);
+    }
   }
 
   @override
@@ -34,7 +36,7 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
       value: SystemUiOverlayStyle.light,
       child: AskExit(
         child: Scaffold(
-          backgroundColor: P.cream,
+          backgroundColor: AppColor.cream,
           body: CreamBackdrop(
             child: ListView(
               padding: EdgeInsets.zero,
@@ -52,9 +54,9 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: entering([
-                            Text('Welcome back', style: P.h1.copyWith(fontSize: 8.97.sp)),
+                            Text('Welcome back', style: AppText.h1.copyWith(fontSize: 8.97.sp)),
                             SizedBox(height: 0.59.h),
-                            Text('Sign in to see every PARC unit in one place.', style: P.body),
+                            Text('Sign in to see every PARC unit in one place.', style: AppText.body),
                             SizedBox(height: 3.26.h),
                             LoginField(
                               controller: auth.employeeCodeController,
@@ -81,12 +83,12 @@ class LoginView extends StatelessWidget implements EdgeToEdge {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                for (final key in ['cc', 'paani', 'aa', 'rth'])
+                                for (final unit in AppImage.units)
                                   Padding(
                                     padding: EdgeInsets.symmetric(horizontal: 1.6.w),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(3.53.r),
-                                      child: Image.asset('assets/units/$key.png', width: 11.54.r, height: 11.54.r),
+                                      child: Image.asset(unit, width: 11.54.r, height: 11.54.r),
                                     ),
                                   ),
                               ],
@@ -111,15 +113,13 @@ class _NightTop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      gradient: LinearGradient(colors: [P.night, P.night2], begin: Alignment.topLeft, end: Alignment.bottomRight),
-    ),
+    decoration: BoxDecoration(gradient: AppGradient.slant(AppColor.night, AppColor.night2)),
     child: DecoratedBox(
       decoration: BoxDecoration(
         gradient: RadialGradient(
           center: const Alignment(.9, -1),
           radius: 0.35.r,
-          colors: const [Color(0x66E5B952), Color(0x00E5B952)],
+          colors: const [AppColor.goldGlow40, AppColor.goldGlow0],
         ),
       ),
       child: DecoratedBox(
@@ -127,7 +127,7 @@ class _NightTop extends StatelessWidget {
           gradient: RadialGradient(
             center: const Alignment(-1, .9),
             radius: 0.32.r,
-            colors: const [Color(0x471C91B5), Color(0x001C91B5)],
+            colors: const [AppColor.paani28, AppColor.paani0],
           ),
         ),
         child: SafeArea(
@@ -138,7 +138,7 @@ class _NightTop extends StatelessWidget {
               child: Enter(
                 from: Offset.zero,
                 scale: .82,
-                child: Image.asset('assets/parc-logo.png', width: 67.31.r, fit: BoxFit.contain, semanticLabel: 'PARC'),
+                child: Image.asset(AppImage.logo, width: 67.31.r, fit: BoxFit.contain, semanticLabel: 'PARC'),
               ),
             ),
           ),
@@ -207,19 +207,19 @@ class _LoginFieldState extends State<LoginField> {
         autofillHints: [widget.secret ? AutofillHints.password : AutofillHints.username],
         textInputAction: widget.secret ? TextInputAction.done : TextInputAction.next,
         onSubmitted: (_) => widget.onDone?.call(),
-        cursorColor: P.goldDeep,
-        style: P.title.copyWith(fontSize: 4.81.sp),
-        placeholderStyle: P.body.copyWith(color: P.muted),
+        cursorColor: AppColor.goldDeep,
+        style: AppText.title.copyWith(fontSize: 4.81.sp),
+        placeholderStyle: AppText.body.copyWith(color: AppColor.muted),
         padding: EdgeInsets.symmetric(horizontal: 3.21.w, vertical: 2.07.h),
         decoration: BoxDecoration(
-          color: P.card,
+          color: AppColor.white,
           borderRadius: BorderRadius.circular(5.13.r),
-          border: Border.all(color: P.line),
-          boxShadow: P.shadow,
+          border: Border.all(color: AppColor.line),
+          boxShadow: AppShadow.card,
         ),
         prefix: Padding(
           padding: EdgeInsets.only(left: 4.49.w),
-          child: Icon(widget.icon, color: P.goldDeep, size: 6.41.r),
+          child: Icon(widget.icon, color: AppColor.goldDeep, size: 6.41.r),
         ),
         suffix: widget.secret
             ? CupertinoButton(
@@ -227,7 +227,7 @@ class _LoginFieldState extends State<LoginField> {
                 onPressed: () => _hidden.value = !hidden,
                 child: Icon(
                   hidden ? CupertinoIcons.eye : CupertinoIcons.eye_slash,
-                  color: P.muted,
+                  color: AppColor.muted,
                   size: 6.09.r,
                   semanticLabel: hidden ? 'Show password' : 'Hide password',
                 ),

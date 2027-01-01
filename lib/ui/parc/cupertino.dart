@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import '../../core/extensions/sizer.dart';
 import '../../core/extensions/routes.dart';
 import '../../core/utils/json_x.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 
 /// A question with two answers, as iPhones ask it.
 Future<bool> askYes(
@@ -33,6 +33,18 @@ Future<bool> askYes(
     ) ??
     false;
 
+/// The same over whatever page is open, for a question that no page asks.
+Future<bool> askOverApp({
+  required String title,
+  required String message,
+  required String yes,
+  required String no,
+}) async {
+  final context = AppRoutes.navigatorKey.currentContext;
+  if (context == null || !context.mounted) return false;
+  return askYes(context, title: title, message: message, yes: yes, no: no);
+}
+
 /// The iPhone's rounded search box, white on the cream page.
 class ParcSearchField extends StatelessWidget {
   const ParcSearchField({
@@ -55,7 +67,7 @@ class ParcSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(borderRadius: BorderRadius.circular(99), boxShadow: P.shadow),
+    decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppSize.pill), boxShadow: AppShadow.card),
     child: SizedBox(
       height: height,
       child: CupertinoSearchTextField(
@@ -71,17 +83,17 @@ class ParcSearchField extends StatelessWidget {
                 onClear!();
               },
         decoration: BoxDecoration(
-          color: P.card,
-          borderRadius: BorderRadius.circular(99),
-          border: Border.all(color: P.line),
+          color: AppColor.white,
+          borderRadius: BorderRadius.circular(AppSize.pill),
+          border: Border.all(color: AppColor.line),
         ),
-        itemColor: P.muted,
+        itemColor: AppColor.muted,
         itemSize: 5.77.r,
         prefixInsets: EdgeInsetsDirectional.only(start: 4.49.w),
         suffixInsets: EdgeInsetsDirectional.only(end: 3.85.w),
         padding: EdgeInsets.symmetric(horizontal: 2.56.w),
-        placeholderStyle: P.small.copyWith(fontSize: 3.9.sp),
-        style: P.body.copyWith(color: P.ink, fontWeight: FontWeight.w600),
+        placeholderStyle: AppText.small.copyWith(fontSize: 3.9.sp),
+        style: AppText.body.copyWith(color: AppColor.ink, fontWeight: FontWeight.w600),
       ),
     ),
   );
@@ -103,9 +115,9 @@ class _WheelSheet extends StatelessWidget {
       onPressed: onTap,
       child: Text(
         text,
-        style: P.title.copyWith(
+        style: AppText.title.copyWith(
           fontSize: 4.36.sp,
-          color: color ?? (strong ? P.goldText : P.ink2),
+          color: color ?? (strong ? AppColor.goldText : AppColor.ink2),
           fontWeight: strong ? FontWeight.w800 : FontWeight.w600,
         ),
       ),
@@ -114,8 +126,8 @@ class _WheelSheet extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       child: CupertinoPopupSurface(
         child: Container(
-          color: P.cream,
-          constraints: const BoxConstraints(maxWidth: 560),
+          color: AppColor.cream,
+          constraints: const BoxConstraints(maxWidth: AppSize.sheetMax),
           child: SafeArea(
             top: false,
             child: Column(
@@ -131,15 +143,15 @@ class _WheelSheet extends StatelessWidget {
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: P.title,
+                        style: AppText.title,
                       ),
                     ),
                     button('Done', onDone, strong: true),
                   ],
                 ),
-                Container(height: 1, color: P.line),
+                Container(height: 1, color: AppColor.line),
                 child,
-                if (reset != null) button('Clear the dates', reset!, color: P.bad),
+                if (reset != null) button('Clear the dates', reset!, color: AppColor.bad),
               ],
             ),
           ),
@@ -163,7 +175,7 @@ Widget _wheel({
   required ValueChanged<DateTime> onChanged,
 }) => SizedBox(
   key: key,
-  height: 216,
+  height: AppSize.wheel,
   child: CupertinoDatePicker(
     mode: mode,
     initialDateTime: _between(value, first, last),
@@ -246,10 +258,10 @@ class _DaysSheetState extends State<_DaysSheet> {
     padding: EdgeInsets.symmetric(vertical: 0.89.h),
     child: Column(
       children: [
-        Text(text, style: P.small.copyWith(fontSize: 3.03.sp)),
+        Text(text, style: AppText.small.copyWith(fontSize: 3.03.sp)),
         Text(
           dayText(isoDay(day), 'd MMM yyyy'),
-          style: P.title.copyWith(fontSize: 3.9.sp, color: on ? P.goldText : P.ink2),
+          style: AppText.title.copyWith(fontSize: 3.9.sp, color: on ? AppColor.goldText : AppColor.ink2),
         ),
       ],
     ),

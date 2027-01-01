@@ -9,16 +9,15 @@ import 'package:beacon/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
-import 'core/network/internet_connectivity.dart';
-import 'package:beacon/core/resources/app_colors.dart';
+import 'ui/view/offline/no_internet_view.dart';
+import 'core/resources/resources.dart';
+import 'core/resources/app_theme.dart';
 import 'package:beacon/core/controllers/auth_controller.dart';
-import 'package:beacon/core/controllers/employes_controller.dart';
 import 'package:beacon/core/controllers/notices_controller.dart';
 import 'package:beacon/core/controllers/parc_session.dart';
 import 'package:beacon/ui/components/responsive_web_shell.dart';
 import 'package:beacon/core/controllers/connectivity_controller.dart';
 import 'package:beacon/core/controllers/sales_period_controller.dart';
-import 'package:beacon/core/controllers/ui_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +33,7 @@ Future<void> main() async {
 
   SystemChrome.setSystemUIOverlayStyle(
     SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
+      statusBarColor: AppColor.transparent,
       statusBarIconBrightness: Brightness.dark,
     ),
   );
@@ -53,54 +52,44 @@ class MyApp extends StatelessWidget {
 
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => ThemeManager()),
         ChangeNotifierProvider(create: (_) => AuthController()),
         ChangeNotifierProvider(create: (_) => ParcSession()),
         ChangeNotifierProvider(create: (_) => NoticesController()),
-        ChangeNotifierProvider(create: (_) => EmployesController()),
         ChangeNotifierProvider(create: (_) => ConnectivityController()),
         ChangeNotifierProvider(create: (_) => SalesPeriodController()),
-        ChangeNotifierProvider(create: (_) => UiController()),
       ],
-      child: Consumer<ThemeManager>(
-        builder: (context, themeManager, _) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            navigatorKey: AppRoutes.navigatorKey,
-            title: 'PARC',
-            theme: AppTheme.lightTheme,
-            home: const SplashView(),
-            builder: (context, child) {
-              return Material(
-                type: MaterialType.transparency,
-                child: ResponsiveWebShell(
-                  child: Builder(
-                    builder: (context) {
-                      SizeConfig.init(context);
-                      return GestureDetector(
-                        onTap: () =>
-                            FocusManager.instance.primaryFocus?.unfocus(),
-                        behavior: HitTestBehavior.translucent,
-                        child: Consumer<ConnectivityController>(
-                          builder: (context, connectivity, _) {
-                            return Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                child ?? const SizedBox.shrink(),
-                                if (!connectivity.isOnline)
-                                  const Positioned.fill(
-                                    child: NoInternetView(),
-                                  ),
-                              ],
-                            );
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              );
-            },
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        navigatorKey: AppRoutes.navigatorKey,
+        title: 'PARC',
+        theme: AppTheme.lightTheme,
+        home: const SplashView(),
+        builder: (context, child) {
+          return Material(
+            type: MaterialType.transparency,
+            child: ResponsiveWebShell(
+              child: Builder(
+                builder: (context) {
+                  SizeConfig.init(context);
+                  return GestureDetector(
+                    onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+                    behavior: HitTestBehavior.translucent,
+                    child: Consumer<ConnectivityController>(
+                      builder: (context, connectivity, _) {
+                        return Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            child ?? const SizedBox.shrink(),
+                            if (!connectivity.isOnline)
+                              const Positioned.fill(child: NoInternetView()),
+                          ],
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
           );
         },
       ),

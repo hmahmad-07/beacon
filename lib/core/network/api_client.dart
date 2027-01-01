@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 
 import 'parc_api.dart';
+import 'api_paths.dart';
 
 /// One shared Dio for the app.
 ///
@@ -39,7 +40,7 @@ class _SessionInterceptor extends Interceptor {
         !_asking) {
       _asking = true;
       ParcApi.get(
-        '/auth/check',
+        ApiPath.check,
       ).then<void>((_) {}, onError: (_) {}).whenComplete(() => _asking = false);
     }
 

@@ -11,7 +11,7 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/models/module_model.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../alazeem/sheet_view.dart';
 import '../costing/costing_views.dart';
@@ -116,7 +116,7 @@ abstract final class NoticeBanner {
       builder: (context) => _Banner(data: data, title: title, body: body),
     );
     overlay.insert(_entry!);
-    _timer = Timer(const Duration(seconds: 5), hide);
+    _timer = Timer(Motion.banner, hide);
   }
 
   static void hide() {
@@ -144,7 +144,7 @@ class _Banner extends StatelessWidget {
         bottom: false,
         child: TweenAnimationBuilder<double>(
           tween: Tween(begin: -1, end: 0),
-          duration: const Duration(milliseconds: 320),
+          duration: Motion.page,
           curve: Curves.easeOutCubic,
           builder: (context, y, child) => FractionalTranslation(translation: Offset(0, y), child: child),
           child: Dismissible(
@@ -153,12 +153,12 @@ class _Banner extends StatelessWidget {
             onDismissed: (_) => NoticeBanner.hide(),
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
+                constraints: const BoxConstraints(maxWidth: AppSize.sheetMax),
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 3.85.w, vertical: 1.18.h),
                   child: ParcCard(
                     margin: EdgeInsets.zero,
-                    edge: P.gold,
+                    edge: AppColor.gold,
                     onTap: () {
                       NoticeBanner.hide();
                       openNotices();
@@ -171,9 +171,9 @@ class _Banner extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: P.title),
+                              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.title),
                               if (body.isNotEmpty)
-                                Text(body, maxLines: 2, overflow: TextOverflow.ellipsis, style: P.small),
+                                Text(body, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.small),
                             ],
                           ),
                         ),
@@ -224,14 +224,14 @@ class NoticeBell extends StatelessWidget {
                     alignment: Alignment.center,
                     padding: EdgeInsets.symmetric(horizontal: 1.28.r),
                     decoration: BoxDecoration(
-                      color: P.bad,
-                      borderRadius: BorderRadius.circular(99),
-                      border: Border.all(color: Colors.white, width: 1.5),
+                      color: AppColor.bad,
+                      borderRadius: BorderRadius.circular(AppSize.pill),
+                      border: Border.all(color: AppColor.white, width: AppSize.stroke),
                     ),
                     child: Text(
                       unread > 99 ? '99+' : '$unread',
                       textScaler: TextScaler.noScaling,
-                      style: TextStyle(fontSize: 2.4.sp, height: 1, fontWeight: FontWeight.w800, color: Colors.white),
+                      style: TextStyle(fontSize: 2.4.sp, height: 1, fontWeight: FontWeight.w800, color: AppColor.white),
                     ),
                   ),
                 ),

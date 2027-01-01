@@ -10,6 +10,7 @@ import '../sales/sales_frame.dart';
 import 'stock_lists.dart';
 import 'stock_moves_view.dart';
 import 'stock_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// First page of Inventory: what the stock is worth and what it is, what came
 /// in and went out in 12 months, each store and the latest documents; below
@@ -33,7 +34,7 @@ class _StockHubViewState extends State<StockHubView> {
   @override
   Widget build(BuildContext context) => HrPage(
     scope: _scope,
-    report: 'overview',
+    report: Report.overview,
     title: 'Inventory',
     onBody: (body) => _scope.sites = [for (final s in body.j('data').l('stores')) (s.s('id') ?? '', s.s('name') ?? '')],
     children: _children,

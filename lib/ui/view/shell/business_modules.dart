@@ -6,7 +6,7 @@ import '../../../core/controllers/parc_session.dart';
 import '../../../core/extensions/routes.dart';
 import '../../../core/models/module_model.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../admin/admin_views.dart';
 import '../alazeem/alazeem_views.dart';
@@ -55,15 +55,14 @@ List<HomeModule> modulesFor(BuildContext context, ParcSession session) {
     open: () => openBusinessModule(context, m),
   );
   return [
-    if (session.canOpen('sales')) business(AppModule.sales, 'Paani and CC', P.goldLight, P.goldDeep),
-    if (session.canOpen('hr'))
-      business(AppModule.hr, 'Staff and salary', const Color(0xFF34D399), const Color(0xFF047857)),
+    if (session.canOpen('sales')) business(AppModule.sales, 'Paani and CC', AppColor.goldLight, AppColor.goldDeep),
+    if (session.canOpen('hr')) business(AppModule.hr, 'Staff and salary', AppColor.hrLight, AppColor.ok),
     if (session.canOpen('inventory'))
-      business(AppModule.inventory, 'Store stock', const Color(0xFFE5B952), const Color(0xFFA5741D)),
+      business(AppModule.inventory, 'Store stock', AppColor.goldGlow, AppColor.goldDark),
     if (session.canOpen('finance'))
-      business(AppModule.finance, 'Cash and profit', const Color(0xFFA78BFA), const Color(0xFF5B21B6)),
+      business(AppModule.finance, 'Cash and profit', AppColor.financeLight, AppColor.finance),
     if (session.canOpen(AppModule.purchasing.access))
-      business(AppModule.purchasing, 'Suppliers and prices', const Color(0xFFF472B6), const Color(0xFF9D174D)),
+      business(AppModule.purchasing, 'Suppliers and prices', AppColor.purchasingLight, AppColor.purchasing),
     if (session.canOpen('fieldflo')) section(Section.fieldflo, 'Visits and orders', const FieldFloView()),
     if (session.canOpen('alazeem')) section(Section.alazeem, 'Checklists', const AlAzeemView()),
     if (session.canOpen('whatsapp')) section(Section.whatsapp, 'Company numbers and chats', const WhatsAppView()),
@@ -85,7 +84,7 @@ class ErpGrid extends StatelessWidget {
     padding: EdgeInsets.symmetric(horizontal: 5.77.w),
     child: LayoutBuilder(
       builder: (context, box) {
-        final gap = 3.21.r, wide = box.maxWidth > 560;
+        final gap = 3.21.r, wide = box.maxWidth > AppSize.wide;
         final lead = modules.length.isOdd;
         final small = lead ? modules.sublist(1) : modules;
         final columns = wide ? small.length.clamp(1, 4) : 2;
@@ -142,16 +141,14 @@ class _LeadTile extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: radius,
-            boxShadow: [
-              BoxShadow(color: P.goldDeep.withValues(alpha: .3), blurRadius: 22, offset: const Offset(0, 10)),
-            ],
+            boxShadow: [...AppShadow.glow(AppColor.goldDeep, alpha: .3, blur: 22, drop: 10)],
           ),
           child: Material(
-            color: P.gold,
+            color: AppColor.gold,
             borderRadius: radius,
             clipBehavior: Clip.antiAlias,
             child: Ink(
-              decoration: BoxDecoration(gradient: P.goldFill),
+              decoration: BoxDecoration(gradient: AppGradient.gold),
               child: InkWell(
                 onTap: m.open,
                 child: Stack(
@@ -159,7 +156,7 @@ class _LeadTile extends StatelessWidget {
                     Positioned(
                       right: 11.r,
                       bottom: -9.r,
-                      child: Icon(m.icon, size: 39.r, color: Colors.white.withValues(alpha: .2)),
+                      child: Icon(m.icon, size: 39.r, color: AppColor.white.withValues(alpha: .2)),
                     ),
                     Padding(
                       padding: EdgeInsets.all(4.49.r),
@@ -172,7 +169,7 @@ class _LeadTile extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4.31.r),
                               gradient: Section.parc.fill,
                             ),
-                            child: Icon(m.icon, color: P.goldLight, size: 7.r),
+                            child: Icon(m.icon, color: AppColor.goldLight, size: 7.r),
                           ),
                           SizedBox(width: 3.85.w),
                           Expanded(
@@ -183,15 +180,15 @@ class _LeadTile extends StatelessWidget {
                                   m.title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: P.h2.copyWith(color: P.night),
+                                  style: AppText.h2.copyWith(color: AppColor.night),
                                 ),
                                 SizedBox(height: .15.h),
                                 Text(
                                   m.note,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: P.small.copyWith(
-                                    color: P.night.withValues(alpha: .78),
+                                  style: AppText.small.copyWith(
+                                    color: AppColor.night.withValues(alpha: .78),
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -199,7 +196,7 @@ class _LeadTile extends StatelessWidget {
                             ),
                           ),
                           SizedBox(width: 2.w),
-                          _Go(color: P.night, fill: Colors.white.withValues(alpha: .38)),
+                          _Go(color: AppColor.night, fill: AppColor.white.withValues(alpha: .38)),
                         ],
                       ),
                     ),
@@ -261,14 +258,14 @@ class _ErpTile extends StatelessWidget {
                     m.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: P.title.copyWith(fontSize: 4.6.sp, fontWeight: FontWeight.w800),
+                    style: AppText.title.copyWith(fontSize: 4.6.sp, fontWeight: FontWeight.w800),
                   ),
                   SizedBox(height: .15.h),
                   Text(
                     m.note,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: P.small.copyWith(fontSize: 3.2.sp),
+                    style: AppText.small.copyWith(fontSize: 3.2.sp),
                   ),
                 ],
               ),
@@ -293,14 +290,10 @@ class ModuleIcon extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(size * .32),
-      gradient: LinearGradient(
-        colors: [module.light, module.dark],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      boxShadow: [BoxShadow(color: module.dark.withValues(alpha: .28), blurRadius: 14, offset: const Offset(0, 7))],
+      gradient: AppGradient.slant(module.light, module.dark),
+      boxShadow: AppShadow.glow(module.dark, blur: 14, drop: 7),
     ),
-    child: Icon(module.icon, color: Colors.white, size: size * .52),
+    child: Icon(module.icon, color: AppColor.white, size: size * .52),
   );
 }
 
@@ -349,7 +342,7 @@ class ModuleList extends StatelessWidget {
               child: const SizedBox(
                 height: 1,
                 width: double.infinity,
-                child: ColoredBox(color: P.line),
+                child: ColoredBox(color: AppColor.line),
               ),
             ),
           _row(m),
@@ -376,19 +369,19 @@ class ModuleList extends StatelessWidget {
                     m.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: P.title.copyWith(fontSize: 4.3.sp),
+                    style: AppText.title.copyWith(fontSize: 4.3.sp),
                   ),
                   Text(
                     m.note,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: P.small.copyWith(fontSize: 3.2.sp),
+                    style: AppText.small.copyWith(fontSize: 3.2.sp),
                   ),
                 ],
               ),
             ),
             SizedBox(width: 2.w),
-            Icon(CupertinoIcons.chevron_forward, size: 4.17.r, color: P.muted.withValues(alpha: .7)),
+            Icon(CupertinoIcons.chevron_forward, size: 4.17.r, color: AppColor.muted.withValues(alpha: .7)),
           ],
         ),
       ),

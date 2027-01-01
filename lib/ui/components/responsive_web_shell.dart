@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import '../../core/resources/resources.dart';
 
 /// Wraps the app in a centered, phone-width frame when running on the web
 /// with a browser window wider than [breakpoint]. The app's UI is built for
@@ -22,7 +23,7 @@ class ResponsiveWebShell extends StatelessWidget {
     if (mediaQuery.size.width < breakpoint) return child;
 
     return ColoredBox(
-      color: const Color(0xFF111827),
+      color: AppColor.webFrame,
       child: Center(
         child: SizedBox(
           width: frameWidth,
@@ -33,8 +34,8 @@ class ResponsiveWebShell extends StatelessWidget {
             ),
             child: PhysicalModel(
               color: Theme.of(context).scaffoldBackgroundColor,
-              elevation: 24,
-              shadowColor: Colors.black87,
+              elevation: AppSize.webShadow,
+              shadowColor: AppColor.scrim,
               clipBehavior: Clip.antiAlias,
               child: child,
             ),

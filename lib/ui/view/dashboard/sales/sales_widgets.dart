@@ -6,7 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/extensions/sizer.dart';
 import '../../../../core/models/Sales/sales_common.dart';
-import '../../../../core/resources/app_colors.dart';
+import '../../../../core/resources/resources.dart';
 
 final NumberFormat salesAmountFormat = NumberFormat('#,##0', 'en_US');
 
@@ -57,7 +57,7 @@ class SalesErrorBanner extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 3.w, vertical: 0.8.h),
       decoration: BoxDecoration(
-        color: AppColor.red.withValues(alpha: 0.1),
+        color: AppColor.bad.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(3.r),
       ),
       child: Row(
@@ -65,7 +65,7 @@ class SalesErrorBanner extends StatelessWidget {
           Icon(
             CupertinoIcons.exclamationmark_circle,
             size: 4.w,
-            color: AppColor.red,
+            color: AppColor.bad,
           ),
           2.width,
           Expanded(
@@ -73,7 +73,7 @@ class SalesErrorBanner extends StatelessWidget {
               message,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 2.9.sp, color: AppColor.appDarkColor),
+              style: TextStyle(fontSize: 2.9.sp, color: AppColor.ink),
             ),
           ),
           TextButton(onPressed: onRetry, child: const Text("Retry")),
@@ -101,12 +101,12 @@ class SalesErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(CupertinoIcons.wifi_slash, size: 12.w, color: AppColor.grey),
+            Icon(CupertinoIcons.wifi_slash, size: 12.w, color: AppColor.muted),
             2.height,
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 3.4.sp, color: AppColor.appDarkColor),
+              style: TextStyle(fontSize: 3.4.sp, color: AppColor.ink),
             ),
             2.height,
             OutlinedButton.icon(
@@ -134,7 +134,7 @@ class SalesEmptyState extends StatelessWidget {
         child: Text(
           message,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 3.4.sp, color: AppColor.grey),
+          style: TextStyle(fontSize: 3.4.sp, color: AppColor.muted),
         ),
       ),
     );
@@ -173,7 +173,7 @@ class SalesPaginationBar extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 2.9.sp, color: AppColor.grey),
+              style: TextStyle(fontSize: 2.9.sp, color: AppColor.muted),
             ),
           ),
           IconButton(

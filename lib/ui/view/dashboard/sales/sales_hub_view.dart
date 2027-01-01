@@ -2,12 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/controllers/sales_controller.dart';
+import '../../../../core/controllers/sales_home_controller.dart';
 import '../../../../core/controllers/sales_period_controller.dart';
 import '../../../../core/extensions/routes.dart';
 import '../../../../core/models/Sales/sales_common.dart';
 import '../../../../core/models/project_model.dart';
 import '../../../../core/utils/json_x.dart';
-import '../../../components/site_design.dart' hide AppTile;
+import '../../../components/site_design.dart';
 import '../../../parc/charts.dart';
 import '../../../parc/widgets.dart';
 import 'sales_activity_view.dart';
@@ -38,17 +39,9 @@ class SalesHubView extends StatelessWidget {
   /// Under the period, e.g. the choice of the business.
   final List<Widget> top;
 
-  static SalesBusiness salesBusinessFor(AppProject project) =>
-      project.id == AppProject.corporateCanteen.id
-      ? SalesBusiness.cc
-      : SalesBusiness.paani;
-
-  static Future<void> load(SalesController c) =>
-      Future.wait([c.loadDashboard(), c.loadActivity()]);
-
   @override
   Widget build(BuildContext context) {
-    final b = salesBusinessFor(business);
+    final b = SalesHomeController.businessOf(business);
     final accent = salesAccentFor(b);
     final period = context.read<SalesPeriodController>();
     return SiteScope.wrap(
@@ -57,7 +50,7 @@ class SalesHubView extends StatelessWidget {
         controller: controller,
         create: () =>
             SalesController(business: b, initialFilters: period.filters)
-              ..bindPeriod(period, load)
+              ..bindPeriod(period, SalesHomeController.overview)
               ..loadDashboard()
               ..loadActivity(),
         child: Consumer<SalesController>(
@@ -67,7 +60,7 @@ class SalesHubView extends StatelessWidget {
               loading: c.dashboardLoading || c.activityLoading,
               ready: d != null && a != null,
               error: c.dashboardError ?? c.activityError,
-              onRefresh: () => load(c),
+              onRefresh: () => SalesHomeController.overview(c),
               filters: c.filters,
               onPeriod: period.setPeriod,
               top: top,

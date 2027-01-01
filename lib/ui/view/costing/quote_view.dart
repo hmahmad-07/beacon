@@ -1,17 +1,17 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 import '../../../core/extensions/routes.dart';
 import '../../../core/extensions/sizer.dart';
-import '../../../core/network/parc_api.dart';
+import '../../../core/services/file_service.dart';
 import '../../../core/utils/json_x.dart';
 import '../../../core/utils/utils.dart';
 import '../../parc/page.dart';
 import '../../parc/pdf_page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import 'costing_widgets.dart';
 import 'dish_views.dart';
+import '../../../core/network/api_paths.dart';
 
 /// One quotation in full: price, cost and margin, the menu, who did what and
 /// the messages between Marketing, Finance and the CEO.
@@ -22,7 +22,7 @@ class QuoteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/quotations/$id',
+    path: ApiPath.quotation(id),
     title: 'Quotation',
     loading: 'Loading the quotation…',
     blocks: (context, q, d) {
@@ -46,13 +46,13 @@ class QuoteView extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 1.78.h),
-              Text(d.s('customer') ?? 'No customer yet', style: P.h1.copyWith(color: Colors.white)),
+              Text(d.s('customer') ?? 'No customer yet', style: AppText.h1.copyWith(color: AppColor.white)),
               Text(
                 [
                   d.s('event'),
                   d.has('event_date') ? dayText(d.s('event_date'), 'd MMM yyyy') : 'date to be confirmed',
                 ].whereType<String>().join(' · '),
-                style: P.body.copyWith(color: Colors.white.withValues(alpha: .72)),
+                style: AppText.body.copyWith(color: AppColor.white.withValues(alpha: .72)),
               ),
               if (!bill.isEmpty) ...[
                 SizedBox(height: 2.07.h),
@@ -60,7 +60,7 @@ class QuoteView extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Text(
                     'PKR ${money(bill.n('total'))}',
-                    style: P.h1.copyWith(color: P.goldLight, fontSize: 8.97.sp),
+                    style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 8.97.sp),
                   ),
                 ),
                 Text(
@@ -69,7 +69,7 @@ class QuoteView extends StatelessWidget {
                     if (d.i('guests') > 0) '${byQuantity ? 'about ' : ''}${money(d.n('guests'))} guests',
                     'excluding sales tax',
                   ].join(' · '),
-                  style: P.small.copyWith(color: Colors.white.withValues(alpha: .72)),
+                  style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .72)),
                 ),
               ],
             ],
@@ -85,7 +85,7 @@ class QuoteView extends StatelessWidget {
               PdfPage(
                 title: document == 'invoice' ? 'Invoice' : 'Quotation',
                 name: '${(document == 'invoice' ? d.s('invoice') : null) ?? d.s('number')}.pdf',
-                load: () => ParcApi.file('/costing/quotations/$id/document.pdf'),
+                load: () => FileService.quotation(id),
               ),
             ),
           ),
@@ -123,7 +123,7 @@ class QuoteView extends StatelessWidget {
                 if (cost.has('lowest_per_head'))
                   Text(
                     'Lowest price the policy allows: PKR ${money(cost.n('lowest_per_head'))} per head',
-                    style: P.small,
+                    style: AppText.small,
                   ),
               ],
             ),
@@ -222,11 +222,11 @@ class QuoteView extends StatelessWidget {
                 children: [
                   Text(
                     [m.s('by'), m.s('role')].whereType<String>().join(' · '),
-                    style: P.title.copyWith(fontSize: 3.9.sp),
+                    style: AppText.title.copyWith(fontSize: 3.9.sp),
                   ),
-                  Text(when(m.s('at')), style: P.small),
+                  Text(when(m.s('at')), style: AppText.small),
                   SizedBox(height: 0.89.h),
-                  Text(m.s('text') ?? '', style: P.body),
+                  Text(m.s('text') ?? '', style: AppText.body),
                 ],
               ),
             ),
@@ -277,7 +277,10 @@ class _Steps extends StatelessWidget {
                       margin: EdgeInsets.only(top: 1.28.r),
                       decoration: BoxDecoration(shape: BoxShape.circle, color: toneColors(s.s('tone')).$1),
                     ),
-                    if (i < steps.length - 1) Expanded(child: Container(width: 1.5, color: P.line)),
+                    if (i < steps.length - 1)
+                      Expanded(
+                        child: Container(width: AppSize.stroke, color: AppColor.line),
+                      ),
                   ],
                 ),
               ),
@@ -288,12 +291,12 @@ class _Steps extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(s.s('text') ?? '', style: P.title.copyWith(fontSize: 4.2.sp)),
+                      Text(s.s('text') ?? '', style: AppText.title.copyWith(fontSize: 4.2.sp)),
                       Text(
                         [s.s('by'), when(s.s('at'), 'd MMM yyyy, hh:mm a')].whereType<String>().join(' · '),
-                        style: P.small,
+                        style: AppText.small,
                       ),
-                      if (s.has('note')) Text(s.s('note')!, style: P.body.copyWith(fontSize: 3.61.sp)),
+                      if (s.has('note')) Text(s.s('note')!, style: AppText.body.copyWith(fontSize: 3.61.sp)),
                     ],
                   ),
                 ),

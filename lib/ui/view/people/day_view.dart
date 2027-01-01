@@ -9,13 +9,15 @@ import '../../../core/extensions/routes.dart';
 import '../../../core/utils/json_x.dart';
 import '../../../core/utils/utils.dart';
 import '../../parc/filters.dart';
+import '../../parc/motion.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../fieldflo/order_lines.dart';
 import '../fieldflo/visit_view.dart';
 import 'month_view.dart';
 import 'person_widgets.dart';
+import '../../../core/network/api_paths.dart';
 
 /// One person's FieldFlo day: attendance, map, and every visit with its order.
 class DayView extends StatelessWidget {
@@ -26,7 +28,7 @@ class DayView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/people/$userId/day',
+    path: ApiPath.personDay(userId),
     params: {'date': date},
     title: "Person's day",
     loading: 'Loading the day…',
@@ -48,7 +50,7 @@ class DayView extends StatelessWidget {
           children: [
             ToneTag.of(d.j('status')),
             SizedBox(width: 2.56.w),
-            Expanded(child: Text(dayText(d.s('date'), 'EEEE, d MMMM yyyy'), style: P.small)),
+            Expanded(child: Text(dayText(d.s('date'), 'EEEE, d MMMM yyyy'), style: AppText.small)),
           ],
         ),
         SizedBox(height: 1.48.h),
@@ -76,7 +78,7 @@ class DayView extends StatelessWidget {
         ),
         if (points.isNotEmpty) ...[const Heading('Map', note: 'In the order of the day'), DayMap(points)],
         Heading(sales ? 'Visits and orders' : 'Visits and activities', note: '${visits.length} on this day'),
-        if (visits.isEmpty) ParcCard(child: Text('No visits on this day.', style: P.body)),
+        if (visits.isEmpty) ParcCard(child: Text('No visits on this day.', style: AppText.body)),
         for (final (i, v) in visits.indexed) _VisitCard(v, number: i + 1),
         if (d.strings('notes').isNotEmpty) ...[
           const Heading('Day summary'),
@@ -167,14 +169,14 @@ class _VisitCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(v.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: P.title),
+                  Text(v.s('place') ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.title),
                   SizedBox(height: 0.59.h),
                   ToneTag.of(v.j('status')),
                 ],
               ),
             ),
             SizedBox(width: 1.92.w),
-            Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: P.muted),
+            Icon(CupertinoIcons.chevron_right, size: 4.81.r, color: AppColor.muted),
           ],
         ),
         SizedBox(height: 1.48.h),
@@ -190,11 +192,11 @@ class _VisitCard extends StatelessWidget {
             children: [
               Padding(
                 padding: EdgeInsets.only(top: 0.2.h),
-                child: Icon(CupertinoIcons.location_solid, size: 4.17.r, color: P.info),
+                child: Icon(CupertinoIcons.location_solid, size: 4.17.r, color: AppColor.info),
               ),
               SizedBox(width: 1.92.w),
               Expanded(
-                child: Text(v.s('detail')!, maxLines: 2, overflow: TextOverflow.ellipsis, style: P.small),
+                child: Text(v.s('detail')!, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.small),
               ),
             ],
           ),
@@ -233,19 +235,14 @@ class _Numbered extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 1.28.r),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              gradient: P.goldFill,
-              borderRadius: BorderRadius.circular(99),
-              border: Border.all(color: Colors.white, width: 1.5),
+              gradient: AppGradient.gold,
+              borderRadius: BorderRadius.circular(AppSize.pill),
+              border: Border.all(color: AppColor.white, width: AppSize.stroke),
             ),
             child: Text(
               '$number',
               textScaler: TextScaler.noScaling,
-              style: TextStyle(
-                fontSize: 2.4.sp,
-                height: 1,
-                fontWeight: FontWeight.w800,
-                color: const Color(0xFF1A1205),
-              ),
+              style: TextStyle(fontSize: 2.4.sp, height: 1, fontWeight: FontWeight.w800, color: AppColor.onGold),
             ),
           ),
         ),
@@ -266,14 +263,14 @@ class DayMap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final places = [for (final p in points) LatLng(p.n('lat')!.toDouble(), p.n('lng')!.toDouble())];
-    if (!enabled) return Container(height: 83.33.r, color: P.line);
+    if (!enabled) return Container(height: 83.33.r, color: AppColor.line);
     return ClipRRect(
       borderRadius: BorderRadius.circular(6.41.r),
       child: SizedBox(
         height: 89.74.r,
         child: GoogleMap(
           initialCameraPosition: CameraPosition(target: places.first, zoom: 13),
-          onMapCreated: (controller) => Future<void>.delayed(const Duration(milliseconds: 350), () {
+          onMapCreated: (controller) => Future<void>.delayed(Motion.page, () {
             if (places.length > 1) {
               controller.animateCamera(CameraUpdate.newLatLngBounds(_bounds(places), 44));
             }
@@ -294,7 +291,9 @@ class DayMap extends StatelessWidget {
                 }),
               ),
           },
-          polylines: {Polyline(polylineId: const PolylineId('day'), points: places, color: P.info, width: 3)},
+          polylines: {
+            Polyline(polylineId: const PolylineId('day'), points: places, color: AppColor.info, width: AppSize.mapLine),
+          },
         ),
       ),
     );

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 
 /// Photo, name, and a second line: the start of every person row.
@@ -29,14 +29,14 @@ class PersonHead extends StatelessWidget {
               titleCase(person.s('name') ?? 'Unknown'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: P.title,
+              style: AppText.title,
             ),
             SizedBox(height: 0.15.h),
             Text(
               line ?? [person.s('code'), person.s('designation')].whereType<String>().join(' · '),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: P.small,
+              style: AppText.small,
             ),
           ],
         ),
@@ -57,7 +57,8 @@ class MiniStats extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       for (final (i, item) in items.indexed) ...[
-        if (i > 0) Container(width: 1, height: 8.33.r, color: dark ? Colors.white.withValues(alpha: .14) : P.line),
+        if (i > 0)
+          Container(width: 1, height: 8.33.r, color: dark ? AppColor.white.withValues(alpha: .14) : AppColor.line),
         Expanded(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 1.28.w),
@@ -74,7 +75,7 @@ class MiniStats extends StatelessWidget {
                         fontSize: dark ? 5.45.sp : 4.2.sp,
                         fontWeight: FontWeight.w800,
                         fontFeatures: const [FontFeature.tabularFigures()],
-                        color: dark ? Colors.white : P.ink,
+                        color: dark ? AppColor.white : AppColor.ink,
                       ),
                     ),
                   ),
@@ -89,7 +90,7 @@ class MiniStats extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 2.45.sp,
                         fontWeight: FontWeight.w600,
-                        color: dark ? Colors.white.withValues(alpha: .66) : P.muted,
+                        color: dark ? AppColor.white.withValues(alpha: .66) : AppColor.muted,
                       ),
                     ),
                   ),
@@ -134,13 +135,13 @@ class PersonHero extends StatelessWidget implements Flush {
                       titleCase(person.s('name') ?? ''),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: P.h2.copyWith(color: Colors.white, fontSize: 6.09.sp),
+                      style: AppText.h2.copyWith(color: AppColor.white, fontSize: 6.09.sp),
                     ),
                     Text(
                       details,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: P.small.copyWith(color: Colors.white.withValues(alpha: .7)),
+                      style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .7)),
                     ),
                   ],
                 ),

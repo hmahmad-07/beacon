@@ -6,10 +6,11 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../parc/filters.dart';
 import '../../parc/page.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import 'costing_widgets.dart';
 import 'dish_views.dart';
+import '../../../core/network/api_paths.dart';
 
 /// The rate list, with what the last fetch found at the market beside it.
 class RatesView extends StatelessWidget {
@@ -19,7 +20,7 @@ class RatesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/rates',
+    path: ApiPath.rates,
     params: {if (show.isNotEmpty) 'show': show},
     title: 'Rate list',
     filters: (context, q) {
@@ -51,14 +52,14 @@ class RatesView extends StatelessWidget {
                   children: [
                     Text(
                       d.has('updated') ? 'Market checked ${when(d.s('updated'))}' : 'Market not checked yet',
-                      style: P.title.copyWith(fontSize: 4.2.sp),
+                      style: AppText.title.copyWith(fontSize: 4.2.sp),
                     ),
                     Text(
                       [
                         d.s('message'),
                         if (d.has('schedule')) 'Every ${d.s('schedule')}',
                       ].whereType<String>().join('\n'),
-                      style: P.small,
+                      style: AppText.small,
                     ),
                   ],
                 ),
@@ -69,7 +70,7 @@ class RatesView extends StatelessWidget {
     ],
     empty: 'No items match.',
     row: (context, r) => ParcCard(
-      edge: r.b('waiting') ? P.gold : null,
+      edge: r.b('waiting') ? AppColor.gold : null,
       onTap: () => AppRoutes.push(RateView(id: r.i('id'))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,8 +83,8 @@ class RatesView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(itemName(r.s('name')), style: P.title),
-                    Text([r.s('category'), r.s('source')].whereType<String>().join(' · '), style: P.small),
+                    Text(itemName(r.s('name')), style: AppText.title),
+                    Text([r.s('category'), r.s('source')].whereType<String>().join(' · '), style: AppText.small),
                   ],
                 ),
               ),
@@ -92,7 +93,7 @@ class RatesView extends StatelessWidget {
             ],
           ),
           for (final f in r.l('fetched').take(r.b('waiting') ? 3 : 0)) ...[
-            Divider(height: 5.13.r, color: P.line),
+            Divider(height: 5.13.r, color: AppColor.line),
             _Fetched(f),
           ],
         ],
@@ -111,9 +112,9 @@ class _Price extends StatelessWidget {
   Widget build(BuildContext context) => Text.rich(
     TextSpan(
       text: rate(value),
-      children: [TextSpan(text: ' / $unit', style: P.small)],
+      children: [TextSpan(text: ' / $unit', style: AppText.small)],
     ),
-    style: P.title,
+    style: AppText.title,
   );
 }
 
@@ -134,13 +135,13 @@ class _Fetched extends StatelessWidget {
           children: [
             Text(
               f.s('source') ?? '',
-              style: P.body.copyWith(fontSize: 3.9.sp, color: P.ink),
+              style: AppText.body.copyWith(fontSize: 3.9.sp, color: AppColor.ink),
             ),
             Text(
               full
                   ? [f.s('product'), f.s('note'), when(f.s('at'))].whereType<String>().join('\n')
                   : f.s('note') ?? 'Fetched ${when(f.s('at'))}',
-              style: P.small,
+              style: AppText.small,
             ),
             if (full) ...[SizedBox(height: 0.59.h), ToneTag.of(f.j('status'))],
           ],
@@ -166,7 +167,7 @@ class RateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ApiPage(
-    path: '/costing/rates/$id',
+    path: ApiPath.rate(id),
     title: 'Rate',
     loading: 'Loading the rate…',
     blocks: (context, q, d) => [
@@ -176,18 +177,18 @@ class RateView extends StatelessWidget {
           children: [
             HeroPill([d.s('code'), d.s('category')].whereType<String>().join(' · ')),
             SizedBox(height: 1.48.h),
-            Text(itemName(d.s('name')), style: P.h1.copyWith(color: Colors.white)),
+            Text(itemName(d.s('name')), style: AppText.h1.copyWith(color: AppColor.white)),
             SizedBox(height: 0.89.h),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
                 'PKR ${rate(d.n('rate'))} / ${d.s('unit')}',
-                style: P.h1.copyWith(color: P.goldLight, fontSize: 7.69.sp),
+                style: AppText.h1.copyWith(color: AppColor.goldLight, fontSize: 7.69.sp),
               ),
             ),
             Text(
               '${d.s('source') ?? ''} · updated ${when(d.s('updated'), 'd MMM yyyy')}',
-              style: P.small.copyWith(color: Colors.white.withValues(alpha: .72)),
+              style: AppText.small.copyWith(color: AppColor.white.withValues(alpha: .72)),
             ),
           ],
         ),
@@ -198,7 +199,7 @@ class RateView extends StatelessWidget {
           child: Column(
             children: [
               for (final (i, f) in d.l('fetched').indexed) ...[
-                if (i > 0) Divider(height: 7.05.r, color: P.line),
+                if (i > 0) Divider(height: 7.05.r, color: AppColor.line),
                 _Fetched(f, full: true),
               ],
             ],
@@ -207,13 +208,13 @@ class RateView extends StatelessWidget {
       ],
       const Heading('Changes'),
       if (d.l('history').isEmpty)
-        ParcCard(child: Text('The rate has not changed since the start.', style: P.body))
+        ParcCard(child: Text('The rate has not changed since the start.', style: AppText.body))
       else
         ParcCard(
           child: Column(
             children: [
               for (final (i, h) in d.l('history').indexed) ...[
-                if (i > 0) Divider(height: 5.13.r, color: P.line),
+                if (i > 0) Divider(height: 5.13.r, color: AppColor.line),
                 RateChange(h, named: false),
               ],
             ],
@@ -251,14 +252,14 @@ class RateChange extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(named ? itemName(h.s('name')) : move, style: P.title.copyWith(fontSize: 3.9.sp)),
+                Text(named ? itemName(h.s('name')) : move, style: AppText.title.copyWith(fontSize: 3.9.sp)),
                 Text(
                   [
                     if (named) '$move / ${h.s('unit')}' else h.s('source'),
                     if (!named) h.s('by'),
                     when(h.s('at'), 'd MMM yyyy'),
                   ].whereType<String>().join(' · '),
-                  style: P.small,
+                  style: AppText.small,
                 ),
               ],
             ),

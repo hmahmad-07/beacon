@@ -13,6 +13,7 @@ import 'finance_aging_view.dart';
 import 'finance_parts.dart';
 import 'finance_profit_view.dart';
 import 'finance_vouchers_view.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// First page of Finance: the money there is, who owes whom, income against
 /// costs, the last closed month, and money in and out day by day; below it,
@@ -36,7 +37,7 @@ class _FinanceHubViewState extends State<FinanceHubView> {
   @override
   Widget build(BuildContext context) => HrPage(
     scope: _scope,
-    report: 'overview',
+    report: Report.overview,
     title: 'Finance',
     onBody: (body) =>
         _scope.sites = [for (final s in body.j('data').l('businesses')) (s.s('id') ?? '', s.s('name') ?? '')],

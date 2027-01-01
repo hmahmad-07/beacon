@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/extensions/sizer.dart';
 import 'motion.dart';
-import 'theme.dart';
+import '../../core/resources/resources.dart';
 
 /// The one loading state of the whole app: the round iOS indicator and, under
 /// it, what is being loaded ("Loading visits…").
@@ -30,7 +30,7 @@ class AppLoadingView extends StatelessWidget {
             Text(
               label,
               textAlign: TextAlign.center,
-              style: P.body.copyWith(fontWeight: FontWeight.w600, color: dark ? Colors.white : P.ink2),
+              style: AppText.body.copyWith(fontWeight: FontWeight.w600, color: dark ? AppColor.white : AppColor.ink2),
             ),
           ],
         ),
@@ -49,7 +49,7 @@ class AppSpinner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      CupertinoActivityIndicator(radius: radius ?? 2.9.r, color: color ?? (dark ? Colors.white : P.goldDeep));
+      CupertinoActivityIndicator(radius: radius ?? 2.9.r, color: color ?? (dark ? AppColor.white : AppColor.goldDeep));
 }
 
 /// A page that is already on screen loads something again (another day, a
@@ -72,8 +72,8 @@ class LoadingLine extends StatelessWidget {
           right: 0,
           child: LinearProgressIndicator(
             minHeight: .77.r,
-            color: P.goldDeep,
-            backgroundColor: P.goldDeep.withValues(alpha: .14),
+            color: AppColor.goldDeep,
+            backgroundColor: AppColor.goldDeep.withValues(alpha: .14),
             semanticsLabel: 'Loading',
           ),
         ),
@@ -136,21 +136,25 @@ class LoadingPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.symmetric(horizontal: 4.49.w, vertical: 1.04.h),
-    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(99), boxShadow: P.shadow),
+    decoration: BoxDecoration(
+      color: AppColor.white,
+      borderRadius: BorderRadius.circular(AppSize.pill),
+      boxShadow: AppShadow.card,
+    ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (turning)
           AppSpinner(radius: 2.6.r)
         else
-          CupertinoActivityIndicator.partiallyRevealed(radius: 2.6.r, color: P.goldDeep, progress: .7),
+          CupertinoActivityIndicator.partiallyRevealed(radius: 2.6.r, color: AppColor.goldDeep, progress: .7),
         SizedBox(width: 2.56.w),
         Flexible(
           child: Text(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: P.small.copyWith(fontWeight: FontWeight.w700, color: P.ink2),
+            style: AppText.small.copyWith(fontWeight: FontWeight.w700, color: AppColor.ink2),
           ),
         ),
       ],

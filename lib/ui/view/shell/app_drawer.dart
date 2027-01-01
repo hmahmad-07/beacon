@@ -11,7 +11,7 @@ import '../../../core/extensions/sizer.dart';
 import '../../../core/utils/json_x.dart';
 import '../../components/site_widgets.dart';
 import '../../parc/motion.dart';
-import '../../parc/theme.dart';
+import '../../../core/resources/resources.dart';
 import '../../parc/widgets.dart';
 import '../notices/notifications_view.dart';
 import '../privacy/privacy_policy_view.dart';
@@ -24,9 +24,6 @@ import 'home_tab.dart';
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
-  static const _soft = Color(0xFFCBD5E1);
-  static const _faint = Color(0xFF8391A7);
-
   @override
   Widget build(BuildContext context) {
     final session = context.watch<ParcSession>();
@@ -38,17 +35,17 @@ class AppDrawer extends StatelessWidget {
     }
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: AppColor.transparent),
       child: Drawer(
         width: (MediaQuery.sizeOf(context).width * .7).clamp(0, 340),
-        backgroundColor: const Color(0xFF0B0E17),
+        backgroundColor: AppColor.launch,
         shape: const RoundedRectangleBorder(),
         child: DecoratedBox(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF0D111B), Color(0xFF05060A)],
+              colors: [AppColor.drawerTop, AppColor.drawerBottom],
             ),
           ),
           child: DecoratedBox(
@@ -56,7 +53,7 @@ class AppDrawer extends StatelessWidget {
               gradient: RadialGradient(
                 center: Alignment.topLeft,
                 radius: 1.1,
-                colors: [Color(0x33E5B952), Color(0x00E5B952)],
+                colors: [AppColor.goldGlow20, AppColor.goldGlow0],
               ),
             ),
             child: DecoratedBox(
@@ -64,7 +61,7 @@ class AppDrawer extends StatelessWidget {
                 gradient: RadialGradient(
                   center: Alignment.bottomRight,
                   radius: .9,
-                  colors: [Color(0x241C91B5), Color(0x001C91B5)],
+                  colors: [AppColor.paani14, AppColor.paani0],
                 ),
               ),
               child: Column(
@@ -102,7 +99,7 @@ class AppDrawer extends StatelessWidget {
                                       fontSize: 2.74.sp,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 1,
-                                      color: _faint,
+                                      color: AppColor.onNightFaint,
                                     ),
                                   ),
                                 ),
@@ -119,13 +116,13 @@ class AppDrawer extends StatelessWidget {
                               ]),
                             ),
                           ),
-                          Container(height: 1, color: Colors.white.withValues(alpha: .07)),
+                          Container(height: 1, color: AppColor.white.withValues(alpha: .07)),
                           Padding(
                             padding: EdgeInsets.fromLTRB(3.85.w, 1.18.h, 3.85.w, 1.48.h),
                             child: _Link(
                               CupertinoIcons.square_arrow_right,
                               'Sign out',
-                              color: const Color(0xFFFDA4AF),
+                              color: AppColor.signOut,
                               onTap: () => confirmLogout(context),
                             ),
                           ),
@@ -153,34 +150,34 @@ class _Brand extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFFF6DB90), P.gold, Color(0xFFBC8624)],
+        colors: [AppColor.goldPale, AppColor.gold, AppColor.goldShade],
       ),
     ),
     child: SafeArea(
       bottom: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(5.77.w, 1.33.h, 5.77.w, 1.48.h),
+        padding: EdgeInsets.fromLTRB(5.77.w, 2.96.h, 5.77.w, 3.11.h),
         child: Row(
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(3.21.r),
-              child: Image.asset('assets/units/parc.png', width: 10.58.r, height: 10.58.r, fit: BoxFit.cover),
+              child: Image.asset(AppImage.parc, width: 13.46.r, height: 13.46.r, fit: BoxFit.cover),
             ),
             SizedBox(width: 3.21.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('PARC', style: P.title.copyWith(color: P.night, height: 1.2)),
+                  Text('PARC', style: AppText.title.copyWith(color: AppColor.night, height: 1.2)),
                   Text(
                     'Everything in one place',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: P.small.copyWith(
+                    style: AppText.small.copyWith(
                       fontSize: 3.03.sp,
                       height: 1.25,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF3B2A08),
+                      color: AppColor.onGoldSoft,
                     ),
                   ),
                 ],
@@ -205,10 +202,10 @@ class _Person extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = session.user;
     return Material(
-      color: Colors.white.withValues(alpha: .05),
+      color: AppColor.white.withValues(alpha: .05),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(5.13.r),
-        side: BorderSide(color: Colors.white.withValues(alpha: .08)),
+        side: BorderSide(color: AppColor.white.withValues(alpha: .08)),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -227,7 +224,7 @@ class _Person extends StatelessWidget {
                       name.isEmpty ? 'Signed in' : name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: P.title.copyWith(color: Colors.white),
+                      style: AppText.title.copyWith(color: AppColor.white),
                     ),
                     Text(
                       [
@@ -236,7 +233,7 @@ class _Person extends StatelessWidget {
                       ].whereType<String>().where((t) => t.isNotEmpty).join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: P.small.copyWith(color: AppDrawer._faint),
+                      style: AppText.small.copyWith(color: AppColor.onNightFaint),
                     ),
                   ],
                 ),
@@ -261,15 +258,15 @@ class _Link extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = color ?? (on ? Colors.white : AppDrawer._soft);
+    final fg = color ?? (on ? AppColor.white : AppColor.onNight);
     final shape = BorderRadius.circular(4.17.r);
     return Padding(
       padding: EdgeInsets.only(bottom: 0.44.h),
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: shape,
-          gradient: on ? const LinearGradient(colors: [Color(0x38E5B952), Color(0x0AE5B952)]) : null,
-          border: Border.all(color: on ? const Color(0x4DE5B952) : Colors.transparent),
+          gradient: on ? const LinearGradient(colors: [AppColor.goldGlow22, AppColor.goldGlow4]) : null,
+          border: Border.all(color: on ? AppColor.goldGlow30 : AppColor.transparent),
         ),
         child: Material(
           type: MaterialType.transparency,
@@ -280,7 +277,7 @@ class _Link extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 3.85.w, vertical: 1.63.h),
               child: Row(
                 children: [
-                  Icon(icon, size: 6.09.r, color: on ? P.goldLight : fg.withValues(alpha: .85)),
+                  Icon(icon, size: 6.09.r, color: on ? AppColor.goldLight : fg.withValues(alpha: .85)),
                   SizedBox(width: 3.85.w),
                   Expanded(
                     child: Text(
@@ -291,10 +288,13 @@ class _Link extends StatelessWidget {
                   if (count > 0)
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 2.24.w, vertical: 0.3.h),
-                      decoration: BoxDecoration(gradient: P.goldFill, borderRadius: BorderRadius.circular(99)),
+                      decoration: BoxDecoration(
+                        gradient: AppGradient.gold,
+                        borderRadius: BorderRadius.circular(AppSize.pill),
+                      ),
                       child: Text(
                         count > 99 ? '99+' : '$count',
-                        style: TextStyle(fontSize: 3.03.sp, fontWeight: FontWeight.w800, color: P.night),
+                        style: TextStyle(fontSize: 3.03.sp, fontWeight: FontWeight.w800, color: AppColor.night),
                       ),
                     ),
                 ],

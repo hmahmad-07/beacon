@@ -9,6 +9,7 @@ import '../sales/sales_frame.dart';
 import '../sales/sales_ui.dart';
 import 'finance_accounts_view.dart';
 import 'finance_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// The kinds of cost by the first two digits of their accounts, in the order
 /// of the statement.
@@ -50,7 +51,7 @@ String _span(HrView v, bool year) {
 /// it.
 Widget financeProfitPage(HrScope scope, {bool year = false}) => HrPage(
   scope: scope,
-  report: 'profit',
+  report: Report.profit,
   query: {if (year) 'span': 'year'},
   title: year ? 'Profit and loss, year' : 'Profit and loss',
   children: (v) {
@@ -203,7 +204,7 @@ Widget financeProfitPage(HrScope scope, {bool year = false}) => HrPage(
 /// The accounts of one kind of cost, e.g. salaries.
 Widget financeHeadPage(HrScope scope, J head, {bool year = false}) => HrPage(
   scope: scope,
-  report: 'profit',
+  report: Report.profit,
   query: {if (year) 'span': 'year'},
   title: bookName(head.s('name')),
   children: (v) {

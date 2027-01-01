@@ -12,11 +12,12 @@ import '../stock_module/stock_item_view.dart';
 import '../stock_module/stock_moves_view.dart';
 import '../stock_module/stock_parts.dart';
 import 'purchase_parts.dart';
+import '../../../../core/network/api_paths.dart';
 
 /// Everybody something was bought from in the month.
 Widget purchaseSuppliersPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'suppliers',
+  report: Report.suppliers,
   title: 'Suppliers',
   search: 'Search a supplier',
   children: (v) {
@@ -79,7 +80,7 @@ Widget purchaseSuppliersPage(HrScope scope) => HrPage(
 /// One supplier: 12 months, what is bought there and who sells it for less.
 Widget purchaseSupplierPage(HrScope scope, J supplier) => HrPage(
   scope: scope,
-  report: 'suppliers',
+  report: Report.suppliers,
   query: {'party': supplier.s('id') ?? '-'},
   title: plainName(supplier.s('name')),
   search: 'Search an item',
@@ -188,7 +189,7 @@ Widget purchaseSupplierPage(HrScope scope, J supplier) => HrPage(
 /// What became dearer and what became cheaper.
 Widget purchasePricesPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'prices',
+  report: Report.prices,
   title: 'Prices',
   search: 'Search an item',
   children: (v) {
@@ -244,7 +245,7 @@ Widget purchasePricesPage(HrScope scope) => HrPage(
 /// The price of one item: 12 months, every supplier, the last purchases.
 Widget purchaseItemPage(HrScope scope, J item) => HrPage(
   scope: scope,
-  report: 'prices',
+  report: Report.prices,
   query: {'id': item.s('id') ?? ''},
   title: plainName(item.s('name')),
   children: (v) {
@@ -374,7 +375,7 @@ Widget purchaseItemPage(HrScope scope, J item) => HrPage(
 /// The orders of the month, those still to come, and what nobody ordered yet.
 Widget purchaseOrdersPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'orders',
+  report: Report.orders,
   title: 'Orders',
   search: 'Search a supplier or number',
   children: (v) {
@@ -482,7 +483,7 @@ Widget purchaseOrdersPage(HrScope scope) => HrPage(
 /// How many suppliers were asked for a price, and whether the lowest was taken.
 Widget purchaseQuotesPage(HrScope scope) => HrPage(
   scope: scope,
-  report: 'quotes',
+  report: Report.quotes,
   title: 'Quotations',
   search: 'Search an item or supplier',
   children: (v) {
