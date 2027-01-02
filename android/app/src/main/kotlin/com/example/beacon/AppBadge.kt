@@ -33,6 +33,8 @@ object AppBadge {
     private fun store(context: Context) = context.getSharedPreferences("parc_badge", Context.MODE_PRIVATE)
     private fun manager(context: Context) = context.getSystemService(NotificationManager::class.java)
 
+    fun count(context: Context) = store(context).getInt("count", 0)
+
     /** Which home screen the phone uses, e.g. com.transsion.XOSLauncher. */
     private fun home(context: Context): String {
         val ask = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -42,6 +44,7 @@ object AppBadge {
     fun set(context: Context, count: Int) {
         store(context).edit().putInt("count", count).apply()
         if (count == 0) forget(context)
+        attempt(context, "widget") { BadgeWidget.show(context) }
         val icon = context.packageManager.getLaunchIntentForPackage(context.packageName)?.component?.className ?: return
         val maker = "${Build.MANUFACTURER} ${Build.BRAND}".lowercase()
         val home = home(context)
@@ -111,7 +114,7 @@ object AppBadge {
      * the phone's address, where "parcfield push_test" shows it; nothing of it is seen in the app.
      */
     fun report(context: Context): String {
-        if (store(context).getString("result", null) == null) set(context, store(context).getInt("count", 0))
+        if (store(context).getString("result", null) == null) set(context, count(context))
         val oppo = "com.oplus.notification.permission.BADGE_DIGITAL"
         val channels = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) emptyList() else manager(context).notificationChannels
         return listOfNotNull(
@@ -133,7 +136,7 @@ object AppBadge {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val shown = manager(context)
         val listed = shown.activeNotifications.count { it.id != REMINDER && it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 }
-        val count = store(context).getInt("count", 0) - listed - arriving
+        val count = count(context) - listed - arriving
         if (count <= 0) return forget(context)
         val channel = NotificationChannel(CHANNEL, "Number on the app icon", NotificationManager.IMPORTANCE_DEFAULT)
         channel.description = "Without sound. Lets the home screen show how many notifications are unread"

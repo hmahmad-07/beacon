@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="badge_red">#E5342B</color>
+    <string name="badge_widget_name">PARC</string>
+    <string name="badge_widget_about">The PARC icon with the number of unread notifications</string>
+</resources>
