@@ -112,6 +112,18 @@ class PushService {
     return status == AuthorizationStatus.authorized || status == AuthorizationStatus.provisional;
   }
 
+  /// The phone's model and whether its home screen takes the number, for the server's
+  /// test ("parcfield push_test"). Never shown in the app.
+  static Future<String?> _about() async {
+    if (_isIPhone) return null;
+    try {
+      return await _phone.invokeMethod<String>('about');
+    } catch (e) {
+      log('About this phone: $e');
+      return null;
+    }
+  }
+
   /// Gives this phone's address to the server.
   static Future<void> _connect() async {
     final messaging = FirebaseMessaging.instance;
@@ -123,7 +135,11 @@ class PushService {
   static Future<void> _register(String token) async {
     if (ParcApi.token.isEmpty) return;
     try {
-      await ParcApi.post(ApiPath.phone, {'token': token, 'platform': _isIPhone ? 'ios' : 'android'});
+      await ParcApi.post(ApiPath.phone, {
+        'token': token,
+        'platform': _isIPhone ? 'ios' : 'android',
+        'about': ?await _about(),
+      });
     } on ParcError catch (e) {
       log('Phone notifications: $e');
     }

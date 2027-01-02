@@ -33,7 +33,6 @@ dependencies:
   firebase_core: ^4.10.0
   firebase_messaging: ^16.7.1
   app_badge_plus: ^1.4.0
-  # One exact version: its code was read before it went in.
   app_update_kit: 1.0.0
   video_player: ^2.14.1
   image_picker: ^1.2.0

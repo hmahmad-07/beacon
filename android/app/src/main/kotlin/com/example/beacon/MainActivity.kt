@@ -31,11 +31,13 @@ class MainActivity : FlutterActivity() {
 
     override fun onStart() {
         super.onStart()
+        AppBadge.open = true
         AppBadge.forget(this)
     }
 
     override fun onStop() {
         super.onStop()
+        AppBadge.open = false
         AppBadge.remind(this)
     }
 
@@ -53,6 +55,7 @@ class MainActivity : FlutterActivity() {
                     AppBadge.set(applicationContext, call.arguments as Int)
                     result.success(null)
                 }
+                "about" -> result.success(AppBadge.report(applicationContext))
                 else -> result.notImplemented()
             }
         }

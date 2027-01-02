@@ -18,12 +18,17 @@ import android.os.Bundle
  *
  * Android has no common way for it. Samsung, Huawei, Honor, Infinix, Tecno, itel, Vivo and
  * Oppo can be told the number; every other home screen counts the notifications in the
- * pull-down list. So when that list has none of ours, a silent one ("5 unread
- * notifications") stands in for them.
+ * pull-down list. So a soundless one ("5 unread notifications") stands in for the unread
+ * ones that are no longer in that list.
  */
 object AppBadge {
-    private const val CHANNEL = "parc_unread"
+    private const val CHANNEL = "parc_unread_count"
+    private const val FIRST_CHANNEL = "parc_unread" // silent ones are not counted by every home screen
     private const val REMINDER = 7001
+
+    /** The app is on the screen: its own bell shows the number. */
+    @Volatile
+    var open = false
 
     private fun store(context: Context) = context.getSharedPreferences("parc_badge", Context.MODE_PRIVATE)
     private fun manager(context: Context) = context.getSystemService(NotificationManager::class.java)
@@ -43,14 +48,13 @@ object AppBadge {
         fun maker(vararg names: String) = names.any { it in maker }
 
         // Most of them take the number the same way, each at its own address.
-        fun tell(address: String, method: String = "change_badge") = attempt(context, address) {
+        fun tell(address: String) = attempt(context, address) {
             val values = Bundle()
             values.putString("package", context.packageName)
             values.putString("class", icon)
             values.putInt("badgenumber", count)
-            values.putInt("app_badge_count", count) // Oppo's name for it
             context.contentResolver.acquireUnstableContentProviderClient(Uri.parse("content://$address"))
-                ?.use { it.call(method, null, values) } ?: error("not on this phone")
+                ?.use { it.call("change_badge", null, values) } ?: error("not on this phone")
         }
 
         store(context).edit().remove("result").apply()
@@ -79,14 +83,17 @@ object AppBadge {
                 }
                 tell("com.vivo.abe.provider.launcher.notification.num")
             }
-            // From ColorOS 16 on for every app that asks for the permission and that the user
-            // allows (openPopups in MainActivity.kt). Before that Oppo keeps the number for apps
-            // it chose, like WhatsApp; the others get a dot from the pull-down list.
-            maker("oppo", "realme", "oneplus") -> tell("com.android.badge/badge", "setAppBadgeCount")
+            // Oppo's own guide (open.oppomobile.com, 13844). From ColorOS 16 on for apps with the
+            // BADGE_DIGITAL permission that the user allows in the phone's settings. Before that Oppo
+            // keeps the number for apps it chose, like WhatsApp; the others get a dot from the list.
+            maker("oppo", "realme", "oneplus") -> attempt(context, "oppo") {
+                val values = Bundle().apply { putInt("app_badge_count", count) }
+                context.contentResolver.call(Uri.parse("content://com.android.badge/badge"), "setAppBadgeCount", null, values)
+            }
         }
     }
 
-    /** Keeps what the phone answered, for the test in the app's settings. */
+    /** Keeps what the phone answered, for [report]. */
     private fun attempt(context: Context, name: String, work: () -> Unit): Boolean {
         val answer = try {
             work()
@@ -99,23 +106,42 @@ object AppBadge {
         return answer == "taken"
     }
 
-    /** The phone, its home screen and what it answered to the last number. */
-    fun report(context: Context): String = listOf(
-        "${Build.BRAND} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}",
-        home(context),
-        store(context).getString("result", null) ?: "Counts the pull-down list",
-        if (manager(context).areNotificationsEnabled()) "Notifications allowed" else "Notifications NOT allowed"
-    ).joinToString("\n")
+    /**
+     * The phone, its home screen and what it answered to the last number. Goes to the server with
+     * the phone's address, where "parcfield push_test" shows it; nothing of it is seen in the app.
+     */
+    fun report(context: Context): String {
+        if (store(context).getString("result", null) == null) set(context, store(context).getInt("count", 0))
+        val oppo = "com.oplus.notification.permission.BADGE_DIGITAL"
+        val channels = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) emptyList() else manager(context).notificationChannels
+        return listOfNotNull(
+            "${Build.BRAND} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}, ${Build.DISPLAY}",
+            "Home screen: ${home(context)}",
+            "Number on the icon: ${store(context).getString("result", null) ?: "counted from the notifications"}",
+            if (context.checkSelfPermission(oppo) == PackageManager.PERMISSION_GRANTED) "Oppo number permission: yes" else null,
+            if (manager(context).areNotificationsEnabled()) null else "Notifications are NOT allowed",
+            channels.filter { !it.canShowBadge() || it.importance == NotificationManager.IMPORTANCE_NONE }
+                .joinToString { it.name }.ifEmpty { null }?.let { "Switched off in the phone: $it" }
+        ).joinToString("\n").take(600)
+    }
 
-    /** The app is left: with unread ones and an empty pull-down list, the silent notification. */
-    fun remind(context: Context) {
-        val count = store(context).getInt("count", 0)
+    /**
+     * The soundless notification for the unread ones that the pull-down list does not show.
+     * [arriving]: one that the phone is about to show itself.
+     */
+    fun remind(context: Context, arriving: Int = 0) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val shown = manager(context)
-        if (count == 0 || Build.VERSION.SDK_INT < Build.VERSION_CODES.O || shown.activeNotifications.isNotEmpty()) return
-        val channel = NotificationChannel(CHANNEL, "Number on the app icon", NotificationManager.IMPORTANCE_LOW)
-        channel.description = "Silent. Lets the home screen show how many notifications are unread"
+        val listed = shown.activeNotifications.count { it.id != REMINDER && it.notification.flags and Notification.FLAG_GROUP_SUMMARY == 0 }
+        val count = store(context).getInt("count", 0) - listed - arriving
+        if (count <= 0) return forget(context)
+        val channel = NotificationChannel(CHANNEL, "Number on the app icon", NotificationManager.IMPORTANCE_DEFAULT)
+        channel.description = "Without sound. Lets the home screen show how many notifications are unread"
+        channel.setSound(null, null)
+        channel.enableVibration(false)
         channel.setShowBadge(true)
         shown.createNotificationChannel(channel)
+        shown.deleteNotificationChannel(FIRST_CHANNEL)
         val open = PendingIntent.getActivity(
             context, 0, context.packageManager.getLaunchIntentForPackage(context.packageName),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
@@ -126,11 +152,21 @@ object AppBadge {
             .setContentTitle(if (count == 1) "1 unread notification" else "$count unread notifications")
             .setContentText("Tap to open PARC")
             .setNumber(count)
+            .setOnlyAlertOnce(true)
             .setAutoCancel(true)
             .setContentIntent(open)
             .build()
         numberForXiaomi(note, count)
         shown.notify(REMINDER, note)
+    }
+
+    /** The soundless one is in the pull-down list: the user did not swipe it away. */
+    private fun reminded(context: Context) = manager(context).activeNotifications.any { it.id == REMINDER }
+
+    /** One more arrived. With the app closed, the number of the older ones stays right. */
+    fun arrived(context: Context, unread: Int) {
+        set(context, unread)
+        if (!open && reminded(context)) remind(context, arriving = 1)
     }
 
     fun forget(context: Context) = manager(context).cancel(REMINDER)
@@ -150,7 +186,6 @@ object AppBadge {
 class BadgeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val unread = intent.getStringExtra("unread")?.toIntOrNull() ?: return
-        AppBadge.forget(context)
-        AppBadge.set(context, unread)
+        AppBadge.arrived(context, unread)
     }
 }
