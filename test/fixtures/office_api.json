@@ -4086,7 +4086,137 @@
     "rate": 90.9
    }
   ],
-  "month": "2026-12"
+  "month": "2026-12",
+  "places": [
+   {
+    "site": "POS-0003",
+    "name": "PAANI 76",
+    "people": 4,
+    "days": 36,
+    "times": 4,
+    "visitors": 0,
+    "list": [
+     {
+      "code": "139",
+      "name": "ALI RAZA",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "KITCHEN",
+      "designation": "COOK",
+      "joined": "2026-02-05",
+      "days": 9,
+      "hours": 8.1,
+      "visits": []
+     },
+     {
+      "code": "141",
+      "name": "BILAL AHMED",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "IT",
+      "designation": "DEVELOPER",
+      "joined": "2026-04-05",
+      "days": 9,
+      "hours": 0,
+      "visits": []
+     },
+     {
+      "code": "145",
+      "name": "IMRAN SHAH",
+      "photo": null,
+      "job_type": "Daily wages",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "SUPPLY CHAIN",
+      "designation": "DRIVER",
+      "joined": "2026-08-05",
+      "days": 9,
+      "hours": 0,
+      "visits": []
+     },
+     {
+      "code": "147",
+      "name": "FAISAL KHAN",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "FINANCE",
+      "designation": "ACCOUNTANT",
+      "joined": "2026-01-05",
+      "days": 9,
+      "hours": 0,
+      "visits": []
+     }
+    ]
+   },
+   {
+    "site": "POS-0002",
+    "name": "CORPORATE CANTEEN",
+    "people": 2,
+    "days": 18,
+    "times": 3,
+    "visitors": 0,
+    "list": [
+     {
+      "code": "138",
+      "name": "HAMZA TARIQ",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "ADMINISTRATION",
+      "designation": "MANAGER",
+      "joined": "2026-01-05",
+      "days": 9,
+      "hours": 2.43,
+      "visits": []
+     },
+     {
+      "code": "146",
+      "name": "ZEESHAN ALI",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "IT",
+      "designation": "DEVELOPER",
+      "joined": "2026-09-05",
+      "days": 9,
+      "hours": 0,
+      "visits": []
+     }
+    ]
+   },
+   {
+    "site": "POS-0010",
+    "name": "RABIA TRUST HOSPITAL",
+    "people": 1,
+    "days": 9,
+    "times": 1,
+    "visitors": 1,
+    "list": [
+     {
+      "code": "138",
+      "name": "HAMZA TARIQ",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "ADMINISTRATION",
+      "designation": "MANAGER",
+      "joined": "2026-01-05",
+      "days": 9,
+      "hours": 2.17,
+      "visits": []
+     }
+    ]
+   }
+  ]
  },
  "hr_attendance.php?date": {
   "error": 0,
@@ -4217,13 +4347,22 @@
     "department": "FINANCE",
     "designation": "ACCOUNTANT",
     "joined": "2026-05-05",
-    "kind": "absent",
+    "kind": "outdoor",
     "in": null,
     "out": null,
     "hours": 0,
-    "leave": null,
+    "leave": "Outdoor duty",
     "still_in": false,
-    "visits": []
+    "visits": [
+     {
+      "in": null,
+      "out": null,
+      "hours": 0,
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "note": "Beacon Pride and Amtex"
+     }
+    ]
    },
    {
     "code": "143",
@@ -4359,7 +4498,307 @@
    "unmarked": 1,
    "people": 10
   },
-  "date": "2026-12-31"
+  "date": "2026-12-31",
+  "places": [
+   {
+    "site": "POS-0003",
+    "name": "PAANI 76",
+    "people": 4,
+    "days": 4,
+    "times": 4,
+    "visitors": 0,
+    "list": [
+     {
+      "code": "139",
+      "name": "ALI RAZA",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "KITCHEN",
+      "designation": "COOK",
+      "joined": "2026-02-05",
+      "days": 1,
+      "hours": 8.1,
+      "visits": [
+       {
+        "in": "09:11",
+        "out": "17:01",
+        "hours": 8.1,
+        "site": "POS-0003",
+        "site_name": "PAANI 76",
+        "note": null
+       }
+      ]
+     },
+     {
+      "code": "141",
+      "name": "BILAL AHMED",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "IT",
+      "designation": "DEVELOPER",
+      "joined": "2026-04-05",
+      "days": 1,
+      "hours": 0,
+      "visits": [
+       {
+        "in": "09:13",
+        "out": null,
+        "hours": 0,
+        "site": "POS-0003",
+        "site_name": "PAANI 76",
+        "note": null
+       }
+      ]
+     },
+     {
+      "code": "145",
+      "name": "IMRAN SHAH",
+      "photo": null,
+      "job_type": "Daily wages",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "SUPPLY CHAIN",
+      "designation": "DRIVER",
+      "joined": "2026-08-05",
+      "days": 1,
+      "hours": 0,
+      "visits": [
+       {
+        "in": "09:17",
+        "out": null,
+        "hours": 0,
+        "site": "POS-0003",
+        "site_name": "PAANI 76",
+        "note": null
+       }
+      ]
+     },
+     {
+      "code": "147",
+      "name": "FAISAL KHAN",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "FINANCE",
+      "designation": "ACCOUNTANT",
+      "joined": "2026-01-05",
+      "days": 1,
+      "hours": 0,
+      "visits": [
+       {
+        "in": "09:19",
+        "out": null,
+        "hours": 0,
+        "site": "POS-0003",
+        "site_name": "PAANI 76",
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "site": "POS-0002",
+    "name": "CORPORATE CANTEEN",
+    "people": 2,
+    "days": 2,
+    "times": 3,
+    "visitors": 0,
+    "list": [
+     {
+      "code": "138",
+      "name": "HAMZA TARIQ",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "ADMINISTRATION",
+      "designation": "MANAGER",
+      "joined": "2026-01-05",
+      "days": 1,
+      "hours": 2.43,
+      "visits": [
+       {
+        "in": "09:04",
+        "out": "11:30",
+        "hours": 2.43,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       },
+       {
+        "in": "14:20",
+        "out": null,
+        "hours": 0,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
+     },
+     {
+      "code": "146",
+      "name": "ZEESHAN ALI",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "IT",
+      "designation": "DEVELOPER",
+      "joined": "2026-09-05",
+      "days": 1,
+      "hours": 0,
+      "visits": [
+       {
+        "in": "08:18",
+        "out": "17:08",
+        "hours": 0,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "site": "POS-0010",
+    "name": "RABIA TRUST HOSPITAL",
+    "people": 1,
+    "days": 1,
+    "times": 1,
+    "visitors": 1,
+    "list": [
+     {
+      "code": "138",
+      "name": "HAMZA TARIQ",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "ADMINISTRATION",
+      "designation": "MANAGER",
+      "joined": "2026-01-05",
+      "days": 1,
+      "hours": 2.17,
+      "visits": [
+       {
+        "in": "11:50",
+        "out": "14:00",
+        "hours": 2.17,
+        "site": "POS-0010",
+        "site_name": "RABIA TRUST HOSPITAL",
+        "note": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "site": null,
+    "name": "MARKET VISIT",
+    "people": 1,
+    "days": 1,
+    "times": 1,
+    "visitors": 0,
+    "list": [
+     {
+      "code": "139",
+      "name": "ALI RAZA",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0003",
+      "site_name": "PAANI 76",
+      "department": "KITCHEN",
+      "designation": "COOK",
+      "joined": "2026-02-05",
+      "days": 1,
+      "hours": 8.1,
+      "visits": [
+       {
+        "in": "15:00",
+        "out": "16:30",
+        "hours": 1.5,
+        "site": null,
+        "site_name": null,
+        "note": "MARKET VISIT"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "site": "POS-0004",
+    "name": "Beacon Pride",
+    "people": 1,
+    "days": 1,
+    "times": 0,
+    "visitors": 1,
+    "list": [
+     {
+      "code": "142",
+      "name": "MUHAMMAD USMAN GHANI",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "FINANCE",
+      "designation": "ACCOUNTANT",
+      "joined": "2026-05-05",
+      "days": 1,
+      "hours": 0,
+      "visits": [
+       {
+        "in": null,
+        "out": null,
+        "hours": 0,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": "Beacon Pride and Amtex"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "site": "POS-0009",
+    "name": "Amtex",
+    "people": 1,
+    "days": 1,
+    "times": 0,
+    "visitors": 1,
+    "list": [
+     {
+      "code": "142",
+      "name": "MUHAMMAD USMAN GHANI",
+      "photo": null,
+      "job_type": "Permanent",
+      "site": "POS-0002",
+      "site_name": "CORPORATE CANTEEN",
+      "department": "FINANCE",
+      "designation": "ACCOUNTANT",
+      "joined": "2026-05-05",
+      "days": 1,
+      "hours": 0,
+      "visits": [
+       {
+        "in": null,
+        "out": null,
+        "hours": 0,
+        "site": "POS-0002",
+        "site_name": "CORPORATE CANTEEN",
+        "note": "Beacon Pride and Amtex"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "hr_salary.php": {
   "error": 0,

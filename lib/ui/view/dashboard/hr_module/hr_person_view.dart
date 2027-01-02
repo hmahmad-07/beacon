@@ -215,6 +215,19 @@ Widget hrPersonDaysPage(HrScope scope, String code) => HrPage(
           if (t.i('absent') > 0) '${t.i('absent')} absent',
         ].join(' · '),
       ),
+      if (hrPlacesOf(scope, days) case final places when places.length > 1) ...[
+        const Heading('Where', note: 'Days at each site'),
+        SalesList([
+          for (final (name, n) in places)
+            AppTile(
+              leading: TileIcon(CupertinoIcons.placemark_fill, color: v.accent),
+              title: name,
+              titleLines: 1,
+              value: '$n',
+              valueNote: n == 1 ? 'day' : 'days',
+            ),
+        ], empty: ''),
+      ],
       const Heading('Every day'),
       SalesList([for (final x in days) _dayTile(v, x)], empty: 'No attendance in this month.'),
     ];

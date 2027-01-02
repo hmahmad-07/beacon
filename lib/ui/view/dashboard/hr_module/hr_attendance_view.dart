@@ -12,6 +12,93 @@ import 'hr_parts.dart';
 import 'hr_person_view.dart';
 import '../../../../core/network/api_paths.dart';
 
+/// Every site (or what HR wrote, "Market visit") with the people who had a time there. Who was at
+/// three sites in a day is at all three.
+List<Widget> _places(HrView v, {DateTime? day}) => [
+  if (v.body.l('places').isNotEmpty) ...[
+    const Heading('Where people were', note: 'One person can be at several sites in a day'),
+    SalesList([
+      for (final x in v.body.l('places'))
+        AppTile(
+          leading: TileIcon(CupertinoIcons.placemark_fill, color: v.accent),
+          title: hrPlace(v.scope, x),
+          titleLines: 1,
+          note: [
+            if (day == null)
+              '${hrMoney(x.i('days'))} ${x.i('days') == 1 ? 'day' : 'days'} of work'
+            else
+              hrCheckIns(x.i('times')),
+            if (x.i('visitors') > 0) '${x.i('visitors')} from other sites',
+          ].join(' · '),
+          value: '${x.i('people')}',
+          valueNote: x.i('people') == 1 ? 'person' : 'people',
+          onTap: () => pushHr(hrPlacePage(v.scope, x, day: day)),
+        ),
+    ], empty: ''),
+  ],
+];
+
+SalesTable _placesTable(HrView v) => SalesTable(
+  'Where people were',
+  const [
+    SalesColumn('Site', flex: 5),
+    SalesColumn('People', flex: 2, right: true),
+    SalesColumn('From other sites', flex: 3, right: true),
+    SalesColumn('Days', flex: 2, right: true),
+    SalesColumn('Check-ins', flex: 2, right: true),
+  ],
+  [
+    for (final x in v.body.l('places'))
+      [
+        hrPlace(v.scope, x),
+        for (final k in ['people', 'visitors', 'days', 'times']) '${x.i(k)}',
+      ],
+  ],
+);
+
+/// The people who were at one site, on one day or in a month, with their times there.
+Widget hrPlacePage(HrScope scope, J place, {DateTime? day}) => HrPage(
+  scope: scope,
+  report: Report.attendance,
+  title: hrPlace(scope, place),
+  bySite: false,
+  day: day,
+  children: (v) {
+    final now = v.body
+        .l('places')
+        .where((x) => x.s('site') == place.s('site') && (x.has('site') || x.s('name') == place.s('name')))
+        .firstOrNull;
+    if (now == null) return [SalesList(const [], empty: 'Nobody was here.')];
+    String? home(J p) => now.has('site') && p.s('site') != now.s('site') && p.has('site')
+        ? 'From ${scope.nameOf(p.s('site')!, p.s('site_name'))}'
+        : null;
+    return [
+      SalesFigure.of(
+        v.accent,
+        label: 'People here',
+        value: '${now.i('people')}',
+        note: [
+          hrCheckIns(now.i('times')),
+          if (now.i('visitors') > 0) '${now.i('visitors')} from other sites',
+        ].join(' · '),
+      ),
+      const HrSearchPlace(),
+      Heading(day == null ? 'Most days first' : 'Who was here'),
+      SalesList([
+        for (final p in v.found(now.l('list')))
+          HrPersonTile(
+            p,
+            note: [home(p) ?? hrJob(p), ?hrHours(p.n('hours'))].join(' · '),
+            value: day == null ? '${p.i('days')}' : null,
+            valueNote: day == null ? (p.i('days') == 1 ? 'day' : 'days') : null,
+            below: day == null ? null : hrVisitLines(scope, p.l('visits'), date: isoDay(v.day!)),
+            onTap: () => pushHr(hrPersonDaysPage(day == null ? scope : scope.at(v.day!), p.s('code') ?? '')),
+          ),
+      ], empty: 'Nobody found.'),
+    ];
+  },
+);
+
 /// A month of attendance, day by day.
 Widget hrAttendancePage(HrScope scope) => HrPage(
   scope: scope,
@@ -48,6 +135,7 @@ Widget hrAttendancePage(HrScope scope) => HrPage(
             ),
         ]),
       ],
+      ..._places(v),
       if (absent.isNotEmpty) ...[
         Heading('Most absent', onMore: () => pushHr(_eachPersonPage(scope))),
         SalesList([for (final p in absent.take(3)) _monthTile(scope, p)], empty: ''),
@@ -100,6 +188,7 @@ Widget hrAttendancePage(HrScope scope) => HrPage(
           for (final k in ['came', 'late', 'half', 'leave', 'absent']) '${v.summary.i(k)}',
         ],
       ),
+      if (v.body.l('places').isNotEmpty) _placesTable(v),
       SalesTable(
         'Day by day',
         const [
@@ -201,6 +290,7 @@ Widget hrDayPage(HrScope scope, DateTime day) => HrPage(
         (CupertinoIcons.question_circle_fill, today ? 'Not in yet' : 'No record', '${s.i('unmarked')}'),
       ]),
       const HrSearchPlace(),
+      if (v.search.isEmpty) ..._places(v, day: v.day),
       for (final (name, rows) in groups)
         if (rows.isNotEmpty) ...[
           Heading('$name (${rows.length})'),
@@ -227,6 +317,7 @@ Widget hrDayPage(HrScope scope, DateTime day) => HrPage(
       ('On leave or rest', '${v.summary.i('leave') + v.summary.i('rest') + v.summary.i('holiday')}'),
     ],
     tables: [
+      if (v.body.l('places').isNotEmpty) _placesTable(v),
       SalesTable(
         'Everybody',
         const [

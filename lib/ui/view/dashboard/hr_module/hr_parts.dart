@@ -68,14 +68,40 @@ String? hrDayTimes(J day) {
 String hrPlace(HrScope scope, J visit) => visit.has('note')
     ? plainName(visit.s('note'))
     : visit.has('site')
-    ? scope.nameOf(visit.s('site')!, visit.s('site_name'))
-    : '';
+    ? scope.nameOf(visit.s('site')!, visit.s('site_name') ?? visit.s('name'))
+    : plainName(visit.s('name'));
+
+/// On how many days somebody was at each place, the most days first.
+List<(String, int)> hrPlacesOf(HrScope scope, List<J> days) {
+  final count = <String, int>{};
+  for (final day in days) {
+    for (final name in {for (final x in day.l('visits')) hrPlace(scope, x)}) {
+      if (name.isNotEmpty) count[name] = (count[name] ?? 0) + 1;
+    }
+  }
+  return [for (final e in count.entries) (e.key, e.value)]..sort((a, b) => b.$2.compareTo(a.$2));
+}
+
+/// "3 check-ins", or that people were there on duty without one.
+String hrCheckIns(int n) => n == 0
+    ? 'Outdoor duty'
+    : n == 1
+    ? '1 check-in'
+    : '${hrMoney(n)} check-ins';
 
 /// Every time in and out of a day, one under the other with its place. Null
 /// for a day of one time: the day itself says all.
 Widget? hrVisits(HrScope scope, J day, {required String? date}) {
   final visits = day.l('visits');
-  if (visits.length < 2 && !visits.any((x) => x.has('note'))) return null;
+  if (visits.length < 2 &&
+      !visits.any((x) => x.has('note') || (x.has('site') && day.has('site') && x.s('site') != day.s('site')))) {
+    return null;
+  }
+  return hrVisitLines(scope, visits, date: date);
+}
+
+/// Times in and out, one under the other with their places.
+Widget hrVisitLines(HrScope scope, List<J> visits, {required String? date}) {
   return Padding(
     padding: EdgeInsets.only(top: .89.h),
     child: Container(
@@ -99,8 +125,11 @@ Widget? hrVisits(HrScope scope, J day, {required String? date}) {
                   SizedBox(width: 2.56.w),
                   Text(
                     [
-                      hrTimes(x) ?? '',
-                      if (x.s('out') == null && (i < visits.length - 1 || date != isoDay(pkToday()))) 'no check-out',
+                      hrTimes(x) ?? 'Outdoor duty',
+                      if (x.s('in') != null &&
+                          x.s('out') == null &&
+                          (i < visits.length - 1 || date != isoDay(pkToday())))
+                        'no check-out',
                     ].join(' · '),
                     style: AppText.small.copyWith(
                       color: AppColor.ink,

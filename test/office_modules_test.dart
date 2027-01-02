@@ -60,6 +60,11 @@ void main() {
     'hr of a site': (const HrHubView(site: id), 'People at work'),
     'hr attendance': (hrAttendancePage(hr), 'Most absent'),
     'hr day': (hrDayPage(hr, DateTime(2026, 12, 31)), 'Hamza Tariq'),
+    'hr place of a day': (
+      hrPlacePage(hr, const J({'site': 'POS-0010', 'name': 'RABIA TRUST HOSPITAL'}), day: DateTime(2026, 12, 31)),
+      'Who was here',
+    ),
+    'hr place of a month': (hrPlacePage(hr, const J({'site': 'POS-0002', 'name': 'CC'})), 'Most days first'),
     'hr salary': (hrSalaryPage(HrScope(month: DateTime(2026, 11))), 'How it adds up'),
     'hr person days': (hrPersonDaysPage(hr, '138'), 'Every day'),
     'hr person': (hrPersonPage(hr, '138'), 'Date of birth'),
@@ -201,7 +206,18 @@ void main() {
     expect(find.text('9:04 AM – 11:30 AM'), findsOneWidget);
     expect(find.text('11:50 AM – 2:00 PM'), findsOneWidget);
     expect(find.text('In 2:20 PM'), findsOneWidget);
-    expect(find.text('Rabia Trust Hospital'), findsOneWidget);
+    // Sent to two sites without a machine: where, and no missing check-out.
+    expect(find.text('Beacon Pride and Amtex'), findsOneWidget);
+    expect(find.text('Outdoor duty · 1 from other sites'), findsNWidgets(2));
+    // The hospital is a place of the day, and written at his time there.
+    expect(find.text('Rabia Trust Hospital'), findsNWidgets(2));
+    await tester.tap(find.text('Rabia Trust Hospital').first);
+    await settle(tester);
+    expect(find.text('1 from other sites'), findsNothing);
+    expect(find.text('From Corporate Canteen · 2 h 10 min'), findsOneWidget);
+    expect(find.text('9:04 AM – 11:30 AM'), findsNothing); // that was at CC
+    AppRoutes.back();
+    await settle(tester);
     await tester.tap(find.text('Hamza Tariq').first);
     await settle(tester);
     expect(find.text('Daily attendance'), findsOneWidget);
@@ -209,7 +225,7 @@ void main() {
     await settle(tester);
     expect(find.text('9:04 AM – 4:50 PM · 7 h 6 min'), findsOneWidget);
     expect(find.text('2:20 PM – 4:50 PM'), findsOneWidget);
-    expect(find.text('Market Visit'), findsOneWidget);
+    expect(find.text('Market Visit'), findsNWidgets(2)); // under "Where", and on its day
     expect(find.text('Came in'), findsOneWidget); // today is not worked out yet
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());

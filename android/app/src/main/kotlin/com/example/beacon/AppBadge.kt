@@ -44,7 +44,6 @@ object AppBadge {
     fun set(context: Context, count: Int) {
         store(context).edit().putInt("count", count).apply()
         if (count == 0) forget(context)
-        attempt(context, "widget") { BadgeWidget.show(context) }
         val icon = context.packageManager.getLaunchIntentForPackage(context.packageName)?.component?.className ?: return
         val maker = "${Build.MANUFACTURER} ${Build.BRAND}".lowercase()
         val home = home(context)
